@@ -9,3 +9,6 @@ x 10.0 n 3.59596 normalized switch-off rates age,A,B 0 16.95963 1087.02189
 x 100.0 n 3.64454 normalized switch-off rates age,A,B 0 165.45351 29174.09938
 X/O, minimum ordering ratio, one-sided contrast in standard errors 2.5 1.7308 1.7114
 X/O, minimum ordering ratio, one-sided contrast in standard errors 2.2 1.5231 1.5313
+x, scaled bright, scaled unresolved 10.0 0.03559378952209004 0.8322043968467745
+x, scaled bright, scaled unresolved 100.0 0.003764288879959619 0.8333215524171157
+x, scaled bright, scaled unresolved 10000.0 3.787642053909416e-05 0.8333333321496776

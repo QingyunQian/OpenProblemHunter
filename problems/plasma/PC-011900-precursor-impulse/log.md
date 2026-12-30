@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 21:16 UTC. Rechecked quoted velocities, projection limits, thermal source positions and heights in the event descriptions. Kept the illustrative latency and height margins separate from measured quantities.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14227#issuecomment-8210515866) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/38a3d796bf7737e18cb5ddf9c599553bb747efd8/problems/plasma/PC-011900-precursor-impulse). Cheng et al. use topology and 3D MHD to infer a causal history. The timing exclusions here are weaker. I restrict the ambiguity argument to the unrestricted baseline model and show how independent bounds would change the inference.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

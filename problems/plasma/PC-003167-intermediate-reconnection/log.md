@@ -10,3 +10,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 18:47 UTC. Specified the electron exhaust law, its consistency with ion continuity, and the signed distinction between boundary supply and depletion in the final write-up.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14098#issuecomment-8209453836) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8d42e08a260b26cd94e961fba8926daf81149ea3/problems/plasma/PC-003167-intermediate-reconnection). I correct the prior reference to Eq. (83) and the text after (84), limit the new claims to tearing and connectivity tests and identify the missing rate inputs.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

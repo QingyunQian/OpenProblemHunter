@@ -9,3 +9,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 20:03 UTC. Added an extreme-corner test for continuous inertia, angular momentum and record-distance intervals. Reran the complete verifier. Computed heat bounds were separated by 0.087037 times 10^30 J.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14170#issuecomment-8210006648) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2562f72e16a0c9bd8953ceced31416d08be4f192/problems/astrophysics/PC-015421-first-lunar-orbit). Prior studies supply disk decoupling, direct-impact alternatives, conditional fossil-figure distances and inclination evolution. The result quantifies the inverse-action degeneracy, resolution threshold, torque reaction on tilt and separated integrated heat predictions under explicitly varied parameters. I add an interval-resolution condition allowing separate model uncertainties.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

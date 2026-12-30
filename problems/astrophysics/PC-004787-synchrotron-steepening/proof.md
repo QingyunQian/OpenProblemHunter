@@ -1,4 +1,8 @@
-# A finite-band cooling bound and an age test for steep blazar breaks
+# PC-4787 · Selected-region steepening and restoration of the unresolved cooling break
+
+**Partial result.** Conditional spectral bounds and selection effects. No anomalous single break is established or fitted in an unresolved blazar.
+
+The reviewer identified the missing pre-entry radiation. I include it explicitly and give the positive-efficiency crossover, while retaining the conditional slope test and the separate interpretation of the two Mrk 501 knees.
 
 ## How to decide what has to change
 
@@ -28,9 +32,17 @@ A change to $\gamma=\sqrt{\nu/b}\,v$ and logarithmic differentiation yield $\alp
 
 This bound applies to ideal power laws extended over the kernel support. Cutoffs, absorption, a second component such as inverse Compton, or non-simultaneous changes in weighting require separate treatment. For instance, if actual flux at every endpoint differs by a factor within $[1-\epsilon,1+\epsilon]$ from the ideal flux, add $\log[(1+\epsilon)/(1-\epsilon)]/\log(\nu_2/\nu_1)$ to that band's slope uncertainty. An arbitrarily narrow pair of fitted bands near an unconstrained edge is a poor test.
 
-## A physical family and its clock
+## A selected-emission kernel and its clock
 
-Consider an advecting radiating layer. After acceleration only a fraction proportional to $u^d e^{-u}$ of each cohort contributes in the observed region, $d>0$. A concrete realization uses a distribution of delays before entry with gamma density of shape $d$ and scale $\tau$, followed by exponential residence of mean $\tau$. Convolving this density with the residence survival gives exactly $u^d e^{-u}/\Gamma(d+1)$. Losses continue at the same rate before entry, for example during transport through a region outside the aperture or with an equal total loss density but little synchrotron emission. A varying past injection rate in a single zone can supply the same weight at a single epoch. These are distinct physical interpretations.
+Consider an advecting radiating layer. After acceleration only a fraction proportional to $u^d e^{-u}$ of each cohort contributes in the observed region, $d>0$. A concrete realization uses a distribution of delays before entry with gamma density of shape $d$ and scale $\tau$, followed by exponential residence of mean $\tau$. Convolving this density with the residence survival gives exactly $u^d e^{-u}/\Gamma(d+1)$. This computes occupancy of the post-entry region only. Continued cooling before entry dissipates real energy. No physical hiding mechanism for that radiation has been demonstrated. In a single zone one can prescribe the same lookback weight at one instant with zero present injection. This is not a time-stationary injection explanation.
+
+**Counting the missing radiation.** Let the random delay be $D$ and the residence $R$, both in units of $\tau$. With equal emission physics throughout, the unresolved weight is
+$$
+ w_{\rm all}(u)=\Pr(D>u)+\Pr(D\le u<D+R)=\Pr(D+R>u).
+$$
+In particular $w_{\rm all}(0+)=1$. After substituting $v=xu$ the age integral times $x$ tends by dominated convergence to $\int_0^1(1-v)^{q-2}dv=1/(q-1)$ for $q>1$. Thus the high-energy asymptote recovers the ordinary increment of one. Even a constant positive residual efficiency $\epsilon$ before entry gives the same limiting slope with coefficient $\epsilon/(q-1)$. The suppressed post-entry term becomes smaller than the early term at large $x$, with crossover scale of order $\epsilon^{-1/d}$ for fixed $d,q$. If the lost energy is emitted by Compton scattering, its spectrum must instead be included in a broadband fit. There is no such fit here.
+
+The next formulas refer exclusively to the selected region with no emission counted before entry.
 
 Ignoring a constant normalization, replace $Z_0$ by $Z_d$ with the extra $u^d$ in its integrand. Then
 $$
@@ -61,7 +73,9 @@ More conventionally, in escape domination with $h\propto\gamma^\delta$, $n\simeq
 
 ## Two separate observational checks
 
-* The first Mrk 501 parameter set in Abdo et al. has electron indices 2.2, 2.7 and 3.65. The total 1.45 is split into 0.50 and 0.95. A changed source slope plus nearly ordinary cooling fits this accounting. The delay family with $d=0.45$ matches the **outer slopes** and predicts high-energy $a\gamma\langle s\rangle=1.45/2.65=0.5472$. It does not independently fit two resolved knees. The separation of the knees is therefore material to choosing models. These are model-inferred indices, not direct evidence for a violation of the secant bound.
+* The first Mrk 501 parameter set in Abdo et al. has electron indices 2.2, 2.7 and 3.65. The total 1.45 is split into 0.50 and 0.95. Abdo et al. attribute the lower break to acceleration and the upper one to ordinary cooling. These data do not require an anomalous single break. The delay family with $d=0.45$ matches the **outer slopes** and predicts high-energy $a\gamma\langle s\rangle=1.45/2.65=0.5472$. It does not independently fit two resolved knees. The separation of the knees is therefore material to choosing models. These are model-inferred indices, not direct evidence for a violation of the secant bound.
 * The two later IXPE/optical pairs for Mrk 501 in Liodakis et al. are $(10\pm2,4\pm1)$ and $(11\pm2,5\pm1)$ percent. For optically thin local power laws in a uniform field the intrinsic linear polarization is $\Pi=(n+1)/(n+7/3)$. To see the ratio, integrate the polarized kernel $xK_{2/3}(x)$ and total kernel $x\int_x^\infty K_{5/3}(y)\,dy$ against $x^{(n-3)/2}$, swap the total integral and use $\int_0^\infty x^{s-1}K_\nu(x)\,dx=2^{s-2}\Gamma((s+\nu)/2)\Gamma((s-\nu)/2)$. For $n\ge2$, $9/13\le\Pi<1$. With the same scalar depolarization in both bands the ratio cannot exceed $13/9$. Central values require effective X-ray ordering factors at least 1.73 and 1.52 times the optical ones. The linear contrasts $P_X-(13/9)P_O$ are only 1.71 and 1.53 standard errors individually under independent Gaussian errors. They favor energy-dependent weighting or disorder without uniquely establishing a spatial profile. Dilution and polarization cancellation can also change the ratio.
 
 The data concern different epochs. The tests concern simultaneously measured slopes, polarization, and impulse or switch-off behavior under explicit conditions. Spectral curvature alone demonstrably has no unique inverse even in this restricted transport class.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004787/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13699#issuecomment-8205987100) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/b0e1ee533146db3742953823c37234b74f711973/problems/astrophysics/PC-004787-synchrotron-steepening) · [Sources and checks](README.md)

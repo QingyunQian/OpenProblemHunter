@@ -57,6 +57,7 @@ def run(n,sep,phase,B0=.15,nu=.003):
         return mask*t-nu*k2*z
     print('N',n,'sep',round(sep,4),'phase',phase,'B0',B0,'nu',nu,flush=True)
     print('time overlap local-overlap count q10 median frac-within-10pct Bmax mixed-count mixed-median mixed-frac',flush=True)
+    med={}
     for i in range(6*m+1):
         if i%(m//2)==0:
             v=R(z)
@@ -70,10 +71,15 @@ def run(n,sep,phase,B0=.15,nu=.003):
             stats=(*np.quantile(dat,[.1,.5]),np.mean(dat<=.1)) if len(dat) else (-1.,-1.,-1.)
             ms=(np.median(mixed),np.mean(np.array(mixed)<=.1)) if mixed else (-1.,-1.)
             print('%.1f %.4f %.4f %d %.4f %.4f %.4f %.3f %d %.4f %.4f'%(i/m,overlap,both,len(dat),*stats,np.max(np.linalg.norm(B,axis=0)),len(mixed),*ms),flush=True)
+            med[i/m]=stats[1]
         if i==6*m:break
         g=z+rhs(z)/m
         h=.75*z+.25*(g+rhs(g)/m)
         z=z/3.+(2/3)*(h+rhs(h)/m)
 
-for n in (144,192):
-    for s in [.8,pi]: run(n,s,1.)
+
+    return med
+for phase,B0 in [(1.,.15),(2.5,.15),(1.,.4)]:
+    u=run(192,.8,phase,B0)
+    w=run(192,pi,phase,B0)
+    print('contrast',phase,B0,u[6],w[6],u[1.5],w[1.5],(u[6]-w[6]-u[1.5]+w[1.5] if min(u[1.5],w[1.5])>=0 else None),flush=True)

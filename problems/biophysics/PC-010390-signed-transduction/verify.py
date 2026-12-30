@@ -105,3 +105,9 @@ def test():
             assert np.max(abs(solve('S',k,7.5,r)-irregular(r,k,angles=(8,8,8))))<1e-4
             print('irregular',k,r,u[0])
 if __name__=='__main__':test()
+
+if __name__=='__main__':
+    for k,load,scale in [(.045,1.,1.),(.045,2.,1.),(.075/4.1,2.,1.),(.075/4.1,2.,(4.1/3.09e-5)/2e6)]:
+        X=solve('K',k,load,scale,depth=3,m=32)
+        assert abs(X[0,3]+X[1,3])<1e-4
+        print('transfer control k load D speed cargo-heat-out info-power',k,load,scale*2e6,X[0,0],4.1*(X[0,2]+X[1,1]),4.1*X[0,3])

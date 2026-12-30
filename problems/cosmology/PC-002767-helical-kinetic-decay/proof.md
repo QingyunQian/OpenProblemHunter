@@ -1,8 +1,12 @@
-# Kinetic decay of freely evolving helical fields in an ionized void
+# PC-2767 · Kinetic phase mixing of a single electron-scale helical field
+
+**Partial result.** One mode only, over about 34–42 hours in the evolving examples. There is no test of a fluid stopping rule, broadband decay or matching to a collisional regime.
+
+I withdraw the proposed contradiction to a fluid estimate. The initial state is force-free and lies at electron scale. The controlled comparison concerns the particle distribution only.
 
 ## Result and physical history
 
-The fluid termination line $L_B/v_A\simeq t_{\rm available}$ is **not necessary** below the mean free path. I give a specified, freely evolving kinetic family for which both field observables can be followed past ten initial Alfvén times, and a second family with identical initial field, current, density and scalar temperature for which there is exactly no decay. The first exhibits a rapid loss, partial recovery and a finite-time residual. The distinction comes from particle phase space. Neither the initial Alfvén time nor magnetic helicity alone determines the result.
+Consider kinetic phase mixing of a single electron-scale helical mode. Here $\mathbf J$ is parallel to $\mathbf B$, so the seed has no Lorentz force and is static in ideal MHD with uniform pressure and zero velocity. Its $L_B/d_i$ is only about .01. A turbulent fluid termination line is inapplicable. The evolution interval $800t_0$ covers roughly 34–42 hours for the chosen examples. Symmetry fixes the correlation length.
 
 Take a uniform, ionized hydrogen patch in a deep void after reionization. Set $n_i=n_e=n=2\times10^{-9}\ {\rm cm}^{-3}$ and initial $T_i=T_e=T=10^4$ K. These are chosen inputs. Over the short intervals below neglect cosmological expansion and external heating. Density stays uniform and **particle temperatures are allowed to evolve**, with no thermostat. Use nonrelativistic collisionless Vlasov dynamics in the magnetic (Darwin) limit, with the physical proton mass. Compare two wavelengths at the same initial amplitude of vector potential.
 
@@ -68,7 +72,7 @@ All magnetic amplitudes below are relative to the initial field. In the last col
 
 These values use $\Delta\tau=.1$, 12 angular points, 18 radial points and $J=920$. The displayed minimum is located on the time grid. The attached output shows the separate quadratures and refinements. Including the coarsest run, late rms values change by less than .005 in each case. The sampled energy imbalance in units of initial magnetic energy drops from about .0095 to .0024 or less when halving the time step. This is convergence evidence for the observables, not a uniform error bound on the phase-mixed distribution.
 
-At fixed length the fluid stopping prescription at $\tau=800$ gives amplitudes .096 and .077. Even in the **last** window the characteristic Alfvén times evaluated at the measured rms are only about 132 and 99 in units of $t_0$. The field has lost energy and settled into a fluctuating population well before the fluid estimate would put it near termination. There is no assertion of an infinite-time plateau. The kinetic time for the first drop is far shorter than $t_A$. The helicity changes with $A^2$ as permitted by the induced parallel electric field. Because $k$ is preserved, $L_B$ never approaches the Coulomb mean free path and no collisional handoff is required in these histories.
+The last-window values are finite-time observations. There is no conclusion about an infinite-time plateau or a collisional handoff.
 
 ## An exact nondecaying comparison
 
@@ -80,4 +84,6 @@ $$
 $$
 Here $H_e$ is physical energy and $T_z$ refers to the coordinate axis. For a time-independent field with zero electric field both $H_e$ and $\mathbf P$ are constants of motion. Completing the square gives a perpendicular temperature $\sigma T_z$ in each direction transverse to $z$ and bulk velocity $(\sigma-1)q_e A\mathbf h/m_e$. The density is uniform since $|\mathbf A|$ is constant. The current is $n e^2 K^2 A\mathbf h/m_e=k^2 A\mathbf h/\mu_0$. The trace temperature is $T$. Thus this is an exact equilibrium even with the Maxwell displacement current retained. The construction uses the classical one-dimensional canonical-momentum method. Its role here is to give a matched comparison. No stability to arbitrary three-dimensional perturbations is needed for, or inferred from, this existence statement.
 
-This family is deliberately different from the nonhelical two-dimensional island ensembles studied by Cai et al. There are no independent Fourier shells to merge. The result answers the specified-initial-data problem and the necessity of the stopping rule. It cannot be extrapolated into a universal decay exponent for broadband intergalactic turbulence.
+The comparison isolates dependence on the initial phase-space distribution under helical symmetry. The broadband fluid and kinetic matching problem remains open.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002767/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14133#issuecomment-8209734980) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/f4ec35cd81c02099045145e47a2a06137e1d880a/problems/cosmology/PC-002767-helical-kinetic-decay) · [Sources and checks](README.md)

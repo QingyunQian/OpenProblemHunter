@@ -49,3 +49,14 @@ for px,sx,po,so in [(10.,2.,4.,1.),(11.,2.,5.,1.)]:
     print('X/O, minimum ordering ratio, one-sided contrast in standard errors',
           round(px/po,4),round((px/po)/rho,4),
           round((px-rho*po)/sqrt(sx**2+rho**2*so**2),4))
+
+from scipy.special import gammaincc
+# At d=1 the pre-entry probability is exp(-u).
+for x in (10.,100.,1.e4):
+    q=2.2
+    post=age(q,1,x,0)
+    pre=age(q,0,x,0)
+    both=quad(lambda y:(1-y)**(q-2)*gammaincc(2,y/x),0,1)[0]
+    assert abs(x*(pre+post)-both)<1e-8
+    print('x, scaled bright, scaled unresolved',x,x*post,both)
+assert abs(both-1/(q-1))<1.e-7

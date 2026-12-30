@@ -3,7 +3,7 @@ import numpy as np
 from itertools import product
 from scipy.sparse import lil_matrix
 from scipy.sparse.linalg import spsolve
-def solve(aspect,sigma=0.,D=(5.,1.,2.),turn=3.,reg=5.,uniform=False,first=False):
+def solve(aspect,sigma=0.,D=(5.,1.,2.),turn=3.,reg=5.,uniform=False,first=False,basal_only=False):
     # a=hexagon side, H=sqrt(3)*a*aspect (height/flat width).
     # side/basal total area ratio 2*aspect
     f=1/(1+2*aspect)
@@ -35,7 +35,7 @@ def solve(aspect,sigma=0.,D=(5.,1.,2.),turn=3.,reg=5.,uniform=False,first=False)
         for step in [-1,1]:
             near.append(((r,j,(t+step)%6,x),reg*drag[j]))
             near.append(((r,j,t,(x+step)%6),reg*drag[j]))
-        if r==0 and t==0 and x==0 and (j!=1 or uniform):
+        if r==0 and t==0 and x==0 and (j!=1 or uniform) and (not basal_only or j==0):
             R[i,j]=8.*drag[j]
         total=R[i].sum()
         for target,a in near:
@@ -65,3 +65,8 @@ for ar in [.25,1,4]:
 print('limiting anisotropy control: same facets with stronger basal well')
 for ar in [.25,1,4]:
     print(ar,solve(ar,D=(13,1,2))[0])
+
+for ar in (.25,1.,4.):
+    shares,y=solve(ar,D=(5.,-1.,-2.),basal_only=True)
+    assert shares[0]==1 and y>0
+    print('side repulsion and only BB sink',ar,shares,y)

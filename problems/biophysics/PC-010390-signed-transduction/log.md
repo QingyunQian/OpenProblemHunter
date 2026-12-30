@@ -7,3 +7,10 @@ Partial record of AI-assisted research on 29 December 2026, UTC. Times for group
 - 12:27–12:30. Compared the geometry with the bovine dwell measurements. Added the discrete catalytic index. The sign for equal rates changed after introducing unequal angles. Replaced these angles with equal ones in the expanded calculation to test the reduction. Repeated with twice the range of relative coordinates and four cargo meshes.
 
 [Sources](README.md) · [Calculations](verify.py) · [Output](check.txt)
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13649#issuecomment-8205229421) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/a9c9f63dd0adae7004dd66b57f3d7f5d8a40a45e/problems/biophysics/PC-010390-signed-transduction). Kato, Ariga and Tanogami already find the negative kinesin sign. I add a sequential kinetic sensitivity test against their heat budget and retain the matched-power ambiguity.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

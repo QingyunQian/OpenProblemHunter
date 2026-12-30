@@ -1,6 +1,13 @@
-# Hall entry, tearing and flux transfer in a weakly ionized plasmoid chain
+# PC-3167 · Tearing and net-flux tests beyond the known Hall entry criterion
 
-## Answer
+**Partial result.** No upstream-only rate scaling after Hall entry. Additional electron-layer closure is required.
+
+I correct the prior reference to Eq. (83) and the text after (84), limit the new claims to tearing and connectivity tests and identify the missing rate inputs.
+
+## Known onset and the remaining question
+
+[Malyshkin and Zweibel](https://arxiv.org/pdf/1105.1559), Eq. (83) with the intermediate effective mass and text after Eq. (84), already obtain $\nu_{in}\sim\eta_m/d_i^2$ throughout the intermediate length range. This is the steady onset condition below. My additions are the separate frequency-dependent inner-layer test, its restricted similarity calculation and the distinction between saddle transfer and net flux depletion.
+
 
 A sheet's length does not specify its onset. The relevant competition in the interior of the intermediate window is
 $$
@@ -8,7 +15,7 @@ D=\frac{\eta_m}{\nu_{in}d_i^2},
 $$
 where $\eta_m$ is magnetic diffusivity in the induction equation. At fixed upstream conditions, reducing the sheet length alone produces **no leading-order change** in the Hall-to-resistive competition in that window. Both the Sweet–Parker width and the local Hall scale decrease in proportion to length. A second cancellation occurs for the inner layer of a growing tearing mode if its growth rate also lies in the intermediate window. The latter proviso matters for plasmoids.
 
-I give the steady inflow, time-dependent tearing criterion, Hall rate and global flux accounting below. For the reservoir geometry defined in §4, the instantaneous net rate is selected by a connecting saddle of the flux function. A rapidly reconnecting secondary X-line can initially do nothing to that rate.
+I give the steady inflow, time-dependent tearing criterion, a conditional voltage identity and global flux accounting below. For the reservoir geometry defined in §4, the instantaneous net rate is selected by a connecting saddle of the flux function. A rapidly reconnecting secondary X-line can initially do nothing to that rate.
 
 The scalings use a plane, antiparallel, quasi-neutral, singly charged sheet, uniform upstream densities, incompressible flows, elastic drag with equal and opposite momentum transfer, negligible viscosity, and scalar Ohmic diffusivity. A pressure gradient bottleneck, reactions, a strong guide field, substantial neutral momentum transport by other means or changed local ionization require revising the corresponding balances. No universal numerical fast rate is implied by the lengths in the question. The reason can be seen directly in the electron and boundary equations.
 
@@ -44,7 +51,7 @@ A thin layer here requires $\eta_m\nu_{in}\ll V_A^2$. The current drift $J/(en_i
 $$
 \frac{\delta_{\rm SP}^2}{\delta_H^2}\sim D N r\lesssim 1.
 $$
-This reproduces the scale content of the effective-mass Hall criterion of Malyshkin and Zweibel (their Eq. 72). In particular $\delta_H$ goes from $d_i$ through $d_i N$ to $d_i/\sqrt\chi$. In the intermediate window $N r\sim1$. If $D\gg1$, the crossover on shortening occurs only in the weak limit at $N\sim1/D$. If $D\ll1$, the strongly coupled estimate already puts entry at $N\sim1/(D\sqrt\chi)$. These statements require the respective layers to exist and be thin. Near $D=1$, profile coefficients or a change in local plasma conditions can select the side. At entry $R\sim d_i/\ell$. Local rates in units of $B V_A^*$ are obtained by dividing $R$ by $\sqrt\chi$.
+This reproduces the scale content of the effective-mass Hall criterion of Malyshkin and Zweibel (their Eq. 83). In particular $\delta_H$ goes from $d_i$ through $d_i N$ to $d_i/\sqrt\chi$. In the intermediate window $N r\sim1$. If $D\gg1$, the crossover on shortening occurs only in the weak limit at $N\sim1/D$. If $D\ll1$, the strongly coupled estimate already puts entry at $N\sim1/(D\sqrt\chi)$. These statements require the respective layers to exist and be thin. Near $D=1$, profile coefficients or a change in local plasma conditions can select the side. At entry $R\sim d_i/\ell$. Local rates in units of $B V_A^*$ are obtained by dividing $R$ by $\sqrt\chi$.
 
 The comparison does not assert that every sheet reaches its steady thickness. Nor does the Hall term produce a reconnection field at an exact antiparallel null. At a null an electron nonideal term is indispensable.
 
@@ -119,7 +126,9 @@ For $P=10^{-7}$, $b=10^{-8}$ and dimensionless $k=s$, the computed $\gamma/[(\et
 
 Here $p/\nu$ ranges roughly from $7\times10^{-5}$ to $.0021$, inside the intermediate window. One can take $\ell=500L_{in}$ so many wavelengths fit, with $\ell/L_{ni}\simeq.05$. The two columns agree within $0.05\%$ despite a fourfold collision-frequency change with the prescribed compensating changes in diffusivity and $d_i/a$. Increasing 600 to 1200 nodes, and moving the outer boundary from $9/k$ to $12/k$ while changing the spectral shift, each changes the displayed branch by less than $0.01\%$. Two additional wave numbers are checked. This verifies the similarity in these cases and shows a smooth change of growth, with substantial enhancement for small $D$. It does not turn a linear growth rate into a nonlinear flux velocity.
 
-## 3. From onset to a local voltage
+## 3. Unclosed local voltage after onset
+
+The electron-layer field, density, length and velocity coefficient or opening factor are not closed by these equations. Varying these inputs changes the answer. The following balances are conditional identities rather than a rate scaling specified from upstream parameters.
 
 At steady Hall entry a full-length layer has $|E_z|\sim B V_A d_i/\ell$. Shortening the electron layer can increase this voltage. Let $B_e$ be the reconnecting field immediately upstream of an electron exhaust of length $\ell_e$, thickness $\delta_e$, and let $n_e$ be its nearly uniform density. Define $\zeta$ by $U_{e,\mathrm{out}}=\zeta B_e/(\mu_0 e n_e\delta_e)$. This is the current-drift scaling when a quadrupolar field of order $\zeta B_e$ varies across $\delta_e$ and dominates the in-plane drift. Electron continuity and frozen inflow just outside that layer give
 $$
@@ -157,3 +166,5 @@ $$
 Every path between the two $x$ boundaries crosses $x=0$. A constant-$y$ path through its lowest saddle realizes the bound. The two competing saddles are $y=0,\pi$, with $E_z=.2,.4$ respectively in the gauge $c=0$. Thus $A_c=3-.3t-.1|t|$. The rate switches from $.2$ to $.4$, whereas adding local voltages gives $.6$ at all times. The verifier recovers the rates by connecting sublevel sets on a grid without identifying the saddles. This example tests the kinematics of flux counting. The dynamic scalings were tested independently above.
 
 For genuinely three-dimensional fields without an ignorable direction a single $A$ is unavailable. The general budget for a moving flux loop is $d\Phi/dt=-\oint(\mathbf E+\mathbf v_{\rm loop}\times\mathbf B)\cdot d\mathbf l$. Choosing the ideal parts to move with magnetic flux leaves oriented nonideal voltage contributions on the remaining segments. The loop or connectivity domains must be specified. A list of isolated local magnitudes does not determine that observable.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003167/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14098#issuecomment-8209453836) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8d42e08a260b26cd94e961fba8926daf81149ea3/problems/plasma/PC-003167-intermediate-reconnection) · [Sources and checks](README.md)

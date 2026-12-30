@@ -1,8 +1,12 @@
-# What a Batchelor spectrum can decide about magnetic decay
+# PC-7599 · Initial-data and instantaneous-rate tests for magnetic decay
+
+**Partial result.** Initial rates and conditional budgets only. Finite-resistivity persistence over the pre-box interval is unproved.
+
+Hosking and Schekochihin give the conditional −5/2 result. I add a same-spectrum contrast and the adverse continuation requested in review.
 
 ## Answer
 
-Write $M=\langle B^2\rangle$ in Alfvén units. **In a one-length similarity regime of the helicity correlations with conserved positive $I_H$, $M\propto\xi^{-5/2}$ is compulsory.** Conservation of anastrophy is not a three-dimensional ideal law. The inverse implication from a $k^4$ infrared spectrum, zero mean helicity and large $S=\xi\sqrt M/\eta$ to this similarity regime is false. Neither proposed trajectory is forced over the pre-box interval as posed. I prove both statements, including two distinct ways universality fails. This separates an exact trajectory question from the empirical issue of attraction to a similarity class.
+Write $M=\langle B^2\rangle$ in Alfvén units. [Hosking and Schekochihin](https://arxiv.org/pdf/2012.01393) already give the conditional $B^4\xi^5$ conservation argument and its $-5/2$ energy exponent. The new question addressed here is which initial statistics and instantaneous derivatives are fixed by an energy spectrum. The disjoint-bump example separates helicity variance at initialization. Its zero-variance statement propagates under ideal evolution only with the flux decay assumptions below. Large $S$ by itself does not control the current-helicity correlation integral. The estimates do not show persistence at finite resistivity.
 
 ## Budgets and a finite-interval decision criterion
 
@@ -52,7 +56,7 @@ For a cube of side $L$ the integrated helicity is $-\int_{\partial V}\phi B\cdot
 
 These are spatially three-dimensional random fields. They can have arbitrarily small kinetic energy and arbitrarily high $S$. The second ensemble can never acquire a positive invariant by ideal evolution obeying the stated flux conditions. The first can. Thus even the whole initial spectrum fails to supply the nondegeneracy hypothesis. Nor does a vanishing $I_H$ imply conservation of $\langle A^2\rangle$.
 
-## Independent three-dimensional trajectory obstruction
+## Initial three-dimensional rate construction
 
 Use $M_m=\langle B\cdot|\nabla|^{-m}B\rangle$ for $m=0,1,2$, so $\xi=M_1/M_0$ up to convention, $M=M_0$, and $M_2=\langle A^2\rangle$. Incompressible decaying MHD is an admissible subclass. From induction and integration by parts,
 \[
@@ -73,7 +77,19 @@ Set $u=\sum_m [G^{-1}(r-d)]_m g_m$ with $G_{ij}=\langle g_i\cdot g_j\rangle$. Fo
  \partial_t\ln M=-\delta,\quad \partial_t\ln\xi=\alpha\delta,\quad
  \partial_t\ln M_2=\delta/4.
 \]
-The instantaneous exponent is $1/\alpha$. Choices $0.4,0.5,0.65$ for $\alpha$ give the two proposed tangents and a third distinct tangent, **for the same magnetic field statistics**, even in the positive-$I_H$ class. This algebra is also exact in smooth periodic truncations whenever $G$ is invertible, with projection restricted to retained modes. Strict derivative inequalities persist for a short interval by continuity. The construction concerns initial and pre-asymptotic motion. It does not contradict possible attraction at late times to the $5/2$ branch.
+The instantaneous exponent is $1/\alpha$. Choices $0.4,0.5,0.65$ for $\alpha$ give the two proposed tangents and a third distinct tangent, **for the same magnetic field statistics**, even in the positive-$I_H$ class. This algebra is also exact in smooth periodic truncations whenever $G$ is invertible, with projection restricted to retained modes. This is an instantaneous-rate construction. It gives no common interval of distinct power-law trajectories as the decay parameter and diffusivity decrease.
+
+## Time continuation as a negative control
+
+Use the parity-symmetric Galerkin experiment described below. For $R_j=d\ln\langle B,|k|^{-j}B\rangle/dt$ compute the local exponent directly as $-R_0/(R_1-R_0)$ from the induction RHS. With RK4 step .00125 the exponents change rapidly.
+
+| $\alpha$ | initial | time .1 at $32^3$ | time .1 at $48^3$ |
+|---:|---:|---:|---:|
+|.40|2.500|3.894|3.918|
+|.50|2.000|3.734|unmeasured|
+|.65|1.538|3.566|3.600|
+
+Thus the ratios at initialization should not be read as exponents for the subsequent evolution. Neither early-time separation nor the drift proves an asymptotic decay law.
 
 ## Independent calculation and interpretation
 
@@ -82,3 +98,5 @@ The verifier uses dealiased three-dimensional Fourier Galerkin MHD with both dif
 For $\alpha=0.65$ both grids evolve to $M/M(0)\simeq0.99384$ and $\xi/\xi(0)\simeq1.00304$ by $t=0.025$. The two products differ in direction at that time. The script records the actual anastrophy and power of $h$ in $0<|k|\le2$ too. This last statistic is **not** a measurement of the thermodynamic $I_H$. The exact zero Fourier mode of $h$ in a helicity-constrained finite box would give a spurious zero. A similarity test needs a plateau of window variance divided by volume at $\xi\ll L_{\rm window}\ll L_{\rm box}$ with boxes, resolution, time baselines and current-correlation losses checked for convergence. The short runs verify the obstruction, not a turbulent decay exponent.
 
 [Zhou et al.](https://arxiv.org/abs/2206.07513) and [Kasselmann et al.](https://arxiv.org/abs/2606.02617) support the positive-variance scaling in their regimes. [Anandavijayan and Bhat](https://arxiv.org/html/2601.17955v1) favor anastrophy in their regime. The log-change criterion specifies the extra measurements that distinguish a conserved nondegenerate similarity constraint from a transient apparent slope. A universal late-time attractor for generic turbulent initial ensembles is a stronger question than the trajectory under the given hypotheses.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007599/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14160#issuecomment-8210002209) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1d4dbaab6fbd4af7dd53c379307a72c0d649c55c/problems/plasma/PC-007599-helicity-shape-criterion) · [Sources and checks](README.md)

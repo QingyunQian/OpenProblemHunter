@@ -1,10 +1,14 @@
-# A quantitative test of the elastic correction to boson-peak lengths
+# PC-11575 · Dependence of the boson-peak conversion test on the length proxy
+
+**Partial result.** Conditional on proxy choice, variance estimate and scattering regime. OTP shear fluctuations remain untested.
+
+I include the alternative length relation of Voylov et al., recompute both endpoint requirements and separate variance from radius evidence.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 ## What can be tested
 
-The available measurements give a negative answer to the **elastic amplitude alone** explanation of the two reported trends. In glycerol, the measured interval covers a nearly flat portion of the inferred shear variance. The change needed is severalfold under the standard long-wavelength scattering estimate. In ortho-terphenyl (OTP) the analogous requirement is also large. There the evidence is strongest for a comparison of the independent diffraction and relaxation lengths. A direct shear-variance series is lacking for OTP, so the strength of that conclusion depends on how one infers the elastic correlation radius.
+Only glycerol has a shear-variance comparison here. It challenges the amplitude-only explanation with the susceptibility length and the stated Rayleigh assumptions. For OTP the variance series is missing. A diffraction-radius diagnostic is separate and conditional on identifying the elastic radius with inverse diffraction width.
 
 All ratios below use the corresponding value at $T_g$ as denominator. Write $x=T/T_g$, $W=(c_t/\nu_{\rm BP})/(c_t/\nu_{\rm BP})_g$, and $H=L_{\rm het}/L_{{\rm het},g}$ for the susceptibility-based estimate in [Fragiadakis, Casalini and Roland](https://arxiv.org/pdf/1109.0167), Eqs. (3)–(5) and Fig. 3. Their curves are for ambient pressure, above the transition. Put $s=S(T)/S(T_g)$. The identification requires $s=H/W$ whatever the absolute conversion at $T_g$.
 
@@ -87,4 +91,13 @@ $$
 
 With $z=111/191$ and $169/246$ from [Hong, Table 6.1](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=akron1272292766&disposition=inline), the endpoint predictions are 0.644 and 0.775. RMS discrepancies over the common comparisons are 0.054 and 0.055 in units of the respective transition lengths. This accounts for the scale and direction of the fall without fitting any conversion parameters. The residual is systematic. The approximation suppresses changes in heat capacity, molecular volume, stretching and deviations from the assumed clock. It explains an estimator constructed from relaxation data and therefore cannot independently validate its microscopic spatial interpretation.
 
-In summary, the small elastic correction fails quantitatively for the published proxies. The strongest conclusion common to both liquids concerns the conventional diffraction-based elastic radius. An arbitrary shear covariance independent of that radius cannot be inferred from the peak location. Even in the simple benchmark the transformation $R\mapsto u(T)R$, $V\mapsto V/u(T)^3$ leaves the wavelength unchanged. Establishing an alternative microscopic identification would require an additional observable, such as the spatially resolved modulus covariance at fixed coarse graining. No universal exclusion of elastic effects on relaxation is implied.
+
+## Dependence on the cooperative-length definition
+
+Voylov et al. in Eq. (3) and Fig. 4a report agreement between the Adam–Gibbs cooperative length ratio at $1.3T_g$ and the diffraction-length ratio. That empirical comparison is important evidence for an alternative proxy. For the VFT law $\log(\tau/\tau_0)\propto1/(T-T_0)$ and the Adam–Gibbs prescription $L^3\propto1/S_c\propto T\log(\tau/\tau_0)$, the normalized length is
+$$
+ H_{\rm AG}=[x(1-z)/(x-z)]^{1/3},\qquad z=T_0/T_g .
+$$
+At the actual endpoints of common coverage, using the same $W$ values, the two lengths become .92688 and .95041. The variance ratios $(W/H_{\rm AG})^3$ are 1.2374 and 1.3459, substantially smaller than 5.05 and 3.01 for the susceptibility proxy. These are evaluations of a VFT model at the endpoints, not direct diffraction measurements there. The glycerol central requirement still exceeds the stressed measured range 1.1011 within the displayed assumptions. I cannot infer a variance failure for OTP. No argument here selects one cooperative-length prescription uniquely.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-011575/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14178#issuecomment-8210009975) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/423adc5f281952896557edfac4342664e0651fc5/problems/condensed-matter/PC-011575-elastic-conversion) · [Sources and checks](README.md)

@@ -1,0 +1,4 @@
+PASS 3-memory canonical pulse
+PASS common exact record subspace has dimension 1
+PASS normalized finite pulse retarded coefficient h/3 + O(h^3)
+PASS positive quadratic synthesis and the failed square-completion control

@@ -1,4 +1,8 @@
-# Signed energy and information currents with unequal motor steps
+# PC-10390 · Signed currents and matched-power ambiguity in illustrative motor models
+
+**Partial result.** Illustrative model rates. Neither the kinesin nor the synthase parameters have been calibrated to biochemical kinetics.
+
+Kato, Ariga and Tanogami already find the negative kinesin sign. I add a sequential kinetic sensitivity test against their heat budget and retain the matched-power ambiguity.
 
 ## What is fixed
 
@@ -32,7 +36,7 @@ $$
 $$
 Here the two probabilities superscripted tail and head are the joint endpoint probabilities in the reduced chain. $W_x=W_{x\to y}$. The downstream available input is $W_x+\dot I_x$ in thermal units. A negative information current therefore *opposes* positive energy transfer. In ordinary units multiply the two currents by $k_BT$ with the information measured in nats.
 
-## Quantitative comparison
+## Illustrative values conditional on the input rates
 
 | Case | Speed in nm/s or rad/s | Energy in thermal units/s | Information in nats/s | Sum in thermal units/s |
 |---|---:|---:|---:|---:|
@@ -50,3 +54,22 @@ The comparison is sensitive to kinetics. In particular **the sign cannot be infe
 The [solver](verify.py) computes both sets of edge sums separately. It tests conservation, nonnegative entropy production and equality of two independent generators for equal angular steps. Doubling the extension limits changes the reported reference currents by less than $10^{-4}$ in thermal units/s. Refining the cargo mesh from $m=16$ to 64 changes the information rate by less than 0.001 nats/s. These are deterministic sensitivity checks. The dominant uncertainty is the rate model, as seen by changing the substeps or the mobility. No dwell statistics were inferred from the macroscopic efficiency bounds.
 
 [References and reproducibility](README.md)
+
+## Kinetic and thermodynamic scale checks
+
+[Kato, Ariga and Tanogami](https://arxiv.org/pdf/2607.18905), §V.1, Fig. 5(c) and Table I, already report a negative information rate with fitted rates. Use their sign convention for the negative current, or equivalently ours for the motor contribution after matching which subsystem updates. In our units the steady cargo inequality is $W_x+W_y^{\rm ext}+\dot I_x\ge0$. For negative $\dot I_x$ its magnitude in power units cannot exceed the heat released by the cargo. At $-2$ pN the paper gives central heat outputs 7.4, 10.3 and 63.9 pN nm/s (theory, simulation and experiment), the latter two with errors 16.7 and 14.7. These are central comparisons without confidence guarantees.
+
+The check changes only the named parameters in sequence, holding our motor rate law fixed. Here the opposing load is quoted by magnitude, the mesh has 32 subdivisions and the extension cutoff is tripled. Heat and information columns are in pN nm/s.
+
+| load | spring in pN/nm | cargo diffusion in nm²/s | heat out | signed information power |
+|---:|---:|---:|---:|---:|
+|1|.1845|2000000|710.3|−705.4|
+|2|.1845|2000000|709.8|−704.9|
+|2|.075|2000000|289.8|−287.2|
+|2|.075|132686|316.4|−277.6|
+
+The last row uses $4.1/(3.09\,10^{-5})$ for diffusion. Reducing the spring accounts for much of the drop, consistent with the fast-cargo estimate above. Even the last heat and speed (about 960 nm/s versus $1082/2=541$ nm/s from their theoretical load power) fail the comparison. The near-constant attempted forward steps against a fast relaxing tether dissipate too much. Changing mechanical inputs alone does not transfer fitted chemical kinetics or the force dependence. The sign is not new and the magnitudes are not predictions for that experiment.
+
+The synthase value $117.648/(2\pi)=18.72$ revolutions/s likewise falls below the 100–150 revolutions/s scale discussed by Leighton and Sivak. A uniform rescaling could adjust speed without resolving the relative rates or the sign ambiguity. No kinetic calibration of either real motor is claimed.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010390/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13649#issuecomment-8205229421) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/a9c9f63dd0adae7004dd66b57f3d7f5d8a40a45e/problems/biophysics/PC-010390-signed-transduction) · [Sources and checks](README.md)

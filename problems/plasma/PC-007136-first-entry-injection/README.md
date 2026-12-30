@@ -1,15 +1,27 @@
-# PC-7136 · A conservative first-entry source for kinetic particles in MHD reconnection
+# PC-7136 · First-entry accounting with one weak-guide kinetic calibration
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8209183317) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/plasma/PC-007136-first-entry-injection)
 
-Use the flux of fresh thermal plasma into an active exhaust and a species-specific, probability-weighted distribution of kinetic entry events. The construction gives the location, time, number, energy measure and conservative backreaction, with a concrete weak-guide electron–proton prescription based on published 3D kinetic calculations.
+**Partial result.** The source normalizes first entries by fresh processed particles and balances launch energy with the fluid. At beta 0.02, guide ratio 0.2 and mass ratio 25 the illustrative persistent-tail yields are about 0.20 per species under the stated interpretation.
 
-Run `python3 -B verify.py` using Python 3.12, standard library only. The calculation checks selected identities and examples. The general argument is in the proof.
+A bookkeeping framework and one literature-based point. The multidimensional kernel is missing outside that point.
 
-## Sources and scope
+Tracer tagging and the electron shoulder are prior work. The incremental result concerns cohort normalization, species-resolved marks and conservative debiting.
+
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with the standard library and compare [check.txt](check.txt).
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/)
 
 [Zhang et al., 3D electron–ion PIC, pp. 2–4](https://xiaocanli.github.io/assets/pdf/Zhang2021Efficient.pdf), [injection review, Secs. 2.3 and 3.1](https://arxiv.org/pdf/2506.19938), [MHD–guiding-center method](https://arxiv.org/abs/2510.15156), [continuous seeding example](https://arxiv.org/pdf/2605.15068), [sheet-ensemble modeling](https://arxiv.org/pdf/2610.07160).
+
+[Above-the-looptop electron injection](https://arxiv.org/abs/2611.06763)
 
 Text and data CC BY 4.0. Code Apache-2.0.

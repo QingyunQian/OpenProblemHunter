@@ -17,6 +17,7 @@ width ratio needed; at 1.3; extreme at 1.3; linear; extreme linear
 1.72414 1.10417 1.16129 1.07849 1.12154
 elastic length floors central, stress; linear S; variance from linear radius
 0.90566 0.86111 0.93179 1.23606
+AG length ratio and required variance 0.9268798147075998 1.2374224841164898
 OTP
 T/Tg   H     W     S    VFT  broadening ratio required
 1.0139 0.9120 1.0198 0.8943 0.9523 1.0965
@@ -36,6 +37,7 @@ elastic length floors central, stress; linear S; variance from linear radius
 0.78846 0.70370 0.88846 1.42590
 OTP last H-only x, H, stress max, width ratio needed
 1.11152 0.63867 0.65867 1.56576
+AG length ratio and required variance 0.9504060622175989 1.3459000629854725
 glycerol T, relative variance
 189.9 0.10108
 200.0 0.10464

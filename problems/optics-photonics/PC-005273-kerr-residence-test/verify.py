@@ -103,3 +103,8 @@ print('leverage, feeding fraction, saturation density, Ihalf with two-body loss'
 for r in [1,10,100,500]:
     print(r,t/13e-6/r,1e-18/(B*r),hq(q0/r))
 print('PASS')
+
+for gain in [.01,.1,1.,10.,100.]:
+    _,B1,a1,b1,F1,d1,_,t1=model(7,.83,1.06,nc,.4*gain)
+    np.testing.assert_allclose(half*E/(a1*B1*t1),half*F1*d1/nc,rtol=1e-12)
+    print('gain, fitted us, half intensity',gain,t1*1e6,half*F1*d1/nc)

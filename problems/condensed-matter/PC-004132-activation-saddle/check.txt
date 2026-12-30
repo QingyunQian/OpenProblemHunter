@@ -21,3 +21,6 @@ geometric mean of width and thermal factors 0.0950536348683758 0.693138209046804
 log scatter in length volume, expansion factor and ratio 0.6782266218150578 0.23296293629570128 0.20581020959842097
 Se minimum linear correction 1.1763400234392523
 pressure log RMS 0.19393556477674026
+entry 11 dlog(sigma), W term, prefactor for equal log derivative, W term over observed -1.0 -0.37360361940000003 -0.0033963965400000003 -0.5584508511210763
+entry 11 dlog(sigma), W term, prefactor for equal log derivative, W term over observed 0.0 0.0 0.0 0.0
+entry 11 dlog(sigma), W term, prefactor for equal log derivative, W term over observed 1.0 0.37360361940000003 0.0033963965400000003 0.5584508511210763

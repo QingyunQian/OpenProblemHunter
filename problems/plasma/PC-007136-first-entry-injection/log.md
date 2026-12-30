@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 18:07:44 UTC. The remote Python run checked first crossings, delayed deposition, species-specific number and energy sums, the inactive-row flag, launch cap and subdivision invariance.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8209183317) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/plasma/PC-007136-first-entry-injection). Tracer tagging and the electron shoulder are prior work. The incremental result concerns cohort normalization, species-resolved marks and conservative debiting.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -61,16 +61,19 @@ def run(N):
         assert abs(prod(u,du)+prod(b,db)+D*(prod(u,k2*u)+prod(b,k2*b)))<1.e-10
         print("alpha, kinetic/magnetic, log slopes",alpha,round(prod(u,u),5),
               np.round(slopes,6))
-        if alpha!=.65: continue
+        if N==48 and alpha==.5: continue
         print("xi, S",round(o[1],7),round(o[1]/D,3))
         print("t, ratios B2 xi A2 B2xi2 B4xi5 low-h")
         total=prod(u,u)+prod(b,b)
-        for i in range(1,11):
-            u,b=step(u,b,.0025)
-            if i in [1,4,10]:
+        for i in range(1,81):
+            u,b=step(u,b,.00125)
+            if i in [2,8,20,80]:
                 data=obs(b)/o
                 assert data[0]<1 and data[1]>1 and prod(u,u)+prod(b,b)<total
-                print(i*.0025,*np.round(data,7))
+                du,db=rhs(u,b)
+                r0=2*prod(db,b)/moment(b,0)
+                r1=2*prod(db,b*inv)/moment(b,1)
+                print(i*.00125,*np.round(data,7),'instantaneous',-r0/(r1-r0),flush=True)
 for n in [32,48]:
     run(n)
 print("PASS")

@@ -45,9 +45,10 @@ def report(g):
 np.set_printoptions(precision=5,suppress=True)
 for g in (amb,amb&lo,amb&~lo,both):report(g)
 for g in (amb&lo,amb&~lo):
+    line=[]
     for p in [x**2,x**3,x**4,vm,t*al*x**3]:
-        print(round(rms(np.log(v[amb&~g]/p[amb&~g]/gm(v[g]/p[g]))),4),end=" ")
-    print()
+        line.append(round(rms(np.log(v[amb&~g]/p[amb&~g]/gm(v[g]/p[g]))),4))
+    print(*line)
 for l,h in [(3,4),(17,18),(19,20),(25,26)]:
     print(l,h,v[h-1]/v[l-1],(x[h-1]/x[l-1])**3)
 for p,g in [(t*al/4,amb),(t*(al-ag)/4,both),(t*al/4,both)]:
@@ -75,3 +76,8 @@ for power in [.35,.5,.66,.80]:
     actual=(barrier(1.e-5)-barrier(-1.e-5))/2.e-5
     assert np.isclose(actual,expected,rtol=1.e-7)
 assert np.max(c)>4/9 and len(c)==16
+
+for dlog in (-1.,0.,1.):
+    scale=1.380649e-23*246*1.e18
+    print('entry 11 dlog(sigma), W term, prefactor for equal log derivative, W term over observed',
+          dlog,110*scale*dlog,scale*dlog,110*scale*dlog/.669)

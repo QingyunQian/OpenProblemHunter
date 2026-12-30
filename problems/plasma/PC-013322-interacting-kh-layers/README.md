@@ -1,16 +1,25 @@
-# PC-13322 · Contact between Kelvin–Helmholtz layers need not flatten magnetic strength
+# PC-13322 · Sign changes in a planar reversal-arc comparison
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-013322/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013322/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13794#issuecomment-8206812272) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/b1d29ad55f58c80ee88eef11cb998bc0d859f618/problems/plasma/PC-013322-interacting-kh-layers)
 
-A paired incompressible MHD experiment compares interacting layers with widely separated ones. At late times the field-strength range across a complete switchback is larger for interacting layers, even after subtracting the early contrast. An induction-equation criterion specifies the additional cancellation needed for near-uniform strength. The result rules out contact as a sufficient mechanism.
+**Partial result.** Across three paired runs the late near-minus-far contrast changes sign with field and its early-adjusted version changes sign with phase. The divergence-free in-plane geometry itself rules out exact nonuniform spherical polarization.
 
-Run `python3 -B verify.py` using Python 3 with NumPy and SciPy. The calculation checks selected identities and examples. The general argument is in the proof.
+Restricted two-dimensional comparison. The spacing differences cannot identify a causal interaction effect or settle the 3D problem.
 
-## Sources and scope
+The review proposed the two perturbations. I reproduced both, proved the flux-function obstruction and removed the general interaction claim.
 
-* [Ruffolo et al., shear-driven transition](https://arxiv.org/abs/2009.06537), [PSP pressure-balance domains](https://arxiv.org/abs/2110.08506) and [review, §3.4](https://link.springer.com/article/10.1007/s11214-026-01296-5) motivate the comparison. This is a separate incompressible experiment with a spacing control. The original compressible 3D calculation is not reproduced.
-* In the solution directory run `python3 -B verify.py > check.txt`, then `python3 -B compare.py`. The four evolutions can take several minutes on one CPU. The [comparison script](compare.py) reads that file, checks the contrasts and produces the [secondary output](comparison.txt). Missing diagnostic samples are coded −1.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with SciPy and NumPy and compare [check.txt](check.txt). The final contrast is marked missing when the early arcs are absent. This reporting change leaves the six run histories unchanged.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-013322/)
+
+[Ruffolo et al. on shear driving](https://arxiv.org/abs/2009.06537), [pressure-balance domains](https://arxiv.org/abs/2110.08506), [review section 3.4](https://link.springer.com/article/10.1007/s11214-026-01296-5).
 
 Text and data CC BY 4.0. Code Apache-2.0.

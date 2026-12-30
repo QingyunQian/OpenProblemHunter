@@ -63,3 +63,56 @@ else:
     raise RuntimeError("No tail certificate")
 print("Tail constant:",B,"outside mass <= %.9f"%float(B*err(zero)))
 print("All inequalities checked with rational arithmetic")
+
+import numpy as np
+from scipy.optimize import linprog
+# LPs propose certificates. Rational tests below are authoritative.
+grid=np.arange(-2000,2001)
+x=grid/2000
+G=np.vstack([np.ones(len(x)),x]+[(1-b*x)**-3 for b in (.2,32/121,16/41)])
+b=np.array(data,float)[1:]
+H=G[1:]
+def rat(f):
+    return Q(int(round(float(f)*10**10)),10**10)
+def test(level,target,side):
+    tol=1/level
+    # Exclude t=0 when testing the lower bound from the right.
+    score=((x<=0) if target=='left' else (np.abs(np.abs(x)-.5)>.125)).astype(float)
+    y=score*side
+    def lp(e):
+        return linprog(-y,A_ub=np.vstack([H,-H]),b_ub=np.r_[b+e,-b+e],A_eq=G[:1],b_eq=[1.],method='highs',options={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
+    sol=lp(tol-1.e-8)
+    assert sol.success
+    masses={Q(int(grid[j]),2000):rat(sol.x[j]) for j in np.where(sol.x>1.e-10)[0]}
+    tot=sum(masses.values())
+    masses={u:w/tot for u,w in masses.items()}
+    assert all(w>=0 for w in masses.values())
+    assert all(abs(sum(w*f.subs(t,u) for u,w in masses.items())-z)<=Q(1,level) for f,z in zip(h,data))
+    feasible=sum(w for u,w in masses.items() if bool(u<=0 if target=='left' else abs(abs(u)-Q(1,2))>Q(1,8)))
+    print('witness',level,target,side,float(feasible),masses)
+    if target=='tail' and feasible==1:return
+    sol=lp(tol)
+    assert sol.success
+    d=-sol.ineqlin.marginals
+    c=s.Matrix([rat(-sol.eqlin.marginals[0])]+[rat(z) for z in d[:4]-d[4:]])
+    # Upper certificate for signed observable on overlapping closed halves.
+    if target=='left':
+        sections=[(-1,0,side),(0,1,0)]
+    else:
+        r=[-1,-Q(5,8),-Q(3,8),Q(3,8),Q(5,8),1]
+        sections=[(u,w,1-j%2) for j,(u,w) in enumerate(zip(r,r[1:]))]
+    def ok(f,a,b,depth=12):
+        if positive(f,a,b):return True
+        if not depth or f.subs(t,(a+b)/s.Integer(2))<0:return False
+        mid=(a+b)/s.Integer(2)
+        return ok(f,a,mid,depth-1) and ok(f,mid,b,depth-1)
+    for shift in (Q(1,10000),Q(1,1000),Q(1,100)):
+        if all(ok(poly(c)+(shift-vv)*den,l,r) for l,r,vv in sections):break
+    else:raise ArithmeticError('dual')
+    bound=(c.dot(s.Matrix(data))+shift+sum(abs(w) for w in c[1:])/level)*side
+    print('outer',level,target,side,float(bound),'coefficients',list(c),'offset',shift)
+    assert side*(bound-feasible)>=0
+for lev in (10000,1000):
+    test(lev,'left',-1)
+    test(lev,'left',1)
+    test(lev,'tail',1)

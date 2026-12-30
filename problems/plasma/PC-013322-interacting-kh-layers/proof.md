@@ -1,8 +1,12 @@
-# Contact between Kelvin–Helmholtz layers need not flatten magnetic strength
+# PC-13322 · Sign changes in a planar reversal-arc comparison
+
+**Partial result.** Restricted two-dimensional comparison. The spacing differences cannot identify a causal interaction effect or settle the 3D problem.
+
+The review proposed the two perturbations. I reproduced both, proved the flux-function obstruction and removed the general interaction claim.
 
 ## Answer and criterion
 
-Two growing Kelvin–Helmholtz layers can overlap and mix extensively without making the strength nearly uniform across the reversals. In the experiment below they do **not** reduce the typical variation relative to a contemporaneous widely separated control. The extra condition concerns the variation of accumulated stretching and compression along the parcels that make up a complete reversal. It does not follow from exchange of material between the two interfaces.
+The following planar experiment measures the spread of magnetic strength on reversal arcs. I withdraw the claim of a robust sign attributable to layer contact.
 
 Consider the induction equation with constant magnetic diffusivity $\eta$. Write $B=|\mathbf B|$, $\mathbf b=\mathbf B/B$ wherever $B>0$, and $D_t=\partial_t+\mathbf u\cdot\nabla$. Taking the scalar product with $\mathbf b$ and using $\nabla\cdot\mathbf B=0$ gives
 $$
@@ -26,6 +30,9 @@ The condition is attainable. In ideal incompressible MHD a transverse vector $B_
 
 ## Controlled layer comparison
 
+**Geometric exclusion.** With $B_z=0$ lift the smooth periodic field to the plane. Incompressibility of the magnetic field gives a global flux function with $\mathbf B=\nabla^\perp\psi$, allowing an affine part. If $|\mathbf B|$ is a positive constant, $\nabla^2\psi\,\nabla\psi=0$ where the first factor denotes the Hessian. Thus integral curves of the gradient are complete straight lines with constant velocity. Two nonparallel lines would meet, violating uniqueness. Parallel gradients of fixed magnitude have a single orientation by continuity. Hence the entire field is constant. Zero magnitude is trivial. No nonuniform exactly spherically polarized field is possible here for either separation. Approximate flatness on selected subarcs is a different observable.
+
+
 Use the periodic square of side $2\pi$ in the frame moving with the mean stream. Take incompressible MHD with the field in velocity units,
 $$
  \partial_t\mathbf u+\nabla\cdot(\mathbf u\mathbf u-\mathbf B\mathbf B)
@@ -41,7 +48,7 @@ $$
  [\cos(3x+\phi_i)+.35\sin(2x+\phi_i)]\,
  \exp[-d(y-y_i)^2/(2\cdot.32^2)],
 $$
-where $d$ is the shortest periodic displacement. Two passive markers $c,e$, initially unit-height Gaussians of width .15 centered on the respective interfaces, obey advection and diffusion with diffusivity .003. Use Fourier pressure projection, a strict two-thirds mask in each coordinate and three-stage third-order strong-stability-preserving Runge–Kutta. The two runs at $144^2$ and two at $192^2$ use 140 and 180 steps per unit time respectively. All comparisons use the same phase, viscosity and field. The separation changes the stream filling fraction and the proximity of each layer to its partner. This is a controlled spacing comparison, not an isolation of a force switched on exactly at first contact.
+where $d$ is the shortest periodic displacement. Two passive markers $c,e$, initially unit-height Gaussians of width .15 centered on the respective interfaces, obey advection and diffusion with diffusivity .003. Use Fourier pressure projection, a strict two-thirds mask in each coordinate and three-stage third-order strong-stability-preserving Runge–Kutta. The updated scan uses 180 steps per unit time at $192^2$. Each near/far pair shares phase, viscosity and field. The separation changes the stream filling fraction and the proximity of each layer to its partner. This is a controlled spacing comparison, not an isolation of a force switched on exactly at first contact.
 
 ### How contact and reversal are measured
 
@@ -51,7 +58,7 @@ At each sampled time and every $x$, traverse the periodic $y$ direction. Use con
 
 ## Outcome
 
-Here is the finer-grid result. The near and far columns are median $D$ for each spacing. The last column restricts the near case to arcs with both dyes locally present. The first and last rows compare the earliest recorded reversals with the end of the calculation.
+Here is the original phase 1, field .15 comparison at $192^2$. The near and far columns are median $D$ for each spacing. The last column restricts the near case to arcs with both dyes locally present. The first and last rows compare the earliest recorded reversals with the end of the calculation.
 
 | Time | $J$, near | $J$, far | diffusion alone, near | near | far | near arcs with both dyes |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -64,6 +71,14 @@ Here is the finer-grid result. The near and far columns are median $D$ for each 
 
 At $t=4$, 93 of 245 near arcs meet the two-dye criterion. Their median variation is .9718. The near ensemble's tenth percentile is .8824, so the large variation is not driven by just a few outliers. By $t=6$ the near ensemble still has 363 arcs but only seven meet the local marker threshold within their boundaries. The separate marker-restricted medians are most informative near $t=3$–4. No retained complete arc in either run at any sampled time met the 10% flatness criterion.
 
-The near median does fall slightly between 4 and 6. The far median falls much further. A direct way to subtract the early difference is to compare $[D_{\rm near}-D_{\rm far}]_t-[D_{\rm near}-D_{\rm far}]_{1.5}$ using the medians. At $t=4$ the result is −.0300 at $192^2$ but +.0023 at $144^2$. A small initial flattening relative to the pre-existing contrast is unresolved. At $t=6$ it is **+.0539 and +.0521**, respectively. The raw near median is larger than the far median at all five sampled times from 4 through 6 at both resolutions. At the end $J=.1484$ at both resolutions compared with .0982 for diffusion alone. Hence the observed mixing neither establishes near-uniform strength nor produces a persistent reduction relative to the separated control. The values are measurements of this simulation family. Grid sensitivity of the individual cuts and changes in which arcs survive preclude treating the last digits as continuum error bounds.
+## Sensitivity of the spacing contrast
 
-The conclusion is that interaction alone is insufficient. It leaves open regimes where 3D propagation, compressive response or Alfvénic relaxation supplies the necessary cancellation. The exact trajectory criterion makes that qualification testable and specifies which terms a different successful regime would have to control.
+| phase | field | near at 6 | far at 6 | change in near minus far from 1.5 |
+|---:|---:|---:|---:|---:|
+|1|.15|.93706|.82426|+.05390|
+|2.5|.15|.84790|.83221|−.01095|
+|1|.4|.55841|.70668|undefined|
+
+For the stronger field neither configuration supplies qualifying arcs at 1.5. The sentinel $-1$ in the per-time rows denotes missing data and must not be differenced. The raw sign changes with field, and the baseline-adjusted sign changes with phase at fixed field. The original positive contrast pertains only to the particular initial condition. No causal interaction sign or conclusion for 3D compressible layers follows.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013322/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13794#issuecomment-8206812272) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/b1d29ad55f58c80ee88eef11cb998bc0d859f618/problems/plasma/PC-013322-interacting-kh-layers) · [Sources and checks](README.md)

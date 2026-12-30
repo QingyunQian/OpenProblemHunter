@@ -9,3 +9,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 19:26 UTC. Compared the measured late fields with the fluid stopping line and checked the matched exact stationary solution by completing the electron momentum square.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14133#issuecomment-8209734980) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/f4ec35cd81c02099045145e47a2a06137e1d880a/problems/cosmology/PC-002767-helical-kinetic-decay). I withdraw the proposed contradiction to a fluid estimate. The initial state is force-free and lies at electron scale. The controlled comparison concerns the particle distribution only.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,14 +1,18 @@
-# Continued rotations of the 320 and 440 merger excitations
+# PC-11985 · Where the dominant turns reverse in two fitted ringdown responses
+
+**Partial result.** A description of the fitted responses in Eqs. (11) and (13) of London. The physical origin of the merger cancellation remains open.
+
+London gave the complex calibration and noted local turns. Pacilio et al. discussed plotting wraps. This gives a branch-independent angular-velocity decomposition, a spin-dependent location and winding test and a separate catalog check. I add the full-domain direction criterion, an explicit spin grid and the opposite-sign control requested in review.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 ## Observable and answer
 
-I use the two complex, merger-calibrated response functions of [London, Eqs. (6), (11) and (13)](https://arxiv.org/pdf/1801.08208). The dominant mode is negative real and the amplitudes are referred back to its strain peak. Both subdominant modes rotate even on a locally continued branch. They need not rotate in the same direction or be equally sharp for the same spins. There are also ordinary branch-cut jumps that have zero intrinsic angular size. The distinction can be made before plotting a phase.
+I use the two complex, merger-calibrated response functions of [London, Eqs. (6), (11) and (13)](https://arxiv.org/pdf/1801.08208). The dominant mode is negative real and the amplitudes are referred back to its strain peak. Both subdominant modes can rotate even on a locally continued branch. They need not rotate in the same direction or be equally sharp for the same spins. There are also ordinary branch-cut jumps that have zero intrinsic angular size. The distinction can be made before plotting a phase.
 
 Here is a location law for the entire pair of response functions. Its numerical predictions are at the accuracy of the inputs from numerical relativity. I give a separate check on a different extraction below.
 
-## How the merger enters
+## How the fitted merger inputs enter
 
 Write $q=m_1/m_2\ge1$, $d=(q-1)/(q+1)$, $\eta=(1-d^2)/4$, and set
 $$
@@ -95,3 +99,17 @@ From all 394 entries select both spin magnitudes below .001, leaving 43. The fol
 For example, the $320$ phases near $q=2$ span $-.117$ to $.586$, and the individual $q=2.3162$ measurement is $-1.354$. The $440$ phases at $q=1.832$ and near $2$ are $.265$ and $.966$ to $2.017$. There is a sizable rotation across each dip even with a separate prescription for overtones and nonlinear contamination. The samples are sparse, with appreciable scatter at weak excitation. They support the ordering and opposite senses of the turns, not precise widths.
 
 This is an analytic account of the observed rotations using numerical relativity to supply the merger response. It distinguishes real phase evolution from the removable wrap already discussed by Pacilio et al. It does not compute the merger perturbation from initial binary data without calibration. In particular, the fit cannot localize the cancellation to a unique spacetime region or identify an exact node in the true waveform.
+
+## Direction over the spin plane
+
+Here is a classification for **each** spin pair in the mathematical fit domain $[-1,1]^2$, with the mass range fixed as in the table. Define the dominant turn by maximizing absolute angular speed in $d$ (the location of the steepest turn need not be invariant under reparameterization). Write $P=R+iS$, $H=R^2+S^2$, $J=RS'-SR'$, all evaluated at the proposed spins.
+
+1. If $H=0$ on the path, the phase is undefined there. Split at these points and do not continue a single phase through a zero.
+2. Otherwise form the finite set $C$ of endpoints and real roots in the interval of $J'H-JH'$. For an identically vanishing polynomial the rate is constant and one endpoint suffices.
+3. Let $U=\max_C J/H$ and $V=\min_C J/H$. The dominant turn is positive when $U+V>0$, negative when $U+V<0$, and tied or stationary at equality. This follows by differentiating and comparing the global extrema on the compact interval. The reversal set is therefore specified by the zero test and a finite extremal comparison, including changes between different maximizing roots. Equivalently a positive winner $x$ has $J(x)>0$ and $J(x)H(y)>-J(y)H(x)$ for all $y\in C$. This is a sign test with no division near a small nonzero amplitude. Exchange signs for a negative winner.
+
+[The numerical map](spins.csv) evaluates both modes on an $81\times81$ spin grid with step .025, with a [coarse sign display](orient.txt) ordered by increasing first spin down the rows and second spin across columns. The minus sign indicates clockwise motion. The 320 fit has 6223 negative and 338 positive grid entries. The 440 fit has 1437 negative and 5124 positive entries. For example at $\chi_1=-.8$ the dominant 440 turn is positive at $\chi_2=.3$ and negative at $.4$. At $(-.8,.4)$ the latter peaks at $q=2.04624$ with rate $-371.21$ and a local change of $-3.1760$ rad over $d_{\rm peak}\pm.05$, versus $+1.2502$ rad at zero spins. For each nonreal root the integrated contribution is the difference of arctangents of $(d-u_j)/v_j$, which also fixes the sign for negative imaginary part.
+
+The polynomial test defines the classification between grid sites. The floating-point table uses tolerances for nearly real roots, small imaginary parts and ties. It is not a certified boundary enclosure. Near a node the direction may be highly sensitive to the fit coefficients. Evaluating the mathematical formula beyond its calibrated simulations does not demonstrate a physical reversal there. No merger dynamics that predicts the destructive interference independently of the fitted monomials has been derived.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-011985/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14229#issuecomment-8210518576) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/20ab83d344796341961db44c921d22f465fabfec/problems/gravitation/PC-011985-ringdown-rotation) · [Sources and checks](README.md)

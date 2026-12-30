@@ -1,4 +1,8 @@
-# Bounds on the first lunar orbit from tidal action and spin energy
+# PC-15421 · Conditional heat and tidal-action bounds for two lunar starts
+
+**Partial result.** Model-conditional bounds only. The reviewed observations do not select either initial semimajor axis.
+
+Prior studies supply disk decoupling, direct-impact alternatives, conditional fossil-figure distances and inclination evolution. The result quantifies the inverse-action degeneracy, resolution threshold, torque reaction on tilt and separated integrated heat predictions under explicitly varied parameters. I add an interval-resolution condition allowing separate model uncertainties.
 
 ## Bound and scope
 
@@ -93,3 +97,9 @@ A securely recorded **early** resonance passage would be more selective. In the 
 [Madeira et al.](https://arxiv.org/pdf/2412.01361) model loss of Na and K from a molten satellite at 3–9 radii and several temperatures. This provides a possible record of proximity, but the prediction depends on exposure time, temperature and reaccretion. A demonstrated requirement that the **assembled** Moon occupy a close orbit during loss would upper-bound a monotone birth radius. A successful close model without ruling out inherited depletion or alternative loss conditions cannot furnish that requirement. Their sampled range itself stops short of 10.
 
 **Conclusion.** An early-figure, outward fluid branch constrains formation to a few through roughly a dozen to sixteen Earth radii depending on the figure solution. Both candidate starts pass the basic orbital tests. The heat intervals, action precision and resonance location quantify independent discriminants. The evidence reviewed here does not select a unique initial semimajor axis independent of formation and tidal history.
+
+## Resolution required of a further observation
+
+Let the two admissible heat sets at fixed record radius be contained in $[a,b]$ and $[c,d]$, $b<c$. With absolute observational uncertainty $\epsilon$ and additional bounded modeling errors $\delta_1,\delta_2$, no measurement can support both if $2\epsilon+\delta_1+\delta_2<c-b$. This follows by intersecting the two dilated intervals. If the sets fill the intervals the strict threshold is sharp, since at equality the two expanded endpoints coincide. The comparison requires a common definition of cumulative heat and the same dated endpoint. A present-day flux cannot replace that integral. I have no observation meeting these conditions, so neither start is excluded.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015421/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14170#issuecomment-8210006648) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/2562f72e16a0c9bd8953ceced31416d08be4f192/problems/astrophysics/PC-015421-first-lunar-orbit) · [Sources and checks](README.md)

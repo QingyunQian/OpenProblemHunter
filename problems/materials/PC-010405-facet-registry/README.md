@@ -1,15 +1,27 @@
-# PC-10405 · Facet first passage with shape, reorientation and sliding
+# PC-10405 · Facet first passage in a conditional two-family prism model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010405/) · Full solution
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010405/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13472#issuecomment-8203728746) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4fee3803c71a019a723b20a9cc0dfc89b4c91222/problems/materials/PC-010405-facet-registry)
 
-A fixed aqueous hexagonal-prism model predicts a basal share of 98.2%, 79.3% and 13.9% among successful joins as height/width changes from 0.25 to 1 to 4. At unit aspect ratio only 30.6% of first contacts are basal. A separate roughness intervention, a suppressed-turning control and a stronger-anisotropy control isolate which steps select the facet.
+**Partial result.** In a specified prism model the competition between registry and turning can reverse the dominant joining family. With an exclusively basal sink, repulsive sides and accessible basal contacts, every success is basal. Without any route to a joinable facet the model gives zero yield.
 
-Conditional model for hematite prisms with both basal and side facets exposed. The local interaction law is specified as input. This is a controlled change in geometry at fixed chemistry, without a fit to the three experimental habits or an assumption that they all expose basal faces.
+Both the surface law and kinetic parameters are imposed. There is no calibration to hematite or explanation for crystals lacking basal facets.
 
-See the [derivation](proof.md), [work record](log.md) and [verification output](checks.txt). Run `python3 -IB verify.py` in this directory to repeat the checks.
+Wang et al. report nonbasal repulsion. I remove the hematite attribution and add a control with repulsive sides and disabled side attachment as well as the no-basal limit.
+
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with NumPy and SciPy. Compare [checks.txt](checks.txt).
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-010405/)
 
 [Ion-dependent anisotropic potentials and alignment](https://doi.org/10.1038/s41467-025-64494-9), [forces and orientation review](https://haimeizheng.lbl.gov/wp-content/uploads/sites/9/2023/05/158.pdf).
+
+[Wang et al., PNAS (2022)](https://www.pnnl.gov/publications/particle-based-hematite-crystallization-invariant-initial-particle-morphology)
 
 Text and data CC BY 4.0. Code Apache-2.0.

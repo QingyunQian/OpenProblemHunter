@@ -11,3 +11,6 @@ limiting anisotropy control: same facets with stronger basal well
 0.25 [0.9956451 0.        0.0043549]
 1 [0.95965811 0.         0.04034189]
 4 [0.69768241 0.         0.30231759]
+side repulsion and only BB sink 0.25 [1. 0. 0.] 0.4607894478371928
+side repulsion and only BB sink 1.0 [1. 0. 0.] 0.2988395877427851
+side repulsion and only BB sink 4.0 [1. 0. 0.] 0.06410084192256638

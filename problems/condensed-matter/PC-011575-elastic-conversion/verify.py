@@ -86,6 +86,8 @@ def evaluate(name, H, W, p, T0, Tg, cold, hot, err0, err1):
         assert final+.02 < 1/qmax
     else:
         assert h+.02 < 1/qmax
+    ag=(x*(1-z)/(x-z))**(1/3)
+    print('AG length ratio and required variance',ag,(w/ag)**3)
     return h/w
 
 

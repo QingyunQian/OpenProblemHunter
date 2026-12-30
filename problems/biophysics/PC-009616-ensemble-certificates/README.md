@@ -1,16 +1,27 @@
-# PC-9616 · Joint coordinate and population certificates from ensemble averages
+# PC-9616 · Continuous torsion bounds and loss of localization under larger measurement errors
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-009616/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009616/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13419#issuecomment-8203458275) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/31222ffcd1ef9ecdf8f43ca311281cf35a0a67a7/problems/biophysics/PC-009616-ensemble-certificates)
 
-A finite witness construction decides attainable structural events and populations without choosing the number of true states. It is algorithmically exact for semialgebraic models. In a synthetic nonbiological oligomer with a continuous torsion, combined distance and scattering averages identify two basins but leave their mirror weights arbitrary. Rational certificates cover every allowable torsion under noise.
+**Partial result.** In a synthetic torsion model, error 1e-6 per normalized reading confines the left population to [0.39618,0.40280]. At 1e-4 and 1e-3 certified outer ranges widen to [0.22674,0.52270] and [0.11933,0.64232]. At either larger error all mass may lie outside both radius-1/8 neighborhoods.
 
-Run `python3 -B verify.py` using Python 3.12 with SymPy. The calculation checks selected identities and examples. The general argument is in the proof.
+A semialgebraic inference procedure with a synthetic one-torsion demonstration. Recovery from real macromolecular data is open.
 
-## Sources and scope
+The support argument uses Richter and is related to Owhadi et al. The contribution is the geometry-specific rational certificate and the new inner and outer population bounds.
 
-* [Mattingly, Evans and Cossio](https://arxiv.org/abs/2606.14449) discuss data-dependent identifiability at chosen resolution. [Maximum-occurrence analysis](https://pubmed.ncbi.nlm.nih.gov/20822180/) precedes the population-bound aspect of this work.
-* [Di Dio and Schmüdgen](https://arxiv.org/abs/1809.00584) discuss the measurable moment theorem and moment cones. Here the witness reduction includes variable coordinates, calibration and structural events, with a certified continuous example.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with SymPy, NumPy and SciPy. Check the [rational certificates](check.txt). Different LP versions can return alternative feasible witnesses.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-009616/)
+
+[Mattingly et al.](https://arxiv.org/abs/2606.14449), [maximum occurrence](https://pubmed.ncbi.nlm.nih.gov/20822180/), [Di Dio and Schmüdgen](https://arxiv.org/abs/1809.00584).
+
+[Owhadi et al., Optimal Uncertainty Quantification, Theorem 4.1](https://arxiv.org/abs/1009.0679)
 
 Text and data CC BY 4.0. Code Apache-2.0.

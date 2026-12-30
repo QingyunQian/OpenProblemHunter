@@ -9,3 +9,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 19:54 UTC. Confirmed the problem's distinction between flux decorrelation and dynamical selection. Separated the finite-time counterexample from the conditional similarity result.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14160#issuecomment-8210002209) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1d4dbaab6fbd4af7dd53c379307a72c0d649c55c/problems/plasma/PC-007599-helicity-shape-criterion). Hosking and Schekochihin give the conditional −5/2 result. I add a same-spectrum contrast and the adverse continuation requested in review.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

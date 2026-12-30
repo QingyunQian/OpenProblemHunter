@@ -1,16 +1,25 @@
-# PC-4787 · A finite-band cooling bound and an age test for steep blazar breaks
+# PC-4787 · Selected-region steepening and restoration of the unresolved cooling break
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-004787/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004787/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13699#issuecomment-8205987100) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/b0e1ee533146db3742953823c37234b74f711973/problems/astrophysics/PC-004787-synchrotron-steepening)
 
-For an unbounded injection power law with common index q ≥ 2, no positive superposition of steady quadratic-loss, constant-escape spectra can give two optically thin synchrotron indices separated by more than 1/2. Harder injection has a calculable exception. Delayed emission gives a tunable larger break and predicts a response to a change of injection distinguishable from two exactly spectrum-matched homogeneous alternatives.
+**Partial result.** The post-entry kernel alone yields an electron increment 1+d. Counting equal pre-entry emission restores an increment of one, as does any fixed positive relative efficiency there in the high-energy limit.
 
-Run `python3 -B verify.py` using Python 3 with NumPy and SciPy. The calculation checks selected identities and examples. The general argument is in the proof.
+Conditional spectral bounds and selection effects. No anomalous single break is established or fitted in an unresolved blazar.
 
-## Sources and scope
+The reviewer identified the missing pre-entry radiation. I include it explicitly and give the positive-efficiency crossover, while retaining the conditional slope test and the separate interpretation of the two Mrk 501 knees.
 
-* [Böttcher's review](https://arxiv.org/pdf/2012.13302) and [Sol & Zech](https://arxiv.org/abs/2211.03580) for the jet context and the anomalous-break question. The characteristic solution and asymptotic cooling break are standard.
-* [Abdo et al. 2011, Mrk 501 SSC model parameters](https://inaoe.repositorioinstitucional.mx/jspui/bitstream/1009/1797/1/1%20Abdo_2011_ApJ_727_129.pdf#page=18) and [Liodakis et al. 2022, IXPE](https://arxiv.org/pdf/2209.06227) for the distinct spectral and polarimetric examples. They cover different epochs.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with NumPy and SciPy and compare [check.txt](check.txt).
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-004787/)
+
+[Jet review](https://arxiv.org/pdf/2012.13302), [Sol and Zech](https://arxiv.org/abs/2211.03580), [Abdo et al. on Mrk 501](https://inaoe.repositorioinstitucional.mx/jspui/bitstream/1009/1797/1/1%20Abdo_2011_ApJ_727_129.pdf#page=18), [Liodakis et al. on IXPE](https://arxiv.org/pdf/2209.06227).
 
 Text and data CC BY 4.0. Code Apache-2.0.

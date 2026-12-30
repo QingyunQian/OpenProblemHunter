@@ -1,8 +1,15 @@
-# A screened infrared law and variable polar turbulence spectra
+# PC-1652 · Projected stress and a screened infrared test in polar turbulence
+
+**Partial result.** Conditional infrared law and finite-window measurements. No new asymptotic regime has been established from the peak.
+
+Martínez-Prat et al. previously obtained the screened cubic law. I isolate the polar stress test and show why the moving maximum cannot diagnose a scaling exponent.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Which exponent can persist?
+## Conditional infrared exponent
+
+[Martínez-Prat et al., Supplement Eq. S24 and Fig. S2](https://arxiv.org/pdf/2101.11570) already find the cubic infrared spectrum for a nematic with a thin no-slip layer. The power follows from a screened velocity response to a stress gradient together with planar mode counting. The result here uses that same mechanism in a polar system. The additional test isolates the projected stress spectrum by dividing by the shell-resolved screened response and checks whether its low bins are flat.
+
 
 For two-dimensional polar turbulence driven by stress divergence with **local substrate drag** and negligible inertia, the infrared exponent is 3 provided the projected stress correlations have a finite, nonzero spectral density at the origin. There is no analogous requirement of a universal slope through the peak or dissipation region. We give a measurement in the coupled system and state exactly where that proviso enters.
 
@@ -52,4 +59,7 @@ The 8–15 window crosses a moving maximum, \(q\) about 1.18–1.28. Its strong 
 
 For a numerical control, repeat d and g at \(192^2\), step 0.004, independent seed 62 and times \([20,60)\). The uncorrected infrared slopes are 2.11 and 2.23 with corrected values 2.98 and 3.11. The 8–15 slopes are 0.06 and −1.74, and the 15–25 slopes are −7.10 and −6.32. This confirms the effect of changing self-advection under refinement.
 
-The infrared theorem is conditional on stress statistics. Finite-box measurements check its premise on resolved wavenumbers without establishing an infinite-domain limit. The test identifies which measured slopes persist with substrate friction at the specified parameters. Other momentum sinks or direct traction require a different response factor.
+The infrared theorem is conditional on stress statistics. Finite-box measurements check its premise on resolved wavenumbers without establishing an infinite-domain limit.
+The slopes −1.82 and +1.21 on bins 8–15 arise in a window containing a peak. They describe a crossover only. For example even $E=Cq^3/(1+(q/q_0)^2)^2$ has invariant limiting powers 3 and −1, yet its fixed-window regression changes sign as $q_0$ is varied. This follows from the local derivative $3-4q^2/(q^2+q_0^2)$ and continuity of the fitted slope. No dependence of a genuine scaling exponent on the simulated parameters has been demonstrated.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001652/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14161#issuecomment-8210003278) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1d4dbaab6fbd4af7dd53c379307a72c0d649c55c/problems/fluid-dynamics/PC-001652-polar-spectra) · [Sources and checks](README.md)
