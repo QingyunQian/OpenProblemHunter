@@ -8,7 +8,7 @@ This note fixes the model and proves the Gaussian circuit estimates for [PC-1735
 
 Use $[q,p]=i$, with vacuum variances $1/2$. A displacement by $x$ in $q$ is $\exp(-ixp)$. The mean photon number of a mode is $(\langle q^2+p^2\rangle-1)/2$. Bounds on moments are for the actual states averaged over the physical noise and measurement outcomes, including feedforward.
 
-Fix a known parameter $0\le\nu\le1$. Take the following independent noise at every elementary layer, including during preparation of other blocks.
+Fix a known parameter $0\le\nu<\infty$. All constants below may depend on this fixed variance. Take the following independent noise at every elementary layer, including during preparation of other blocks.
 
 * Each surviving output mode of an ideal one-mode or two-mode gate, including a wait, undergoes a centered Gaussian displacement in $q$ of variance $\nu$. The two outputs of a pair have independent kicks.
 * Each fresh physical preparation is a vacuum followed by independent centered Gaussian displacements in **both** quadratures of variance $\nu$ each.
@@ -57,7 +57,7 @@ After a full cycle, or earlier starting from independent noisy vacua, consider t
 $$
  C_0\sum_{t=0}^j 2^{t/2}
 $$
-for an absolute $C_0$ for $\nu\le1$, since both gain squares are at most $\sqrt2$. Hence the mean over the nonzero coordinates, normalized by $n$, is at most $C_0\sum_{t\ge0}2^{-t/2}$. This is the contribution at each physical site since every squared Walsh entry is $1/n$. The single sum coordinate is estimated separately below. At unit gain the largest relative variance after one full cycle is $O(1+l)$ and the mean is $O(1)$.
+for $C_0=C_0(\nu)$ finite at every fixed variance, since both gain squares are at most $\sqrt2$. Hence the mean over the nonzero coordinates, normalized by $n$, is at most $C_0\sum_{t\ge0}2^{-t/2}$. This is the contribution at each physical site since every squared Walsh entry is $1/n$. The single sum coordinate is estimated separately below. At unit gain the largest relative variance after one full cycle is $O(1+l)$ and the mean is $O(1)$.
 
 The same unit-gain reset can be applied immediately after an operation that perturbs or correlates the relative modes. If every physical input quadrature has second moment at most $B$, the retained input contribution at each site after a partial unit-gain cycle is a group average of the corresponding input quadrature over a subcube. Its root mean square is at most $\sqrt B$ by the triangle inequality. Indeed the retained Walsh projection is a product of the commuting pair-averaging matrices $(I+\mathrm{shift}_{e_j})/2$. The independent noise and resets add bounded second moments by the preceding geometric sum. Thus no intermediate partial cycle requires independence of its input modes. The two-mode primitives within a round have bounded coefficients and only a constant number of layers, so the same uniform boundedness holds between those layers. We start any long gain procedure with fresh product vacua or a full neutral cycle.
 
@@ -71,7 +71,7 @@ $$
 For the first bound divide by the cumulative gain at every step. The rescaled injected variances have a convergent geometric sum, allowing the final fractional step. The same estimates hold at every intermediate gain.
 
 * With $G=\sqrt n$ this is a momentum resource. Its logical $P$ variance is $(1/2+\nu)s^2$ and its logical $Q$ variance is $O(1/s^2)$. This resource will be consumed in the Fourier gate. Its physical second moments are bounded by Section 3 and $G^2/n\le1$.
-* With $G=\sqrt n\,s$ both logical second moments are bounded by an absolute constant. For large $n$ this gain exceeds one. We use two independent such blocks in [the initialization procedure](compile.md). They may be mixed. Merely undoing the nominal scaling would not give a pure logical vacuum with vanishing trace error.
+* With $G=\sqrt n\,s$ both logical second moments are bounded by a constant at fixed variance. For large $n$ this gain exceeds one. We use two independent such blocks in [the initialization procedure](compile.md). They may be mixed. Merely undoing the nominal scaling would not give a pure logical vacuum with vanishing trace error.
 
 ## 5. Destructive readout
 

@@ -7,3 +7,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 09:30:56 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+The validated quantity is the empirical constant-pressure fit on the digitized data. The fixed-volume curve is an untested conjecture. It inserts the plateau scale $C=100$ and contains no density-change variable. Matched isochoric stability measurements are still required.

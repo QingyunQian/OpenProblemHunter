@@ -1,4 +1,4 @@
-# Joint holonomy and inverse-volume deformations at quadratic order
+# Sign of the scalar deformation in the effective constraint algebra
 
 **The high-density sign is not fixed by closure.** I give the general coefficient conditions in a matrix basis, then solve them on a local branch with the usual gravitational curvature and scalar gradient operators. This yields an arbitrary function of a rescaled curvature variable, coupled to a freely chosen inverse-volume function by the rescaling itself. Even at a regular maximum of the weighted holonomy square the sign of the gradient counterterm matters. Two examples below have identical background evolution and opposite signs at the bounce.
 
@@ -182,6 +182,25 @@ $$
 is nonnegative throughout and strictly positive through the bounce. There are isolated zeros on the way in and out. No coefficient in (9) divides by $f$ or $\mathcal G''$, and closure holds off shell even away from the selected orbit. The tuning need not eliminate a negative interval on every orbit of the same theory.
 
 Consequently the sign is undetermined by the algebra alone. If one imposes the extra sign condition $wf>0$ then an ordinary nondegenerate maximum of $W$ indeed gives a negative deformation. The calculation neither enforces such a sign condition nor implies strict hyperbolicity at a zero.
+
+## 5. A tensor obstruction on this branch
+
+For the transverse traceless part $\mathcal F(h)=-|\xi|^2h$. The kinetic Hessian is $g_2$ and the gradient Hessian is $-u|\xi|^2$. Hamilton's two first-order equations with conformal lapse $\sqrt p$ therefore give the squared characteristic speed
+$$
+ c_T^2=-p g_2 u=\frac{\mathcal G''(x)}{2w^2}\,(f+2pf').
+$$
+The $j$ mixing contains no derivatives and drops out of this principal symbol. This is also the product-of-coefficients test in the tensor discussion of [Cailleteau, Linsefors and Barrau, Sec. VI](https://arxiv.org/pdf/1307.5238#page=18). Where $f\ne0$ it equals $\Omega(f+2pf')/(fw)$. The first expression extends across zeros without division. For comparison the scalar field gradient and momentum product in this basis is $pNL=\sigma\Omega$. This last sign test concerns the field block only.
+
+At the tuned bounce $y=1$, put $b=\eta/(p+\eta)$. Implicit differentiation yields $p y'=-(3+b)(1+\alpha)/(1+2\alpha)$. Thus
+$$
+ (1+2\alpha)(f+2pf')=-(1+2\alpha)^2+
+ 2(10\alpha+2)(3+b)(1+\alpha)>0.
+$$
+Even at $b=0$ the right side expands to $11+68\alpha+56\alpha^2$. Since $\mathcal G''<0$, the tensor equation is elliptic there despite positive $\Omega$. No signature inference for all modes follows from the tuned example.
+
+There is a stronger restriction on the entire connected high-density interval of this orbit. Let $p_b$ be the bounce and $p_0$ the first larger triad where $\mathcal G''$ changes from negative to positive. Such a simple crossing exists because $\mathcal G''/2=1+(6\alpha-2)y-8\alpha y^2$ and $y$ decreases from one to zero. Nonnegative $\Omega$ on both sides forces $f(p_0)=0$ and $f\le0$ on $[p_b,p_0]$. If also $c_T^2\ge0$ on that interval then $(\sqrt p\,f)'=(f+2pf')/(2\sqrt p)\le0$ throughout its interior. A nonpositive nonincreasing function ending at zero vanishes identically. Thus for this branch, maintaining both weak inequalities up to the sign crossing requires degeneracy on an interval. This statement does not classify all branches of (3).
+
+The weak inequalities are achievable. Choose $f=0$ for $p\le p_0$ and $f=\exp[-p_0/(p-p_0)]$ for $p>p_0$. It is smooth, tends to one, and is increasing on the latter interval. Both signs are then nonnegative along this orbit, at the cost just described. Alternatively a smooth $f=-1$ on a neighborhood of the bounce, interpolated to one later, gives strictly positive $\Omega$ and $c_T^2$ locally. It cannot maintain both inequalities globally. Neither construction proves a well-posed evolution at a degenerate point or positivity of kinetic energies.
 
 ## Relation to prior results
 

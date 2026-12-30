@@ -1,8 +1,12 @@
 # Two different directional minimizers, with a uniform alloy comparison
 
+**Partial result.** The optima are specific to period eight. The springs are chosen by k² = w/c to realize prescribed leading transport weights. Amorphous materials, Slack and Cahill comparisons, unrestricted periods and aperiodic order are outside the result. For longer equimolar rings of N planes with h unlike interfaces the leading in-plane value is 1/2 + h/(4N). The two-block stack A⁸B⁸ gives 17/32, already below the period-eight optimum, and grouped stacks approach 1/2 at leading order.
+
 [PC-15792](https://openrsi.foundation/openrsi-physics/commons/p/PC-015792/) allows fixing the pair, temperature, direction and bonding class. Here is an exactly bounded example using two explicitly specified **model materials** and a substitutional alloy benchmark. All scattering parameters, including those for the alloy, are fixed in advance. We use the [self-consistent phonon reservoir model](https://arxiv.org/abs/math-ph/0307035). For context on period optima and interface design see [Simkin and Mahan](https://arxiv.org/abs/cond-mat/9907368) and [the molecular-dynamics comparison](https://www.nature.com/articles/srep14116). Our bounds are for the specified classical model, without claiming a universal floor.
 
 ## 1. Materials and result
+
+The spring assignment is an inverse design choice. At leading order each interface enters with its prescribed weight because the coefficient $c$ multiplying $k^2$ cancels. For grouped equimolar periods there are just two unlike interfaces irrespective of the period. Thus the interface contribution per plane falls as $1/(2N)$. This comparison of leading terms does not exchange an infinite-period limit with the exact finite-coupling optimization.
 
 On the simple cubic lattice use unit spacing, mass, damping, Boltzmann constant and reference temperature. Each unit cell has one scalar displacement against a rigid host. Materials A and B have on-site stiffness $a=1,2$, respectively. The potential is
 $$

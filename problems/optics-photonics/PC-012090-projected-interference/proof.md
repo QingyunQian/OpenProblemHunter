@@ -1,5 +1,13 @@
 # Depth recovery by projected interference in one multislice scan
 
+**Partial result.** The inverse applies to small, known supports meeting the rank conditions. With a full quadratic span, $R$ supported voxels require at least $R^2+2R$ translated positions. The general extended-object problem remains open.
+
+## Scan budget
+
+Let $m_s$ count sampled translations. The projected real design has at most $m_s-\dim\mathcal Q$ independent rows and needs $2R$ independent columns. In the separated three-aperture construction below, a Hermitian coefficient matrix $H$ whose quadratic scan vanishes has zero Fourier coefficients at each directed difference from $A$ to $B$. These coefficients are entries of $Z_A H Z_B^\dagger$ up to nonzero known factors, with both evaluation matrices invertible. Thus $H=0$, giving $R^2$ independent real nuisance directions. This count assumes the full set of translations resolving those frequencies. The general necessary inequality is $m_s\ge\dim\mathcal Q+2R$.
+
+At five depths a two-by-two support gives $R=20$ and the full-span count is 440. A three-by-three support gives $R=45$ and requires 2115, exceeding 1024. For that larger support the same full-span test has $\alpha=0$ on a 32 by 32 scan. The count alone does not guarantee conditioning, and it is not a lower bound for other inversion methods.
+
 ## Scope and geometry
 
 Use the known-support, pure-phase benchmark, in a band-limited **discrete multislice model**. There is a direct solution even at strong phase shifts if the scan has enough vacuum reference information. I give a specimen-independent test on the known scan matrices, prove that passing geometries exist for arbitrarily many distinct slices and give a smaller numerically conditioned example. There is no assertion of uniqueness for arbitrary illumination or for extended stacks without a vacuum margin.

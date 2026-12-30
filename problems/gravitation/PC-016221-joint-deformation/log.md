@@ -7,3 +7,7 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - 06:51:23–25, the first remote symbolic run stopped at the gradient equation because rational cancellation expanded formally identical substituted derivative arguments differently. A separate simplify call returned zero. The verifier now replaces the jets evaluated at the common argument by symbols before rational expansion, checking that the arguments match.
 - 06:52:17–06:54:01, one remote low-priority CPU ran Python with SymPy 1.14.0. All 16 reported rows passed, including the independent H stress check. Identically absent mixed coefficients need no symbolic test.
 - By 06:58, completed the analytic derivation and a nonsinusoidal pair of examples with the same bounce and opposite signs. All statements are within effective perturbation theory.
+
+## Revision · 2026-12-30
+
+After the reviewer raised the tensor equation, restricted the Hessian to transverse traceless perturbations, differentiated the tuning on the bounce orbit and tested the sign polynomial. The extra interval argument uses monotonicity of the weighted counterterm.

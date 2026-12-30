@@ -23,3 +23,7 @@ Run `python3 -IB -Werror check.py` with Python 3.12.3 and compare with [checked.
 5. Check the finite labels of the initialization map and the fixed-frequency gain and harmonic identities.
 
 These are error-detection tests for parts of the calculation. No numerical approximation proves the limiting channel bound, strong convergence of the synthesis, or the uniform energy theorem. This problem has no official checking program.
+
+## Revision · 2026-12-30
+
+The conclusion holds for every fixed finite variance $\nu\ge0$ in the one-quadrature memory and gate model. The value one was an arbitrary normalization. No finite threshold is identified. Difference-mode syndrome outcomes are discarded. The separate homodyne outcomes for implementing logical gates still drive feedforward. This leaves noise in both quadratures during waits and gates unresolved.

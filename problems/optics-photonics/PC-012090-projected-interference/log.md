@@ -8,3 +8,7 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 06:14–06:16 UTC. Completed the independent aperture existence argument using three sets of modes with distinct differences. Reviewed the separation between a discrete numerical demonstration and general rank-conditional recovery.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Revision · 2026-12-30
+
+The inverse applies to small, known supports meeting the rank conditions. With a full quadratic span, $R$ supported voxels require at least $R^2+2R$ translated positions. The general extended-object problem remains open.

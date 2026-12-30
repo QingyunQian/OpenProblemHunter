@@ -1,5 +1,7 @@
 # A pressure-jump predictor of hard-sphere glass stability
 
+**Partial result.** The validated quantity is the empirical constant-pressure fit on the digitized data. The fixed-volume curve is an untested conjecture. It inserts the plateau scale $C=100$ and contains no density-change variable. Matched isochoric stability measurements are still required.
+
 ## Prediction and domain
 
 Specify the glass former, preparation and readout. Use the additive polydisperse hard spheres of Fullerton and Berthier prepared by swap equilibration, then decompressed and evolved by ordinary Monte Carlo. Use their reduced pressure $p=P/(\rho k_BT)$, where $\rho$ is number density. Write $g=p_g$ for preparation and $f=p_f$ for the final fluid. Use the time to $1/e$ of the initial self-scattering correlation for $t_m$ and the analogous final equilibrium time for $\tau_\alpha$.
@@ -38,7 +40,7 @@ Use ordinary least squares for $\log_{10}S$ on columns $X$, $X(f-20)$, $X(g-30)$
 
 In the four-column preparation test the median absolute log error is 0.0831 and the largest is 0.5045. For the largest additive stability at $g\simeq38.52,\ f\simeq20.65$ the digitized $\log_{10}S$ is 4.143, the full fit gives 3.938 and leaving that preparation out gives 3.835. Thus the most stable preparation is harder to extrapolate than the pooled error suggests. Perturbing all legend values independently by uniforms on $[-.05,.05]$, common within each curve, gives grouped RMSE from .1335 to .1431 over 200 draws. This tests digitization sensitivity only. The functional forms were explored on the published curves. These are grouped cross-validation results, not a blind independent experiment.
 
-## Why the density path matters and how to compare the two routes
+## Untested fixed-volume conjecture
 
 At fixed volume the sample is first brought to the final volume. The isobaric expansion penalty during slow conversion is absent. A region that becomes liquid can instead exert excess pressure on its surroundings. Fullerton and Berthier report an order-$10^2$ fixed-volume stability scale even where the isobaric route reaches orders $10^4$–$10^5$ in their different systems. They do not tabulate a matched isochoric curve for every colored point.
 
@@ -61,4 +63,4 @@ Calibrate **only the order of magnitude** $C=100$ to the reported fixed-volume s
 
 At the nominal crossover $S_P=C$, the ratio $S_V/S_P=(2-C^{-\gamma})^{-1/\gamma}$ is about 0.79 for $\gamma=3$. As a sensitivity check, varying the exponent from 2.8 to 4.2 moves this factor from about 0.78 to 0.85. The model fixes the time at the $1/e$ level. Its single compressed shape should not be used for the equilibrium correlation near a zero jump.
 
-This model gives near equality when $S_P\ll C$ and suppresses large stability gains when the slow path cannot expand. The constant-volume crossover shape is a falsifiable interpolation constrained by the published comparison, with no pointwise validation claimed. For a matched simulation one can test whether $(S_V^{-\gamma}-S_P^{-\gamma})/(1-S_P^{-\gamma})$ is constant, excluding zero jumps. Variation would call for a state-dependent assisted clock. The isobaric prediction and its grouped errors require none of this extra assumption.
+By construction the conjecture gives near equality when $S_P\ll C$ and suppresses large stability gains when the slow path cannot expand. The constant-volume crossover shape is a falsifiable interpolation constrained by the published comparison, with no pointwise validation claimed. For a matched simulation one can test whether $(S_V^{-\gamma}-S_P^{-\gamma})/(1-S_P^{-\gamma})$ is constant, excluding zero jumps. Variation would call for a state-dependent assisted clock. The isobaric prediction and its grouped errors require none of this extra assumption.

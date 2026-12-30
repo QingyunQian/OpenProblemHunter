@@ -2,7 +2,7 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-In the [threshold theorem](compile.md) one can restrict the physical nonlinear gates to
+In the [fixed-variance theorem](compile.md) one can restrict the physical nonlinear gates to
 $$
        \exp(i u\cos q),\qquad \exp(i u\sin q),\qquad |u|\le1 .
 $$
@@ -28,9 +28,9 @@ The resulting logical channel, after tracing relative modes, is the following mi
 2. Apply a phase with exponent $t$ times the real or imaginary part of $e^{ibQ}Z$ where $Z=e^{v_n/2}\sum_i e^{ir_i}/n$.
 3. Add independent position noise of variance $O(\nu(1+\log n)/(ns^2))$.
 
-This follows by conjugating through the two reciprocal gains. Every kick after the potential has remaining position multiplier at most one. No momentum kick is introduced by the gain circuits on a retained coordinate. The relative variables in the diagonal potential factor from its input after the neutral cycle, and subsequent removal of relative modes is a trace-preserving operation on them. The Gaussian estimate in the gate proof with physical frequency one gives $\mathbb E Z=1$ and $\mathbb E|Z-1|^2=O((1+\log n)/\sqrt n)$. In fact $|Z|\le e^{v_n/2}$ is absolutely bounded, since the neutral-cycle variance $v_n$ is. This proves convergence in trace distance with reference on uniformly bounded-second-moment inputs. The derivative of the random exponent in the original $Q$ coordinate is bounded by $|tb|e^{v_n/2}$. Thus persistent momentum moments stay bounded for every fixed list of these gates. The position changes only by the small independent kicks.
+This follows by conjugating through the two reciprocal gains. Every kick after the potential has remaining position multiplier at most one. No momentum kick is introduced by the gain circuits on a retained coordinate. The relative variables in the diagonal potential factor from its input after the neutral cycle, and subsequent removal of relative modes is a trace-preserving operation on them. The Gaussian estimate in the gate proof with physical frequency one gives $\mathbb E Z=1$ and $\mathbb E|Z-1|^2=O((1+\log n)/\sqrt n)$. In fact $|Z|\le e^{v_n/2}$ is uniformly bounded at fixed variance, since the neutral-cycle variance $v_n$ is. This proves convergence in trace distance with reference on uniformly bounded-second-moment inputs. The derivative of the random exponent in the original $Q$ coordinate is bounded by $|tb|e^{v_n/2}$. Thus persistent momentum moments stay bounded for every fixed list of these gates. The position changes only by the small independent kicks.
 
-Throughout amplification, the sum contribution to each physical position has root mean square at most $b(B+o(1))$. The contribution decreases on the inverse gain up to small kicks. Before the potential the collective momentum is contracted. After the potential the inverse gain can amplify its added derivative by at most $G$ from the scaled frame, giving at most $G|t|s e^{v_n/2}=|tb|e^{v_n/2}$ in logical units. The physical site derivative is bounded by $|t|e^{v_n/2}/n$. All constants depending on $t,b$ are fixed before taking the tail in $n$. Long gains begin with a complete neutral cycle. By the relative-mode bound and partial-cycle estimate in [the channel proof](channels.md) this gives the same absolute physical energy conclusion. The strengths $|t|e^{v_n/2}/n$ are below one on this tail.
+Throughout amplification, the sum contribution to each physical position has root mean square at most $b(B+o(1))$. The contribution decreases on the inverse gain up to small kicks. Before the potential the collective momentum is contracted. After the potential the inverse gain can amplify its added derivative by at most $G$ from the scaled frame, giving at most $G|t|s e^{v_n/2}=|tb|e^{v_n/2}$ in logical units. The physical site derivative is bounded by $|t|e^{v_n/2}/n$. All constants depending on $t,b$ are fixed before taking the tail in $n$. Long gains begin with a complete neutral cycle. By the relative-mode bound and partial-cycle estimate in [the channel proof](channels.md) this gives the same fixed-variance physical energy conclusion. The strengths $|t|e^{v_n/2}/n$ are below one on this tail.
 
 ## 2. Removing the restriction on the logical frequency
 
@@ -40,7 +40,7 @@ $$
 $$
 uniformly on the interval as $h\downarrow0$. Choose a fixed sufficiently small $h>0$ with $dh\le\beta$. Expanding the powers gives only a scalar and sines and cosines with frequencies $jh$, $1\le j\le d$. The scalar is a global phase. Exponentiation of the sum is exactly the product of the phases since they commute. The coefficients can be very large but are fixed independently of $n$.
 
-Here are the choices needed to keep the energy ceiling absolute.
+Here are the choices needed to keep the energy ceiling uniform at fixed variance.
 
 * Replace the nonlinear steps in program order. Before the next replacement there is a finite uniform bound $B_0\ge1$ on the root mean square of $Q$ for the already specified noisy prefix for all sufficiently large $n$. There is also such a bound for the original ideal prefix. This follows initially from preparation and subsequently from Section 1 and the unchanged gates. Take a common bound.
 * On the original ideal prefix, approximating the exponent to accuracy $\tau$ on $[-R,R]$ changes a purified output vector by at most $\tau+2B_0/R$. This follows by splitting with the position spectral projector and using the second moment on the tail. Use $R$ large and $\tau$ small for the desired step accuracy.

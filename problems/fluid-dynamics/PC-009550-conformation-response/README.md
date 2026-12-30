@@ -1,5 +1,7 @@
 # PC-9550 · An existence and localization test by eliminating polymer conformation
 
+**Partial result.** The finite-time contraction test eliminates the conformation tensor for trial velocities. The residual, trace compatibility and zero-infimum formulation still require a nonlinear wave search. Checking decay of the reduced solution likewise presupposes a family of waves. Only the separate small-deformation exclusion gives a direct test on the base in its nondiffusive, zero-inertia linear sPTT regime. General onset and localization from the base data remain open.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-009550/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)

@@ -1,10 +1,12 @@
 # PC-14441 · Oriented hypersemitoric leaf data with a smooth cusp test
 
+**Partial result.** A marked quotient, oriented partition and phase class reduce the comparison problem to isomorphism of that marked data. The gluing argument assumes a smooth scalar u inducing the partition and suitable local changes g at cusps. I have no independent test for the existence of u and g, or decision invariants for the remaining equivalence problem at focus-focus, hyperbolic, flap and pleat pieces. The general realization and classification questions remain open.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-014441/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-A complete invariant and realization criterion for the precise hypersemitoric class in PC-14441. The invariant uses an oriented partition on a three-dimensional quotient with slice charts and a class of circle phases. A smooth first-order equation detects the symplectic cusp model after ordinary normalization. The global obstruction splits into integer and linear tests. Different components of equal numerical joint levels can be compared independently subject to the oriented partition.
+The reduction retains a quotient with slice charts and circle phases. Conditional on scalar data, the proof supplies a relative cusp equation and the obstructions to gluing the circle phases.
 
 The invariant has functional data. Run `python3 -B verify.py` with SymPy for checks of the local identities.
 

@@ -1,5 +1,7 @@
 # Connected spatial dimension of growth noise in stationary RSOS
 
+**Partial result.** The exponent d is a short-time result for the conditional cross-site statistic with T bounded below and T = o(log r). Finite propagation and a local covariance contribution suffice for this volume law. The proof leaves T proportional to r^z unresolved and makes no inference about the proposed roughness relation in the scaling regime.
+
 ## An event-only observable
 
 Use continuous random sequential restricted solid-on-solid deposition on a periodic lattice of side $L$. Every site has a rate-one Poisson clock. Deposit one unit if the nearest-neighbor difference bound one survives, equivalently at a weak local minimum. This Poissonizes uniform random attempts. Work in the stationary state modulo global shifts. The finite chain is irreducible. One can level an admissible surface to its maximum by filling lowest sites, then build any target above it layer by layer. The stationary law is translation invariant.
@@ -66,7 +68,7 @@ Sum the last bound over the interior cube and the upper bound over the whole cub
 \]
 Hence **$d_n=d$** independently of size and microscopic units, including if $T$ stays bounded below and $T=o(\log r)$. For fixed $T$, an ordinary two-scale slope also converges since the shell estimate bounds the first spatial moment uniformly, giving a relative boundary error $O_T(1/r)$ in replacing the cube pair sum by volume times the full per-site sum. Finite rebinning of the count records in time leaves their window totals unchanged. Changing the lattice spacing rescales $r$ in lattice units. No singular absolute value of continuum noise is taken.
 
-Only now compare with independent numerical roughness measurements.
+For $T=r^z$ with $z>0$, the logarithm of the exponential factor in the lower bound divided by $\log r$ tends to minus infinity. The upper bound can lose a factor of order $r^{zd}$ after normalization. Thus these estimates cannot identify the exponent in that limit. The following numerical comparison only illustrates the distinction between observables.
 
 | $d$ | $1/(1+d_n)$ | measured $\alpha$ | $1/\alpha-1$ |
 |---|---:|---:|---:|
@@ -74,6 +76,6 @@ Only now compare with independent numerical roughness measurements.
 | 3 | 0.25000 | [0.3135(15)](https://arxiv.org/pdf/cond-mat/0005105) | 2.18979 |
 | 4 | 0.20000 | [0.255(3)](https://arxiv.org/pdf/cond-mat/0005105) | 2.92157 |
 
-The proposed equality fails this empirical test already in $d=2,3$. The exponent for the event observable is a theorem. The comparison to roughness is numerical, with no claim of an exact KPZ roughness theorem. A dimension based on retaining the random inherited activity or on integration to times comparable to the relaxation time of each block is a different observable. This result does not rule out every possible filter. It shows why interpreting the conjectured exponent as the spatial dimension of freshly generated, connected growth noise gives a testable and unsuccessful prediction.
+The middle column substitutes a short-window exponent into a relation proposed for scaling noise. A discrepancy across these two regimes cannot falsify that relation. I withdraw that inference.
 
 [Verification](verify.py) enumerates small slope chains, solves for their invariant distributions, and obtains separate-site moments by uniformizing the continuous-time chain. Each step adds one uniform random attempt, shifting the future counts at the attempted site by its acceptance indicator. Poisson mixing through 95 attempts at unit time suffices for these checks since the mean is at most nine. They confirm stationarity of the activity flux and positive off-site covariance independently of the asymptotic argument.

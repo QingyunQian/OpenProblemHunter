@@ -1,10 +1,12 @@
 # PC-8760 · Connected spatial dimension of growth noise in stationary RSOS
 
+**Partial result.** The exponent d is a short-time result for the conditional cross-site statistic with T bounded below and T = o(log r). Finite propagation and a local covariance contribution suffice for this volume law. The proof leaves T proportional to r^z unresolved and makes no inference about the proposed roughness relation in the scaling regime.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-008760/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-For two continuations of a stationary RSOS sample I measure the cross-site covariance of accepted deposition fluctuations generated during the observation window. This removes the uniform growth rate, shared prior history and every same-site contribution, including shot noise. The exponent of the resulting block statistic is exactly d for every finite d ≥ 2. It disagrees with the inferred dimension in d = 2 and 3 using independent roughness measurements.
+For two continuations of a stationary RSOS sample I measure the cross-site covariance of accepted deposition fluctuations generated during the observation window. This removes the uniform growth rate, shared prior history and every same-site contribution, including shot noise. The result is a volume law in this short observation window.
 
 The theorem concerns an operational noise dimension. It does not assert uniqueness among inequivalent temporal filters. Run `python3 -B verify.py` with NumPy and SciPy for finite Markov-chain checks.
 

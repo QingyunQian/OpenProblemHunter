@@ -1,12 +1,16 @@
 # Oriented hypersemitoric leaf data with a smooth cusp test
 
+**Partial result.** A marked quotient, oriented partition and phase class reduce the comparison problem to isomorphism of that marked data. The gluing argument assumes a smooth scalar u inducing the partition and suitable local changes g at cusps. I have no independent test for the existence of u and g, or decision invariants for the remaining equivalence problem at focus-focus, hyperbolic, flap and pleat pieces. The general realization and classification questions remain open.
+
 ## Statement and data
 
-Use the convention $\iota_{\xi}\omega=-dJ$ for the circle generator, with period $2\pi$. The following classification allows arbitrary overlap of sheets in the numerical bifurcation diagram.
+Use the convention $\iota_{\xi}\omega=-dJ$ for the circle generator, with period $2\pi$. The following reduction allows arbitrary overlap of sheets in the numerical bifurcation diagram.
 
 Take a connected, locally compact, second countable Hausdorff space $X$ over a proper real coordinate $j$ (a proper continuous map). Give it the quotient charts of Section 1. Give a partition $\mathcal P$ of $X$ with a choice of orientation on the regular sheets of $X/\mathcal P$. Impose the scalar certificate of Section 2, including the cusp equation of Section 3. Impose the two abelian obstruction tests of Section 4. The last datum is an equivalence class of solutions of the phase equation (5) there. Use the transport rule of Section 5 for all changes of these marked data.
 
-**Theorem.** The data passing these tests are exactly the realizable data. Their isomorphism classes are in bijection with the systems of PC-14441 up to the equivalence in that question. The scalar certificate is discarded on comparison. No symplectic chart of an entire singular fiber, no family of symplectic gluing maps at the cusps and no global change of the second integral are required as invariant data.
+**Conditional reconstruction.** Here passing the tests includes supplying the smooth scalar and cusp changes. The resulting equivalence is a reformulation using marked spaces. Their isomorphism classes are in bijection with the systems of PC-14441 up to the equivalence in that question. The scalar certificate is discarded on comparison. No symplectic chart of an entire singular fiber, no family of symplectic gluing maps at the cusps and no global change of the second integral are required as invariant data.
+
+The unresolved part is substantial. Even after discarding the scalar certificate there is still a search over smooth chart identifications of the oriented partitions. The following reconstruction does not replace that search by a comparison of numerical or combinatorial invariants.
 
 ## 1. Quotient charts
 

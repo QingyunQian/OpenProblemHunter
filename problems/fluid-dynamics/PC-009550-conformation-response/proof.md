@@ -1,5 +1,7 @@
 # An existence and localization test by eliminating polymer conformation
 
+**Partial result.** The finite-time contraction test eliminates the conformation tensor for trial velocities. The residual, trace compatibility and zero-infimum formulation still require a nonlinear wave search. Checking decay of the reduced solution likewise presupposes a family of waves. Only the separate small-deformation exclusion gives a direct test on the base in its nondiffusive, zero-inertia linear sPTT regime. General onset and localization from the base data remain open.
+
 ## 1. Class and observables
 
 Take streamwise-periodic boxes with smooth cross section, including a pipe, a channel with a periodic span, or a periodic body-forced box. Use no slip on physical walls and fix any free mean or flux. Write $U,C_0$ for the specified rectilinear base state, $u$ for total velocity, $c$ for speed, $w=u-ce_x$, $A=\nabla u$ with $A_{ij}=\partial_j u_i$, and $C$ for positive definite conformation. Use
@@ -24,7 +26,7 @@ For a trial solenoidal $u$ obeying the walls and constraints, a trial $c$, and a
 $$
  \mathcal L X=\kappa\Delta X-w\cdot\nabla X+AX+XA^t-a(s)X .
 $$
-Use the uniform matrix operator norm. The following three conditions together are necessary and sufficient.
+Use the uniform matrix operator norm. The following three conditions together are necessary and sufficient in terms of unknown wave fields. They re-express the wave equations.
 
 1. At some finite $T>0$, $\|G(T)I\|_\infty<1$.
 2. Form
@@ -57,7 +59,7 @@ For clarity, the criterion has an equivalent sequence of compact trials. On a fi
 * Use the uniform trace defect and the dual norm of (2) on unit $H^1$ tests.
 * Add distance in the uniform topology to the compact admissible tensor ball, including positive eigenvalue margins and any specified closed morphology conditions on the pair. For derivative observables use a compact joint ball and distance to that ball in the weaker topology. Impose the same margins on the limiting pair.
 
-A zero infimum for **one fixed choice of bounds** suffices. Indeed the trials are compact in $C^1$ after passage to subsequences. Finite-time evolutions on $I$ and the scalar source depend continuously in uniform norm on these coefficients. For transport this is continuous dependence of the flow and deformation. With fixed positive diffusion it follows by the linear parabolic equation for differences, using bounded coefficients and the bounded finite-time spatial gradients of the limiting evolution on these regular data. The geometric tail is uniformly small on the retained trials. Hence (1), the trace and the stress integrals converge, and compact distance zero gives the required regularity and positive margins. Conversely every regular wave fits some bounds and admits a strict contraction below $1/2$ at sufficiently large integer time. This also permits progressively finer finite nets with vanishing tolerances. Allowing arbitrarily rough trials while taking residuals to zero would not justify existence.
+The search is over functions and is not a base-only criterion. A zero infimum for **one fixed choice of bounds** suffices. Indeed the trials are compact in $C^1$ after passage to subsequences. Finite-time evolutions on $I$ and the scalar source depend continuously in uniform norm on these coefficients. For transport this is continuous dependence of the flow and deformation. With fixed positive diffusion it follows by the linear parabolic equation for differences, using bounded coefficients and the bounded finite-time spatial gradients of the limiting evolution on these regular data. The geometric tail is uniformly small on the retained trials. Hence (1), the trace and the stress integrals converge, and compact distance zero gives the required regularity and positive margins. Conversely every regular wave fits some bounds and admits a strict contraction below $1/2$ at sufficiently large integer time. This also permits progressively finer finite nets with vanishing tolerances. Allowing arbitrarily rough trials while taking residuals to zero would not justify existence.
 
 ## 3. An explicit exclusion from the base and material alone
 

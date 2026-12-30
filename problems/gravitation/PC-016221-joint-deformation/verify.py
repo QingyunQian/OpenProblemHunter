@@ -60,3 +60,13 @@ zero("H density",3*b*F-c*N+ad(d))
 # H stress follows from contraction with J l on the dense b != 0 locus.
 # Check it independently using the same symbolic functions.
 zero("H stress",b*(A+3*B)-a*(j+3*k)+d*E-c*F+ad(a))
+# TT principal symbol and sign at the tuned bounce.
+zero("tensor product",-p*g*u*w*f-om*(f+2*p*s.diff(f,p)))
+al,bb=s.symbols('al bb', positive=True)
+Y=s.symbols('Y')
+fy=1+(6*al-2)*Y-8*al*Y**2
+pyprime=-(3+bb)*(1+al)/(1+2*al)
+num=s.expand(s.cancel((1+2*al)*(fy.subs(Y,1)+2*s.diff(fy,Y).subs(Y,1)*pyprime)))
+assert all(c>0 for c in s.Poly(num,al,bb).coeffs())
+zero('tensor numerator',num.subs(bb,0)-(11+68*al+56*al**2))
+print("bounce numerator",num)

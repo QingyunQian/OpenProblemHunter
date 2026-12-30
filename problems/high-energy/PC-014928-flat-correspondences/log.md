@@ -14,3 +14,7 @@ PASS modular conjugation phases
 ```
 
 - The test uses the sign quotient of the permutation group on three letters with an additional nonconstant coboundary. The infinite-support boundary and continuous modular arguments are analytic.
+
+## Revision · 2026-12-30
+
+Morphisms in the span construction are isomorphism classes. Even the unit has distinct endomorphisms from different decorated G-spaces. No linear star category with simple unit and simple resolved lines has been constructed. The Hilbert formulas implement particular operations on specified data. The subgroup classification and locality calculation apply only to the chosen geometric boundaries and modules. The classification of arbitrary Lagrangian algebras remains open.
