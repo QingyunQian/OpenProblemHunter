@@ -17,3 +17,10 @@ Opened and read verbatim the LaTeX sources (and figures) of:
 
 ## 3. Final Verification
 All four independent suites in `verify_all.py --full` passed with zero failures; full output is recorded in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13619#issuecomment-8204991830) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/67db55f58bcbbc4929f1d8c66a13154c248a5a4f/problems/atomic-molecular/PC-003351-dipolar-supersolid-universality). Motivated by the propagator check in review, the revision evaluates both angular integrals and gives the sign and size of the correction within the specified family.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

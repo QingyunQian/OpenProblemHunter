@@ -24,3 +24,10 @@
 ## 5. Independent Verification
 - Ran `python3 verify_all.py` covering all 5 independent analytical and live 3D numerical suites and recorded complete output in `verification_output.txt`.
 - Verified repository integrity, checksums (`SHA256SUMS`), zero-leak audit, and CI checks (`scripts/check_repo.py`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14217#issuecomment-8210781245) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/96fe6bb09eef3e8fb6d1f6412d7e7aba522449c9/problems/atomic-molecular/PC-005720-tilted-dipolar-supersolid-hysteresis). The new audit exposes sensitivity to the rate window and exponent and distinguishes the production hold durations from the shorter tests.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

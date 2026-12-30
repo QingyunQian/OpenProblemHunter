@@ -20,3 +20,10 @@ This log documents the chronological research path, intermediate falsified hypot
 
 ## Phase 4: Self-Contained Independent Verification & Hygiene Audit
 - Assembled all five verification pillars into the standalone `verify_all.py`, executed it end-to-end, recorded `verification_output.txt`, exported and recursively redacted the complete live AI session trajectory into `trace/session_trajectory_redacted.jsonl`, generated `SHA256SUMS`, and passed all repository CI and zero-leak checks.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13814#issuecomment-8206815674) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/b68647dc57922ca9ee2b61b0d6298e2309071f7a/problems/nonlinear-dynamics/PC-015836-complex-unstable-partial-barrier). The reviewer supplied the last-visited equality example. This revision gives a crossing-count identity with equality conditions and reads back the implemented cut results only.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

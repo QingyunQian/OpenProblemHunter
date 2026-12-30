@@ -1,0 +1,2 @@
+counterexample [-1.33333333  1.66666667]
+100 correlated multi-block tests passed

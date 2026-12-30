@@ -1,19 +1,23 @@
-# PC-9800 · Obstacle work, inverse transport and phase pulsing in a forced condensate
+# PC-9800 · Fluid-rest-frame spectra and signed work in a transient obstacle experiment
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-009800/) · [Solution](proof.md) · [Verifier](verify.py) · [Output](check.txt) · [Public research log](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009800/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14357#issuecomment-8212573441) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/72e67a54f1c871b244623b0a9b1df81f42271a9c/problems/fluid-dynamics/PC-009800-grid-work-and-transfer)
 
-The forcing-band budget gives different answers for direct grid work, accumulation in time and a spectral bump. During weakly damped grid arrest the band gains 8.15 units, with 13.75 from the potential and net transfer from lower nonzero modes into the band. At tenfold damping the band exports 11.53 to those modes. Six phase pulses after grid removal instead give a 3.49-fold compensated excess with negative direct incompressible impulse work. Continuity tests with measured cluster fractions and a vortex normalization check delimit where the estimate fails.
+**Partial result.** Removing the imposed winding gives weak-grid potential work 7.47 versus upscale export 1.46, yet the band-to-infrared ratio is only 1.028. After grid removal the pulsed and unpulsed ratios are 1.613 and 1.584 respectively. Temporal accumulation and a spectral excess remain distinct.
+
+This calculation concerns a transient with one initial noise realization. I withdraw the strong pulse-specific spectral explanation and any universal bottleneck or continuity criterion.
+
+The new calculation transforms the field before forming the weighted velocity, differentiates that same observable and regenerates the spectra, budget and vortex diagnostics for all trials. The earlier laboratory-frame tables are superseded.
+
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run `python3 -IB verify.py` with NumPy and SciPy. This checks the [per-snapshot terms](budget.npz), integrated balances and first checkpoint, and prints both comparison windows. Use `python3 -IB verify.py --generate` to replace that file by a full single-thread CPU regeneration. The first nine arrays are the main and switch-off cases, next four are core and band sensitivities, final two are pulsed. Columns in order are band energy, external, uniform, low, high, longitudinal, kinetic remainder, interaction, damping, total derivative, low energy, vortex and cluster counts, paired count, twice the pair Bessel sum, regularized IR, band, UV, band with exponent 3, mean density, the four unregularized coefficients, unregularized band energy and density times cluster and total counts. Time step for diagnostics is 0.2. Pulses have an extra post-jump sample at the same time.
+Python 3 with NumPy and SciPy. Use python3 -B rest.py to read [rest.npz](rest.npz) and independently rerun the first checkpoint, or python3 -B rest.py --generate to regenerate every case. Compare the case summaries with [rest.txt](rest.txt). The old verify.py and budget.npz retain the superseded frame. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
 
-## Sources and scope
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-009800/)
 
 [Bradley and Anderson, Eqs. (29)–(41) and grid experiment](https://arxiv.org/abs/1204.1103) · [Reeves et al., Figs. 3–4](https://arxiv.org/abs/1209.5824) · [Point-vortex transport comparison](https://arxiv.org/abs/1411.5755)
-
-Finite-time numerical determination with explicit closure error. The tests do not claim a stationary cascade, the original large-box data, a unique partition of quantum pressure or a universal critical damping rate.
-
-Text and original data CC BY 4.0. Code Apache-2.0.

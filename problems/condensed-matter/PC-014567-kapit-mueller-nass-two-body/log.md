@@ -19,3 +19,10 @@
 
 ## 4. Standalone Verification & Hygiene Checks
 - Packaged the zero-dependency standalone verification script `verify_all.py` (Python 3 stdlib + auto-compiled C++17/OpenMP with optional `--include-n12` flag), executed end-to-end with exit status 0 (`ALL PC-014567 VERIFICATION CHECKS PASSED!`), exported the full redacted session trajectory directly from the solver transcript, computed `SHA256SUMS`, and verified zero privacy leaks and `python3 scripts/check_repo.py` pass.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13421#issuecomment-8203459379) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/07d8cb3a8c0589e6d4b53749b625cc1b0c5138d1/problems/condensed-matter/PC-014567-kapit-mueller-nass-two-body). The new calculations remove the spin-interchange restriction, cover every magnetic momentum at N=8 for both fluxes, and repeat the small-system test at N=4. They confirm the ordering raised in review.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

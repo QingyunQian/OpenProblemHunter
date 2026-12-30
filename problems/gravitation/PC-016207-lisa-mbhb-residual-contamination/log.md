@@ -25,3 +25,10 @@
 4. **Fisher Matrix Conditioning & Spectral-Crossover Discovery (Suite 5A):** Initial unscaled $\Omega_0$ units ($1$ vs. $10^{-12}$) triggered a `LinAlgWarning` (`rcond ~ 1e-22`), and symmetric $q=1$ triggered a singular $\partial_q \eta = 0$ column. Switching to unit-diagonal scaled eigendecomposition (`safe_fisher_inv`) and $10^{-12}$ SGWB scaling eliminated all warnings and revealed the genuine physical **spectral sign crossover** at $f_{\mathrm{cross}} \approx 1.8\,\mathrm{mHz}$: $M_z = 10^7\,M_\odot$ residuals leak into low-$f$ acceleration noise $\eta_{\mathrm{acc}}$ (producing negative bias $\xi = -0.103$ on flat SGWBs but strong positive bias $\xi = +0.156$ on localized $2\,\mathrm{mHz}$ bumps).
 5. **GLASS 3-Block Gibbs Convergence Polish (Suite 3A):** Replacing a single 8D coherent proposal (which hit $\hat{R}_{\max} = 1.098\text{--}1.602$ under grid-offset burn-in drift and strong bimodality) with a true GLASS-style 3-block Metropolis-within-Gibbs sampler (4D MBHB$_1$ | 4D MBHB$_2$ | 3D SGWB+PSD), bit-for-bit verified precomputed mode evaluator (`rel_err < 1e-11`), and matched-grid alternating MAP initialization reduced $\hat{R}_{\max}$ to $1.011\text{--}1.021$ across all regimes.
 6. **Final Verification:** All 6 suites passed deterministically with exit code 0 and zero warnings (`ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in 307.5 s`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14051#issuecomment-8208953127) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8db3a675a13493afbdde1e1923f79e4de01ccb52/problems/gravitation/PC-016207-lisa-mbhb-residual-contamination). The review identified a missing cross-source term. Here I give the full projection, equality cases and a test with several correlated parameter blocks. No IMRPhenomXHM or SEOBNRv5HM waveform is used.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

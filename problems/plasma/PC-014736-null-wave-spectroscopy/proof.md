@@ -1,6 +1,26 @@
-# Which signatures of an oscillating null survive optically thin projection?
+# PC-14736 · Height-dependent reversal of the projected harmonic ordering near an oscillating magnetic null
 
-## What to look for
+**Partial result.** These estimates are from a published image and a specified projection model. A strong inner harmonic does not establish outward energy transport. No discrimination test against a simulated incoming wave is claimed.
+
+The new height and start-time audit tests the outer interval highlighted by the reviewer and distinguishes it from the trapped oscillations identified by Schiavo et al.
+
+## Outer interval and interpretation
+
+Use the same decoding of [Schiavo et al., Fig. 8](https://arxiv.org/abs/2601.21520) as below, at P=7.1. The response index zero uses the square of the reconstructed density. Median absolute amplitudes of the complex least-squares coefficients are computed across heights, without averaging phases.
+
+|z interval|start|P|P/2|
+|---|---|---|---|
+|0.40–0.60|14|0.01458|0.06141|
+|0.40–0.60|16|0.00658|0.05987|
+|0.40–0.60|18|0.00533|0.05826|
+|0.70–1.00|14|0.07334|0.03259|
+|0.70–1.00|16|0.05848|0.01928|
+|0.70–1.00|18|0.03839|0.03541|
+
+The inner maximum is compatible with the P/2 cavity oscillations near \(|z|\sim0.5\) discussed in the source's mode analysis. It cannot be extrapolated to the outgoing branch. In the outer interval P is the stronger outgoing **candidate** at the earliest start. Its amplitude is sensitive to the time window and the contrast almost disappears for start 18. The expanding fan arcs and sloping outer spine bands are candidates for leaving the null. Standing central bands are excluded from this assignment. Demonstrating an escaping wave would require outward flux or delayed propagation measured beyond the cavity. The apparent inner phase speeds below are fit diagnostics only. An ideal isometric converter is a mathematical ambiguity in an unrestricted channel model. No such MHD input has been constructed for this null.
+
+
+## Candidate signatures
 
 Take the proper null and spine–fan perturbation in Schiavo et al. (S, equations 6–8 and Figs. 2, 7–13). Use their dimensionless units. The unperturbed field is $(x,y,-2z)$, density 1, pressure 0.005, and the perturbation is the curl of $0.05\exp[-r^2/(2\cdot0.21^2)]\hat y$. An impulse produces repeated changes of sign of the central current. Distinguish the time between reversals from a full cycle $P$. In particular, the late roots near 17.1, 20.5 and 24.2 give $P\simeq7.1$, within S's quoted $8.1\pm1.1$. Use the measured reversals in a particular event.
 
@@ -34,7 +54,7 @@ For reproducibility use S Fig. 8(a,b), positive spine, $z=0.20$ to 0.65 every 0.
 | +1 | .0198 | .1086 |
 | −1 | .0083 | .0332 |
 
-The strong half-period modulation is present already in the density and pressure cuts. It cannot all be attributed to squaring the emissivity. For $g=0$ a linear fit to the unwrapped second-harmonic phase vs height gives apparent outward speed 0.144 and phase residual RMS 0.105 radians. Shifting the pressure registration a pixel, changing the starting time to 16, or using $P=8.1$ gives the sensitivity in check.txt. Across these tests the flat-response half-period amplitude stays between .061 and .065 and its apparent speed ranges from .116 to .149. These are windowed slopes. In particular, interpreting 0.144 as a direct measurement of the unperturbed sound speed would be erroneous. No stable speed is inferred from the weaker fundamental in this cut.
+Within the inner window only, the strong half-period modulation is present already in the density and pressure cuts. It cannot all be attributed to squaring the emissivity. For $g=0$ a linear fit to the unwrapped second-harmonic phase vs height gives apparent outward speed 0.144 and phase residual RMS 0.105 radians. Shifting the pressure registration a pixel, changing the starting time to 16, or using $P=8.1$ gives the sensitivity in check.txt. Across these tests the flat-response half-period amplitude stays between .061 and .065 and its apparent speed ranges from .116 to .149. These are windowed slopes. In particular, interpreting 0.144 as a direct measurement of the unperturbed sound speed would be erroneous. No stable speed is inferred from the weaker fundamental in this cut.
 
 For a resolved one-leg view, here are two velocity predictions with their closures explicit. The pure traveling acoustic relation gives median half-period amplitude $0.00445|\cos\theta|$ in velocity units. Alternatively use the straight-spine linear momentum equation $i(4\pi/P)\rho_0 u=-\partial_s\hat p$ on the complex pressure amplitude, which permits standing components. Ignore background advection and bending in this estimate. For a uniform-cross-section emitting tube of radius .05, take a central chord crossing the axis at $z=.425$. Average $\hat j/j_0$ and $u\cos\theta$ along $z=.425+\lambda\cdot.05\cot\theta$, $-1\le\lambda\le1$. This models a finite spatial aperture using the measured axial variation.
 
@@ -47,13 +67,4 @@ For a resolved one-leg view, here are two velocity predictions with their closur
 
 The small-angle signal can fall even as the local projection factor increases. The opposite spine leg changes the sign of the velocity. These are forward predictions for specified response functions, aperture and linear velocity closures. Pressure alone cannot give the full nonlinear velocity or thermal distribution on an arbitrary ray. Image quantization, overplots, broad passbands, unresolved strands and non-equilibrium ionization matter for absolute amplitudes.
 
-## Discrimination and its limit
-
-The above patterns locate a radiating region and test its orientation and clock. They do **not** identify the energy source. Kumar et al. show the relevant confounder, a passing fast front followed by outward slow waves on both open and fan structures. More generally, surround the null and conversion layer with a surface. Decompose into incoming and outgoing characteristics on its regular exterior. For example along a slow ray $a_\pm=(p'\pm\rho c_s v_s')/2$ have directed flux magnitudes $a_\pm^2/(\rho c_s)$. This follows by multiplying the linear momentum and pressure equations by $v_s'$ and $p'/(\rho c_s^2)$, respectively. Include transverse magnetic and velocity fluctuations for Alfvén flux, oblique fast rays and unobserved directions in any balance.
-
-1. Compare the back-propagated launch times with independent sheet reversals (alternating jets or sheet orientations), and search the preceding incoming travel-time cones for a fast front or a periodic driver. A coherent missing precursor is informative only with an actual upper bound on its possible flux. Reversals alone can be externally forced.
-2. In a calibrated linear exterior let $x,y$ denote flux-normalized incoming and outgoing histories, $S$ the causal passive conversion operator with memory, and $b$ known initial ringdown. A driven-only hypothesis predicts $y=Sx+b$. For measurement operators $H$ compare the actual outgoing data with the entire feasible set $H(Sx+b)$ over incoming errors, hidden modes and calibration uncertainty. A residual outside that set after outgoing errors rejects that hypothesis. The residual's phase lock to the independently observed reversals tests the specific oscillatory interpretation.
-3. Without a calibrated conversion matrix a sufficient rejection test still exists. For all observed times $T$, passivity implies $E_{\rm out}(\le T)\le E_{\rm in}(\le T)+U_{\rm initial}$, by integrating wave-energy conservation and dropping nonnegative stored energy and losses. Include other pumps, boundary work and background-flow work on the right if allowed. A lower bound on outgoing energy exceeding the upper bound on this budget requires local power or an omitted pump. In particular an outgoing onset before every possible input with zero initial storage rules out passive conversion. An energy excess by itself does not identify reconnection among local pumps.
-4. Conversely, with missing incoming channels even perfect exterior snapshots can coincide. A lossless delayed converter acting on an unobserved incident packet can emit $y(t)=Qx(t-\tau)$ for an isometry onto an observed outgoing mode. A local emitter with that same packet in the outgoing mode and zero input produces the identical exterior outgoing traces. Propagation and projection preserve this equality, including harmonics and Doppler parity. The construction suffices for non-uniqueness and does not assert that every calibrated null has unit conversion efficiency.
-
-Thus the separating information is causal and energetic, with independent evidence of topology change. There is no unique outgoing intensity or centroid morphology that alone proves the mechanism.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014736/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13942#issuecomment-8207733664) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1507e3672cf3f3b6a598f0edc6df692fd8bc6c93/problems/plasma/PC-014736-null-wave-spectroscopy) · [Sources and checks](README.md)

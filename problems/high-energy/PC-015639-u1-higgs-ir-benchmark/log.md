@@ -34,3 +34,10 @@
 - Established the quantitative Linde-IR isolation across all 3 parameter mappings (matched $m_H/m_V$, matched $x/x_{\mathrm{crit}}$, matched bare $x$) and via the symmetric-phase magnetic free-energy diagnostic $c_{\mathrm{eff}}\cdot(4\pi)^4$: $+51.33 \pm 2.89$ ($\mathrm{SU}(2)$ weak-transition plateau, $x \ge 0.064$) vs $-10.68 \pm 6.95$ ($\mathrm{U}(1)$ weak-transition mean, $x = 0.140, 0.180$), an $8.2\sigma$ direct nonperturbative detection of Linde's infrared contribution.
 - Packaged and executed the self-contained 5-suite verification script `verify_all.py` (including live compilation & testing of the embedded portable C++17 MC engine): exited 0 in 15 seconds with `ALL 5 VERIFICATION SUITES PASSED!`.
 - Exported the full real redacted session trajectory from the solver `transcript.jsonl`, verified 0 privacy/leak hits across all deliverables, generated `SHA256SUMS`, and passed `scripts/check_repo.py` cleanly.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13543#issuecomment-8204491188) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c90217b7ac47cf87a9aeacc23cc83788c0784078/problems/high-energy/PC-015639-u1-higgs-ir-benchmark). The revised comparison treats the same-order perturbative contribution identified in review explicitly as an unknown nuisance. The envelope bound is deterministic on the table, with no independence assumption on statistical errors.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

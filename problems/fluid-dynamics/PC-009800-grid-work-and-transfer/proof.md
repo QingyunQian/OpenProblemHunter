@@ -1,10 +1,8 @@
-# A forcing-scale bump and a transport bottleneck are different measurements
+# PC-9800 · Fluid-rest-frame spectra and signed work in a transient obstacle experiment
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** This calculation concerns a transient with one initial noise realization. I withdraw the strong pulse-specific spectral explanation and any universal bottleneck or continuity criterion.
 
-## Result
-
-The direct grid source **does** overwhelm export to larger nonuniform scales during weakly damped arrest in this experiment. But the band grows even in a second regime where that export exceeds direct work. Moreover, the largest *spectral excess* occurs after switching off the obstacles and imposing phase pulses. The pulses do almost no positive work directly on that incompressible band. Energy arrives through the mean flow and other terms. Thus a snapshot excess is not diagnostic of excessive vortex injection, and testing spectral continuity is a separate step.
+The new calculation transforms the field before forming the weighted velocity, differentiates that same observable and regenerates the spectra, budget and vortex diagnostics for all trials. The earlier laboratory-frame tables are superseded.
 
 ## Experiment
 
@@ -17,7 +15,9 @@ Use a row at $x=32$ of one or two equally spaced obstacles. Each period contains
 
 Use complex Fourier collocation, $128^2$ and time step 0.04, with $160^2$ and 0.02 checks. The kinetic propagator is diagonal. In each half potential step at fixed $a=V-1$ the density solves $\dot\rho=-2\gamma(a+\rho)\rho$. The solution has denominator $1+\rho(0)(1-e^{-2\gamma a t})/a$. Its log also gives the integrated nonlinear phase. In interventions remove the grid at time 50, either alone or with phase multiplications $\exp[-0.15 i\cos(22\pi y/64)]$ at times 50,55,...,75. Before intervention the states coincide.
 
-## A closed projected budget
+## Frame correction
+
+Write \(U=2\pi m/64,\ U_d=\exp(-iUx)\). Evolve the original lab equation above. In every diagnostic below use \(\psi=U_d\psi_{\rm lab}\), and transform **each** lab right-hand side by the same \(U_d\). In particular apply the kinetic multiplier before demodulating the derivative. Thus the background winding is removed from the weighted velocity without modifying the dynamics or replacing the lab damping by a different operator. A spatial translation of the resulting periodic fields does not change the continuum integrated spectra. This is the imposed initial rest reference, not an instantaneous mean-flow subtraction.
 
 For stable differentiation near moving zeros set $d=\sqrt{|\psi|^2+\epsilon^2}$, $q=\Im(\bar\psi\nabla\psi)/d$, $v=q/d$, with $\epsilon=0.06$. The **spectra and continuity test** use the original $\epsilon=0$ density-weighted velocity. Compute the Fourier transverse projection $I$ and longitudinal complement $C$. Real-field derivative wavevectors have zero Nyquist component along each Nyquist axis. At zero derivative vector keep both components in $I$. Split $I$ into uniform $Z$, nonzero low $L$ below 0.8, band $B$ from 0.8 to below 1.4 and high $H'$ above it. The mask radii use the full physical wavenumbers. Write $b=I_B$ and $E_B=\langle b,b\rangle/2$, with the real spatial integral as inner product.
 
@@ -29,25 +29,33 @@ $$
 $$
 This follows by differentiating the norm and using self-adjoint idempotent projection. Evaluate separately on the kinetic, potential, interaction and damping terms. Write the last three works as $V_B,P_B,G_B$. Potential work is direct forcing of the projected field, including the density depression around obstacles. It is not energy per counted vortex times the creation rate. The static potential need not inject total Hamiltonian energy.
 
-Use skew advection $Aq=-[v\cdot\nabla q+\nabla\cdot(vq)]/2$, with divergence on the advecting index. This is the advective part for the square-root density weight where the hydrodynamic description is smooth, by the continuity equation. For each component $q_j$ define $T_j=\langle b,Aq_j\rangle=-\langle Ab,q_j\rangle$. Periodicity and the skew differentiation matrix make this pairwise antisymmetric **even on the grid**. Thus $T_B=0$ and positive $T_L$ means transfer **from** lower modes. Define $R=W(i\nabla^2\psi/2)-\sum_j T_j$. The diagnostic is
+Use skew advection $Aq=-[v\cdot\nabla q+\nabla\cdot(vq)]/2$, with divergence on the advecting index. This is the advective part for the square-root density weight where the hydrodynamic description is smooth, by the continuity equation. For each component $q_j$ define $T_j=\langle b,Aq_j\rangle=-\langle Ab,q_j\rangle$. Periodicity and the skew differentiation matrix make this pairwise antisymmetric **even on the grid**. Thus $T_B=0$ and positive $T_L$ means transfer **from** lower modes. Define $R=W(iU_d\nabla^2\psi_{\rm lab}/2)-\sum_j T_j$. The diagnostic is
 $$
  \dot E_B=V_B+T_Z+T_L+T_{H'}+T_C+R+P_B+G_B.
 $$
 $T_C$ is exchange with the longitudinal velocity via advection. $R$ retains dispersive stress, core regularization and discrete product-rule errors. Assigning it all to sound would be unwarranted. $G_B$ need not be negative in a given projection. The continuum interaction term is longitudinal for this regularization. The implementation measures its small discrete leakage. Check the sum against endpoint changes using 0.2-spaced trapezoids and add the exact before/after energy jump at each pulse to $V_B$.
 
-| Protocol | $\Delta E_B$ | $V_B$ | $T_Z$ | $T_L$ | $T_{H'}$ | $T_C$ | $R$ | $G_B$ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Grid .0009 | 8.15 | 13.75 | −4.63 | +0.65 | −3.29 | −1.10 | +2.88 | −0.11 |
-| Grid .009 | 3.65 | 10.18 | +7.94 | −11.53 | −4.37 | −2.31 | +3.86 | −0.13 |
-| Grid .03 | 5.63 | 8.04 | −3.55 | +0.03 | −2.05 | −1.03 | +2.50 | +1.69 |
-| Two obstacles .0009 | 14.61 | 29.32 | −2.74 | −7.93 | −13.36 | −3.92 | +13.39 | −0.21 |
-| Half speed .0009 | 1.75 | 2.36 | −0.63 | +0.83 | −0.78 | −0.55 | +0.53 | −0.004 |
-| Off .0009 | 2.01 | 0 | +3.42 | −3.10 | +4.34 | +0.74 | −3.13 | −0.13 |
-| Off .009 | 0.75 | 0 | +7.02 | −6.56 | −4.77 | +1.37 | +3.87 | −0.19 |
-| Pulses .0009 | 33.39 | −0.12 | +26.42 | +5.47 | −15.07 | +4.97 | +12.48 | −1.58 |
-| Pulses .009 | 7.86 | −0.02 | +17.06 | −1.67 | −8.55 | +3.19 | +3.94 | −6.36 |
 
-Grid rows integrate times 20–80, interventions 50–80. $|P_B|<0.031$ in the displayed rows. The endpoint minus integrated derivative is below 0.04 in magnitude for continuous grids, about −0.126 for weak-damping removal and +0.80 and +0.265 for pulsing. These are time quadrature and splitting diagnostics, not rigorous continuum error bars. At weak damping over the matched 50–80 interval the grid-on band gains 5.72 versus 2.01 off. At .009 the corresponding numbers are 0.93 and 0.75. Changing the low cutoff changes the specific flux. Narrowing the band to [0.9,1.3) still gives opposite $T_L$ signs (+4.09 versus −7.95) at the two dampings. The sign near zero for .03 should not be interpreted.
+
+## Corrected observations
+
+For the steady obstacle protocols use times 20–80, and for the interventions 50–80. Negative L indicates transfer to low nonzero modes. The work column includes the measured impulse jumps when pulses occur. The last two columns use the unregularized spectra and cluster normalization defined below.
+
+|protocol|band change|direct work|L|B*/I*|I*/M|
+|---|---|---|---|---|---|
+|one obstacle 0.0009|8.651|7.474|−1.461|1.028|1.219|
+|one obstacle 0.009|3.506|5.304|−8.774|0.993|0.901|
+|one obstacle 0.03|5.438|4.417|−3.755|1.113|0.992|
+|two obstacles 0.0009|12.875|12.979|−9.339|0.976|1.509|
+|half winding 0.0009|1.993|1.335|0.504|0.922|undefined|
+|refined weak grid|8.997|7.484|−2.289|1.027|1.098|
+|remove 0.0009|1.463|0|−1.432|1.584|1.535|
+|remove and pulse 0.0009|4.822|−0.020|1.789|1.613|1.585|
+|remove and pulse 0.009|−0.702|0.157|−1.339|1.349|1.303|
+
+At weak damping potential injection exceeds export to large nonuniform scales. Longitudinal exchange also contributes +4.115. At 0.009 the band grows even though that export exceeds direct work, so other terms are essential. The 0.03 grid has a modest spectral excess. Both weak removal protocols have a much larger excess. Their difference in ratios is just 0.029, with no ensemble error estimate. Pulses change the time increment appreciably without a correspondingly large change in spectral ratio. The weak pulsed budget includes a residual 6.518 and high-band transfer −7.782. Endpoint minus integrated work is +0.176 there and −0.102 without pulses. The [full diagnostics](rest.txt) print the defect for each case. The residual includes the reference change in the kinetic split and should not be identified with a unique physical mechanism.
+
+For a descriptive 20% tolerance around unity in the continuity estimate, the moderate and stronger single grids and the refined weak run pass. The coarse weak grid misses narrowly. The two-obstacle and weak removal examples miss substantially. The half-winding case has zero measured cluster normalization. The empirical UV-normalized test is distinct, for instance 1.507 on the coarse weak grid. No convergence accuracy follows from this illustrative tolerance.
 
 ## Continuity and local pairs
 
@@ -71,18 +79,4 @@ $$
 $$
 Here the time-dependent box density is a proxy for background density. $I_*/M$ tests the cluster-rescaled matching estimate. $I_*/(fU_*)$ instead uses the measured UV coefficient. The latter is a finite-band test and does not assume a resolved asymptotic tail. As a separate dipole diagnostic retain only identified pair cross terms in the dilute-vortex structure factor at $k_f$. The fractional correction to the uncorrelated $N$ term is $-2\langle\sum_{\rm pairs}J_0(k_f d_{ij})\rangle/\langle N\rangle$, since the two windings have opposite signs. Other pair correlations, pinned circulation and waves are not represented by this proxy.
 
-| Protocol | $B_*/I_*$ | $I_*/M$ | $I_*/(fU_*)$ | dipole correction |
-|---|---:|---:|---:|---:|
-| Grid .0009 | 0.741 | 1.522 | 1.944 | −0.056 |
-| Grid .009 | 0.742 | 1.233 | 1.722 | −0.013 |
-| Grid .03 | 0.872 | 1.256 | 1.783 | +0.024 |
-| Two obstacles .0009 | 0.720 | 2.079 | 2.267 | −0.065 |
-| Half speed .0009 | 0.484 | undefined | undefined | +0.174 |
-| Off .0009 | 1.414 | 1.746 | 1.915 | −0.082 |
-| Off .009 | 1.104 | 1.359 | 1.684 | −0.090 |
-| Pulses .0009 | 3.488 | 1.709 | 1.194 | −0.222 |
-| Pulses .009 | 2.371 | 1.414 | 1.456 | −0.064 |
-
-**Interpretation.** No compensated excess appears in the continuous weak grid row, despite the clear temporal storage imbalance. More obstacles increase the matching discrepancy and $R$ substantially. Half speed produces no measured clusters, so a cluster extrapolation is inapplicable. Late in the .009 grid run (50–80) $I_*/M=0.931$ despite strong export, whereas in weak damping it is 1.346. In the strong-damping late window $B_*/I_*=1.095$ and $I_*/M=1.071$. Thus even a modest shoulder can coexist with approximate matching. Using 20% agreement as an explicit descriptive tolerance, the two near-unity late matching ratios (0.931 and 1.071) pass, while none of the intervention rows pass the core-slope test. For the clearest excesses the dipole correction even has the opposite sign relative to the uncorrelated baseline. This excludes that simple additive explanation on its own. It does not exclude all effects of dipole formation, particularly suppression of the IR denominator.
-
-Halving the step gives weak-grid gain 8.146 and $B_*/I_*=0.741$. Refining space as well gives 8.583 and 0.741, with $T_L=+0.237$. Varying $\epsilon$ from 0.03 to 0.10 gives gains 8.19 to 8.05 and $T_L$ from +1.06 to +0.13. The unregularized nominal gain is 8.20. The separate conversion and unresolved terms have greater resolution sensitivity than the gross imbalance. These finite tests select regimes and demonstrate failure of a universal injection explanation. They cannot assign numerical terms to the published larger-box trajectories without those fields, or locate a universal damping boundary.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009800/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14357#issuecomment-8212573441) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/72e67a54f1c871b244623b0a9b1df81f42271a9c/problems/fluid-dynamics/PC-009800-grid-work-and-transfer) · [Sources and checks](README.md)

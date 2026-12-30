@@ -1,34 +1,27 @@
-# Universality Class of the Tubular Dipolar Superfluid-to-Supersolid Transition
+# PC-3351 · A closed correction to the smooth-phase exponent in a coupled Gaussian supersolid
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-Problem: **PC-003351** (`PC-3351`) — full solution.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003351/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13619#issuecomment-8204991830) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/67db55f58bcbbc4929f1d8c66a13154c248a5a4f/problems/atomic-molecular/PC-003351-dipolar-supersolid-universality)
 
-## Summary of Result
+**Partial result.** At zero strain-density coupling the product 2π K_eff η exceeds one by z ρ_n / (ρ_s h²) for positive normal and superfluid densities. The displacement correlation and dislocation cost probe different contractions of the same kernel.
 
-For zero-temperature $^{164}\mathrm{Dy}$ ($a_{\mathrm{dd}} = 130.8\,a_0$) in an axially infinite tube ($\omega_\perp = 2\pi \times 150\,\mathrm{Hz}$, transverse dipole polarization, $\bar{n} = 2500\,\mu\mathrm{m}^{-1}$) in the thermodynamic limit with $(1+1)\mathrm{D}$ quantum fluctuations included:
+This is a Gaussian long-wavelength result. I withdraw the exponent bound, universal critical exponent, material-specific crossover peak and shift, and the numerical determination of the critical mass. The dysprosium universality class remains open.
 
-1. **Universality class:** **$(1+1)\mathrm{D}$ XY / Berezinskii–Kosterlitz–Thouless (BKT)** (transition from a one-component Tomonaga–Luttinger superfluid to a two-component Tomonaga–Luttinger supersolid with quasi-long-range crystalline order). Axial parity forbids a linear-in-$\partial_\tau$ Berry term (enforcing exact $z = 1$), the $1/|z|^3$ dipolar tail is short-range relevant at $k_r > 0$, the retarded acoustic density–amplitude coupling is strongly irrelevant ($y_{\mathrm{ac}} = -2$), and the marginal Galilean drag plus strain–density coupling preserves exact logarithmic vortex interactions with closed-form stiffness $K_{\mathrm{eff}} = \frac{B}{\hbar k_r^2 c_1 c_2}\frac{c_1 c_2 + c_s^2}{c_1 + c_2}$. Mechanical stability against a Bergman–Halperin first-order instability holds by a $>200\times$ margin ($\lambda_{\mathrm{ac}}\, u_n\chi_E^{\max} \approx 0.0046 \ll 1$).
-2. **Asymptotic scaling of $\xi$ and $\tau$:** **BKT essential singularity** (not a power law; formally $\nu = \infty$) with **exact dynamical exponent $z = 1$**:
-   $$\xi(a_s) \simeq \xi_0 \exp\!\left(\frac{b}{\sqrt{\delta}}\right), \qquad \tau(a_s) = \frac{\xi(a_s)}{c_r^{\mathrm{ren}}} \simeq \tau_0 \exp\!\left(\frac{b}{\sqrt{\delta}}\right) \qquad \left(\delta = \frac{a_s - a_s^{\mathrm{BKT}}}{a_s^{\mathrm{BKT}}} \to 0^+\right),$$
-   and algebraic crystalline decay $g^{(2)}_{\mathrm{mod}}(z) \propto \cos(k_r z)|z|^{-\eta(a_s)}$ with $\eta(a_s) = 1/(2\pi K_{\mathrm{eff}}) \le 1/4$ for $a_s < a_s^{\mathrm{BKT}}$. Published finite-rate eGPE exponents ($\nu \approx 0.57, z \approx 1.05$) sit in the pre-asymptotic mean-field crossover outside the narrow quantum Ginzburg window ($\Delta a_s^{\mathrm{BKT,bare}} \approx 2.32 \times 10^{-3}\,a_0$, $G_i \approx 2.5 \times 10^{-5}$, $\tau_Q^{\mathrm{Gi}} \approx 173\,\mathrm{s}$ for an $8\,a_0$ ramp).
-3. **Fate of the Bogoliubov compressibility step:** **Does not survive.** The equilibrium compressibility $\kappa(a_s) = \kappa_0 / [1 - \gamma^2\chi_0\chi_E^{\mathrm{incomp}}(r)]$ is strictly $C^\infty$ continuous across $a_s^{\mathrm{BKT}}$ (zero discontinuity, zero divergence). The $0.31\%$ Bogoliubov step ($n\Delta\kappa_{\mathrm{MF}} h \approx 0.0053\,\mathrm{kHz}^{-1}$) is smoothed over the Ginzburg window into a gentle $C^\infty$ crossover with a slight non-universal peak shifted by $\approx +4.0 \times 10^{-4}\,a_0$ onto the superfluid side of $a_s^{\mathrm{BKT}}$.
+Motivated by the propagator check in review, the revision evaluates both angular integrals and gives the sign and size of the correction within the specified family.
 
-## Files
+[Derivation](proof.md) · [Record](log.md)
 
-- [proof.md](proof.md): Complete analytical derivation, microscopic 3D parameter tables, RG stability analysis, and Monte Carlo verification summary.
-- [verify_all.py](verify_all.py): Self-contained 4-suite verification script (3D/reduced-3D eGPE + eigenbasis BdG, EFT vortex-stiffness & dipolar-tail checks, C++17 Wolff+Fourier-Gibbs Monte Carlo driver & fits, Kosterlitz RG ODE & KZ crossover).
-- [mc_2d_o2_acoustic.cpp](mc_2d_o2_acoustic.cpp): Standalone C++17 Wolff-cluster + exact Fourier-Gibbs coupled acoustic-mode lattice Monte Carlo code.
-- [verification_output.txt](verification_output.txt): Recorded output of `python3 verify_all.py --full`.
-- [log.md](log.md): Research and verification log.
-- [trace/session_trajectory_redacted.jsonl](trace/session_trajectory_redacted.jsonl): Full redacted AI session trajectory.
-- [SHA256SUMS](SHA256SUMS): File integrity checksums.
+## Reproduction
 
-## Reproduce
+Python 3 with SciPy. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
 
-```bash
-python3 verify_all.py          # fast reproducible verification (~60 s)
-python3 verify_all.py --full   # full L <= 128, Nrho = 64 benchmark
-```
+## Sources
 
-Requires Python 3 (`numpy`, `scipy`) and a C++17 compiler (`g++`).
+- https://arxiv.org/abs/2411.18395 (W. Kirkby, H. Salman, T. Gasenzer, and L. Chomaz, Phys. Rev. Res. 7, 023248 (2025))
+- https://arxiv.org/abs/2306.04794 (P. B. Blakie, L. Chomaz, D. Baillie, and F. Ferlaino, Phys. Rev. Res. 5, 033161 (2023))
+- https://arxiv.org/abs/2212.07607 (J. C. Smith, D. Baillie, and P. B. Blakie, Phys. Rev. A 107, 033301 (2023))
+- https://arxiv.org/abs/2004.12577 (P. B. Blakie, D. Baillie, L. Chomaz, and F. Ferlaino, Phys. Rev. Res. 2, 043318 (2020))
+- https://arxiv.org/abs/2012.06569 (J. Hofmann and W. Zwerger, Phys. Rev. Res. 3, 013088 (2021))
+- https://arxiv.org/abs/2407.09177 (A. B. Steinberg, F. Maucher, S. V. Gurevich, and U. Thiele, Phys. Rev. Res. 7, L032044 (2025))
+- https://arxiv.org/abs/2610.12511 (W. K. Wong, 2026)
