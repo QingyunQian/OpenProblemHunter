@@ -1,0 +1,73 @@
+PC-005487 Verification Suite: Polymeric Turbulence Bottleneck & Local Equipartition
+
+==============================================================================
+MODULE 1: ANALYTICAL THEOREMS, SOLENOIDAL GIBBS MOMENTS & Re_lambda=460 BENCHMARK
+==============================================================================
+  [PASS] Sub-Laplacian sink scaling: gamma_p(k) ~ k^(0.333333), alpha_eff = 0.166667 = 1/6
+  [PASS] Eddy-turnover match:        omega_NL(k) ~ k^(0.333333) == gamma_p scaling
+  [PASS] Polymer advective cascade:  E_p(k) ~ k^(-1.333333) = k^(-4/3), E_p/E_f ~ k^(+1.000000)
+  [PASS] Exact 3D solenoidal Gibbs moments: F_Gibbs = 1.5000 (MC: 1.5000), K_Cart,Gibbs = 3.6000 (MC: 3.6046)
+  [PASS] arXiv:2507.21510 Re_lambda=460 benchmark verified:
+         bump(De=0,1,3,9) = +24.5% (k^5/3), +0.2%, +59.4%, +98.0% (k^7/3)
+         Pi_f(r/L=0.01) decreases monotonically: 0.896 -> 0.125 -> 0.052 -> 0.045
+         High-k elastic return surges 3.57x (De=3) and 4.62x (De=9), peak k*eta shifts 2.3x higher
+
+==============================================================================
+MODULE 2: LIVE C++17 Re_lambda=460 VISCOELASTIC EDQNM & CAUSAL ABLATIONS
+==============================================================================
+=== 1. FRISCH ET AL. (2008) HYPERVISCOUS THERMALIZATION BENCHMARK (Re_lambda ~ 460) ===
+Newt alpha=0.5           | ep/et=0.00 dP_bk=0.000(kr= 1.0) | sl[8,18]=1.87 b53=-10.9% b73= +60.9%(k*eta=0.043) | max_sm=-3.92 ec_pk=0.425 R_NL=46.02 Tff/Df=+1.00 Tfp/Df=+0.00 f_fl=1.00
+Newt alpha=1.0           | ep/et=0.00 dP_bk=0.000(kr= 1.0) | sl[8,18]=1.63 b53=+22.0% b73=+409.7%(k*eta=0.163) | max_sm=-3.51 ec_pk=0.347 R_NL=51.79 Tff/Df=+1.00 Tfp/Df=+0.00 f_fl=1.00
+Newt alpha=2.0           | ep/et=0.00 dP_bk=0.000(kr= 1.0) | sl[8,18]=1.69 b53=+72.7% b73=+718.3%(k*eta=0.245) | max_sm=-3.14 ec_pk=0.249 R_NL=48.39 Tff/Df=+1.00 Tfp/Df=+0.00 f_fl=1.00
+Newt alpha=4.0           | ep/et=0.00 dP_bk=0.000(kr= 1.0) | sl[8,18]=1.74 b53=+135.9% b73=+1078.3%(k*eta=0.275) | max_sm=-2.71 ec_pk=0.169 R_NL=57.43 Tff/Df=+1.00 Tfp/Df=+0.00 f_fl=1.00
+Newt alpha=8.0           | ep/et=0.00 dP_bk=0.000(kr= 1.0) | sl[8,18]=1.80 b53=+273.5% b73=+1826.2%(k*eta=0.291) | max_sm=-2.08 ec_pk=0.090 R_NL=71.10 Tff/Df=+1.00 Tfp/Df=+0.00 f_fl=1.00
+
+=== 2. CALIBRATED Re_lambda=460 POLYMERIC EDQNM (matching arXiv:2507.21510 ep/et=0.75) ===
+De=1 full (2% back)      | ep/et=0.75 dP_bk=0.008(kr=71.8) | sl[8,18]=1.97 b53=-12.6% b73=+183.6%(k*eta=0.308) | max_sm=-3.68 ec_pk=0.296 R_NL=20.18 Tff/Df=+0.90 Tfp/Df=+0.10 f_fl=1.00
+De=1 ABLATION (0% bk)    | ep/et=0.77 dP_bk=0.000(kr=341.7) | sl[8,18]=1.96 b53=-12.1% b73=+155.6%(k*eta=0.298) | max_sm=-3.76 ec_pk=0.314 R_NL=23.50 Tff/Df=+1.06 Tfp/Df=-0.06 f_fl=1.00
+De=3 full (7.1% back)    | ep/et=0.75 dP_bk=0.057(kr=38.1) | sl[8,18]=2.10 b53=+18.2% b73=+329.7%(k*eta=0.291) | max_sm=-3.11 ec_pk=0.271 R_NL=15.29 Tff/Df=+0.72 Tfp/Df=+0.28 f_fl=0.99
+De=3 ABLATION (0% bk)    | ep/et=0.83 dP_bk=0.000(kr=203.2) | sl[8,18]=2.04 b53=-14.2% b73=+181.0%(k*eta=0.285) | max_sm=-3.60 ec_pk=0.306 R_NL=25.74 Tff/Df=+1.00 Tfp/Df=-0.00 f_fl=1.00
+De=9 full (9.2% back)    | ep/et=0.75 dP_bk=0.080(kr=30.2) | sl[8,18]=2.14 b53=+47.6% b73=+431.8%(k*eta=0.291) | max_sm=-2.90 ec_pk=0.266 R_NL=13.30 Tff/Df=+0.69 Tfp/Df=+0.31 f_fl=0.98
+De=9 ABLATION (0% bk)    | ep/et=0.85 dP_bk=0.000(kr=161.3) | sl[8,18]=2.06 b53= -7.4% b73=+195.9%(k*eta=0.295) | max_sm=-3.52 ec_pk=0.303 R_NL=23.30 Tff/Df=+1.00 Tfp/Df=-0.00 f_fl=1.00
+  [TIMING] viscoelastic_edqnm completed in 56.2s
+  [PASS] All Module 2 Re_lambda=460 EDQNM & causal-ablation assertions passed!
+
+==============================================================================
+MODULE 3: LIVE C++17 SELF-CONSISTENT COUPLED 2-FIELD (E_f, E_p) OLDROYD-B EDQNM
+==============================================================================
+[Coupled 2-Field Oldroyd-B EDQNM] M=94, 37038 triads
+
+=== SELF-CONSISTENT COUPLED 2-FIELD OLDROYD-B EDQNM AT Re_lambda=460 (beta=0.9, ZERO PRESCRIBED BACKSCATTER!) ===
+tau=0.00 (De=0.00) | ep/et=0.00 dP_bk=0.000(kr=  1.0) | sl_Ef=1.62 sl_Ep=0.00 | b53=+23.2% b73=+410.2%(k*eta=0.159) | R_NL=45.40 Tfp/Df=+0.00 | cons=1.1e-16/0.0e+00 res=1.6e-08
+tau=0.10 (De=0.08) | ep/et=0.56 dP_bk=0.009(kr=207.9) | sl_Ef=1.64 sl_Ep=0.27 | b53= +1.5% b73=+148.6%(k*eta=0.195) | R_NL=18.12 Tfp/Df=-1.17 | cons=6.3e-16/3.2e-17 res=7.2e-09
+tau=0.30 (De=0.23) | ep/et=0.71 dP_bk=0.135(kr= 78.8) | sl_Ef=2.00 sl_Ep=0.67 | b53=-20.8% b73= +54.2%(k*eta=0.432) | R_NL= 2.95 Tfp/Df=+0.74 | cons=1.6e-17/2.4e-17 res=4.2e-09
+tau=0.95 (De=0.70) | ep/et=0.55 dP_bk=0.365(kr= 52.0) | sl_Ef=2.33 sl_Ep=1.22 | b53=-29.2% b73=+311.2%(k*eta=0.445) | R_NL= 0.93 Tfp/Df=+0.95 | cons=1.4e-17/4.7e-17 res=5.8e-09
+tau=2.85 (De=2.03) | ep/et=0.41 dP_bk=0.518(kr= 42.2) | sl_Ef=2.33 sl_Ep=1.44 | b53= +7.7% b73=+530.4%(k*eta=0.417) | R_NL= 0.74 Tfp/Df=+0.98 | cons=1.6e-16/5.7e-17 res=9.4e-09
+  -> ABLATE(Tfp<=0) | ep/et=0.91 dP_bk=0.000(kr= 21.1) |                     | b53=+23.7% b73=+147.4%(k*eta=0.104)
+tau=8.55 (De=6.03) | ep/et=0.34 dP_bk=0.585(kr= 42.2) | sl_Ef=2.31 sl_Ep=1.50 | b53=+24.3% b73=+626.8%(k*eta=0.406) | R_NL= 0.70 Tfp/Df=+0.99 | cons=9.6e-17/6.3e-17 res=7.8e-09
+  -> ABLATE(Tfp<=0) | ep/et=0.91 dP_bk=0.000(kr= 18.4) |                     | b53=+27.3% b73=+146.1%(k*eta=0.102)
+  [TIMING] edqnm_coupled_2field completed in 6.6s
+  [PASS] All Module 3 self-consistent 2-field Oldroyd-B EDQNM assertions passed!
+
+==============================================================================
+MODULE 4: LIVE C++17 3D PSEUDOSPECTRAL LOG-CONFORMATION OLDROYD-B/FENE-P DNS + SURGERY
+==============================================================================
+  [TIMING] 9 live 3D pseudospectral DNS + surgery runs completed in 107.4s
+
+  Case             | ep/et dPb/ef krev | k73[7-9]/k73[3-5] | Tfp/Df[7-9] Ep/Ef(k=9) | Flat[4-6] grad_fl | max_div  lam_min 
+  --------------------------------------------------------------------------------------------------------------------------------------
+  dns32_a05        |  0.00  0.000    1 |             0.272 |      +0.000      0.000 |     2.189    3.55 |  9.6e-16  1.0e+30
+  dns32_De0        |  0.00  0.000    1 |             0.873 |      +0.000      0.000 |     1.717    3.55 |  2.8e-15  1.0e+30
+  dns32_a2         |  0.00  0.000    1 |             1.711 |      +0.000      0.000 |     1.602    3.42 |  4.3e-15  1.0e+30
+  dns32_De025      |  0.40  0.063    6 |             0.806 |      +0.277      1.155 |     1.726    3.48 |  3.2e-15  1.7e-02
+  dns32_De1        |  0.30  0.154    5 |             1.130 |      +0.476      1.088 |     1.749    3.53 |  3.0e-15  2.4e-03
+  dns32_De3        |  0.22  0.102    6 |             1.023 |      +0.333      0.787 |     1.732    3.54 |  2.6e-15  8.1e-04
+  dns32_FP1        |  0.08  0.490    5 |             2.628 |      +0.892      0.422 |     1.690    3.69 |  2.7e-15  2.1e-03
+  surg32_De1_full  |  0.24  0.198    5 |             1.917 |      +0.482      0.000 |     1.634    3.50 |  1.8e-15  1.0e+30
+  surg32_De1_clip  |  0.42  0.000    5 |             0.713 |      +0.000      0.000 |     1.715    3.47 |  1.5e-15  1.0e+30
+
+  [PASS] All Module 4 live 3D pseudospectral DNS & causal-surgery assertions passed!
+
+==============================================================================
+ALL 4 VERIFICATION MODULES PASSED (183.5s total)
+==============================================================================
