@@ -1,5 +1,7 @@
 # A kinetic closure for intermittent cross-slip
 
+**Partial result.** A dimensionless switching model with controlled comparisons to an instantly equilibrated cloud.
+
 The two useful clocks are diffusion around the core and translation by one cloud correlation length. There is a third time, the waiting time to leave the glide plane. Averaging a relaxed-cloud barrier at every switch suppresses its history. Here is a segment model for a lath of martensite with a carbon-decorated screw core. It gives both the event law for a dislocation code and a test over a fixed amount of slip.
 
 ## State and detailed balance
@@ -43,6 +45,8 @@ follows from ordering the two observation times. $L=1$ means confinement to a si
 
 ## Controlled example
 
+All parameters below are illustrative. The material-specific glide velocity and strain rate remain uncalibrated. For P of order one the model requires a velocity of order the cloud length divided by its relaxation time, hence by Orowan a shear rate of order the mobile density times Burgers magnitude times that velocity.
+
 Take $\nu\tau_D=2$, $B=0.3$, $C=0.7c$, $q=0.35+0.85c$. Use $c=0,1$, $n=0,4$. The dimensionless choices contrast weak and strong binding. Vary the glide refresh rate at fixed cross-slip stress. For $P>0$ observe ten correlation lengths, so $S=10/P$. Varying external strain rate in a specimen can also change $B$, which should then be updated by the stress solver.
 
 |$P$|both, mean $h$|both, $R$|both, forward wait|$L$ both|$L$ carbon only|$L$ H only|$L$ clean|
@@ -52,6 +56,17 @@ Take $\nu\tau_D=2$, $B=0.3$, $C=0.7c$, $q=0.35+0.85c$. Use $c=0,1$, $n=0,4$. The
 |10|2.119|0.11603|8.56|0.926|0.648|0.636|0.459|
 |100|2.013|0.12991|7.69|0.991|0.953|0.950|0.908|
 
-Wait is the residual time from a random stationary instant on plane zero, in units $\tau_D$. The rate is per $\tau_D$. At $P=1$ the fixed-plane mean barrier gives 0.0350 versus the switching activity 0.0698. Faster translation partly strips the anisotropy and raises activity per time, but leaves fewer switches per glide length. The difference between decorated and bare predictions at equal $P$ distinguishes chemical localization from the shorter observation time itself. A velocity-step test at fixed stress should show the cloud relaxation and the corresponding transient switch probability. Varying $\ell$ or $\tau_D$ moves the crossover in shear rate. Absence of any occupancy asymmetry or switch-history effect under those controls would challenge this mechanism.
+Wait is the residual time from a random stationary instant on plane zero, in units $\tau_D$. The rate is per $\tau_D$. At $P=1$ the fixed-plane mean barrier gives 0.0350 versus the switching activity 0.0698. Faster translation partly strips the anisotropy and raises activity per time, but leaves fewer switches per glide length. The clean model alone rises from 0.0067 to 0.459, and the decorated comparison changes the static barrier. Neither isolates the lag. A velocity-step test at fixed stress should show the cloud relaxation and the corresponding transient switch probability. Varying $\ell$ or $\tau_D$ moves the crossover in shear rate. Absence of any occupancy asymmetry or switch-history effect under those controls would challenge this mechanism.
+
+**Same-time relaxed control.** Following the review, use a symmetric two-state process with rate $R_0=\nu\tau_D e^{-B-C}[2/(1+e^q)]^n$ and the same $S$ as the lagged process. Its covariance is $e^{-2R_0t}$, hence $L_0=2(y-1+e^{-y})/y^2$ for $y=2R_0 S$. The verifier also checks this using the block exponential.
+
+|P|$S$|$L_0(S)$|$L(S)-L_0(S)$|$L(10)$|$L_0(10)$|
+|---:|---:|---:|---:|---:|---:|
+|0.1|100|0.25216|−0.01305|0.79498|0.80814|
+|1|10|0.80814|−0.14867|0.65948|0.80814|
+|10|1|0.97784|−0.05163|0.52333|0.80814|
+|100|0.1|0.99775|−0.00637|0.49501|0.80814|
+
+At all four drives lag lowers localization relative to instant equilibration. At fixed duration it also falls as drive grows over these samples. The rise at fixed slip is therefore consistent with the shorter exposure despite an opposing lag effect.
 
 The [calculation](verify.py) evaluates the integral by a block exponential, checks it against direct quadrature and verifies the exact symmetric two-state formula at $n=0$. The $P=0$ check uses a fixed duration of 100 diffusion times.

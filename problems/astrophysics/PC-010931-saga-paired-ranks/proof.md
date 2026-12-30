@@ -1,6 +1,19 @@
 # Host-by-host and paired ranks of Local Group quenching in SAGA DR3
 
+**Partial result.** Conditional single-host and paired quenching ranks in SAGA DR3, including a host stellar-mass window test.
+
 ## What is being ranked
+
+As [Mao et al., Fig. 3 and §5.2.2](https://arxiv.org/pdf/2404.14498) emphasize, the sample is lighter than M31 and mostly lighter than the Milky Way. Thus the all-host ranks are a descriptive baseline. C1 stellar masses span log values 10.100–10.939 in solar units. To test mass selection explicitly, use illustrative rounded targets 10.8 (Milky Way) and 11.0 (M31). They define a sensitivity grid, with no assumption of exact cross-catalog mass calibration. Restrict each single-host denominator to systems within the indicated tolerance and populated in Gold. For a pair require a bijection matching both masses. An exceedance requires one and the same assignment to meet both mass and both quenching cuts. Count a pair only once.
+
+|Tolerance (dex)|MW|M31|Actual pairs|
+|---:|---:|---:|---:|
+|0.1|3/10|0/2|0/1|
+|0.2|10/31|0/5|0/1|
+|0.3|12/42|0/12|0/2|
+|0.4|16/54|4/31|0/3|
+
+These are the confirmed central Gold counts. The [output](check.txt) also covers mass bins and a satellite-mass shift. M31 comparisons select the low-mass side alone, so none identifies an exactly mass-matched population frequency. Zero of one eligible pair has very little force.
 
 Use SAGA DR3's 101 Milky Way-mass hosts and 378 confirmed satellites. A draw is one observed host, or one physical pair, irrespective of its satellite count. Define the empirical upper rank at threshold $f$ to be the fraction of hosts **with a confirmed satellite in that mass bin** whose observed fraction is at least $f$. Ties count as high. Empty bins have no measured fraction. This targets the distribution of system fractions, including small-number scatter. It differs from drawing five objects independently from a pooled quenching probability.
 
@@ -46,7 +59,7 @@ The resulting expected Gold upper ranks range from .240 to .306 for MW and .124 
 
 **Visibility.** Apply a bright-surface-brightness restriction of 25.5 mag per square arcsecond using SAGA's effective $r$ brightness and a Local Group proxy $M_V+21.572+2.5\log_{10}(2\pi r_h^2)$ with $r_h$ in pc. This proxy ignores color and ellipticity conversions. M33 is retained as a bright member in this diagnostic and in the radial checks. Sagittarius and four of M31's five Silver objects are removed. The integrated Gold paired rank is still 1/5, while Gold plus Silver changes to 1/5. This tests the influence of diffuse membership without assuming identical completeness below the Gold limit.
 
-**Radius and mass.** Excluding the innermost 20 kpc in both catalogs removes M32 and Sagittarius, and changes the high-bin paired result to 1/2 while leaving Gold at 1/5. Moving the outer limit to 250 kpc gives Gold 1/4 and empties the MW Silver bin. Capping masses at 10 leaves the Gold result 1/5. Shifting the Local Group mass scale by ±0.2 dex, comparable to the quoted SAGA mass systematic, leaves the integrated Gold pair count unchanged but the negative shift empties the MW 7.5–8.5 bin. The all-or-none membership of a single low-count bin can dominate its apparent rank. The auxiliary tests use the same 300 kpc sphere versus cylinder convention when the outer limit is unchanged.
+**Radius and mass.** Excluding the innermost 20 kpc in both catalogs removes M32 and Sagittarius, and changes the high-bin paired result to 1/2 while leaving Gold at 1/5. Moving the outer limit to 250 kpc gives Gold 1/4 and empties the MW Silver bin. Capping masses at 10 leaves the Gold result 1/5. Lowering Local Group satellite masses by 0.2 dex takes Fornax (7.59) and Sagittarius (7.63) below the 7.5 threshold. This empties the MW 7.5–8.5 bin and changes the MW Gold fraction from 2/4 to 0/2. Its empirical upper tail changes from 22/85 to **85/85**. The ±0.2 dex host-window MW tail similarly changes from 10/31 to 31/31. The all-host integrated pair count stays 1/5. The all-or-none membership of a single low-count bin can dominate its apparent rank. The auxiliary tests use the same 300 kpc sphere versus cylinder convention when the outer limit is unchanged.
 
 **Activity.** As a stress test, give NGC 185 and NGC 205 active status instead. The M31 Gold fraction falls to 2/6 and the Gold pair tail rises to 2/5. The need to match the star-formation diagnostic matters at least as much here as modest changes in the Gold incompleteness correction.
 

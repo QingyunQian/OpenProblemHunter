@@ -1,14 +1,18 @@
-# A predictive one-spurion texture and the two quark-root ratios
+# A phenomenological texture and the two quark-root ratios
+
+**Partial result.** Scale evolution of a phenomenological quark mass ansatz.
 
 Qingyun Qian
 
 ## Scope of the answer
 
-[PC-002353](https://openrsi.foundation/openrsi-physics/commons/p/PC-002353/) asks for a specified flavor theory with independent mass predictions. Here is one such effective theory. Its central predictions in the reference conventions are \(K(t,b,c)=0.66222\) and \(K(-s,c,b)=0.67352\). At a common top scale they are \(0.71965,0.69624\). The near-equalities arise mostly from running across very different intervals. The finite decoupling jumps themselves have a much smaller effect.
+[PC-002353](https://openrsi.foundation/openrsi-physics/commons/p/PC-002353/) asks for a specified flavor theory with independent mass predictions. Here I test a postulated boundary texture. The underlying flavor theory is open. Its central predictions in the reference conventions are \(K(t,b,c)=0.66222\) and \(K(-s,c,b)=0.67352\). At a common top scale they are \(0.71965,0.69624\). The near-equalities arise mostly from running across very different intervals. The finite decoupling jumps themselves have a much smaller effect.
 
 This is a phenomenological construction with testable errors. It is not a derivation of flavor parameters from QCD. I selected the discrete texture with knowledge of the observed quark hierarchy, including the approximate common-scale sizes of the ratios. Neither its selection nor the success of two rounded numbers is evidence of statistical significance. No continuous parameter is adjusted against the two Koide ratios, and the texture has a nonzero charm discrepancy quantified below.
 
 ## Flavor matching
+
+The sizes 3 and 8, the powers of $e$, the choice of marked component and the absence of extra entries are all inputs. The singlet projector is invariant under relabeling but the marked vector changes under a permutation moving its first component. An invariant singlet alone therefore cannot enforce the couplings given below. No charges or symmetry are supplied that protect this list of entries against other allowed operators. The auxiliary doublet illustrates a coefficient conditional on its couplings. It does not select the texture.
 
 Specify the model by its renormalized Yukawa EFT at \(Q_*=m_t(m_t)\), using pure QCD six-flavor mass conventions. In
 \[
@@ -24,7 +28,7 @@ choose the up mass basis. Write \(e=|V_{us}|\), where \(V\) is the charged-curre
  \quad
  Y_d=y\,V\,\mathrm{diag}(e^2 G(8,2),\ G(8,2),\ G(3,1)).
 \]
-The up-quark Yukawa \(y_u\) and remaining mixing data are spectators. The equality of the spurion modulus to the rotation entry, the equal endpoint couplings, the channel assignments and the absence of other terms in these renormalized entries are model postulates. This defines a restricted spurion EFT directly. No radiative protection in a UV completion is assumed. For example an auxiliary massive Higgs doublet in a singlet channel implements the projector at zero momentum via an endpoint Yukawa \(y e^p a^\dagger s_D\) and a mass-squared mixing \(M_H^2 e^p s_D^\dagger a\) with the light doublet. Eliminating the quadratic field divides by \(M_H^2\). Common light-Higgs normalization is absorbed in \(y\). Only the renormalized boundary rule is needed here.
+The up-quark Yukawa \(y_u\) and remaining mixing data are spectators. The equality of the spurion modulus to the rotation entry, the equal endpoint couplings, the channel assignments and the absence of other terms in these renormalized entries are model postulates. This defines the ansatz at a particular scale. No radiative protection in a UV completion is assumed. For example an auxiliary massive Higgs doublet in a singlet channel implements the projector at zero momentum via an endpoint Yukawa \(y e^p a^\dagger s_D\) and a mass-squared mixing \(M_H^2 e^p s_D^\dagger a\) with the light doublet. Eliminating the quadratic field divides by \(M_H^2\). Common light-Higgs normalization is absorbed in \(y\). Only the renormalized boundary rule is needed here.
 
 Since \(G(D,p)=e^{2p}/D\), the singular values give the following **independent** top-scale tests:
 \[
@@ -80,4 +84,4 @@ The model shifts when running to the common scale are \(+0.057423,+0.022714\). W
 | \(\alpha_s\) up one quoted error |0.661443|0.673254|1.304867|
 | Global CKM benchmark \(e=0.22501\) |0.661580|0.673965|1.299185|
 
-These are sensitivities, not a joint significance test. The EFT is specified at the top matching point in pure QCD. Electroweak and electromagnetic conversion, power corrections to heavy-flavor decoupling, possible higher flavor operators and correlated input errors would matter for precision inference. The example answers the existence question at the stated perturbative accuracy. It neither makes the mixed-scale ratios scheme invariants nor selects this texture uniquely.
+These are sensitivities, not a joint significance test. The EFT is specified at the top matching point in pure QCD. Electroweak and electromagnetic conversion, power corrections to heavy-flavor decoupling, possible higher flavor operators and correlated input errors would matter for precision inference. Only the running and matching consequences are established at this perturbative order. It neither makes the mixed-scale ratios scheme invariants nor selects this texture uniquely.

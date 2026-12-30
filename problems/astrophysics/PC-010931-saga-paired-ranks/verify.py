@@ -104,3 +104,23 @@ for b,miss in zip(bins,[S,G,G,G,G+S]):
         t=counts(lg,2,b1,outer=outer)
         y=counts(ext,len(h),b1,outer=outer)
         print(label,t.tolist(),*[tail(y,q,n) for q,n in t],pair(y,t))
+# C1 log stellar masses, with explicitly chosen comparison centers.
+M=np.array([float(x[134:140]) for x in h])
+print('host log mass range',M.min(),M.max())
+print('pair log masses',[(M[i],M[j]) for i,j in pairs])
+for b in bins:
+    y=counts(ext,len(h),b)
+    for shift in (0.,-.2):
+        t=counts(lg,2,b,shift)
+        if not np.all(t[:,1]): continue
+        for width in (.1,.2,.3,.4):
+            near=abs(M[:,None]-[10.8,11.])<=width+1.e-10
+            single=[tail(y[near[:,k]],*t[k]) if np.any(y[near[:,k],1]) else 'NA' for k in (0,1)]
+            num=den=0
+            for i,j in pairs:
+                if not (y[i,1] and y[j,1]):continue
+                ok=[idx for idx in ((i,j),(j,i)) if near[idx[0],0] and near[idx[1],1]]
+                if not ok:continue
+                den+=1
+                num+=int(any(all(y[v,0]*t[l,1]>=y[v,1]*t[l,0] for l,v in enumerate(idx)) for idx in ok))
+            print('matched',b,shift,width,*single,('%d/%d'%(num,den) if den else 'NA'))

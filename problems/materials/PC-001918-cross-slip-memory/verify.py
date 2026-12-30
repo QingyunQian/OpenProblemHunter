@@ -56,3 +56,12 @@ for drive in [0.,.1,1.,10.,100.]:
             val=quad(lambda t: (T-t)*(pi*x)@expm(t*Q)@x,0,T,epsabs=1e-11)[0]*2/T**2
             assert abs(v-val)<1.e-10
         print('%5g %-6s %.5f %.6f %.6f %.6f %.6f'%(drive,label,pi@h,pi@hop,wait,mf,v))
+        if label=='both' and drive>0:
+            relrate=2*np.exp(-.3-C)*(2/(1+np.exp(q)))**n
+            def relaxed(t):
+                y=2*t*relrate
+                return 2*(y+np.expm1(-y))/y**2
+            A=np.array([[-relrate,relrate],[relrate,-relrate]])
+            assert abs(relaxed(T)-loc(np.array([.5,.5]),np.array([1.,-1.]),A,T))<1e-10
+            print('P S relaxed lagged-minus-relaxed fixed10_lagged fixed10_relaxed',
+                  np.round([drive,T,relaxed(T),v-relaxed(T),loc(pi,x,Q,10.),relaxed(10.)],7))

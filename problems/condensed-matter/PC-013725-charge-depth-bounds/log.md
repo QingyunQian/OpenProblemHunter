@@ -8,3 +8,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 13:13:42 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+Repeated the verifier on a remote CPU and revised the claim to a partial result. With a uniform 15 nm layer and the stated response kernels, 3% optical quenching by one-sign conversion gives at most 8.14% NV loss. A continuous family of fitted profiles has identical NV output. The illustrative loss-only model fails the implanted optical control. Neither the depth profile nor the dark charge state is determined.

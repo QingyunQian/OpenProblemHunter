@@ -11,3 +11,7 @@ Partial record of the research and tests, with UTC timestamps. Private infrastru
 - 18:00:10–18:00:11. Added the broader uniform bin and reran from the normalized source tables. The two forecasts remain separated. [Output](check.txt).
 
 - 18:36–18:41 UTC. Cross-review suggested an alternate optical delay and a test allowing arbitrary positive mixing of centered Gaussian increments. Integrated both checks into the public verifier and repeated the 1 mW raw-table calculation on the remote CPU. Added the phase-weight assumptions and the .02 systematic floor results to the analysis.
+
+## Revision · 2026-12-30
+
+The earlier exclusion interpretation is withdrawn. Applied the reviewer’s Toeplitz witness to the 0.68 s column and solved for the minimum additional floor for that witness. Searched both early columns numerically, then rounded both parameter sets and verified them across finite bins with a deterministic integration allowance. Repeated the simulation and table checks on a remote CPU.

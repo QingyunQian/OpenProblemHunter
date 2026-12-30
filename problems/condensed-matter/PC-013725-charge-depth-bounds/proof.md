@@ -1,8 +1,10 @@
 # Sharp depth bounds and nonuniqueness in gated boron-vacancy readout
 
+**Partial result.** Conditional geometry bounds and nonidentifiability of gated depth profiles.
+
 ## The inverse problem
 
-The result is a quantitative identified set and a negative answer to identifiability from the available measurements. In particular, a common, uniformly populated layer losing a few percent of its optically active vacancies **cannot** give a 25–30% NV loss just because the dipolar interaction is short ranged. A contact-dependent conversion model does reproduce both experiments. Neither signal determines the dark charge state uniquely. Below are explicit profiles, bounds, and a test that distinguishes the profiles.
+The result is a quantitative identified set and a negative answer to identifiability from the available measurements. In particular, a common, uniformly populated layer losing a few percent of its optically active vacancies **cannot** give a 25–30% NV loss just because the dipolar interaction is short ranged. The bounds and the null space follow under the stated forward model. The contact ranges, fractions and activation thresholds below are adjustable inputs chosen for selected observations. Neither signal determines the dark charge state uniquely. Below are explicit profiles, bounds, and a test that distinguishes the profiles.
 
 Denote by $b(z)$ the zero-bias volume density of spin-active vacancies, at depth $0<z<H$ below the top surface. Let $g(z,V,H)$ be its fractional loss. At fixed fluorescence efficiency, homogeneous illumination and collection, and constant spin resonance overlap, the normalized PL and NV losses are
 \[
@@ -47,7 +49,7 @@ where $H$ is in nm and $V$ in volts. This model uses the linear dielectric poten
 
 For uniform $b$ and $H>D$ this predicts 0.75%, 1.33% and 3% quenching at 1.5, 2 and 3 V in the 15 nm film. At 1.5 V it predicts 1.87% and 1.69% for the 9.5 and 10 nm samples, consistent with the roughly 2% scale at the ends of the thinner-film sweeps in Fig. 1(c). It predicts only 0.11% in an 80 nm film at 3 V, an illustrative comparison at equal voltage. The absolute baseline population cancels. At equal saturated activation the contrast is inverse in thickness.
 
-With the implanted 18 nm control represented by $b\propto1+z/H$, the model gives 2.70% versus 1.47% at $-3$ and $+3$ V. In a 4 nm active layer on 15 nm pristine material it gives zero at negative bias and 8.88% at $+3$ V. These are predictions of the sign asymmetries seen in Fig. 2 and illustrative magnitudes. The model does not resolve the implanted sample's reported delayed positive turn-on. A threshold floor at that contact can adjust the onset without changing the location test. The negative-electrode localization is consistent with electron addition under the flat-band interpretation. Localization alone is not a direct measurement of $n_2$.
+With the implanted 18 nm control represented by $b\propto1+z/H$, the model gives 2.70% versus 1.47% at $-3$ and $+3$ V. In a 4 nm active layer on 15 nm pristine material it gives zero at negative bias and 8.88% at $+3$ V. The implanted control **fails**. As pointed out in review, Fig. 2c has about 5% loss at $-3$ V, with an intermediate rise above the zero-bias intensity and no clear loss at $+3$ V. Since $b\ge0$ and $g\ge0$ imply $P\ge0$, even an arbitrary positive activation threshold cannot produce that rise. I withdraw agreement with the polarity controls. The stack and uniform-film examples are illustrative calibrations. Additional physics such as a changing yield or an increase of the active population would be needed to fit that control. The negative-electrode localization is consistent with electron addition under the flat-band interpretation. Localization alone is not a direct measurement of $n_2$.
 
 ### Graphene/Au NV device
 

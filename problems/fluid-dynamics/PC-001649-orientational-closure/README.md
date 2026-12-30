@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-001649/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-Two independent questions determine a closure for the measured flow. Does the retained orientation information supply the spectral energy in the measured geometry? Does the omitted moment predict the later retained moments or later flow once the retained history is known? Both tests reduce to orientational correlations under a linear response model, with a conditional-expectation version for nonlinear response.
+**Partial result.** The independent orientation power and the incremental predictive information give tests of polar and nematic closures at a chosen tolerance. A synthetic example yields the same spectrum with three different allocations of predictive power. The example covariances illustrate possible slopes. The measured spectra, concentration boundaries and gap-height boundaries remain open.
 
 Run `python3 -B verify.py` with NumPy for synthetic tests of the projection, dynamical memory and spectral slopes. The result is a derived regime criterion. Numerical concentration or gap boundaries need joint orientational statistics and a calibrated velocity response.
 

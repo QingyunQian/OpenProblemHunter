@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-013725/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-The published signals constrain weighted profiles and rule out a simple shared interpretation. At the measured probe standoff, 3% optical quenching from one-sign conversion in a uniform 15 nm film implies at most 8.14% NV loss. The two experiments used different devices. I derive quantitative depth limits, give three-state profiles for both devices, check the gate data, and exhibit the remaining ambiguity of the two dark charge states.
+**Partial result.** With a uniform 15 nm layer and the stated response kernels, 3% optical quenching by one-sign conversion gives at most 8.14% NV loss. A continuous family of fitted profiles has identical NV output. The illustrative loss-only model fails the implanted optical control. Neither the depth profile nor the dark charge state is determined.
 
-Run `python3 -B verify.py` with NumPy and SciPy. The script includes the figure readings and all model parameters. The numerical profiles are realizations of the data constraints, not unique microscopic determinations.
+Run `python3 -B verify.py` with NumPy and SciPy. The script includes the figure readings and all model parameters. The numerical profiles illustrate selected fits and include a failed control.
 
 ## Sources and scope
 

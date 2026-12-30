@@ -71,6 +71,34 @@ def bounds():
     lower=u[6]-2*e[6]
     print('reset weights cross-check',t[[2,6]],upper,lower)
     assert upper<lower
+def consistency():
+    x,y,s=data(*inputs[1])
+    v=np.array([1,-3,4,-4,3,-1])
+    k=np.arange(1,len(v))
+    c=np.array([2*(v[:-j]@v[j:]) for j in k])*np.exp(.1*k/1.9)
+    loc=[np.flatnonzero(np.isclose(x,.1*j)).item() for j in k]
+    base=v@v+c@y[loc,2]
+    upper=base+abs(c)@(3*s[loc,2]+.02)
+    need=-(base+abs(c)@(3*s[loc,2]))/abs(c).sum()
+    print("PSD coefficients, nominal, upper, necessary floor",c,base,upper,need)
+    assert upper<0 and need>.02
+    # A common family for the two viable columns.
+    f=np.array([1.,10.])
+    for law,a,B,L in [('redraw',.811,2.89,2.153),('OU',.850,2.86,.955)]:
+        for m in (1000,10000):
+            # Uniform time weighting over each third-decade bin.
+            ends=10**np.array([-1/6,1/6])
+            t=np.linspace(*ends,m+1)
+            t=.5*(t[1:]+t[:-1])
+            q=np.exp(-L*f[:,None]*t[None,:])
+            z=np.exp(-B*x[:,None,None]**2)
+            g=(q+(1-q)*z) if law=='redraw' else z**(1-q)
+            pred=np.exp(-a*x[:,None])*g.mean(axis=-1)
+            err=abs(y[:,:2]-pred)
+            # A monotone integrand in [0,1] has quadrature error at most 1/m.
+            print(law,m, 'guaranteed upper on box fraction',
+                  ((err+1/m)/(3*s[:,:2]+.02)).max(axis=0))
+            assert ((err+1/m)<3*s[:,:2]+.02).all()
 def forecast():
     T2=load('Fig6_coherence_time','0cb095a78a767ec132a378c86b4fb0c1')[1,1]
     R=load('FigS4a_time_traces','9f614a4a0ef3ef7e141a0bf33f43ce36')[:,1:3].mean(axis=0).sum()
@@ -111,6 +139,7 @@ def forecast():
         stat=c2-c1**4/h**2
         print(name,'mean, sd, 1%, 99%, fraction above midpoint',np.round([stat.mean(),stat.std(),*np.quantile(stat,[.01,.99]),np.mean(stat>(J(2)-G(2))/2)],6))
 if __name__=='__main__':
+    consistency()
     profiles()
     bounds()
     forecast()

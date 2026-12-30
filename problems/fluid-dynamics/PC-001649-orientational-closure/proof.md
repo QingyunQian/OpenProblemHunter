@@ -1,5 +1,7 @@
 # A correlation criterion for polar, nematic and joint closures
 
+**Partial result.** A conditional methodological criterion for closure under a specified observation operator.
+
 ## 1. Compute the two contributions in measurement space
 
 Use $P=\langle p\rangle$, $Q=\langle pp^t-I/d\rangle$ and consider the range of low Reynolds numbers where the dominant fluid force is the divergence of dipolar active stress. For uniform concentration, in an unbounded or periodic medium, the transverse part of the measured velocity at a nonzero wavevector has the response
@@ -49,7 +51,9 @@ $$
 $$
 For $Y=Q$ the instantaneous tensor deficit is zero. With present states as histories, omitting $P$ loses $0.6^2=0.36$ of unit variance at one step.
 
-## 3. Applying the spectral constraint
+## 3. Illustrative spectra and the missing data test
+
+The two ratios have no joint polarization and nematic data fit here. The concentration and confinement boundaries remain open. The examples below choose separate covariances to exhibit nonuniqueness. They do not account for the bulk spectra of [arXiv:2012.13680](https://arxiv.org/abs/2012.13680) or the measured gap dependence. That would require one measured covariance at each concentration and height, applying the wall operator of §1 to those same inputs, then testing the absolute spectral predictions and both ratios on held-out records.
 
 For the benchmark bulk fluid set $\Gamma=0$ and write $C_s(k)$ for the variance per transverse component of $\Pi Q\hat k$. The three-dimensional shell spectrum of the nematic response is proportional to $k^2 C_s(k)/k^2=C_s(k)$. Thus a finite low-$k$ orientation structure factor and a $k^{-3}$ regime give the specified plateau and $k^{-3}$ branch. For example take $C_s=(1+k^2\xi^2)^{-3/2}$ over the measured range, with a microscopic cutoff beyond it. This is a prediction conditional on an orientation correlation to be checked, not a deduction of that correlation from the velocity. A direct polar contribution would require a transverse structure factor proportional to $C_s/k^2$ for the same spectrum. If the two contributions are uncorrelated and carry fractions $a$ and $1-a$ of this same power, the tensor and polar missing-energy fractions are exactly $a$ and $1-a$. The plateau and slope can therefore coexist with any of the three closure choices. These are admissible small-amplitude examples on a finite band. For bounded small $P,Q$ a positive directional density relative to uniform is $1+dP\cdot p+d(d+2)Q:pp^t/2$, with the required first two moments by spherical integration.
 
@@ -68,4 +72,4 @@ $$
 $$
 and the middle pair. A depth-coherent mode of the wet response gives the last pair. These examples use nondimensional wave numbers and the same two-dimensional ring convention. They illustrate testable candidate correlations. The reported slopes alone do not establish depth coherence or select a moment. A comparison to a specific record must use its actual depth covariance, or the wall Green operator in (2), rather than assuming a depth average. In particular (5) for a thin isotropic optical section and the last planar example make different predictions.
 
-The regime boundary is consequently a threshold on response-weighted independent orientational power and predictive information, indexed by concentration, confinement, band and measurement. A universal gap or concentration inferred only from the two spectral powers would contradict the equal-spectrum examples.
+The proposed methodological boundary is a threshold on response-weighted independent orientational power and predictive information, indexed by concentration, confinement, band and measurement. A universal gap or concentration inferred only from the two spectral powers would contradict the equal-spectrum examples.

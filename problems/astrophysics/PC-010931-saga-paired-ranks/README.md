@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-010931/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-Among systems with confirmed satellites above log stellar mass 7.5, 22 of 85 reach the Milky Way fraction and 12 of 85 reach the M31 fraction. One of five actual paired systems reaches both, up to exchange. Mass bins, completeness and classification tests show where the small sample is informative and where a population rarity is poorly determined.
+**Partial result.** In SAGA Gold, the all-host upper tails are 22/85 for the Milky Way and 12/85 for M31, with 1/5 paired systems reaching both. A −0.2 dex Local Group satellite-mass shift removes Fornax and Sagittarius from Gold, making the Milky Way rank 85/85. With illustrative host log-mass windows of ±0.2 dex around 10.8 and 11.0, the nominal ranks are 10/31, 0/5 and 0/1. M31 is above the host mass range. The paired count cannot establish population rarity.
 
 Run `python3 -B verify.py` using Python 3 with NumPy and SciPy. The calculation checks selected identities and examples. The general argument is in the proof.
 

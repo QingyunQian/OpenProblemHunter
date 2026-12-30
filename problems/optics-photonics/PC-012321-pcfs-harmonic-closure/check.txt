@@ -1,3 +1,8 @@
+PSD coefficients, nominal, upper, necessary floor [-96.97179432  71.10418823 -39.8154593   14.81193042  -2.60206426] -6.078168005236684 -0.587397538500265 0.022607116577208975
+redraw 1000 guaranteed upper on box fraction [0.80202653 0.79991541]
+redraw 10000 guaranteed upper on box fraction [0.795183   0.78397372]
+OU 1000 guaranteed upper on box fraction [0.61733425 0.76919832]
+OU 10000 guaranteed upper on box fraction [0.61141295 0.75339618]
 Fig5a_PCFS_0p3mW df 13
 G 1 2 delta b, score [1.06717 6.18135]
 G 2 3 delta b, score [ 1.03414 61.87975]
