@@ -1,0 +1,125 @@
+PC-014946 INDEPENDENT LIVE VERIFICATION SUITE
+Python 3.12.3 | numpy 2.5.5
+
+Compiled caoh_cc_solver (SciPy OpenBLAS) and caoh_qbound_solver (SciPy OpenBLAS) cleanly.
+
+==============================================================================
+CHECK 1 (THEOREM 1): 24-STATE MONOMER BENCHMARKS, C6, & 96 PAIR CROSSINGS
+==============================================================================
+  Zero-field: 2*q_l = 43.0000 MHz, exact 3/4*gamma = 26.6250 MHz, HF-coupled J-centroid = 26.6731 MHz, HF(J=1/2) = 1.4372 MHz
+  Anderegg et al. (2023) zero-g crossings (U0=160 uK, pol=Z): [59.53, 63.8] V/cm (lit: 59.6, 64.1)
+  Vilas et al. Fig. S4(a): 2*E_d3(400) - 2*E_d3(0) = 1.9763 mK (Fig. S4a: ~1.97 mK)
+  Zero-field dimensionless C6 (Eq. S9): a3+a3 = -0.8644 (lit -0.85), d3+d3 = +1.3427 (lit +1.36)
+  Total hyperfine pair crossings with d3+d3 in [0, 250] V/cm: 96
+    b+e_dn  : n=16, E_cross=[ 23.08,  31.04] V/cm, dmu=[-18.13, -14.44] uK/(V/cm)
+    b+f_dn  : n=16, E_cross=[ 34.41,  41.38] V/cm, dmu=[-21.62, -18.14] uK/(V/cm)
+    c+e_dn  : n=16, E_cross=[ 36.69,  45.33] V/cm, dmu=[-18.27, -15.21] uK/(V/cm)
+    c+f_dn  : n=16, E_cross=[ 48.12,  65.29] V/cm, dmu=[-14.07,  -7.64] uK/(V/cm)
+    c+f_up  : n=16, E_cross=[116.90, 138.23] V/cm, dmu=[ +6.80, +10.39] uK/(V/cm)
+    c+e_up  : n=16, E_cross=[179.28, 193.53] V/cm, dmu=[+12.90, +13.73] uK/(V/cm)
+  Dipolar norms at 185 V/cm: ||<c|d|e>||_F^2 = 0.596, ||<c|d|f>||_F^2 = 0.675, direct d3+d3<->c+e = 1.88e-04
+  [PASS] CHECK 1 PASSED
+
+==============================================================================
+CHECK 2 (NUMERICAL RIGOR): UNITARITY, CONVERGENCE, POL-X, & HIGH-FIELD
+==============================================================================
+  [TEST 1: 12-state Lmax=6 Mtot=0 y_SR=0] (2.86s)
+    Ry-sym: Nch=136 Nsec=164 unitarity_err=1.332e-15 k_inel=9.847091e-11 k_el=3.753384e-10
+    No-Ry : Nch=248 Nsec=164 unitarity_err=6.661e-16 k_inel=9.841265e-11 k_el=3.739604e-10
+  [TEST 2: 24-state Lmax=4 Mtot=0 Ry=+1 y_SR=0] Nch=338 Nsec=164 unitarity_err=8.882e-16 (6.16s)
+  [TEST 3: 24-state Lmax=4 Mtot=0 Ry=+1 y_SR=1 E=60] (25.09s)
+    dlnr=0.030 rm=5000 : Nch=338 Nsec=171 k_qu=1.031101e-10 k_inel=1.011240e-10 k_SR=1.986117e-12 k_el=3.782092e-10
+    dlnr=0.015 rm=5000 : Nch=338 Nsec=342 k_qu=1.029140e-10 rel_diff=1.902e-03
+    dlnr=0.030 rm=10000: Nch=338 Nsec=204 k_qu=1.030708e-10 rel_diff=3.813e-04
+  12-state 195 V/cm diagX vs exact pol=X: k_qu = 4.727e-11 vs 4.687e-11 (rel_diff=0.85%)
+  High-field 600 V/cm (M_tot=0): k_qu=1.172e-11, k_SR=1.783e-12, k_el=4.856e-10 (Fig S5d: ~9e-12, ~1.8e-12, ~5.0e-10)
+  Lmax=6 Region IV doublet convergence (k_qu, k_SR):
+    E=186.0 V/cm: k_qu=3.520e-11, k_SR=5.224e-12
+    E=190.0 V/cm: k_qu=3.805e-11, k_SR=8.070e-12
+    E=194.0 V/cm: k_qu=3.588e-11, k_SR=8.428e-12
+    E=196.0 V/cm: k_qu=3.752e-11, k_SR=9.755e-12
+    E=202.0 V/cm: k_qu=2.880e-11, k_SR=6.911e-12
+  [PASS] CHECK 2 PASSED
+
+==============================================================================
+CHECK 3 (THEOREM 2): ADIABATIC POTENTIALS, Q-SPACE BOUND STATES & ABLATIONS
+==============================================================================
+  --- Region III-B (c+f, E=140, Ec=100) ---
+    # Q-space bound states at E=140.00 V/cm (qmode=cf, NQ=12, phi_SR=0.000, range=[-150.0, 99.0] uK)
+    # Lowest Q-space threshold: +124.39 uK above d3+d3 (Ecut=100.0 uK)
+    # Found 3 exact coupled-channel Q-space bound states in [-150.0, 99.0] uK:
+      State  0: E_r= -51.87 uK (E_b=176.26 uK) | <R>= 263.1 rms= 276.9 P(>150)=0.94 P(>300)=0.30 | L0=0.00 L2=0.80 L4=0.20 | c+f:100.0% | HF: c4+f1:100% | |lam|=3.0e-12
+      State  1: E_r= +16.58 uK (E_b=107.81 uK) | <R>= 401.0 rms= 420.7 P(>150)=0.98 P(>300)=0.85 | L0=0.50 L2=0.48 L4=0.02 | c+f:100.0% | HF: c2+f2:61% c4+f3:37% | |lam|=6.2e-12
+      State  2: E_r= +98.12 uK (E_b= 26.27 uK) | <R>= 264.4 rms= 290.7 P(>150)=0.91 P(>300)=0.29 | L0=0.19 L2=0.40 L4=0.41 | c+f:100.0% | HF: c2+f2:62% c4+f3:30% c2+f1:8% | |lam|=2.8e-12
+  --- Region IV-A (all Q, E=190, Ec=100) ---
+    # Q-space bound states at E=190.00 V/cm (qmode=all, NQ=100, phi_SR=0.000, range=[-150.0, 99.0] uK)
+    # Lowest Q-space threshold: +120.41 uK above d3+d3 (Ecut=100.0 uK)
+    # Found 5 exact coupled-channel Q-space bound states in [-150.0, 99.0] uK:
+      State  0: E_r=-108.53 uK (E_b=228.94 uK) | <R>= 245.3 rms= 256.5 P(>150)=0.90 P(>300)=0.22 | L0=0.18 L2=0.55 L4=0.27 | c+f:65.1% c+e:11.5% f+f:11.4% | HF: c4+f1:36% c1+f1:14% c4+e3:11% | |lam|=1.7e-12
+      State  2: E_r= +10.24 uK (E_b=110.17 uK) | <R>= 224.5 rms= 241.0 P(>150)=0.84 P(>300)=0.16 | L0=0.12 L2=0.56 L4=0.31 | c+f:44.2% c+e:13.8% d+e:13.0% | HF: c2+f4:33% c4+e3:9% f3+f4:7% | |lam|=2.7e-13
+      State  3: E_r= +78.50 uK (E_b= 41.91 uK) | <R>= 301.1 rms= 339.4 P(>150)=0.89 P(>300)=0.40 | L0=0.11 L2=0.60 L4=0.29 | c+e:45.8% c+f:24.0% d+e:10.7% | HF: c2+e3:18% c2+f4:18% c2+e4:17% | |lam|=5.5e-12
+      State  4: E_r= +90.96 uK (E_b= 29.45 uK) | <R>= 378.7 rms= 418.0 P(>150)=0.94 P(>300)=0.65 | L0=0.53 L2=0.39 L4=0.08 | c+e:61.6% c+f:23.8% d+e:5.0% | HF: c4+e3:51% c2+e3:6% c2+f2:6% | |lam|=4.6e-12
+  --- Region IV-B (all Q, E=196, Ec=100) ---
+    # Q-space bound states at E=196.00 V/cm (qmode=all, NQ=110, phi_SR=0.000, range=[-150.0, 99.0] uK)
+    # Lowest Q-space threshold: +105.14 uK above d3+d3 (Ecut=100.0 uK)
+    # Found 6 exact coupled-channel Q-space bound states in [-150.0, 99.0] uK:
+      State  0: E_r=-120.84 uK (E_b=225.98 uK) | <R>= 238.5 rms= 255.0 P(>150)=0.88 P(>300)=0.24 | L0=0.37 L2=0.46 L4=0.17 | c+e:40.8% c+f:16.5% d+e:14.9% | HF: c1+e4:27% d1+e3:6% e1+e3:6% | |lam|=1.3e-14
+      State  4: E_r= +74.92 uK (E_b= 30.22 uK) | <R>= 222.1 rms= 266.2 P(>150)=0.75 P(>300)=0.16 | L0=0.15 L2=0.59 L4=0.26 | c+e:22.5% d+f:18.1% d+e:16.6% | HF: d1+f1:14% e1+f1:13% c1+e4:10% | |lam|=5.4e-13
+      State  5: E_r= +97.72 uK (E_b=  7.42 uK) | <R>= 541.1 rms= 661.7 P(>150)=0.93 P(>300)=0.63 | L0=0.48 L2=0.41 L4=0.12 | c+e:67.3% c+f:9.0% d+e:7.7% | HF: c1+e4:48% c2+e1:13% | |lam|=7.3e-12
+  --- Region IV-A (ce_cf, E=185, Ec=10) ---
+    # Q-space bound states at E=185.00 V/cm (qmode=ce_cf, NQ=25, phi_SR=0.000, range=[-150.0, 9.5] uK)
+    # Lowest Q-space threshold: +14.71 uK above d3+d3 (Ecut=10.0 uK)
+    # Found 1 exact coupled-channel Q-space bound states in [-150.0, 9.5] uK:
+      State  0: E_r=  +8.41 uK (E_b=  6.30 uK) | <R>= 329.1 rms= 357.0 P(>150)=0.94 P(>300)=0.52 | L0=0.69 L2=0.28 L4=0.03 | c+e:63.6% c+f:36.4% | HF: c4+e3:58% c2+f2:15% c2+f1:9% | |lam|=3.0e-13
+
+  --- Causal Channel Ablations (Ec=100 uK, M_tot=0, y_SR=1.0) ---
+    E= 35 V/cm: FULL=1.893e-10, NO_ALL_CLOSED=1.870e-10 (98.8% open-channel)
+    E=125 V/cm: FULL=5.608e-11, NO_ALL_CLOSED=5.550e-11 (99.0% open), NO_CF_ALL=1.770e-11
+    E=142 V/cm: FULL=2.427e-11 (SR=4.05e-12), NO_CF_CLOSED=1.731e-11 (SR=1.03e-12, 3.92x SR)
+    E=195 V/cm: FULL=3.799e-11 (SR=1.04e-11), NO_CE_CLOSED=1.535e-11 (SR=1.82e-12), NO_CF_CLOSED=2.094e-11 (SR=3.12e-12), P-only=1.723e-11 (SR=2.84e-14)
+  [PASS] CHECK 3 PASSED
+
+==============================================================================
+CHECK 4 (THEOREM 3): CAUSAL COMPLEX S00 POLES, OVERCOUPLING & SR UNIVERSALITY
+==============================================================================
+  Region III (y=1): S00 RMS = 4.792e-04
+    III-B     : E_r=141.41 V/cm, FWHM=2.41 V/cm, Gtot= 21.7 uK, Gin=0.16 uK, Grel= 13.8 uK, Gsr= 7.8 uK, overcoupling=132.7
+  Region IV (y=1): S00 RMS = 9.594e-04
+    IV-A      : E_r=189.69 V/cm, FWHM=7.60 V/cm, Gtot=101.8 uK, Gin=3.20 uK, Grel= 86.3 uK, Gsr=12.4 uK, overcoupling= 30.8
+    IV-B      : E_r=195.99 V/cm, FWHM=0.98 V/cm, Gtot= 13.1 uK, Gin=0.07 uK, Grel=  5.9 uK, Gsr= 7.1 uK, overcoupling=183.6
+  Region IV (y=0, phi=pi/4): S00 RMS = 1.355e-03
+    IV-A(y=0) : E_r=190.39 V/cm, FWHM=8.79 V/cm, Gtot=117.8 uK, Gin=6.37 uK, Grel=111.5 uK, Gsr= 0.0 uK, overcoupling= 17.5
+    IV-B(y=0) : E_r=195.88 V/cm, FWHM=0.66 V/cm, Gtot=  8.9 uK, Gin=0.08 uK, Grel=  8.8 uK, Gsr= 0.0 uK, overcoupling=107.6
+  Short-range universality check (Region IV):
+    y=1.0            at E=191.0: k_qu=4.214e-11, k_inel=3.137e-11, k_SR=1.077e-11
+    y=0.3 (cavity)   at E=191.0: k_qu=4.126e-11, k_inel=2.524e-11, k_SR=1.602e-11
+    y=0.0 phi=0      at E=189.0: k_qu=3.788e-11, k_inel=3.788e-11, k_SR=4.306e-26
+    y=0.0 phi=pi/4   at E=192.0: k_qu=4.615e-11, k_inel=4.615e-11, k_SR=-7.177e-26
+    y=0.0 phi=pi/2   at E=193.0: k_qu=4.297e-11, k_inel=4.297e-11, k_SR=0.000e+00
+    y=0.0 phi=3pi/4  at E=193.0: k_qu=3.836e-11, k_inel=3.836e-11, k_SR=-1.435e-26
+  [PASS] CHECK 4 PASSED
+
+==============================================================================
+CHECK 5 (THEOREM 4): ALL-MTOT TOTALS, 2D THERMAL AVERAGING & ODT SHIFT
+==============================================================================
+  Full 24-state all-Mtot at E= 35.0: M0=1.893e-10, M1=9.754e-11, M2=5.760e-11 -> k_tot=4.996e-10 cm^3/s
+  Full 24-state all-Mtot at E=191.0: M0=4.179e-11, M1=7.203e-12, M2=7.139e-12 -> k_tot=7.047e-11 cm^3/s
+  2D Maxwell-Boltzmann Thermal Averages (24-state M_tot=0):
+    E(V/cm) |    Ec=100 |    T=10uK    T=30uK   T=100uK |   <SR>100
+       35.0 | 1.893e-10 | 2.887e-10 2.434e-10 1.875e-10 | 8.459e-12
+      125.0 | 5.616e-11 | 1.028e-10 7.976e-11 5.980e-11 | 1.472e-12
+      142.0 | 2.504e-11 | 1.016e-11 1.399e-11 2.261e-11 | 2.296e-12
+      146.0 | 1.873e-11 | 1.026e-11 1.324e-11 2.068e-11 | 1.831e-12
+      160.0 | 2.160e-11 | 1.308e-11 1.626e-11 2.252e-11 | 2.287e-12
+      184.0 | 3.476e-11 | 5.336e-11 4.367e-11 3.765e-11 | 5.140e-12
+      186.0 | 3.441e-11 | 3.164e-11 3.494e-11 3.573e-11 | 5.908e-12
+      190.0 | 4.004e-11 | 3.036e-11 3.489e-11 3.699e-11 | 7.692e-12
+      196.0 | 4.045e-11 | 1.785e-11 2.440e-11 3.524e-11 | 8.635e-12
+      250.0 | 1.495e-11 | 7.751e-12 1.028e-11 1.757e-11 | 4.043e-12
+  Region IV contrast vs 160 V/cm: T=100 uK -> 1.67x (broad shelf), T=10 uK -> 4.08x (resolved)
+  ODT trap-depth shift: E_peak(4.50 mK)=191.0, E_peak(4.20 mK)=190.0 -> dE/dU0=+3.33 V/(cm*mK), sigma_ODT=0.20 V/cm << 18 V/cm
+  [PASS] CHECK 5 PASSED
+
+==============================================================================
+ALL 5 VERIFICATION CHECKS (THEOREMS 1-4) PASSED IN 389.7s
+==============================================================================
