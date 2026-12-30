@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 19:44 UTC. Rechecked Fig. 4 text and the Commons scope. Restricted the sector interpretation to phase proxies and the constructive example to correlation summaries.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14151#issuecomment-8209996123) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/884e4072dae8df6d21728d86bb3e35c85154dd89/problems/plasma/PC-014243-flare-phase-test). Fu et al. reported ordered lags consistent with heating and cooling. This work derives mixture-robust sector and serial attenuation bounds, quantifies the lag constraints and distinguishes compatibility from causal identification. I add an explicit rejection threshold for simultaneous spectrum and response errors.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

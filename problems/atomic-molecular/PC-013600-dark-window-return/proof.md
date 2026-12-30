@@ -1,4 +1,8 @@
-# Two return kernels for chopped bosons and weakly illuminated fermionic NaK
+# PC-13600 · Temperature-corrected NaK box losses and a failed mixed-spin transfer test
+
+**Partial result.** The conditional return kinetics and first-exit model leave the absolute rate and mixed-spin observations unresolved.
+
+Bause et al. give the 140 nK scale and the mixed-spin control. I correct the temperature in both integrals, retain 500 nK only as a sensitivity check and add the separate s-wave calculation requested in review.
 
 The two null results probe different quantities. There is a coherent short-visit explanation of the **chopped** measurements in the literature. Applying it directly to a **continuous** box would miss the question of how the complex is removed. Below I derive the separate constraints, construct fits to the latter experiment and show an exact degeneracy. No unique microscopic lifetime or necessity for a particular new chemical channel follows.
 
@@ -55,31 +59,36 @@ For ballistic loss I use the source's 60 μm radius and 75 μm height, uniform f
 
 ## 3. Check against the intensity scan
 
-The verifier contains the ten plot centers and error-bar endpoints from Fig. 4(c) in the arXiv PDF (SHA-256 ced9f09cd53d7c0ef980b504511a21f1b4a14ce486a99c39cdf48277108bf74a). Reproduce by converting page 5 to SVG with pdftocairo, taking the vertical red segments in panel c in their native path coordinates. The logarithmic intensity ticks 1,10,100,1000 are at 158.423,181.700,204.973,228.251. Rate ticks 0,1,2 are at 23.500,53.961,84.422 in \(10^{-11}\ {\rm cm^3/s}\). Use the reported two-body fit bars after one-body removal, not raw decay slopes. Let \(b_i,\sigma_i\) be the measured coefficients and errors. Fit one common amplitude \(B=\sum b_ip_i/\sigma_i^2\,/\,\sum p_i^2/\sigma_i^2\). Report \(Q=\sum[(b_i-Bp_i)/\sigma_i]^2\) as a diagonal residual diagnostic. The plot spans .70 to 580 W/cm² although the body text describes up to 300. Halving the added intensities is checked separately.
+The verifier contains the ten plot centers and error-bar endpoints from Fig. 4(c) in the arXiv PDF (SHA-256 ced9f09cd53d7c0ef980b504511a21f1b4a14ce486a99c39cdf48277108bf74a). Reproduce by converting page 5 to SVG with pdftocairo, taking the vertical red segments in panel c in their native path coordinates. The logarithmic intensity ticks 1,10,100,1000 are at 158.423,181.700,204.973,228.251. Rate ticks 0,1,2 are at 23.500,53.961,84.422 in \(10^{-11}\ {\rm cm^3/s}\). Use the reported two-body fit bars after one-body removal, not raw decay slopes. Let \(b_i,\sigma_i\) be the measured coefficients and errors. Fit one common amplitude \(B=\sum b_ip_i/\sigma_i^2\,/\,\sum p_i^2/\sigma_i^2\). Report \(Q=\sum[(b_i-Bp_i)/\sigma_i]^2\) as a diagonal residual diagnostic. The plot spans .70 to 580 W/cm² although the body text describes up to 300. I use the plotted abscissae for this diagnostic.
 
-| Model at representative 0.5 μK | weak loss | \(B\) | \(Q\) |
-|---|---:|---:|---:|
-| constant removal probability one | 1 | 1.66 | 7.56 |
-| one statistical visit | .008 | 2.40 | 335.4 |
-| exponential, 270 visits on average | .746 | 1.77 | 17.4 |
-| energy-resolved returns, no wall exit | .346 | 1.84 | 128.0 |
-| energy-resolved returns with exit | .449 | 1.84 | 86.0 |
-| preceding row plus \(d=12000\ {\rm s}^{-1}\) | .928 | 1.70 | 6.03 |
-| returns with exit, 40 times the optical coefficient | .930 | 1.69 | 6.54 |
-| exponential, fitted 23.1 ms with exit | near saturation | 1.69 | 6.51 |
 
-The thermal mean is 179 visits, about 3.2 ms, versus about 235 at \(E=k_BT\) in this integration and the paper's illustrative estimate 270. Even this millisecond mean leaves substantial recovery. A constant extra rate of \(1.17\times 10^4\ {\rm s}^{-1}\) minimizes the return-model cost. With \(12000\ {\rm s}^{-1}\) the weak prediction is 1.582 against \(1.585\pm.088\), rising to 1.699 at the top of the scan. For one statistical visit without recollisions the fitted extra rate rises to \(1.94\times10^5\ {\rm s}^{-1}\). The longer residence thus greatly lowers the required competing rate.
+### Levitated box at 140 nK
 
-The original analysis gives a conditional 2.6 ms lower limit in the levitated geometry and 1.4 ms without levitation. My residence fits use a different first-exit model and a digitized scan. The free exponential fit has a shallow saturated side. A cost increase of 9 on its short side occurs near 5.29 ms. This is a sensitivity diagnostic, not a replacement confidence limit.
+The 0.5 μK calculation was inappropriate for this data set. [Bause et al.](https://arxiv.org/pdf/2103.00889), Sec. IV and the Fig. 5 caption, specify a typical levitated-box temperature of 140 nK. This change affects both first exit through the walls and the capture-conditioned transmission distribution. I used the same ten digitized measurements. With 140 quadrature points for the spatial average and 280 for the kinetic integrals I obtain
 
-Halving added intensity gives costs 84.0 and 5.79 without and with the 12000 rate. Changing the residual intensity from .45 to .95 moves the unaugmented weak fraction from .409 to .484. For 0.3 and 1 μK the unaugmented costs are 41 and 162, with best extra rates about 5900 and 25500 per second. The radial flux, first-exit quadrature and thermal refinement checks are in the code. Raising the integration setting from 64 to 104 changes the .449 fraction by less than .00001. These are numerical checks, excluding uncertainty in the trap model. External-field changes to transmission, spatial correlations of intensity and wall encounters, and coherent phases are outside this kinetic fit.
+| extra hazard in inverse seconds | weak loss per p-wave capture | fitted amplitude | Q |
+|---:|---:|---:|---:|
+|0|.80785|1.748|11.285|
+|1764.4|.93619|1.692|6.429|
+|12000|.98757|1.667|7.147|
+|flat unit loss|1|1.660|7.560|
 
-Absolute normalization matters. The field-free p-wave capture estimate at 0.5 μK is 2.98 in the same units using \(6\pi\hbar P/(\mu k)\), compared with fitted scales near 1.7. Temperature, normalization and field dependence are therefore consequential. A very small optical coefficient around .21 also gives a low shape cost by leaving wall escape dominant, but demands \(B\simeq4.84\) and only 32% weak removal. It does not describe near-unit probability per capture. The shape alone cannot establish that normalization.
+The capture-weighted mean number of visits is about 1191. At 110 and 180 nK the zero-extra weak losses are .855 and .749 with costs 8.40 and 16.92. The old .449 and 85.97 appear only in the 500 nK control. I withdraw the inference that a new sink or different return law is necessary from the scan shape. With the normalization free the nominal extra rate improves a descriptive residual, without a calibrated significance. Absolute capture remains problematic. In the same field-free convention $60\,{\rm unit}(T)\langle P\rangle$ gives 0.844 in the amplitude units, below 1.748. Fitting the amplitude therefore does not constitute an absolute rate prediction.
 
-## 4. What additional loss would mean
+### A control the p-wave fit fails to explain
 
-With the residual box intensity \(I_b\) fixed and kill intensity \(I_k\) varied, the hazards depend on \(d+\gamma_b I_b+\gamma_k I_k\). There is an **exact invariance** \(d\mapsto d+\delta,\ \gamma_b\mapsto\gamma_b-\delta/I_b\) while both coefficients remain nonnegative. Even an arbitrarily precise kill scan at one background cannot break this degeneracy. A 40-fold increase of just the residual coefficient gives \(Q=6.04\). This need not be physically likely. It quantifies the ambiguity. At the nominal rates, within the specified incoherent model, an additional sink or a different return law is needed. Wall escape, modified complex residence, or excitation into unobserved states can all contribute. A unique spin mechanism, a universal visit-time multiplier and an unavoidable new chemical reaction are unsupported.
+Figure 6 reports no clear enhancement in a hyperfine mixture. To test transfer at the same nominal temperature, evaluate the radial equation also at angular momentum zero. Within each partial wave average with its own capture weighting, using 6 μs short-range time for s and 18 μs for p. Mix the loss probabilities with assumed **capture** weights 80% and 20%. The bright case adds 204 W/cm² to the background. These inputs are a sensitivity experiment suggested in review, not a spin-resolved calibration.
 
-An independent change of background irradiance at fixed geometry and temperature tests the invariance. At very low light vary box height to isolate first exit, then measure the temperature dependence of the remaining loss. In the chopped case vary \(L\) and duty independently and test the convexity and derivative constraints in §1. Violation would directly falsify the uniform-phase kinetic interpretation even without measuring a complex lifetime.
+|extra rate|dark probability|bright probability|bright/dark|
+|---:|---:|---:|---:|
+|0|.173|.791|4.58|
+|1764.4|.243|.793|3.26|
+|12000|.430|.808|1.88|
 
-[References and reproducibility](README.md)
+This transfer test fails qualitatively. A loss probability per capture is not a molecule-number ratio at a fixed hold time. A quantitative fit would require entrance fractions, partial-wave-dependent return and inelastic probabilities, and time-dependent density. No common fit of the two preparations is claimed.
+
+## 4. Remaining degeneracy
+
+With the residual box intensity \(I_b\) fixed and kill intensity \(I_k\) varied, the hazards depend on \(d+\gamma_b I_b+\gamma_k I_k\). There is an **exact invariance** \(d\mapsto d+\delta,\ \gamma_b\mapsto\gamma_b-\delta/I_b\) while both coefficients remain nonnegative. Even an arbitrarily precise kill scan at one background cannot break this degeneracy.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013600/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13901#issuecomment-8207962459) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/02387094ce9bcf2a473d72856cf8602402914d6e/problems/atomic-molecular/PC-013600-dark-window-return) · [Sources and checks](README.md)

@@ -1,0 +1,16 @@
+0.1 0.7288934141100236
+1.0 0.36787944117144217
+2.0 0.24311673443421428
+relative dilation at p=1, scale 3 0.25 0.4386913376508308
+relative dilation at p=1, scale 3 0.5 0.5773502691896257
+relative dilation at p=1, scale 3 0.9 0.8959584598407622
+relative dilation at p=1, scale 3 1.0 1.0
+b log_s effective slope 0.0 2.0 -0.05000000000698889
+b log_s effective slope 0.0 6.0 0.44999999999628665
+b log_s effective slope 0.0 9.0 0.5333333333190637
+b log_s effective slope 1.0 2.0 0.012499999996196108
+b log_s effective slope 1.0 6.0 0.45694444443800103
+b log_s effective slope 1.0 9.0 0.5364197530832726
+b log_s effective slope 3.0 2.0 0.5125000000050228
+b log_s effective slope 3.0 6.0 0.5124999999939206
+b log_s effective slope 3.0 9.0 0.5611111110859213

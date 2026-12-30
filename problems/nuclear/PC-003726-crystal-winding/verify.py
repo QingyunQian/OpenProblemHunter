@@ -25,7 +25,7 @@ for b in (4.,8.,16.,32.):
     hi=lo-3*np.log(1-b**(-3))
     v=energy(z,[1,1,1],omega=b)
     assert abs(v-hi)<1e-10 and hi<60-4*np.log(2)
-    print('rotation',b,'split bounds',lo,hi,'double lower',60-4*np.log(2))
+    print('bias',b,'split bounds',lo,hi,'double lower',60-4*np.log(2))
     # Interior solution has unit winding of each component on the wall.
     u=np.exp(2j*np.pi*np.arange(101)/101)
     for p in z:
@@ -34,3 +34,11 @@ for b in (4.,8.,16.,32.):
     # Image term is the series of squared complex moments.
     im=-np.log(abs(1-z[:,None]*z.conj())).sum()
     assert abs(im-sum(abs((z**m).sum())**2/m for m in range(1,70)))<1e-10
+
+closed=39+3*np.log(16/3)+3*np.log1p(-16.**-3)
+assert closed<39+3*np.log(16/3)
+z=.25
+wall=np.exp(2j*np.pi*np.arange(300)/300)
+assert np.ptp(abs((wall-z)*(1-z*wall)))>.2
+assert max(abs(abs((wall-z)/(1-z*wall))-1))<1.e-13
+print('impermeable triangle',closed)

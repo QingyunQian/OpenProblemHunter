@@ -1,32 +1,8 @@
-# Direct Full-Connection Finite-Edge Holonomy Insertion in Lorentzian Effective LQC Perturbations (PC-16220)
+# PC-16220 · Finite-edge holonomy closure on intervals of nonzero expansion
 
-## Executive Summary
+**Partial result.** Only local results with nonzero expansion and nonsingular reductions are claimed. All spectral transfer statements require both endpoints and the whole intervening path in one regular interval. No through-bounce evolution follows.
 
-We implement finite-edge $\mathrm{SU}(2)$ holonomy corrections built directly from the **full connection** (homogeneous background plus linear and quadratic perturbations) inside the Lorentzian gravitational Hamiltonian constraint's own dependence on the connection, rather than adding an auxiliary term with free coefficients to an unchanged background-only seed. Expanding consistently to second order in cosmological perturbations—retaining all first-order terms, all second-order holonomy contributions multiplying background factors ($-4\sqrt{p}\,g\,\operatorname{Tr}\widetilde{K}^{(2)}$), and all spatial-derivative terms produced by finite edge length $2\mu$—we derive the exact anomaly conditions across all four perturbation sectors (scalar, vector, tensor, and Gauss) and solve them completely at linear perturbation order.
-
-Our main results resolve both parts of **PC-16220**:
-
-1. **Exact fixed-coefficient expansion (Models I–III and full-triad $\bar\mu(E)$):**
-   - For the rotationally covariant ($S^2$-averaged) finite-edge holonomy of the full extrinsic curvature $K^i_a = c\delta^i_a + \delta K^i_a$ (Model I) and of the full Ashtekar–Barbero connection $A^i_a = \Gamma^i_a(E) + \gamma K^i_a$ (Model II), every coefficient in $\mathcal{H}_{\mathfrak{g}}^{(0)}, \mathcal{H}_{\mathfrak{g}}^{(1)}, \mathcal{H}_{\mathfrak{g}}^{(2)}$ is strictly fixed by the holonomy insertion.
-   - At $O(k^0)$ (the local zero-derivative limit of the full-connection holonomy), the linear trace coefficient automatically gives $a_t(0) = a_l(0) = g\partial_c g = \mathcal{H}$ ($\alpha_1 = 0$ without counterterms), and if the $\bar\mu$-scheme length $\bar\mu(E) = \lambda(\det E)^{-1/6}$ is also perturbed, $\alpha_2 = 0$ automatically as well. Moreover, combining $\widetilde{K}^{(1)}\widetilde{K}^{(1)}$ with the second-order background-multiplied holonomy term $-4\sqrt{p}\,g\,\operatorname{Tr}\widetilde{K}^{(2)}$ satisfies the two scalar anomaly relations $c_{tl}^{\mathrm{hol}}(0) + 2c_{ll}^{\mathrm{hol}}(0) = -4\Omega_0$ and $c_{tt}^{\mathrm{hol}}(0) - c_{ll}^{\mathrm{hol}}(0) = -2\Omega_0$ identically to all orders in $\bar\mu\gamma c$ with **zero** $(\delta K)^2$ counterterm, leaving a **nonzero** fixed coefficient $c_{ll}^{\mathrm{hol}}(0) = \frac{26}{15}\bar\mu^2\gamma^2 c^2 + O(\bar\mu^4)$.
-   - By contrast, an axis-aligned cubic-lattice edge holonomy (Model III) generates an $\mathrm{SO}(3)$-breaking $\sum_a (\delta K^a_a)^2$ term with fixed coefficient $c_{\mathrm{diag}} = \frac{2}{3}\bar\mu^2\gamma^2 c^2 + O(\bar\mu^4)$ already at $k=0$, violating spatial diffeomorphism covariance unless anisotropic counterterms are introduced.
-2. **Complete solution of the anomaly-freedom conditions (Part (i)):**
-   - **Tensor sector ($m=\pm 2$):** Decouples identically from $\mathbb{G}, \mathbb{D}, \mathcal{H}^{(1)}$; all fixed full-connection holonomy terms (including Model II's $\delta\Gamma_T, \Gamma^{(2)}_T$ spin-connection contributions, $O(k^0)$ kinetic shift $c_{\mathrm{sq}}^{\mathrm{hol}}(0) = 1 + \frac{3}{5}\bar\mu^2\gamma^2 c^2 + O(\bar\mu^4) \ne \Omega_0$, $O(k^1)$ chiral birefringence, and $O(k^2)$ dispersion) close the algebra with **zero** tensor counterterms.
-   - **Vector ($m=\pm 1$) and Gauss sectors:** Close identically for arbitrary fixed $k$-dependent holonomy coefficients $(vK_{12}, vK_{11}, vK_{22}, c_A)$ via unique purely gravitational counterterms (with the $\delta K$ Gauss anomaly vanishing identically before adding counterterms).
-   - **Scalar sector ($m=0$):** Solving the complete 15-equation $k$-dependent anomaly system proves:
-     - Without counterterms, the raw full-connection holonomy insertion is anomalous in $\{\mathbb{H},\mathbb{G}\}$, $\{\mathbb{H},\mathbb{D}\}$, and $\{\mathbb{H},\mathbb{H}\}$.
-     - With standard local 2-derivative background-only counterterms $\alpha_i(c,p), \beta_j(c,p)$ (`1111.3535`, `2409.06441`), anomaly freedom forces $c_{ll} = 0$ at $k=0$ (erasing the $k=0$ full-connection $(\delta K)^2$ shift back into the seed) and fails outright to absorb the nonpolynomial $k\mu$-dependence at finite edge length.
-     - Even with arbitrary regular matter-gravity counterterms in $\mathcal{H}^{(2)}$, regularity at scalar turnarounds ($\bar\pi = 0$) and $V(\bar\phi)$-independence strictly force the trace condition $2a_t + a_l = 3\mathcal{H}$ and the two $(\delta K)^2$ relations $c_{tl} + 2c_{ll} = -4\partial_c a_l$, $c_{tt} - c_{ll} = 2\partial_c a_l - 4\partial_c a_t$.
-     - Once those conditions and the $\bar\mu$-scheme relation $g - 2p\partial_p g - c\partial_c g = 0$ hold, **all** scalar brackets close identically off-shell using **purely gravitational** higher-derivative / finite-range counterterms (zero matter counterterms except the required $\Omega_s(c,p;k)$ multiplying $(\nabla\delta\phi)^2$) for arbitrary fixed $(c_{ll}(c,p;k), \delta a(c,p;k), B_3(c,p;k))$:
-       * **Branch 1 ($\delta a = 0$, $B_3 = 1$, fixed $c_{ll} = c_{ll}^{\mathrm{hol}}(c,p;k)$):** Preserves the seed deformation $\Omega_s = \Omega_0 = \cos(2\bar\mu\gamma c)$ and uniquely completes the fixed $c_{ll}^{\mathrm{hol}}(c,p;k)$ into $\frac{c_{ll}^{\mathrm{hol}}(c,p;k)}{p^{3/2}}|\mathcal{Q}_s|^2$, where $\mathcal{Q}_s = p(\delta K_L - \delta K_\perp) - c\,\delta E_\perp + (c + \frac{k^2}{2\mathcal{H}})\delta E_L$ is a purely gravitational Dirac observable equal on-shell to $-\frac{\kappa}{2}\Pi_{\mathcal{R}}$.
-       * **Branch 2 (fixed $c_{ll} = c_{ll}^{\mathrm{hol}}(c,p;k)$ and fixed finite-edge anisotropy $\delta a = \delta a^{\mathrm{hol}}(c,p;k) = -\frac{2}{45}k^2\bar\mu^2\mathcal{H} + O(k^4\bar\mu^4)$, $B_3 = 1$):** Deforms the hypersurface-deformation algebra to a **genuinely wavenumber-dependent** structure function $\Omega_s(c,p;k)$ whose $k\to 0$ limit already shifts from $\cos(2\bar\mu\gamma c)$ to $1 - \frac{32}{15}\sin^2(\bar\mu\gamma c) + \frac{2}{15}\sin^4(\bar\mu\gamma c)$ plus $O(k^2\bar\mu^2)$ dispersion.
-3. **Physical scalar and tensor equations and unabsorbability (Part (ii)):**
-   - In Branch 1, the exact reduced scalar equation is $(Z_s^2\mathcal{R}_k')' + z_s^2\Omega_0 k^2\mathcal{R}_k = 0$ with $Z_s^{-2}(c,p;k) = z_s^{-2} + \frac{\kappa}{4p} c_{ll}^{\mathrm{hol}}(c,p;k)$, modifying the scalar effective sound speed and pump field with **zero free parameters**; in Branch 2, the exact canonical system $(\mathcal{R}_{\delta a}', \Pi_{\delta a}')$ further acquires the $k$-dependent $\Omega_s(c,p;k)$ and mixing coefficient $B_{\delta a}$. Together with the fixed tensor Hamiltonian modifications (Models I & II), **both** scalar and tensor transfer matrices and primordial power spectra acquire fixed holonomy corrections that cannot be absorbed into the local 2-derivative background counterterms of `1111.3535`/`2409.06441`.
-   - **Honest counterterm-freedom qualification:** Because $\frac{f(c,p;k)}{p^{3/2}}|\mathcal{Q}_s|^2$ and any $m=\pm 2$ tensor quadratic functional are homogeneous solutions of the linear anomaly equations, allowing unconstrained higher-derivative / finite-range counterterms can still shift or remove these terms while keeping closure. Thus anomaly freedom alone does not force a unique primordial power spectrum without specifying both the full-connection holonomy prescription and the admissible counterterm class.
-
-All algebraic expansions, 20-field classical GR brackets, off-shell anomaly solutions, and reduced Hamilton equations are verified symbolically to zero in `verify.py` (output recorded in `check.txt`).
-
----
+The reviewer identified the pole in the scalar counterterms and gave the massless indicial exponent. I restrict the closure and derive the two local branches, including the resonant case by reduction of order.
 
 ## 1. Classical Lorentzian Constraints and Exact 20-Field Fourier Framework
 
@@ -254,7 +230,9 @@ For a general wavevector $\mathbf{k}$, $\{c_{\mathrm{diag}}\sum_a(\delta K^a_a)^
 
 ---
 
-## 3. Exact Solution of the Anomaly-Freedom Conditions Across All Four Sectors
+## 3. Local algebraic closure on regular intervals
+
+All formulas from here through §5 are restricted to open time intervals on which $\mathcal H\ne0$, $a_l\ne0$ and all the displayed changes of variables and denominators are regular. Algebraic identities obtained by clearing a denominator are not sufficiency arguments at its zeros.
 
 We now solve the complete off-shell constraint algebra
 $$
@@ -362,7 +340,7 @@ Applying Theorem (33)–(40) directly to our fixed full-connection holonomy coef
 
 ---
 
-## 4. Exact Physical Perturbation Equations (Scalar and Tensor Modes)
+## 4. Perturbation equations away from zeros of the background expansion
 
 ### 4.1 Exact Scalar Reduction and Modified Mukhanov–Sasaki Equation
 
@@ -416,7 +394,7 @@ Even at $k=0$, $\Delta A_K^{(\sigma)}(0) = c_{\mathrm{sq}}^{\mathrm{hol}}(0) - \
 
 ---
 
-## 5. Primordial Power Spectra, Unabsorbability, and Counterterm-Class Qualification
+## 5. Within-interval spectra and counterterm dependence
 
 For any fixed background trajectory on a regular interval ($\Omega_s > 0$, $v \ne 0$) and common incoming canonical covariance $C_{\mathrm{in}}(k)$ for $X_k = (\mathcal{R}_k, \Pi_{\mathcal{R},k})^T$ or $(h_{\sigma,k}, \Pi_{\sigma,k})^T$, the Hamiltonian systems (45)–(46) and (48) generate symplectic fundamental transfer matrices $U_k$ ($U_k^T J U_k = J$) yielding dimensionless power spectra $\mathcal{P}(k) = \frac{k^3}{2\pi^2}[U_k C_{\mathrm{in}}(k) U_k^T]_{11}$.
 
@@ -425,7 +403,15 @@ For any fixed background trajectory on a regular interval ($\Omega_s > 0$, $v \n
    - If the counterterm class is restricted to minimal anomaly-canceling counterterms (canceling only the actual anomalies without adding homogeneous gauge-invariant invariants to erase $c_{ll}^{\mathrm{hol}}$ or $A_K^{\mathrm{hol}}$), then **both** scalar and tensor spectra carry explicit, coefficient-fixed full-connection holonomy imprints.
    - If **arbitrary** higher-derivative / finite-range counterterms are permitted without a physical matching rule from full LQG, one can add $-\frac{c_{ll}^{\mathrm{hol}}}{p^{3/2}}|\mathcal{Q}_s|^2$ and $-\Delta H_T^{(\sigma)}$ while preserving first-class closure and the classical limit, recovering the background-only seed spectra.
 
-This establishes a complete, exact answer to PC-16220 at linear cosmological perturbation order (no all-orders nonlinear completion or unique bounce initial-state selection rule is assumed).
+### Why these results stop at the bounce
+
+In branch 1, $a_l=\mathcal H=\sin(2\theta)/(2\bar\mu)$ vanishes at $\theta=\pi/2$. Equations (40)–(41) and (43) require divisions by this quantity. The long-wave holonomy coefficient in the question about the bounce stays nonzero. Cancellation of a pole in $Z_s^2$ in (46) therefore does not regularize the other term. In fact for smooth nonzero $a,v$ and $c_{ll}^{\rm hol}\to c_*>0$ one obtains $Z_s^2\to4a_*^2/(\kappa c_*)$, while $z_s^2\Omega_0$ has a negative double pole if $\mathcal H=h_1\tau+O(\tau^2)$ and $\Omega_0\to-1$.
+
+For a fixed nonzero $k$ in that regime and analytic remaining coefficients, (46) has indicial polynomial
+$$
+ p(p-1)-C k^2,\qquad C=\kappa c_* v_*^2/(4h_1^2)>0.
+$$
+In the massless normalization cited by the reviewer $C=c_*\bar\mu_*^2/6$. The smaller root is strictly negative. Generic incoming solutions include the singular branch. Even if the indicial roots differ by an integer, reduction of order from the larger-root solution gives a second solution proportional at leading order to $|\tau|^{1-p_+}$ because $Z_s^2$ tends to a nonzero constant. Bounded continuation is thus an extra restriction on the incoming data. This argument diagnoses the reduced equation, without proving a physical singularity in every choice of variables. No crossing map, bounce closure or prediction linking pre-bounce to post-bounce spectra is supplied.
 
 ---
 
@@ -436,3 +422,5 @@ This establishes a complete, exact answer to PC-16220 at linear cosmological per
 3. J.-P. Wu, M. Bojowald, and Y. Ma, *Anomaly freedom in perturbative models of Euclidean loop quantum gravity*, https://arxiv.org/abs/1809.04465 (Phys. Rev. D 98, 106009, 2018).
 4. T. Cailleteau, J. Mielczarek, A. Barrau, and J. Grain, *Anomaly-free scalar perturbations with holonomy corrections in loop quantum cosmology*, https://arxiv.org/abs/1111.3535 (Class. Quantum Grav. 29, 095010, 2012).
 5. T. Cailleteau, A. Barrau, J. Grain, and F. Vidotto, *Consistency of holonomy-corrected scalar, vector and tensor perturbations in Loop Quantum Cosmology*, https://arxiv.org/abs/1206.6736 (Phys. Rev. D 86, 087301, 2012).
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-016220/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13189#issuecomment-8205210535) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/742804f4b21ad992f095488dc696275cc28d233f/problems/gravitation/PC-016220-finite-edge) · [Sources and checks](README.md)

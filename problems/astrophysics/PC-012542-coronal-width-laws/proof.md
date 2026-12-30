@@ -1,6 +1,8 @@
-# Multiresolution limits on a characteristic coronal strand width
+# PC-12542 · Sampling sensitivity of coronal-width collapse and an imaging nonuniqueness result
 
-## Answer
+**Partial result.** The scale comparisons concern the nine archived histograms only. The population distributions and actual snapshot dependence are unresolved.
+
+Breu et al. supply the synthetic histograms. Following the review I add a common-parent simulation with grouped sensitivity checks and a bin-robust empirical distance bound, and withdraw any population-scale exclusion.
 
 A characteristic **emission** variance can be defined for a specified isolated population, passband, position and time window. It is a weighted sum of an internal width and a spread of the locations of the luminous plasma. There is no unique elementary transverse heating width recoverable from this quantity, even with perfect deprojection. Also, the published synthetic strand distributions tested here cannot be made identical by any *single* width rescaling between the 24 and 12 km runs. This statement holds even discarding the outer deciles, allowing arbitrary positions inside histogram bins. It rules out a simple empirical collapse of those samples. It does not exclude a convergent population scale at still finer resolution.
 
@@ -18,9 +20,9 @@ The following are intervals containing the empirical median and 90th percentile 
 |193|0.748–0.937|0.355–0.534|0.136–0.267|1.768–1.947|1.557–1.688|
 |211|0.730–0.913|0.344–0.518|0.142–0.284|1.889–2.063|1.688–1.830|
 
-The median shrinks decisively in two channels under the last refinement, while a substantial upper tail persists. In particular, for the 211 Å HR population the 90th percentile is at least 1.687 Mm and the median at most 0.285 Mm. A population with a broad tail can have an unresolved or grid-sensitive mode.
+The empirical median decreases across disjoint bin intervals in two channels under the last refinement, while a substantial upper tail persists. In particular, for the 211 Å HR sample the 90th percentile is at least 1.687 Mm and the median at most 0.285 Mm. A population with a broad tail can have an unresolved or grid-sensitive mode.
 
-### Quantifying the failure of one-scale collapse
+### Deterministic comparison of the archived samples
 
 Let \(L_g(p),H_g(p)\) be the lower and upper edges of the bin containing rank \(p\) of the empirical distribution for run \(g\). For a putative positive scale factor \(s\) taking the MR quantiles into HR, intersection of the two allowed intervals at every rank requires
 \[
@@ -38,6 +40,20 @@ Evaluate on the common refinement of the cumulative bin probabilities. Each quan
 The last two columns are in Mm and use *all* ranks. The one-dimensional Wasserstein distance is the integral of the absolute quantile difference. A lower bound is the integral of
 \(\max(0,sL_M-H_H,L_H-sH_M)\).
 The two tests represent exact equality in physical units and exact proportionality to grid spacing. The disagreement survives unknown within-bin positions. Sample windows and output cadences differ across runs, and successive widths need not be independent. This is a finite-data discrepancy, without an iid population significance claim, and cannot by itself prove a resolution trend in the underlying continuum equations.
+
+### Sampling uncertainty changes the interpretation
+
+The central-rank incompatibility is a poor population test. To measure its behavior, use the reviewer's common-parent control. For each wavelength put half the probability on each of the normalized MR and HR histograms, uniform in each original bin. Use the measured counts as the two sample sizes. Draw independent samples from this same distribution and rebin each on its own original edges, assigning out-of-range draws to the nearer end bin. Pad the intervals as above. In 20,000 replicates per row and dependence setting the fraction failing the same central test is
+
+| wavelength | independent widths | groups of 3 | groups of 6 | empirical CDF distance lower bound at half scaling |
+|---|---:|---:|---:|---:|
+|171|.5961|.8907|.9542|.1089|
+|193|.9779|.9976|.9988|.1947|
+|211|.9673|.9908|.9968|.1388|
+
+Each group shares one draw and the final group is trimmed to preserve sample size. Independent groups with identical widths within each group illustrate possible snapshot dependence. They do not estimate the real correlations. Replicate Monte Carlo standard errors are at most $1/(2\sqrt{20000})<.00354$. These fractions are sensitivity diagnostics, not significance levels for the solar population. The null is fitted to the observed histograms and the clipping convention is explicit.
+
+For the last column, at threshold $t$ the count with upper bin edge at most $t$ is a lower bound on the cumulative count and the count with lower edge at most $t$ is an upper bound. Scale both MR edges by one half. Subtract one normalized upper bound from the other normalized lower bound, maximize over the two orders and over all upper edges, and take the positive part. This lower bound on the empirical Kolmogorov distance holds for every placement in the bins. Values in the table are rounded. It excludes exact grid proportionality for **these histograms only**. Without snapshot labels or assumptions on dependence I do not reject a common population up to rescaling at any of the three wavelengths. Repeated snapshots with time blocks longer than the correlation time would be needed to calibrate such a test.
 
 ## What a width measures
 
@@ -64,3 +80,5 @@ There is a strong non-uniqueness even when all projections are available. Take i
 A discriminating simulation measurement is to tag the emitting plasma by heating event and age, trace its initial and later mappings into a common slice and compute the emissivity-weighted covariances and cross terms above. Recompute the synthetic images first with later mappings held at their initial positions and then with initial centroids coincident, preserving weights, internal kernels, PSF and threshold. The differences are geometric contributions conditional on those weights. Re-evolving with changed heating would also change the weights. For observations compare deconvolved variances at several response delays for the *same* isolated feature, checking for a common intercept and a positive slope in age after removing deterministic motion. A slope inconsistent with \(2K\) rejects constant diffusive spreading. It need not exclude more complex changes in connectivity.
 
 The existing simulation histograms constrain apparent distributions, not plasma histories. Their fine-grid core and broad tail, together with the projection identity and equal-image construction, delimit the claim. There is a measurable transverse extent for a specified emitting feature, but neither a universal elementary strand diameter nor a unique partition between clustered heating and changing connectivity follows from the widths.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012542/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14315#issuecomment-8211475368) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/264022089db732764ae8a46efd0591d28604062b/problems/astrophysics/PC-012542-coronal-width-laws) · [Sources and checks](README.md)

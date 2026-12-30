@@ -1,4 +1,8 @@
-# A stress criterion for Gaussian filtering of turbulent forecasts
+# PC-13642 · An adverse stress and displacement test for Gaussian filtering
+
+**Partial result.** Conditional identities and a negative test at low resolution. A dynamical explanation of the reported high-resolution filtering remains open.
+
+The review called for testing the actual excess-stress vector. I add an exact projection lower bound, a direct measurement including forcing, and a distinct relative-displacement diagnostic.
 
 ## 1. A shape condition on the nonlinear stress
 
@@ -7,12 +11,12 @@ $$
  H=e^{D(t)\Delta},\qquad h=Hb,\qquad
  L_H=H(b\otimes b)-h\otimes h.
 $$
-A Gaussian with per-coordinate variance $2D$ has this multiplier. Form the independent stress and forcing diagnostic
+A Gaussian with per-coordinate variance $2D$ has this multiplier. Form the following residual
 $$
  r=-\mathcal P\nabla\cdot(R-L_H)
        +\mathcal P(\mathbb E f[u]-H f[b])-\dot D\,\Delta h. \tag{1}
 $$
-The answer for the **field**, including phases, is that the projected excess stress force and forcing difference must be diffusive on the filtered field, with one coefficient $\dot D$ across modes. Molecular viscosity itself cancels from this test. Subtracting $L_H$ is essential, since filtering an exactly known trajectory already changes its advective flux.
+As an equivalent statement for the field, including phases, the projected excess stress force and forcing difference must be diffusive on the filtered field, with one coefficient $\dot D$ across modes. Molecular viscosity itself cancels from this test. Subtracting $L_H$ is essential, since filtering an exactly known trajectory already changes its advective flux.
 
 Indeed subtract the filtered reference equation from the averaged equation. With $e=m-h$,
 $$
@@ -73,4 +77,36 @@ The time-integrated budget (2) for coherence power, using transfer samples every
 | 9 | .02422 | .05916 | .06131 |
 | 12 | .00034 | .03383 | .03168 |
 
-The early crossover is compatible with a common quadratic attenuation to useful absolute accuracy. The approximation has visible error by 7.5. Late coherence approaches the scale $1/32$ expected for a finite mean of 32 comparable independent incoherent members, though the pairing prevents assuming independence. Late relative accuracy is poor. These modest-resolution results check the nonlinear diagnostic and illustrate a limitation. They neither duplicate the large ensemble in the cited work nor establish that random sweeping is its unique microscopic cause. To distinguish causes in a larger ensemble, test the stress residual (1), shell transfers (2) and measured relative-displacement characteristic functions separately.
+The early crossover is compatible with a common quadratic attenuation to useful absolute accuracy. The approximation has visible error by 7.5. Late coherence approaches the scale $1/32$ expected for a finite mean of 32 comparable independent incoherent members, though the pairing prevents assuming independence. Late relative accuracy is poor. These modest-resolution results check the nonlinear diagnostic and illustrate a limitation. They neither duplicate the large ensemble in the cited work nor establish that random sweeping is its unique microscopic cause.
+## 5. Direct stress residual and displacement measurements
+
+With equal initial means $r=0$ restates the observation, by the error equation. It does not explain why a turbulent flow should have small $r$. We can test this independently of matching shell powers. Use the band estimate of $D$ from §4 and let $B$ denote projected rotational advection. Including the filtered reference flux and the mean-field compensation, form
+$$
+ A=\mathbb E B(u)-B(m)-H B(b)+B(h),\quad
+ F=\mathbb E f[u]-Hf[b],\quad T=A+F,\quad q=\Delta h .
+$$
+At fixed width, the best instantaneous real coefficient is $c=\operatorname{Re}\langle q,T\rangle/\|q\|^2$ when $q\ne0$. Orthogonality gives $\|T-\dot Dq\|^2=\|T-cq\|^2+(\dot D-c)^2\|q\|^2$. This is an optimistic test since even the derivative is allowed to float. The inner product counts negative-frequency partners. The last column of the following table compares the filtered and mean fields directly.
+
+| time | norm A | norm F | norm T | residual norm / norm T | norm e / norm b |
+|---:|---:|---:|---:|---:|---:|
+|1.5|.000891|.000031|.000894|.905|.000132|
+|3|.00483|.000163|.00484|.828|.000770|
+|4.5|.03002|.00123|.03013|.841|.00551|
+|6|.17328|.00752|.17400|.847|.03268|
+|7.5|.48484|.02593|.48683|.853|.10837|
+|9|.67489|.08794|.69832|.928|.20081|
+
+The best scalar diffusion misses most of the force even when the early field error is tiny. Small absolute force and small fractional residual are different observations.
+
+For a sweeping proxy, seed $4^3$ initially coincident reference/member pairs per realization on a uniform lattice. Integrate their unwrapped positions under each field's $0<|k|<2$ velocity with the explicit trapezoidal predictor-corrector at the flow step. Subtract the matching reference positions, pooling the 2048 displacements. Compare the moduli of their empirical characteristic functions at the three axis wavevectors of length 4 with $\exp[-16\langle |X|^2\rangle/6]$, the centered isotropic Gaussian prediction for this second moment.
+
+| time | RMS displacement | covariance eigenvalue ratio | observed range | prediction |
+|---:|---:|---:|---:|---:|
+|4.5|.1701|1.93|.921–.949|.926|
+|6|.5230|3.62|.544–.708|.482|
+|7.5|1.4725|4.25|.221–.305|.00308|
+|9|3.1290|5.47|.026–.055|below $10^{-10}$|
+
+The displacement proxy is anisotropic and the single Gaussian response fails this comparison. Probes share velocity realizations and are not independent. This is a low-pass Lagrangian measurement rather than a recovered translation of each small-scale structure. It neither validates the displacement ansatz nor excludes more general sweeping mechanisms.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013642/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13516#issuecomment-8204216701) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/cfc981c27d52684711a20622d53a421701818135/problems/fluid-dynamics/PC-013642-uncertainty-transfer) · [Sources and checks](README.md)

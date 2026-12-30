@@ -1,4 +1,8 @@
-# Local defects and the same relaxed elastic tensor
+# PC-15967 · A conditional finite-network criterion for polarization tracking
+
+**Partial result.** Uniform energy-coordinate sampling is imposed and the biased examples show its limits.
+
+Lubchenko and Wolynes already give the cancellation at the scale-estimate level. I derive a same-network relaxed-tensor identity and the compression criterion, without claiming a universal microscopic explanation.
 
 The surprising part of the [acoustic observation](https://arxiv.org/abs/2101.02787) is that couplings and velocities track even when neither is the same in the two polarizations. A sufficient microscopic mechanism is that soft switches sample the same local elastic energy coordinates that store energy under an imposed sound wave. Internal displacements need not be affine. Here is an exact identity and a way it fails.
 
@@ -41,3 +45,9 @@ Exact equality for **every** strain combination is equivalent by polarization to
 In the [finite example](verify.py) 64 periodically repeated displaced sites have 576 disordered springs. For propagation along the first coordinate, the longitudinal and first transverse diagonal stiffnesses change from 4.010 and 1.317 to 3.685 and 1.224 on internal relaxation. The uniform normalized strengths agree to numerical precision. Modulating the bond weights by $1+0.1\sin i$ gives a ratio 1.0034. Favoring bonds with large affine longitudinal extension by weights $0.1+5F_{i1}^2$ gives 1.310. Common normalization cancels in these ratios. These are imposed polarizations in a finite slightly anisotropic cell. The code independently minimizes the two well energies at finite strain and checks the coupling identity.
 
 Even a perfectly isotropic host permits failure. A defect coupling only to local macroscopic dilation has zero transverse coupling under pure shear and nonzero longitudinal coupling. Isotropy by itself therefore cannot replace the energy-sampling condition. Unequal defect participation, prestress, or frequency-dependent internal relaxation can all invalidate the simple network prediction.
+
+## Comparison to the existing coupling scale
+
+[Lubchenko and Wolynes](https://arxiv.org/pdf/cond-mat/0105307) estimate $g\simeq(\rho c_s^2a^3 k_BT_g)^{1/2}$. Thus $Pg^2/(\rho c_s^2)\simeq Pa^3 k_BT_g$ already cancels polarization-dependent elastic scales. The structure agrees with $PVq^2/m$ upon comparing $a^3$ to a volume per switchable bond and $k_BT_g$ to the assumed weighted switch scale $q^2$. No equality of those microscopic quantities is inferred. The added result here is the exact finite-network identity after nonaffine relaxation, a necessary and sufficient covariance-compression test across strains, and a way to bound its breakdown under biased defect sampling. It neither predicts $T_g$ nor derives the sampling measure from glass preparation.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015967/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13496#issuecomment-8204201848) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/226051ad5d9fe22edb27a98d4da4a919d1c41ccc/problems/condensed-matter/PC-015967-bond-tunneling) · [Sources and checks](README.md)

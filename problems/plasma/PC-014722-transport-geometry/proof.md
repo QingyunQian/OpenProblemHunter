@@ -1,8 +1,12 @@
-# When anisotropic fields preserve or split the two diffusion exponents
+# PC-14722 · Conditional transport exponents in two static layered fields
+
+**Partial result.** Only the two static one-dimensional unit-magnitude fields with prescribed isotropic reset clocks are treated. General turbulent scattering and its energy dependence remain open.
+
+The matched fields complement the isotropic and numerical studies cited below. I explicitly separate the sensitivity identity from predictive model inputs and add a finite-band exclusion inequality.
 
 ## What can be inferred
 
-There is no universal equality regime or even universal sign of the change of the ratio specified by the gyroradius inequality. One needs the directional structure of the fluctuations *and* their scattering law. Here are explicit sufficient conditions, a way to test more general fields, and quantitative counterexamples to a universal law. They concern diffusion after velocity and spatial mixing, at fixed energy (negligible losses during measurement). Throughout,
+Within the two static, one-dimensional layer families below, a small gyroradius alone does not enforce a common exponent. One needs the directional structure of the fluctuations *and* their scattering law. Here are explicit sufficient conditions, a way to test more general fields, and quantitative counterexamples to a universal law. They concern diffusion after velocity and spatial mixing, at fixed energy (negligible losses during measurement). Throughout,
 \(D_\perp=(D_{xx}+D_{yy})/2\) relative to a mean along \(z\). Equivalently average over azimuths of the perpendicular anisotropy. For the second family the two transverse eigenvalues can differ markedly.
 
 Take magnetostatic, solenoidal, constant-strength large-scale fluctuations with unit field \(b\), \(\langle b\rangle=m e_z,\ 0<m<1\), and statistically uniform initial phase. Use elastic isotropic resets of direction at rate \(\nu(E)\) for the small-scale scattering. This is a specified two-scale test-particle model. In particular it does not require that a single smooth Fourier mode itself scatter the particles. Define
@@ -47,7 +51,7 @@ For an exact test beyond these examples, use the dimensionless backward transpor
  S_I=\frac{\sum_{i\in I}\langle w_i,(\partial_{\ln E} T)u_i\rangle}
  {\sum_{i\in I}\langle n_i,u_i\rangle},\qquad I=\{z\},\{x,y\}
 \]
-are computed directly from the streaming, scattering and rotation law. Differentiating \(T u_i=n_i\) gives \(\partial_{\ln E}\ln R=S_{\{z\}}-S_{\{x,y\}}\), assuming differentiability and mixing. Equal sensitivities throughout the interval are necessary and sufficient for identical energy dependence. This is usable for nonlayered fields as well by replacing the streaming term with the full directional derivative. A sufficient mechanism is energy-independent dimensionless transport after a common rescaling of lengths and times. An energy-dependent overall clock then changes both diffusion coefficients by the same factor. The gyroradius inequality alone enforces no such similarity.
+are computed directly from the streaming, scattering and rotation law. Differentiating \(T u_i=n_i\) gives \(\partial_{\ln E}\ln R=S_{\{z\}}-S_{\{x,y\}}\), assuming differentiability and mixing. Equal sensitivities merely rewrite the zero logarithmic derivative of the ratio. This requires the actual transport solutions and gives no independent criterion on turbulent statistics. This is usable for nonlayered fields as well by replacing the streaming term with the full directional derivative. A sufficient mechanism is energy-independent dimensionless transport after a common rescaling of lengths and times. An energy-dependent overall clock then changes both diffusion coefficients by the same factor. The gyroradius inequality alone enforces no such similarity.
 
 ## Kinetic proof and error control
 
@@ -96,3 +100,13 @@ The verifier solves the unclosed kinetic equation for a single turn \(p=s\), usi
 The largest relative deviation from the analytic central values is below \(2.6\times 10^{-5}\). At \(m=0.4\) the extra Z checks at \(k\lambda=0.02\) give ratios 1.811, 1.486, 1.232 for \(x=0.6,1,1.6\). The sign change persists with small gyroradius. The computations illustrate the theorem. The error bound above is analytical and independent of the spectral truncation.
 
 These examples concern a specified scattering operator and anisotropic synthetic fields. The turbulent spectrum, mean free path and direction statistics of a particular Galactic region have to be supplied to assign it a numerical exponent. Equal-scaling or unequal-scaling results from an isotropic spectrum cannot be transferred solely by matching the rms field and gyroradius.
+
+## Finite-band exclusion without differentiating the errors
+
+At two energies with $x_2>x_1>0$ define $A_i=x_i^2(1+x_i^2)/(x_i^2+m^2)^2$ and let $B_i<1$ bound $|e_{Z,i}/d_i|$. Then the logarithmic exponent difference over $E_2>E_1$ lies between
+$$
+ \frac{\ln(A_2/A_1)+\ln((1\mp B_1)/(1\pm B_2))}{\ln(E_2/E_1)}
+$$
+with the upper signs giving the lower endpoint. This follows by applying the two independent endpoint bounds before taking logarithms. In particular, equality of the two band exponents is excluded if $A_2/A_1>(1+B_2)/(1-B_1)$. For X use the analogous endpoint ratios of $R_X^{(0)}\pm |e_X|$ whenever their lower bounds are positive. These tests remain conditional on the scattering input and layer geometry.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014722/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14294#issuecomment-8211263235) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/0cfd3e433539f7319873fc04ca65d04228c08ad0/problems/plasma/PC-014722-transport-geometry) · [Sources and checks](README.md)

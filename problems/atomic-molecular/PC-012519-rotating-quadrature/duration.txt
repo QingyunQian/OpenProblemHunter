@@ -1,0 +1,14 @@
+sinc electric intensity FWHM / period 0.996562854990721
+sinc vector potential intensity FWHM / period 0.9579450851978838
+nominal cycles, nt, nr, harmonic 1.0 480.0 144.0 0.44296576226396017
+nominal cycles, nt, nr, harmonic 1.0 1080.0 336.0 0.47033154185840625
+nominal cycles, nt, nr, harmonic 1.0 1440.0 448.0 0.4703315407277797
+nominal cycles, nt, nr, harmonic 2.0 960.0 144.0 0.05372518338771648
+nominal cycles, nt, nr, harmonic 2.0 2160.0 336.0 0.05594879327901847
+nominal cycles, nt, nr, harmonic 2.0 2880.0 448.0 0.05594879239338472
+nominal cycles, nt, nr, harmonic 3.0 1440.0 144.0 0.0002602422815664134
+nominal cycles, nt, nr, harmonic 3.0 3240.0 336.0 1.9630061594718543e-05
+nominal cycles, nt, nr, harmonic 3.0 4320.0 448.0 1.9629560134156673e-05
+nominal cycles, nt, nr, harmonic 4.0 1920.0 144.0 0.0002742323469172946
+nominal cycles, nt, nr, harmonic 4.0 4320.0 336.0 1.0112630524700228e-06
+nominal cycles, nt, nr, harmonic 4.0 5760.0 448.0 1.0107230363656637e-06

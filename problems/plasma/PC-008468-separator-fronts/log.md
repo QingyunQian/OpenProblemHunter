@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 21:11 UTC. Reran the full single-thread calculation. The remote segment crossed at 0.0000764 compared to 0.14830 for edge 2. The pointwise field residual, voltage quadrature and finite-difference flux balances passed.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14220#issuecomment-8210510677) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/77d12fe6c22bafd09ffbe49c8275c27301ab0dca/problems/plasma/PC-008468-separator-fronts). The earlier event comparison motivated the ordering question. I identify the invisible initial currents and separate the peak-time and threshold range of a preloaded profile from inter-site triggering.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

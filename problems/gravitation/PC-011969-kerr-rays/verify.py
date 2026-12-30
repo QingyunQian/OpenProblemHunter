@@ -34,3 +34,12 @@ for N in range(1,9):
     # At growth exponent N-1/2 each coefficient weighted by exp(-L/2)
     # times j^(N-1/2) tends to zero.
 print("PASS 8 exact finite interpolation systems")
+
+# Finite checks of domination by a common atomic measure.
+from fractions import Fraction as F
+for i in range(1,12):
+    nu=[F((-1)**(k+i),1+i*k) for k in range(1,8)]
+    b=F(1,2**i)/(1+sum(abs(a)*2**(i*k) for k,a in enumerate(nu)))
+    x=[F(k-2,k+1) for k in range(7)]
+    assert sum(a*y for a,y in zip(nu,x))**2*b<=sum(map(abs,nu))*sum(abs(a)*y*y*b for a,y in zip(nu,x))
+print('atomic domination controls passed')

@@ -1,17 +1,25 @@
-# PC-4764 · Which seed photon clock survives the June 2015 flare of 3C 279?
+# PC-4764 · Conditional timing tests and positive-source ambiguity for 3C 279
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-004764/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004764/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13451#issuecomment-8203705868) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c7f0351e9fb7f12ced7d46345c0372492a72389f/problems/astrophysics/PC-004764-seed-response)
 
-Under the published reference IR clock and a unit flux conversion, dust supplies at most 32% of the low-band loss rate in the one-error box. A flat clock fits the decay ratio better, yet a common GeV/VHE site deep inside the broad-line region conflicts with opacity. I derive the test and give exact positive-source timing degeneracies.
+**Partial result.** Meyer et al. report chi-squared per degree of freedom of 1.67–2.26 for one profile per group, relate this to the small errors and draw no energy-dependence conclusion. Rescaling those errors gives lower ratio corners of 0.94 to 0.79. The timing data do not discriminate the seed fields here.
 
-Run `python3 -B verify.py` using Python 3 with NumPy and SciPy. The calculation checks selected identities and examples. The general argument is in the proof.
+The common-response diagnostic does not model the joint measurement likelihood, cooling cascades or a resolved multizone source.
 
-## Sources and scope
+The observational ambiguity is established in the literature. I retain the positive injection construction and give a dispersion sensitivity check, withdrawing the event-level exclusion and the minimum feeding claim.
 
-* [Dotson et al.](https://arxiv.org/abs/1209.2053) and [Acharyya et al.](https://arxiv.org/abs/2011.01073) discuss the seed-field timing and location diagnostics.
-* [Meyer, Scargle and Blandford](https://arxiv.org/pdf/1902.02291), Table 5 and pp. 22–23, provide model clocks and the measured energy-resolved times. [Paliya](https://arxiv.org/abs/1507.03073) is the earlier comparison with a wider low band.
-* [H.E.S.S. Collaboration](https://arxiv.org/abs/1906.04996) supplies the independent VHE opacity check. This is a conditional reanalysis of published summaries.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with NumPy and SciPy and compare [check.txt](check.txt).
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-004764/)
+
+[Dotson et al.](https://arxiv.org/abs/1209.2053), [Acharyya et al.](https://arxiv.org/abs/2011.01073), [Meyer et al.](https://arxiv.org/pdf/1902.02291), [Paliya](https://arxiv.org/abs/1507.03073), [H.E.S.S. Collaboration](https://arxiv.org/abs/1906.04996)
 
 Text and data CC BY 4.0. Code Apache-2.0.

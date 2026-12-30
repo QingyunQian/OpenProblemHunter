@@ -1,4 +1,8 @@
-# Which flare delays can a common heating pulse explain?
+# PC-14243 · Restricted phase bounds and a calibrated flare response test
+
+**Partial result.** Conditional response tests and a restricted-class phase bound. No calibrated determination of the shared driver in the observed flare is obtained.
+
+Fu et al. reported ordered lags consistent with heating and cooling. This work derives mixture-robust sector and serial attenuation bounds, quantifies the lag constraints and distinguishes compatibility from causal identification. I add an explicit rejection threshold for simultaneous spectrum and response errors.
 
 ## What is identifiable?
 
@@ -55,3 +59,13 @@ Under the paper's approximate conversion to phases, at $P=330$ s the shortest sp
 A finite train's correlation maximum need not be its harmonic phase. As a separate constructive check use a small heating perturbation $\cos(\omega t)\exp[-t^2/(2(0.9P)^2)]$ on a steady background, a prompt reference, one exponential of time $\tan(16\omega)/\omega$ with seconds understood, and additional delays $(0,17,28,122,227,258)$ s. At 0.25 s numerical spacing the six full-record raw cross-correlation maxima occur 0.25 s before the tabulated central lags. The imposed delays fit the data by construction. This proves compatibility of those summary times with one finite-response input, without independently measuring those delays or reproducing the instruments' detrending. The verifier also checks the rank change under a known mixture.
 
 Thus simple simultaneous passive cooling is tightly testable, while periodic release with substantial waiting or transport remains viable. Neither these peaks nor the paper's ordering alone establish the unique cause. The discriminating measurements above specify when a shared modulation, a particular path, or independent processes are identifiable. The phase bounds must be retested on actual common-frequency amplitudes before interpreting them as an observational exclusion.
+
+## A calibration-dependent rejection threshold
+
+If $h\ne0$ is a specified observed response vector at the tested frequency, put $P=I-hh^*/\|h\|^2$. Suppose the estimated signal cross-spectrum differs from its true value by operator norm at most $\epsilon$. A single input of spectral power $q$ with true direction vector $h+e$ and $\|e\|\le\delta$ implies
+$$
+\lambda_{\max}(P\widehat S P)\le\epsilon+q\delta^2 .
+$$
+Indeed the projected true spectrum is $q(Pe)(Pe)^*$ and orthogonal compression cannot increase error norm. For $\delta<\|h\|$ substitute $q\le(\lambda_{\max}(\widehat S)+\epsilon)/(\|h\|-\delta)^2$ by the reverse triangle inequality. Exceedance rejects this calibrated family. Passing does not establish common causation. The published lag summaries cannot supply these calibration inputs.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014243/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14151#issuecomment-8209996123) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/884e4072dae8df6d21728d86bb3e35c85154dd89/problems/plasma/PC-014243-flare-phase-test) · [Sources and checks](README.md)

@@ -118,3 +118,10 @@ def main():
     for s in (0,10,20,25,30):
         print(s,*[round(diagram(f,heat=s)[0][3],5) for f in ((0,1,0,0),(0,1,1,0),(1,1,0,0),(1,1,1,0))])
 if __name__=='__main__':main()
+
+g0,g1,g2=4.4,2.2,2.2
+G=1/(1/g0+1/g1+1/g2)
+A=np.array([[6+g0,-g0,0],[-g0,g0+g1,-g1],[0,-g1,g1+g2]])
+skin,upper,lower=np.linalg.solve(A,[1,0,0])
+np.testing.assert_allclose([G,skin,g2*lower],[.88,1/(6+G),G/(6+G)])
+print('static column G, skin and basal response',G,skin,g2*lower)

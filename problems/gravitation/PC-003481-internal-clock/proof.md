@@ -71,19 +71,17 @@ They act on full solutions and are relational Dirac observables. Translations al
 
 Distinct records are exclusive alternatives and merging bins represents their orthogonal sum. These facts motivate finite additivity and insensitivity to how a bin is refined. Decoherence motivates the use of robust bins, but cannot, by itself, choose a numerical probability law.
 
-## 4. Probability assumptions and uniqueness
+## 4. What has to be assumed about probabilities
 
-Assume a normalized nonzero state ray, and impose the following operational extension of the record rule.
+[Chataignier, Kiefer and Tyagi, §2, Eq. (6)](https://arxiv.org/pdf/2503.10752) already obtain the Born weights in the induced product via noncontextuality, unitary invariance and additivity using the stabilizer orbit. They also discuss Gleason. I withdraw any claim of novelty for the orbit argument. The model-specific contributions are the constrained spatial doublets with gravitational backreaction, the clock and its group-averaged measure, the relational projectors and the error estimates below.
 
-* Every orthogonal decomposition available for refining a record has probabilities adding under merging, with total one. A projector's weight is independent of the other alternatives in its decomposition. For the uniqueness argument extend this to all physical orthogonal projectors.
-* A projector annihilating the state has zero probability. Weights are nonnegative.
-* With no additional structure distinguishing directions, simultaneous unitary rotation of the ray and projector preserves the weight. It suffices to impose this symmetry for one-dimensional alternatives in the stabilizer of the state ray.
+Only the following probability postulates are needed in the present physical space of dimension at least three, for a normalized vector $\psi$.
 
-The first assumption treats consistent refinements as alternative descriptions of mutually exclusive events. The second excludes a record with zero branch. The third is an extra indifference assumption on Hilbert-space directions. The actual gauge symmetries are much smaller, so gauge invariance alone does not imply it.
+1. The assignment to all physical orthogonal projectors is nonnegative, normalized, noncontextual and additive under finite orthogonal sums.
+2. A projector annihilating $\psi$ has zero weight.
 
-Normalize the state to $\psi$. By the last symmetry the probability of a unit-vector projector onto $e$ depends only on $x=|\langle e,\psi\rangle|^2$, since the stabilizer acts transitively at fixed $x$ up to phases. Call it $f(x)$. For a general projector $P$, split its range into the line of $P\psi$ if nonzero and the orthogonal remainder, which annihilates $\psi$. Additivity and noncontextuality give weight $f(\|P\psi\|^2)$, with $f(0)=0$ and $f(1)=1$.
-
-For $x,y\ge0$, $x+y\le1$, choose an orthonormal triple in which $\psi$ has coordinates $(\sqrt x,\sqrt y,\sqrt{1-x-y})$. This is possible in the physical space. Merging the first two alternatives gives $f(x+y)=f(x)+f(y)$. Nonnegativity implies monotonicity, normalization fixes rationals and squeezing gives $f(x)=x$. Therefore for arbitrary nonzero physical states,
+For any projector $P$, if either $P\psi$ or $(I-P)\psi$ vanishes the result follows at once. Otherwise choose a three-dimensional subspace containing those two vectors. Its orthogonal complement kills $\psi$, so the restriction is normalized. Apply finite-dimensional Gleason in this subspace. The positive unit-trace matrix has zero quadratic form on $\psi^\perp$ in the subspace by the second postulate, hence vanishes there by positivity and equals $|\psi\rangle\langle\psi|$. The weight of the line through $P\psi$ is $\|P\psi\|^2$. The remainder of the range of $P$ annihilates $\psi$, so finite additivity suffices even for infinite rank. This avoids assuming direction symmetry or infinite-dimensional normality.
+Therefore for arbitrary nonzero physical states,
 $$
              \Pr(i\mid\Psi)=\frac{\|P_i\Psi\|_{\rm phys}^2}
                                         {\|\Psi\|_{\rm phys}^2}.  \tag{4}

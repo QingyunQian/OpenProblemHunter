@@ -59,3 +59,8 @@ def calc(L,T,M,fit,mc):
 np.set_printoptions(precision=6)
 calc(.140,.028,1.136,np.array([.063,.067,.070,.071]),np.array([1.13,1.13,1.139,1.144]))
 calc(.08,.05,1.05,np.array([.046,.061,.051,.055]),np.array([1.03,1.09,1.04,1.05]))
+
+for rho in (-.2,0,.5):
+    w=(2/3)*np.sqrt(.140**2*(1+rho)/2+.028**2)
+    print('rho and predicted width',rho,w)
+print('RMS of .070 alternative',np.sqrt(np.mean((np.array([.063,.067,.070,.071])-.070)**2)))

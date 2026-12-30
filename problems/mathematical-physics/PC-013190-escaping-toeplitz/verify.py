@@ -35,3 +35,11 @@ for k in (8, 12, 16):
     gap = max(a-b for a,b in zip(vals,vals[1:]))
     assert vals[0] >= 4 and vals[-1] <= -4 and gap <= Q(16,k**3)
     print(f"k={k}: endpoints {vals[0]}, {vals[-1]}, k^3 times max gap {float(gap*k**3):.6f}")
+
+for k in [8,12,16]:
+    e=Q(1,k)
+    for n in [0,k-1,k**4-1,k**6]:
+        t=Q(n+1,k)
+        assert t-e*(1+t)>=t/2-e
+        assert (1-2*e)-(-t+e*(1+t))>=1-3*e
+print('Relative-symbol barrier: endpoint and escaping scales verified')

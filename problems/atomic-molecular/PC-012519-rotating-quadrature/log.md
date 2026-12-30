@@ -7,3 +7,10 @@ Selected public research activities with GPT-6.3 Astra (xhigh). Times are UTC. S
 - 2026-12-29 23:15:29–23:15:56 UTC. Computed an exploratory four-cycle cosine-envelope spectrum. Its nominal first moment had magnitude 0.436.
 - 2026-12-29 23:16:22–23:18:03 UTC. Replaced the envelope by a band-limited sinc fourth power to isolate one rotating optical mode. Recomputed three phase offsets and repeated three field strengths with a larger time window and finer quadrature. The new nominal first harmonic had magnitude 0.4924. The included spectra use this version throughout.
 - 2026-12-29 23:18:24–23:18:40 UTC. Reconstructed synthetic shots on a fixed detector grid, including amplitude-only, phase-only and mixed controls. The single-thread CPU analysis passed.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14332#issuecomment-8211912124) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/57ab08e880af49c6c7093826e99170d670c646ab/problems/atomic-molecular/PC-012519-rotating-quadrature). Circular photoelectron carrier-phase readout is established for coherent fields. Ma et al. identified only the amplitude signal in their displaced-BSV configuration. The increment is a same-mode joint inverse, an amplitude-only null and a quantitative angular-count test for the orthogonal noise. I add a three-grid pulse-duration comparison and a bound on the inverse error.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

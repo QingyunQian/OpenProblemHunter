@@ -1,0 +1,7 @@
+symmetric square, Wronskian, cofactors and indicial polynomial passed
+pole pullback degree 1 rank 9 determinant 1
+pole pullback degree 2 rank 9 determinant 512
+pole pullback degree 3 rank 9 determinant 19683
+pole pullback degree 7 rank 9 determinant 40353607
+bubble recursion through 12 and representative-shift checks passed
+63 polynomial tests for ordered-integral reduction

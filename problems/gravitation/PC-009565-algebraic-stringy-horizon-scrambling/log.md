@@ -31,3 +31,10 @@ Ran `verify_all.py` on a remote compute node with single-threaded BLAS and 50-di
 5. **Suite 7C (Ket-action anti-homomorphism sign in Lin–Stanford Eq. (4.18)):** SymPy caught that the 1-particle chord-basis differential operators act on kets $|x\rangle$ via an anti-homomorphism ($[A, B]_{\mathrm{ket}} = B \circ A - A \circ B$), whereas the fake-circle differential operators (Eq. (4.24)) satisfy the standard wavefunction bracket $[A, B] = A \circ B - B \circ A$. Both representations were verified symbolically to exact zero.
 
 Final run of `verify_all.py`: `ALL 7 VERIFICATION SUITES PASSED (elapsed: 60.37 s)`.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13425#issuecomment-8203462363) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e6949b3f599b4e6dcc591c206f5ef9563efed651/problems/gravitation/PC-009565-algebraic-stringy-horizon-scrambling). This extends the power ansatz using the Borchers relation. I retract the old Theorem 3 discriminator and restrict Eq. (13) and Theorem 4 as requested. The transverse logarithmic slope is given explicitly.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

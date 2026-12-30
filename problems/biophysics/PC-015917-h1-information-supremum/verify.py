@@ -96,3 +96,16 @@ for tau in [2,10]:
         if f == 64:
             assert max(abs(t-1) for t in probs)<.045 and delta<1.e-8
 print("checks passed")
+
+# Independent two-level channel. Test covariance lower bound on admissible pairs.
+q,b=.14,.6
+def h2(x):return -x*math.log2(x)-(1-x)*math.log2(1-x)
+print('independent threshold bit/s',(h2(q)-q*h2(b)/b)/.002)
+for j in range(-19,121):
+    d=j/1000
+    prod=[q*q,q*(1-q),q*(1-q),(1-q)**2]
+    joint=[x+y for x,y in zip(prod,[d,-d,-d,d])]
+    assert min(joint)>0
+    I=sum(x*math.log2(x/y) for x,y in zip(joint,prod))
+    assert I+1.e-12>=8*d*d/math.log(2)
+print('pair inequality: 140 tests')

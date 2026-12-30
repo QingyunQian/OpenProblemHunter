@@ -1,6 +1,8 @@
-# PC-131 · Observation probabilities from directed preparation currents
+# PC-131 · Directed preparation currents with entry-relaxation bias
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Conditional measure prescription. Suppression of Boltzmann observers requires a separate assumption on entry or the total visit-weighted transient. Its validity in de Sitter vacua is unresolved.
+
+Vilenkin distinguishes fluctuations from ordinary observers. The review exposed the difference between rate balance and stationary entry. I add the exact transient threshold and reproduce the dominant-fluctuation example.
 
 **A prescription.** Follow the transition network of a causal patch. At each visit count the directed excess of entries into opportunities for observation over their time reversals. Perform that cancellation on preparation histories **before** attaching quantum results. Use the resulting positive currents to weight the local Born distributions. In the model below this gives a normalized law even when equilibrium production of apparent observers has arbitrarily large or infinite total expectation.
 
@@ -56,7 +58,7 @@ For an irreducible, positive recurrent **recycling** jump chain without terminal
 $$
  (F,R)\longmapsto(F+B,R+B)
 $$
-and leaves every positive current and probability unchanged, regardless of $B$'s size. This directly covers Boltzmann brains generated as reversible de Sitter equilibrium fluctuations. No bound on their raw count relative to a decay rate is needed. The assertion is about the measure's net weight, not about which microscopic token one would draw by uniformly sampling raw crossings.
+and leaves every positive current and probability unchanged, regardless of $B$'s size. For a fluctuation channel this requires reversal-invariant occupation at entry and at every age, or matching fluxes by some other argument. Detailed balance of the rate matrix alone is insufficient. The assertion is about the measure's net weight, not about which microscopic token one would draw by uniformly sampling raw crossings.
 
 There is a useful robustness test. If unbalanced fluctuation currents add signed measures $e_i$ before the positive part, put $\varepsilon=\sum_i m_i\int |de_i|$. The change in the unnormalized law has variation norm at most $\varepsilon$, by the scalar Lipschitz bound for positive part followed by integration of probability kernels. If $\varepsilon<Z$, the changed normalizer is positive and the total variation **distance** between normalized predictions is at most $\varepsilon/Z$. Indeed use the triangle inequality with the old denominator for both laws first, then bound the normalization change by another $\varepsilon/Z$ in variation norm, and divide by two. Genuine nonequilibrium production of spurious observers need not cancel. A departure of arbitrarily small constant rate persisting for unbounded time may violate this test. The construction assumes reversible equilibrium fluctuations or a controlled integrated imbalance, not that all possible dynamics enforce it.
 
@@ -68,8 +70,18 @@ $$
 $$
 Its integral is $a/(a+b+\kappa)$. Add equilibrium traffic of rate $h$ each way. Its expected forward count alone is $h/\kappa$ for positive $\kappa$, but its net contribution vanishes. With $(a,b,\kappa)=(2,1,1)$ and $(3,1,1)$, the vacuum weights normalize to $5/8$ and $3/8$. For a binary measurement with local Born probabilities $9/25$ and $16/25$, the probability of the first result is $93/200$. These statements survive $h=10^{100}$ exactly. In the stable terminal limit $\kappa=0$ with the same local two-state dynamics the integrated directed current is $a/(a+b)$, although each raw count diverges when $a,b>0$.
 
+### Entry relaxation and a sharp failure threshold
+
+With ready probability $p_0$ at entry, the surviving net current before clipping is $(a-(a+b)p_0)e^{-(a+b+\kappa)t}$. Therefore the directed contribution per visit is
+$$
+ r=\frac{[a-(a+b)p_0]_+}{a+b+\kappa}.
+$$
+It vanishes for equilibrium entry, while an unready start gives positive weight even at $\kappa=0$ and even for reversible rates. For disjoint ordinary and fluctuation gates take the finite ordinary total $O>0$ and $B=\sum_i m_i r_i$ for the latter, with the sum over gates and visits averaged over entry histories. Apply the positive part before averaging if the histories are resolved. The fluctuation fraction is $B/(O+B)$, so a tolerated fraction $\theta\in(0,1)$ requires and suffices that $B\le\theta O/(1-\theta)$. In the reviewer's example $B=10^{-6}$ and $O=10^{-9}$ give $1000/1001$, despite individually rare fluctuations. If both populations enter the same unresolved gates, use the integrated-variation bound above instead. I assume the bound on $B$ whenever claiming suppression in this separated model. I have no derivation of that bound or of stationary entry for physical de Sitter vacua.
+
 ## 5. Relation to previous measures
 
 [Freivogel](https://arxiv.org/abs/1105.0244) reviews the regulator problem. [Vilenkin](https://arxiv.org/pdf/hep-th/0611271) already distinguished equilibrium fluctuations from nonequilibrium observer production in a pocket measure. [Bousso](https://arxiv.org/abs/1112.3341) analyzes vacuum structure and the arrow of time. [Khoury and Wong](https://arxiv.org/pdf/2205.11524) discuss ancestral priors and transition-network weights. I do not claim the equilibrium distinction or the network resolvent as new. The specific proposal here is maximal reversal-pair cancellation at resolved pre-result sections, together with the network reward and the ordinary quantum mark. It uses both directions of traffic at each age. It gives a norm bound on residual contamination and never needs the separate late-time observer production rate. For instance, a transient equal increase in both directions leaves the answer unchanged even when the late-time rate stays fixed.
 
 The choice of which physical sections constitute preparations is substantive. The positive part is taken before aggregating labels. Arbitrary coarse-graining that merges oppositely directed excesses can change the law. Marginal predictions must be obtained by integrating the fixed resolved law. The construction supplies a conditional, testable selection rule, not a prediction of the vacuum landscape, the prior state, or which physical systems support observers.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-000131/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14219#issuecomment-8210509067) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/77d12fe6c22bafd09ffbe49c8275c27301ab0dca/problems/cosmology/PC-000131-directed-preparations) · [Sources and checks](README.md)

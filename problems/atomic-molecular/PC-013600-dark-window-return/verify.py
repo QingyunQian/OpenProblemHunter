@@ -37,7 +37,7 @@ def amplitudes(temp=5.8,n=80,L=7,x0=.11,xf=18.):
     D=(p*h.conj()-q*hp.conj())/(2j)
     assert abs(prob.sum()-1)<1.e-7
     assert np.max(abs(1-abs(D/A)**2-1/abs(A)**2))<2.e-6
-    return prob,1/abs(A[1])**2,a
+    return prob,1/abs(A)**2,a
 
 # Bause et al. Fig. 4(c), date-independent plot coordinates (Poppler).
 x=np.array([154.817094,200.6335,207.586625,211.668656,214.567094,216.817094,218.656937,220.211625,221.559281,222.746781])
@@ -74,54 +74,6 @@ def survival(T,n):
         z=np.interp(a/h[...,None],tt,G,right=0)
         return 1-u/h*(z*(tweight*16*np.exp(-a))).sum(axis=-1)
     return loss
-def model(T=.5,n=84,verbose=False):
-    loss=survival(T,n)
-    a,P,t=amplitudes(temp=T,n=2*n,L=1,x0=.085,xf=26)
-    W=a*P/(a@P)
-    g=452*I
-    tau=18.e-6
-    print('T n, thermal p capture, N at kBT, thermal mean visits, thermal capture coefficient (1e-11)',T,n,a@P,1/np.interp(1,t,P),W@(1/P),60*unit(T)*(a@P))
-    def ret(d,gamma=452,wall=True):return W@loss(P[:,None]/tau,gamma*I+d,wall)
-    def single(t,d=0):return loss(1/t,g+d)
-    def show(label,v):
-        B,val=fit(v)
-        print(label,'off/first/last, fitted amplitude, cost',v[0],v[1],v[-1],B,val)
-    if verbose:
-        show('one',single(tau))
-        show('270',single(270*tau))
-        show('flat',np.ones_like(g))
-        show('renewal no wall',ret(0,wall=False))
-        show('ms',single(.0026))
-        show('direct + extra',single(tau,8/tau))
-    show('renewal',ret(0))
-    for f in (lambda x:ret(x),lambda x:single(tau,x),lambda x:single(x)):
-        res=minimize_scalar(lambda q:fit(f(np.exp(q)))[1],bounds=(-14,20),method='bounded')
-        q=np.exp(res.x)
-        print('fit parameter',q,'C, cost',fit(f(q)))
-        if verbose:
-            u=brentq(lambda s:fit(f(np.exp(s)))[1]-res.fun-9,-20,res.x)
-            print('cost+9 low',np.exp(u))
-    if verbose:
-        for a0,a1 in ((.001,100.),(452.,1.e6)):
-            res=minimize_scalar(lambda q:fit(ret(0,np.exp(q)))[1],bounds=(np.log(a0),np.log(a1)),method='bounded')
-            print('fitted photo rate',np.exp(res.x))
-            show('photo rate only',ret(0,np.exp(res.x)))
-        show('renewal plus extra',ret(12000))
-        show('renewal + optical',ret(0,452*40))
-        for m in [0.5,1]:
-            II=I[0]+m*(I-I[0])
-            L=lambda d:W@loss(P[:,None]/tau,452*II+d)
-            print('intensity scale',m,fit(L(0)),fit(L(12000)))
-        for q in [2,10,40]:
-            print('increase only 866 light',q,fit(ret(452*I[0]*(q-1))))
-        print('rate, scaled x 1e-11, measured and fitted',np.column_stack([I,b,err,fit(ret(12000))[0]*ret(12000)]))
-        for z in (0,452*.45,452*.95):
-            print('off extra gamma replace',z,W@loss(P/tau,z+np.zeros_like(P)))
-    if T==.5:
-        assert .448<ret(0)[0]<.451 and fit(ret(0))[1]>80
-        assert fit(ret(12000))[1]<7 and fit(single(tau))[1]>300
-    return fit(ret(0))[1]
-print('I, data, errors',I,b,err)
 def chopped():
     # Duration, residual loss and exposure in microseconds
     for fn,D,tau in [(5,.5,6),(5,.25,6),(1,.33,12.9),(1,.33,19),(8,.33,12.9)]:
@@ -134,7 +86,28 @@ def chopped():
         print(fn,D,tau,L,eta,1/(1-.8*eta)-1,L*(1-.1/(1-D)),brentq(lambda x:recovered(1/x,0)-.1,1.,1.e5),1.e6*brentq(lambda x:recovered(1/tau,x)-.1,0.,10.))
     print('weak continuous 90 pct deterministic and exp minimum s',np.log(10)/(.7*452),9/(.7*452))
 chopped()
-model(n=64)
-model(n=104,verbose=True)
-model(T=.3,n=80)
-model(T=1.,n=80)
+def corrected(T,n):
+    loss=survival(T,n)
+    a,P,t=amplitudes(temp=T,n=2*n,L=1,x0=.085,xf=26)
+    def curve(l,d,iv):
+        W=a*P[l]/(a@P[l])
+        return W@loss(P[l,:,None]/(6.e-6 if l==0 else 18.e-6),452*iv+d)
+    def objective(d):
+        return fit(curve(1,d,I))[1]
+    res=minimize_scalar(objective,bounds=(0,50000),method='bounded')
+    print('temperature uK, resolution, capture coefficient, mean visits',T,n,60*unit(T)*(a@P[1]),a.sum()/(a@P[1]))
+    for d in [0.,res.x,12000.]:
+        v=curve(1,d,I)
+        print('d, weak loss, B and Q',d,v[0],*fit(v))
+        if T==.14:
+            iv=np.array([I[0],I[0]+204.])
+            p=curve(1,d,iv)
+            s=curve(0,d,iv)
+            mix=.8*s+.2*p
+            print('s,p,mixed,bright/dark',s,p,mix,mix[1]/mix[0])
+            assert mix[1]/mix[0]>1.7
+    if T==.14:
+        assert 10<objective(0)<13 and 1500<res.x<2100
+    print('reference flat Q',fit(np.ones_like(I)))
+for n in [64,104,140]:corrected(.14,n)
+for T in [.11,.18,.5]:corrected(T,84)

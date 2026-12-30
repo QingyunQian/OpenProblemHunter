@@ -3,3 +3,4 @@ Escaping-branch identity verified.
 k=8: endpoints 6, -10, k^3 times max gap 15.982430
 k=12: endpoints 20/3, -28/3, k^3 times max gap 14.662038
 k=16: endpoints 7, -9, k^3 times max gap 13.998169
+Relative-symbol barrier: endpoint and escaping scales verified

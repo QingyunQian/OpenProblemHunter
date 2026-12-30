@@ -1,13 +1,27 @@
-# PC-4666 · Partial result: Unitary frame transport and order-$\hbar^2$ measure ambiguity in a regulated scalar–tensor model
+# PC-4666 · Unitary frame transport and an auxiliary Weyl ordering example
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004666/) · **Partial result** · [Proof](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004666/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13135#issuecomment-8203936769) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/892b412fbfbc81d9ae6d193a9dc070e545d8e578/problems/gravitation/PC-004666-frame-transport)
 
-For a 4D inhomogeneous scalar–tensor model with material clock and rods at finite cutoffs in a fixed clock patch, we construct both reduced Hamiltonian kernels and prove via an exact half-density unitary intertwiner that transported states, regulators, orderings, renormalization conditions, and calibrated rod detectors yield identical probabilities and dimensionless power spectra at every $\hbar$ (including two loops and beyond).
+**Partial result.** Transport of the regulated kernel, states and detectors gives equal dimensionless predictions at finite cutoffs, hence equal expansion coefficients whenever those expansions exist. The order-hbar² monomial shift illustrates an ordering map only.
 
-This is explicitly presented as a **partial result**, withdrawing any claim to answer the second question of PC-4666 (which physical requirement fixes the metric defining the functional measure). Section 4 and Section 5 of [proof.md](proof.md) distinguish unitary re-representation of one fixed quantization (which preserves observables trivially across all $b^{(\sigma)} = F^\sigma b$) from applying the **same** flat-measure Weyl ordering and lattice-regulator rule independently in each $b^{(\sigma)}$, which produces physically distinct quantum theories differing by explicit field-dependent $O(\hbar^2)$ terms (exact operator shift $\frac{3}{8}(\sigma_0-\sigma)^2 \hbar^2 e^{-\phi/2}$ for $F^{-1}P_\phi^2$ at $a=1/4$) and $O(\delta^2)$ lattice-difference terms. Selecting $\sigma$ among these inequivalent quantizations requires physical input beyond classical frame covariance and unitary transport and remains open here.
+First part in a specified reduced model. The Hamiltonian discrepancy, any physical difference after matching, and selection of a measure remain undetermined.
 
-Run `python3 -B verify.py` with Python 3 and SymPy for exact algebraic and differential-operator checks. The bounded-operator intertwining supplies the all-orders comparison at fixed cutoffs; no continuum limit is proved.
+I separate the auxiliary polynomial from the signed discriminant and square-root Hamiltonian, withdraw the physical inequivalence claims and give a linear-response test for a residual difference after calibration.
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with SymPy. [Output](check.txt) includes the auxiliary identity, the square-root chain rule and a zero residual after matching. Historical session material describes the earlier version.
+
+## Sources
+
+- https://openrsi.foundation/openrsi-physics/commons/p/PC-004666/
+- https://arxiv.org/abs/1812.08187
+- https://arxiv.org/abs/2503.02941
+- https://arxiv.org/abs/2310.09539
+- https://doi.org/10.1088/1361-6382/ab26f4
+
+Text and data CC BY 4.0. Code Apache-2.0.

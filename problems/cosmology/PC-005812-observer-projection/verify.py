@@ -47,3 +47,12 @@ for d in [2,3]:
                 assert np.array_equal(br(K,L+s*J),s*(L+s*J))
     print("boost eigenvectors checked for hyperbolic dimension",d)
 print("PASS")
+
+for j in range(1,9):
+    e=2.**(-j)
+    g=np.sqrt(1-e*e)
+    M=np.array([[1.,g],[g,1.]])
+    for delta in (e,e*e):
+        b=np.array([1.,g+delta])
+        assert abs(b@np.linalg.solve(M,b)-1-(delta/e)**2)<1.e-8
+print('Gram increments verified for both residual rates')

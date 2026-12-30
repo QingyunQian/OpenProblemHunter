@@ -12,3 +12,10 @@
   1. At $O(k^0)$, combining $\widetilde{K}^{(1)}\widetilde{K}^{(1)}$ with $-4\sqrt{p}\,g\,\operatorname{Tr}\widetilde{K}^{(2)}$ satisfies $c_{tl}^{\mathrm{hol}}(0)+2c_{ll}^{\mathrm{hol}}(0)=-4\Omega_0$ and $c_{tt}^{\mathrm{hol}}(0)-c_{ll}^{\mathrm{hol}}(0)=-2\Omega_0$ identically with zero $(\delta K)^2$ counterterm and nonzero fixed $c_{ll}^{\mathrm{hol}}(0) = \frac{26}{15}\bar\mu^2\gamma^2 c^2 + O(\bar\mu^4)$, while perturbing $\bar\mu(E) = \lambda(\det E)^{-1/6}$ gives $\alpha_1 = \alpha_2 = 0$ automatically.
   2. Solving the complete 15-equation $k$-dependent scalar anomaly system (Suite 3) proves that regular anomaly-free closure strictly requires $2a_t+a_l = 3\mathcal{H}$ and (37) even with matter-gravity counterterms, and admits a purely gravitational closed family parameterized by $(c_{ll}(c,p;k), \delta a(c,p;k), B_3(c,p;k))$: Branch 1 ($\delta a = 0$) preserves $\Omega_s = \Omega_0$ and completes $c_{ll}^{\mathrm{hol}}$ uniquely into $\frac{c_{ll}^{\mathrm{hol}}}{p^{3/2}}|\mathcal{Q}_s|^2$ where $\mathcal{Q}_s = -\frac{\kappa}{2}\Pi_{\mathcal{R}}$; Branch 2 ($\delta a = \delta a^{\mathrm{hol}}$) produces an explicitly $k$-dependent deformation $\Omega_s(c,p;k)$.
   3. Verified the exact reduced Mukhanov–Sasaki equation (Branch 1), general symplectic reduced system (Branch 2), and canonical tensor Hamiltonian (Models I & II) in Suite 4 of `verify.py` (`ALL 4 SUITES PASSED`, recorded in `check.txt`).
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13189#issuecomment-8205210535) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/742804f4b21ad992f095488dc696275cc28d233f/problems/gravitation/PC-016220-finite-edge). The reviewer identified the pole in the scalar counterterms and gave the massless indicial exponent. I restrict the closure and derive the two local branches, including the resonant case by reduction of order.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

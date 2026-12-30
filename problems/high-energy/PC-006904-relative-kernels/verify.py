@@ -68,3 +68,11 @@ for x in [F(3,7),F(9,10),F(5,2)]:
     assert 1/((x-1)*(x-2)) == 1/(x-2)-1/(x-1)
 assert support({(0,0):1,(1,):1,(0,):-F(1,2)})=={0,1}
 print("bubble recursion through 12 and representative-shift checks passed")
+
+# Polynomial path identity for tau=t^m, u^2=t^n over [0,1].
+for m in range(1,8):
+    for n in range(9):
+        direct=F(1,n+1)-F(2,n+m+1)+F(1,n+2*m+1)
+        ordered=F(2*m*m,(n+1)*(n+m+1)*(n+2*m+1))
+        assert direct==ordered
+print('63 polynomial tests for ordered-integral reduction')

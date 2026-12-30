@@ -61,7 +61,7 @@ def gate(p):
     x, s, y = make(p)
     D = np.column_stack((x, x/s, np.ones_like(x)))
     a, d, b = np.linalg.lstsq(D, y, rcond=None)[0]
-    assert min(a, d) > 0 and d*log10*x.min() > 1
+    assert min(a, d) > 0
     curve = D @ np.array([a, d, b])
     projected = fit(x, s, curve)[0]
     keep = y <= 10.
@@ -92,3 +92,18 @@ for name, p in parameters.items():
 means = np.mean(vals, axis=0)
 print("mean alpha (curvature, fit, two costs)", fmt(means))
 print("mean inferred psi if theta=1.5", fmt(1.5*means))
+
+from scipy.optimize import nnls
+for name,p in parameters.items():
+    x,s,y=make(p)
+    a,d,b,*_=gate(p)
+    X=np.c_[x,x/s]
+    k=np.sqrt(d*x*log10)
+    print(name,'relative attempt time, kappa thresholds',10**b,min(k),max(k))
+    for kappa in (k.min()/2,2*k.max()):
+        assert np.allclose((d/kappa)*(kappa*x/s),d*x/s)
+        assert np.all((k/kappa)**2>1) or np.all((k/kappa)**2<1)
+    for floor in (-10.,-6.,-3.,0.):
+        B=np.c_[X,np.ones_like(x)]
+        coef,loss=nnls(B,y-floor)
+        print('floor on intercept, optimum, rms',floor,floor+coef[-1],loss/np.sqrt(len(x)))

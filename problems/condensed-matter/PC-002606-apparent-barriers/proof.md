@@ -1,4 +1,8 @@
-# How an additive barrier produces an apparent exponent near one half
+# PC-2606 · Window-dependent entropy exponents and two nonidentifiable cost scales
+
+**Partial result.** Regression on the empirical laws only. Neither the assumed point-to-set relation nor a physical attempt rate is established.
+
+Ozawa et al. supplied the underlying laws and exponents. Challenge #11348 distinguishes static and dynamic lengths. I withdraw the mismatch inequality and add a scale invariance and constrained-intercept tests.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -7,9 +11,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 The quantitative target here is the *effective* configurational-entropy exponent in the three three-dimensional simulated liquids of [Ozawa et al.](https://arxiv.org/pdf/1905.08179), Fig. 5 and adjoining text. The problem explicitly allows an explanation of this observable. I find two effects.
 
 1. Within the published empirical laws, the observed small power is effectively a measurement of a ratio of curvatures. This predicts both the magnitude and the ordering of the three exponents, including the outlying hard spheres.
-2. There is a simple activated explanation consistent with those curves. A finite local cost, added to the collective barrier, dilutes its logarithmic size slope at accessible lengths. Projecting this model onto the published fitting form gives a mean $\alpha=0.484$ even with $\psi=\theta=1.5$ asymptotically and with a barrier **above** the mismatch cost at every size.
-
-Thus the anomaly can be a pre-asymptotic effect. These curves by themselves do not determine a unique microscopic path.
+2. A three-parameter fit illustrates why a small apparent exponent need not determine a barrier law. It uses the same smooth curves. It has no independent static-length or kinetic calibration.
 
 ## Predicting the fitted power from curvature
 
@@ -46,7 +48,7 @@ There is exactly one positive root as $u>0$ on the intervals. The entropy law gi
 
 Here the last three columns minimize the mean squared vertical residual on 501 points uniformly spaced in $y$ in each window. At each trial $\alpha$ the linear coefficients are profiled out. For the full window, increasing to 4001 points changes each answer by less than 0.0002. Small differences from the reported values are expected given the use of rounded Table I parameters and explicit uniform weighting. The midpoint prediction alone is within 0.037 of each target. The large shifts with window explain why even a very straight generalized plot need not measure a constant scaling exponent. For example, the full HS3D fit has an RMS residual of just 0.0323 decades yet its two end-window fits differ by more than a factor of four.
 
-## Constructive activation theory
+## A curve-fitting illustration
 
 Consider a rearrangement requiring a local preparation of energy $E_c$ and a collective passage of cost $\Delta\ell^{3/2}$ while the preparation is maintained. A simple realization has Poisson attempts, a probability $\exp(-E_c/T)$ of preparing, and a conditional probability $\exp(-\Delta\ell^{3/2}/T)$ of passage on that attempt. Failed attempts reset. Multiplication of the two probabilities gives the rate exactly, hence an additive barrier. This particular physical assumption is testable. Two waiting times for independently completed, permanently stored steps would give a different law.
 
@@ -66,7 +68,7 @@ $$
 =\frac{3/2}{1+(a/d)s}
 $$
 
-at the mosaic length. It tends to $3/2$ as $\ell$ grows, from below. Also $\Delta/\Upsilon=d\,x\ln(10)/\kappa^2$. Taking $\kappa=1$ in the table's entropy units gives $\Delta>\Upsilon$ for every row from the warm edge of the fit down through any colder continuation. The size-independent positive cost only strengthens the bound. Thus the size slope and the inequality on *costs* can behave very differently. Equivalently, in the problem's leading-power notation the effective prefactor along the mosaic curve is $\Delta+E_c s/\kappa$.
+at the mosaic length. It tends to $3/2$ as $\ell$ grows, from below. Also $\Delta/\Upsilon=d\,x\ln(10)/\kappa^2$. For any scale factor $c>0$, replacing $(\kappa,\Delta)$ by $(c\kappa,\Delta/c)$ leaves every fitted point unchanged but divides the ratio by $c^2$. Even adding the local cost gives the ratio $(a s+d)x\ln(10)/\kappa^2$ to the mismatch cost at the mosaic length, also undetermined. For the collective part alone, the range of the critical $\kappa=\sqrt{d x\ln(10)}$ on the three grids is 2.121–2.469, 3.370–4.259 and 3.369–3.974 respectively. Either strict ordering can hold throughout each finite window. A constant $\kappa$ requires $\ell^{3/2}s$ to be constant on independent point-to-set measurements. That hypothesis is untested here.
 
 The slope formula alone would be insufficient because the experimental regression has an unknown intercept. Fit $a,d,b$ by linear least squares to the separate laws above, then apply the **same free-intercept extraction** to $y_{\rm act}$. Both physical cost coefficients are positive without constraints.
 
@@ -76,12 +78,9 @@ The slope formula alone would be insufficient because the experimental regressio
 | SSV3D | 1.289 | 1.988 | −5.921 | 0.068 | 0.188 | 0.736 |
 | SSP3D | 5.388 | 3.003 | −12.153 | 0.074 | 0.214 | 0.506 |
 
-Errors are absolute in decades on the specified grid. The cold test separately fits only $3\le y\le10$ and predicts the remaining points through 12. This tests extrapolation on the reconstructed laws. As a reference, fixing $\alpha=1$ with no separate local cost yields full-window RMS errors of 0.370, 0.062 and 0.135 decades, respectively. The two-cost theory gives a mean apparent $\psi=(3-\theta)\alpha=0.726$ using the question's $\theta=1.5$. It quantitatively reproduces the small effective powers without sub-mismatch barriers.
+Errors are absolute in decades on the specified grid. The cold test separately fits only $3\le y\le10$ and predicts the remaining points through 12. This tests extrapolation on the reconstructed laws. As a reference, fixing $\alpha=1$ with no separate local cost yields full-window RMS errors of 0.370, 0.062 and 0.135 decades, respectively. The two-cost theory gives a mean apparent $\psi=(3-\theta)\alpha=0.726$ using the question's $\theta=1.5$.
+## Attempt-time sensitivity
 
-## Discriminating the mechanisms
+Relative to $\tau_o$ the three fitted attempt times are $3.81\,10^{-16},1.20\,10^{-6},7.02\,10^{-13}$. As the review points out, Table I converts the HS3D and SSP3D values to roughly $10^{-12}$ in simulation units. I have no physical justification for these values. For an independent proposed lower limit $B$ on $b$, replace $b=B+q$ and solve a nonnegative least-squares problem with columns $x,x/s,1$ against $y-B$. This gives the minimum RMS error under the floor, even allowing either energy to vanish. For $B=-6$ the RMS errors in decades are .250, .023 and .185. For $B=-3$ they rise to .328, .240 and .680. These are sensitivity settings, not physical calibrations. The fit does not establish a kinetic mechanism.
 
-The intercepts, especially for HS3D, would give very short times if interpreted as elementary vibration periods. Here they parameterize an effective number and rate of attempts in the slow regime. No independent estimate of those rates was imposed. The fit is restricted to that regime and does not extrapolate to the onset. Measuring the prefactor independently is one way to reject this specific realization.
-
-Another distinguishing test is to plot $T\ln(\tau/\tau_{\rm attempt})$ against $\ell^{3/2}$ for measured static lengths. This theory predicts a positive intercept and constant slope, and a recovery of the full exponent in the **difference** of barriers after subtracting the local cost. A single fractional power predicts persistent curvature. A sufficiently cold extension also separates the two-cost theory, which diverges as $1/s$ in the barrier, from the finite parabolic continuation at $T_K>0$. The two laws were compared only on the observed fitting window. The curvature prediction for narrow windows uses the parabolic continuation within that window and need not hold in the asymptotic regime.
-
-The result addresses the quantitative $\alpha$ alternative in PC-2606. It does not establish an asymptotic theorem for atomistic liquids or determine the actual mechanism in every glass former. [Bouchaud](https://arxiv.org/abs/2402.01883) and [Pica Ciamarra](https://arxiv.org/abs/2610.36071) discuss the difficulty of distinguishing mechanisms by fits. As correctly pointed out in [challenge #11348](https://github.com/OpenRSI-Foundation/physics-commons/issues/11348), [Nishikawa and Berthier, Fig. 5](https://arxiv.org/pdf/2307.08110) report mobile clusters and a power near 0.84 for a *dynamic* four-point length. That lattice result supplies no static length or logarithmic barrier input to this calculation.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002606/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14169#issuecomment-8210005490) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/2562f72e16a0c9bd8953ceced31416d08be4f192/problems/condensed-matter/PC-002606-apparent-barriers) · [Sources and checks](README.md)

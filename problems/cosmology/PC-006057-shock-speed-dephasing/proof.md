@@ -1,10 +1,14 @@
-# A two-sided shock-speed model for the compressional decorrelation envelope
+# PC-6057 · Conditional shock dephasing and sensitivity to side correlation
+
+**Partial result.** The side covariance and weighted speed distribution are missing. The model does not establish the cause of the measured damping or predict both the carrier and width independently.
+
+The source already reports a simple width estimate. The additional result is the dependence on the two-sided velocity law and a direct comparison of its sensitivity with the fit spread.
 
 ## Mechanism and observable
 
 Set light speed to one and write $c=1/\sqrt3$ for the sound speed. The bag equation of state in arXiv:2505.17824v1 (S) fixes this speed in both phases. A fluctuating material sound speed cannot explain this run. The mechanism tested here is **ballistic phase mixing of steepened compression fronts**. Nonlinear steepening transfers longitudinal power to shocks, collisions give different fluid velocities on their two sides, and those velocities determine how fast each front moves. A coherent vortical component can carry both sides together. The oscillation measures a mean front speed, whereas the decay measures the dispersion around that mean.
 
-This is a quantitative closure for the question's model test. It gives a way to falsify the proposed process using one-time flow measurements. The reported decorrelation fits alone do not uniquely identify the process.
+These are conditional model calculations. It gives a way to falsify the proposed process using one-time flow measurements. The reported decorrelation fits alone do not uniquely identify the process.
 
 ## From fronts to the normalized correlation
 
@@ -58,6 +62,10 @@ Use the one-component rms **three-velocities** $L=.140,T=.028$ in S Table 7 as p
 
 The rms width error over the four bins is .00322. Taking just $T$, just $L$ or the full unmodified one-component rms gives .03987, .07232 or .07509 respectively. This is a descriptive test against rounded fits from one realization, with no independent-error assumption. Inverting the formula for $\rho$ illustrates how little side correlation is required. It was not used to tune the prediction.
 
+### Sensitivity and a competing estimate
+
+Varying the unmeasured side correlation from $-0.2$ to $0.5$ changes the predicted width from 0.0619 to 0.0830 (approximately). For equally dispersed jointly Gaussian faces the sum and difference remain independent at those correlations, hence the same jump reweighting argument applies. The uncertainty from this choice exceeds the spread among the four fitted widths. The source observation $v_\parallel/(2\sqrt3)\simeq .070$ gives RMS discrepancy about .00384, close to .00322. These four points do not distinguish the mechanisms. In particular a calibrated carrier is not a prediction of $M_\parallel$ and the area-times-jump-squared side distribution and covariance have not been measured.
+
 ### Nonlinear and shape checks
 
 To check the neglected velocity terms, integrate the **exact** jump law over the same side distribution, accepting $d>u$ and $|d|,|u|<1$ and reweighting by $(d-u)^2$. The verifier uses Gauss–Hermite quadrature in independent sum, difference and common coordinates. A zero directional drift already gives $m/c=1.031$ after shock selection, too low for this detonation. Calibrate the single normal drift $D_0$ to the measured average **oscillation** $m/c=1.136$. No damping data enter. This requires $D_0=.1565$ and predicts width .06682, skewness −.240 and excess kurtosis .214. Orders 24, 36 and 48 give widths agreeing within .00001. The drift is a conditional mean, distinct from the zero vector mean in an isotropic box. Measuring that mean in oriented compressions is a separate test.
@@ -72,4 +80,6 @@ The empirical scale range here is precisely the four bins above, for $\alpha_n=.
 
 In addition one needs $kR_{\rm curvature}\gg1$, $k\ell_{\rm thickness}\ll1$, and little change of the weighted population before dephasing. More quantitatively, a speed drift bounded by $A$ per unit time gives phase error at most $k A\Delta t^2/2$ by integration. This must be small, and the normalized weights of surviving patches must remain close. The global times alone cannot guarantee those local conditions. Patch merger, coherent reflections, finite wall contributions and sweeping decorrelation beyond the ballistic window all delimit the explanation. A Gaussian cannot be exact at all lags for bounded relativistic speeds.
 
-A decisive simulation check is to remove scalar walls, locate compressive fronts with simultaneous pressure and velocity jumps, orient their normals, and histogram their speeds with area times normal jump squared. Compare both its characteristic function and the side-sum covariance to the Fourier correlation. Subtract the predicted patch displacements before correlating. In this model the early Gaussian loss is removed to first order, whereas removing only vortical advection leaves most of it. Conversely a different ensemble of waves with exactly the same distribution of Doppler-shifted phase speeds would produce the same measured normalized correlator. This degeneracy explains why the present test establishes a quantitatively sufficient nonlinear mechanism and range for the reported envelope but cannot establish exclusive causation from fitted curves alone.
+A decisive simulation check is to remove scalar walls, locate compressive fronts with simultaneous pressure and velocity jumps, orient their normals, and histogram their speeds with area times normal jump squared. Compare both its characteristic function and the side-sum covariance to the Fourier correlation. Subtract the predicted patch displacements before correlating. In this model the early Gaussian loss is removed to first order, whereas removing only vortical advection leaves most of it. Conversely a different ensemble of waves with exactly the same distribution of Doppler-shifted phase speeds would produce the same measured normalized correlator. This degeneracy leaves the proposed mechanism unverified.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-006057/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13957#issuecomment-8207973534) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/59772e2f5f983df494531b46e8041211a9960fc6/problems/cosmology/PC-006057-shock-speed-dephasing) · [Sources and checks](README.md)

@@ -1,10 +1,14 @@
-# A rotating photoelectron harmonic reads the orthogonal quadrature
+# PC-12519 · A near-single-cycle circular readout and its duration limit
+
+**Partial result.** Partial result for near-single-cycle circular driving. The roughly 70 fs linearly polarized regime of Ma et al. remains open.
+
+Circular photoelectron carrier-phase readout is established for coherent fields. Ma et al. identified only the amplitude signal in their displaced-BSV configuration. The increment is a same-mode joint inverse, an amplitude-only null and a quantitative angular-count test for the orthogonal noise. I add a three-grid pulse-duration comparison and a bound on the inverse error.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 ## Observable
 
-There is a positive answer in the bright-field limit, with **both** components in the same few-cycle circular mode. Choose an unpolarized isotropic atomic target and record a full azimuth in the polarization plane. Reference the carrier phase of the displacement to the pulse envelope. Define the complex field sample relative to this coherent reference as
+Consider a restricted bright-field example with both components in the same near-single-cycle circular mode. Choose an unpolarized isotropic atomic target and record a full azimuth in the polarization plane. Reference the carrier phase of the displacement to the pulse envelope. Define the complex field sample relative to this coherent reference as
 
 $$
  z=1+X+iY=R e^{i\delta}.
@@ -86,3 +90,20 @@ Thus even an amplitude-noise control with strongly fluctuating yield does not pr
 [Dietrich, Krausz and Corkum](https://opg.optica.org/ol/abstract.cfm?uri=ol-25-1-16) proposed using electron direction to measure a circular pulse's absolute phase. The additional result here is the calibrated joint response and its inversion for **same-mode displaced BSV**, with an explicit phase-channel null for pure amplitude fluctuations and a finite-count separation test. [Ma et al.](https://arxiv.org/pdf/2610.31811) report amplitude noise in xenon and pose the phase question. [Li et al.](https://arxiv.org/abs/2610.16077) use different colours. The solution changes pulse duration and polarization relative to Ma et al. It predicts an observable in the stated same-colour class and makes no claim of a signal in their unmodified data.
 
 The angular covariance is independent of the Volkov approximation. Contrast, count budget and yield calibration are model- and target-dependent. The illustration neglects depletion, continuum Coulomb effects and focal averaging. Real calibration must include these. The field treatment assumes a bright stochastic displacement per shot and negligible back-action. This is no simultaneous projective measurement of conjugate quantum observables and makes no claim of sub-vacuum resolution.
+
+## Duration control and failure of the extrapolation
+
+For $x=\omega t$, $f=\mathrm{sinc}^4(0.95x/4)$ the carrier-envelope intensity $f^2$ has FWHM **0.958 optical cycles**, about 0.96. Differentiating the circular vector potential gives the electric intensity proportional to $f^2+(df/dx)^2$, with FWHM 0.997 cycles. To separate duration from the choice of side lobes I also used $f=\exp[-2\log(2)(x/(2\pi w))^2]$, with nominal intensity FWHM $w$ cycles. The derivative is retained. At the same peak amplitude and acceptance, zero phase and $R=1$, [direct quadrature](duration.txt) gives the modulus of the first harmonic after momentum integration.
+
+| $w$ | coarse | medium | fine |
+|---:|---:|---:|---:|
+|1|0.4430|0.47033154|0.47033154|
+|2|0.0537|0.05594879|0.05594879|
+|3|0.000260|0.0000196301|0.0000196296|
+|4|0.000274|0.0000010113|0.0000010107|
+
+Use a half-window $3.6w$ periods, with $(N_t/w,N_r,N_\theta,N_z^+)=(480,144,72,2),(1080,336,128,4),(1440,448,160,4)$. The coarse results greatly overestimate the faint harmonics. Agreement between the two finer grids is a numerical sensitivity test without a certified error bound. The loss in angular precision also follows directly from the inverse. If the first moment has magnitude $h$, additive complex error of magnitude at most $\epsilon<h$ permits an angular error up to $\arcsin(\epsilon/h)$ by tangency to the error disk. For $\epsilon\ge h$ the phase can be undefined. Covariance alone gives no protection as $h$ shrinks.
+
+The response is already strongly suppressed at two cycles and negligible on this scale by three to four. Ma et al. used approximately 70 fs, linearly polarized pulses. Neither the circular symmetry argument nor this integration gives their signal. Tracking of $Y$ in that measured regime is neither demonstrated nor refuted.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012519/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14332#issuecomment-8211912124) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/57ab08e880af49c6c7093826e99170d670c646ab/problems/atomic-molecular/PC-012519-rotating-quadrature) · [Sources and checks](README.md)

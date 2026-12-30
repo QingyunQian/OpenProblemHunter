@@ -18,3 +18,18 @@ SSP3D
   a, d, b, max error, withheld max error, implied alpha 5.387854 3.002808 -12.153364 0.073689 0.214028 0.506224
 mean alpha (curvature, fit, two costs) 0.456789 0.483806 0.484235
 mean inferred psi if theta=1.5 0.685184 0.725709 0.726352
+HS3D relative attempt time, kappa thresholds 3.806687221417324e-16 2.120881458361864 2.4691830020120085
+floor on intercept, optimum, rms -10.0 -10.0 0.14911961466791815
+floor on intercept, optimum, rms -6.0 -6.0 0.25044251200253836
+floor on intercept, optimum, rms -3.0 -3.0 0.3277324404022315
+floor on intercept, optimum, rms 0.0 0.0 0.5409106287455605
+SSV3D relative attempt time, kappa thresholds 1.199312296898721e-06 3.370247229341202 4.2589492012337615
+floor on intercept, optimum, rms -10.0 -5.921067713348496 0.02269107848594391
+floor on intercept, optimum, rms -6.0 -5.921067713348512 0.022691078485943414
+floor on intercept, optimum, rms -3.0 -3.0 0.23987795449885096
+floor on intercept, optimum, rms 0.0 0.0 0.893070811794884
+SSP3D relative attempt time, kappa thresholds 7.024824906746826e-13 3.369241914539779 3.973582890462711
+floor on intercept, optimum, rms -10.0 -10.0 0.057620821431578845
+floor on intercept, optimum, rms -6.0 -6.0 0.18457259196789597
+floor on intercept, optimum, rms -3.0 -3.0 0.6797799958408148
+floor on intercept, optimum, rms 0.0 0.0 1.2140643563831692

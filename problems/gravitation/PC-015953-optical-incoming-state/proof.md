@@ -1,4 +1,8 @@
-# The incoming state belongs to the material normal modes
+# PC-15953 · Preparation-dependent input occupations in two linear analogue models
+
+**Partial result.** The uniform switch is prescribed. Preparation during formation of a physical material horizon remains to be derived.
+
+Corley and Jacobson already exhibited bosonic lattice precursors identified modulo a reciprocal vector. The new comparison is of the occupation maps at fixed final parameters in two explicit models. I withdraw the earlier characterization of lattice work as exclusively fermionic.
 
 Qingyun Qian
 
@@ -85,4 +89,8 @@ Indeed in the variables \(H_0^{1/2}Y\) the energy is Euclidean and the commutato
 
 ## Implications and limits
 
-The [original lattice problem](https://arxiv.org/pdf/hep-th/9709166) and the [fermionic Floquet and local-quench results](https://arxiv.org/pdf/2204.06583) motivate following the source rather than assigning a state at an arbitrary wave number. Existing optical calculations already exhibit polariton branches and spontaneous emission for a specified incoming vacuum. The additional results here are the folded microscopic channel and the actual occupation map from preparation, including the three-pole quench and energy partition. The two preparations at fixed final parameters rule out determining the input from dispersion and surface gravity alone. For another material the same pullback needs its measured or computed high-frequency dynamics and preparation. In particular the silica parameterization is a lossless model prediction, not a claim that a Sellmeier fit remains valid through an absorbing band or to atomic wave numbers. The lattice example resolves the cutoff without any such extrapolation. No outgoing temperature or experimental confirmation is inferred.
+[Corley and Jacobson](https://arxiv.org/pdf/hep-th/9709166), §§3–5, already use a **bosonic scalar** on a falling lattice. Short incoming waves identified modulo the reciprocal lattice vector feed outgoing waves from a free-fall vacuum. The [fermionic Floquet and local-quench study](https://arxiv.org/pdf/2204.06583) is a separate reference. Folding and a short-wave origin are prior work.
+
+The additional lattice calculation here follows two roots through the zone boundary in the specified resonator model and evaluates occupations on those same branches for two specified preparations at identical final parameters. The uniform switch from $R/\sqrt{1.3}$ to $R$ gives .003987 and .003912, compared with zero for preparation in the final vacuum. The optical calculation treats three resonances explicitly. These are model comparisons. There is no derivation of the actual pre-front state in a material, of the switch during horizon formation or of the subsequent outgoing temperature.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015953/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13899#issuecomment-8207501560) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/02387094ce9bcf2a473d72856cf8602402914d6e/problems/gravitation/PC-015953-optical-incoming-state) · [Sources and checks](README.md)

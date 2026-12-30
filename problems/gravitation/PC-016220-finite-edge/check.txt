@@ -37,3 +37,4 @@ SUITE 4: Gauge-Invariant Reduction, Modified Mukhanov-Sasaki & Tensor EOMs
 ============================================================================
 ALL 4 SUITES PASSED
 ============================================================================
+Two indicial roots verified. No propagation through H=0.

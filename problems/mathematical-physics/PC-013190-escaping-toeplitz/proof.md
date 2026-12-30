@@ -1,4 +1,8 @@
-# Escaping Toeplitz states defeat setwise semitoric recovery
+# PC-13190 · Escaping radial Toeplitz levels without uniform ellipticity
+
+**Partial result.** The counterexample requires the weaker discreteness-only formulation. Semitoric recovery with uniform ellipticity at infinity remains open here.
+
+The review identified the quantum properness convention after Definition 3.6 of Le Floch and Vũ Ngọc. I withdraw the unrestricted answer and add a quantitative no-escape estimate and lower bound for the opposite-sign comparison.
 
 ## 1. Inequivalent classical systems
 
@@ -52,4 +56,14 @@ For **any** point of either spectrum in a compact window with $|H|\le R$, use it
 
 ## 4. Scope of the counterexample
 
-The fixed-symbol order bound in Section 2 permits higher powers of $u$ multiplied by positive powers of $h$. The states in (3) have $u$ on the scale $k^3$, far from every fixed classical window. Classically proper $F$ and discreteness separately at each $k$ do not rule them out. The squared pair is not uniformly elliptic at infinity in its global order class. For instance its leading classical growth is quadratic in $u$ whereas its exact higher coefficients include a nonzero multiple of $u^8$. No order bound for those coefficients is dominated by the principal growth there. This is why the uniform functional calculus hypothesis in Proposition 7.8 of the cited paper matters. PC-13190 imposes its ellipticity requirement on the pseudodifferential option. The product here is the holomorphic Berezin–Toeplitz option, with a compact sphere factor, and uses the stated noncompact allowance. No assertion about recovery under an additional uniform localization assumption is needed to refute the proposed implication.
+The fixed-symbol order bound in Section 2 permits higher powers of $u$ multiplied by positive powers of $h$. The states in (3) have $u$ on the scale $k^3$, far from every fixed classical window. Classically proper $F$ and discreteness separately at each $k$ do not rule them out. The squared pair is not uniformly elliptic at infinity in its global order class. For instance its leading classical growth is quadratic in $u$ whereas its exact higher coefficients include a nonzero multiple of $u^8$. No order bound for those coefficients is dominated by the principal growth there. This is why the uniform functional calculus hypothesis in Proposition 7.8 of the cited paper matters.
+
+**Why the qualification is essential.** After Definition 3.6 [Le Floch and Vũ Ngọc](https://arxiv.org/pdf/2104.06704) adopt proper quantum systems throughout, discussing ellipticity at infinity explicitly in the pseudodifferential setting. The product above uses the underlying M3 spaces only. I withdraw the inference that the Toeplitz option dispenses with proper quantum localization. As the reviewer points out, putting the plane observable first would even allow the same escaping branch for a proper classical circle momentum. Its sign reverses the classical momentum image, while the setwise window estimate is unchanged. Treating discreteness as sufficient for their Theorem 3.9 would therefore give a spurious contradiction.
+
+## 5. A quantitative separator for the radial diagonal subclass
+
+There is a direct obstruction to repairing the counterexample by tuning lower-order terms. Let the plane eigenvalues be $b_h(t)$ and $-c_h(t)$, with both functions within $C h(1+t)$ of $t$ on the entire lattice. For $Ch<1/2$ each is bounded below before the sign change by $t/2-Ch$. Thus bounded measured energy forces $t\le 2(R+Ch)$, eliminating the escaping mesh. More strongly, choose $n=k-1$ so $t=1$. Its positive energy is at least $1-2Ch$, while every negative-branch energy is at most $Ch$. Taking any sphere eigenvalue in $[0,1]$ now exhibits a point in the fixed window $[0,1]\times[-2,2]$ at distance at least $1-3Ch$ from the other joint set. This separation is uniform for all sufficiently large $k$.
+
+This sufficient hypothesis holds for radial contravariant symbols $u+r_h(u)$ with $|r_h(u)|\le Ch(1+u)$ by taking diagonal expectations and using (2). It fails for (1). More generally, without a rate, uniform escape of the absolute eigenvalues at infinity plus bounded-window convergence to $t$ again gives separation by first restricting to a fixed larger window. Neither argument proves inverse recovery for arbitrary elliptic Toeplitz systems.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013190/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13344#issuecomment-8202594401) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/16c57ff513f5cb03c320527cc5ca85d0ddc4a911/problems/mathematical-physics/PC-013190-escaping-toeplitz) · [Sources and checks](README.md)

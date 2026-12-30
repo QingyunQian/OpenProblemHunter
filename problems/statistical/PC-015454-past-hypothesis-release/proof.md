@@ -1,4 +1,8 @@
-# When a cosmological preparation predicts local entropy growth
+# PC-15454 · Conditional entropy transfer and preparation bounds independent of the failure set
+
+**Partial result.** Conditional transfer only. Equation (1) restates conditional failure. The cosmological premise alone gives no estimate here of compatible volumes.
+
+Winsberg motivates the projection question. The chi-square extremum (2) is known from Jiang and Guan and De Bock. The additional results concern its Hamiltonian interpretation, the preparation examples and a stability bound that needs no information about the failure basin.
 
 ## 1. Three distinct tests at release
 
@@ -26,7 +30,9 @@ $$
 $$
 Indeed the failure probability is $e a_F/(e a_F+(1-e)a_G)$. Null or full failure cells give zero or one. In particular as $e\to0$, reliable transfer requires and suffices that $e a_F/a_G\to0$ with $a_G>0$ eventually. A large bias can be harmless if it avoids the rare incoming states that would undo relaxation.
 
-## 2. An optimal guarantee without knowing the alignment
+## 2. Known chi-square event bound under a volume-bias constraint
+
+The optimization underlying (2) is known. See [Jiang and Guan, Proposition 5](https://optimization-online.org/wp-content/uploads/2013/09/4044.pdf) · [De Bock, Eq. (3)](https://arxiv.org/pdf/2605.30091). Proposition 5 gives the inverted chance constraint. Taking a complement converts the lower-event formulation to the upper-event one. The derivation below fixes the normalization for this application.
 
 Suppose the only preparation control is
 $$
@@ -81,3 +87,25 @@ Use uniform disk area as local volume and angular fractions of a turn. Let $M$ b
 For any $e\le q\le1$, use the two weights of Section 2, now as a function $w(v)$ on $M$. The early region allows every $z$ in the disk, requires $v\in M$, and restricts the ancillary action to $0\le u\le e\,w(v)$ with arbitrary phase. The upper bound is at most one. Its relative phase volume within the stated initial ranges and unit action range is $e/8$ for **every** $q$. It is a single coarse event defined by sectors and intervals of action. Its volume can be made arbitrarily small. The swap supplies release density $w\nu$, so the actual failure probability is $q$. At $q=1$ the initial region factorizes, $v\in F$ and $u\in[0,1]$. There is then no residual statistical dependence of the released subsystem on the environment. At $q=e$ the region also factorizes and supplies exactly the usual uniform prediction. In both cases the local radial energy law is identical.
 
 The example is a finite-window test of entropy growth, not a model of the actual early universe. It isolates the missing input. Even an arbitrarily small early volume, energy exchange, and exact independence after preparation leave the alignment of that volume with the local relaxation basins undetermined. For a physical model, estimates of local relaxation, the compatible-volume bias and the effect of residual coupling are separate tasks.
+
+
+## 5. Preparation controlled by bath geometry, independently of failure
+
+Here is one class in which (1) has testable inputs. At release take a common product chart, with bath coordinates $y$ in a flat torus. Assume that throughout the preparation interval the tangent generator of the inverse Hamiltonian flow has operator norm at most $L$ on a tube containing the paths from $(x,y)$ to $(x_0,y)$, with $|x-x_0|\le d$ for $x\in M$. Let the early cut be $g(\Phi_{-T}(x,y))\le0$ for a $K$-Lipschitz $g$. Allow a fixed bath mask $C(y)$. With $\rho=K e^{LT}d$, define
+$$
+ m=\ell\{C,\ g(\Phi_{-T}(x_0,y))\le-\rho\},\qquad
+ M_+=\ell\{C,\ g(\Phi_{-T}(x_0,y))\le\rho\}.
+$$
+The variational equation and Gronwall give the pointwise inclusions bounding every $a(x)$ between $m$ and $M_+$. For $m>0$ the failure probability is therefore at most
+$$
+ \frac{e M_+}{(1-e)m+e M_+}.
+$$
+Only one reference slice and a stability bound enter. In particular, for sequences with $e\to0$ and $M_+/m$ bounded the conditional error vanishes, for **all** tests of the prescribed isolated dynamics. This estimate is crude at large preparation times.
+
+A sharper example is a pair of equal-frequency unit harmonic oscillators with a mixing term $\gamma(q_1p_2-q_2p_1)$, $|\gamma|<1$. The two quadratic generators commute since simultaneous phase rotation preserves the determinant. At backward time $T$ the second plane is, up to an isometry, $c y-s x$ with $c=\cos(\gamma T),s=\sin(\gamma T)$. Take the early bath disk $|c y-s x|\le r$, release mask $|y|\le R$ and $|x|\le d$ in the local cell. An early system disk larger than $|c|d+|s|R$ makes the past restriction finite without cutting the allowed fibres. For $c\ne0$, the triangle inequality sandwiches each allowed fibre between concentric disks of radii
+$$
+ r_\pm=\min\{R,(r\pm |s|d)_+/|c|\}.
+$$
+Thus $a_F/a_G\le (r_+/r_-)^2$ when $r_->0$. In fact if $r+|s|d\le R|c|$ the translated disk fits entirely and the projection is exactly uniform. This is a coupled dynamics with a simple early cut chosen independently of the later failure set. Neither useful thin-layer estimates nor such an oscillator structure are implied by the cosmological low-volume premise alone.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015454/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13438#issuecomment-8203472202) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/91917f38d786b41c4d92032541da5bfe7c23bfda/problems/statistical/PC-015454-past-hypothesis-release) · [Sources and checks](README.md)

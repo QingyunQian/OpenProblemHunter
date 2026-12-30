@@ -38,3 +38,10 @@ for L,expected in [(2,1),(5,0)]:
     R=(A1-L*B).col_join(A2-L*(s.eye(3)-B))
     assert len(R.nullspace())==expected
 print("PASS illustrative noncommuting two-vertex pencil")
+
+B=s.eye(2)/2
+A1=s.diag(1,2)
+A2=s.diag(2,1)
+assert A1+A2==3*s.eye(2)
+assert not (A1-3*B).nullspace()
+print('aggregate rank two, joint rank zero')

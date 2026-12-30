@@ -43,3 +43,11 @@ for f,r,h in product(range(10),repeat=3):
     for e in range(-4,5):
         assert abs(max(f-r+e,0)-max(f-r,0))<=abs(e)
 print("exact current, network and stability checks passed")
+
+def reward(a,b,k,p):
+    return max(F(0),a-(a+b)*p)/(a+b+k)
+a,b,k=F(1),F(999999),F(0)
+assert reward(a,b,k,a/(a+b))==0
+B,O=reward(a,b,k,0),F(1,10**9)
+assert B/(B+O)==F(1000,1001)
+print('Fluctuation share for unready entry:',B/(B+O))

@@ -7,3 +7,10 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - At 18:12:01 UTC, the remote CPU checked nine bubble thresholds 1+k/10, k=1,...,9. Pullback degrees 1, 2, 3, 7 gave full-rank residue determinants 1, 512, 19683 and 40353607. The normalized bubble logarithm recursion passed to degree 12.
 - By 18:13 UTC, checked [Bloch, Kerr and Vanhove, Eqs. (2.2.2), (2.2.3) and (2.3.8)–(2.3.11)](https://arxiv.org/pdf/1406.2664). The symmetric-square Wronskian cancels the leading polynomial in the variation-of-constants forms, leaving three homogeneous periods times dx.
 - At 18:13:15–18:13:16 UTC, the expanded remote verifier passed the symmetric-square coefficients, cofactors, Wronskian and polynomial leading term. By 18:16 UTC the writeup included the invariant-line obstruction, trace descent of primitives and the distinction between logarithmic power bounds and physical-sheet analyticity.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14072#issuecomment-8209184363) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/high-energy/PC-006904-relative-kernels). The review points out the known modular representation in Eq. (2) of arXiv:2207.12893. I derive the ordered double integration that reconciles it with the full-period-field count and separate independent invariants from moving slices.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

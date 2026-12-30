@@ -1,9 +1,8 @@
 """Reanalyse Delteil, Buil & Hermier (CC BY 4.0, doi:10.5281/zenodo.18771837).
-Run with Python 3, SciPy and NumPy. SPDX-License-Identifier: Apache-2.0
+Run with Python 3, NumPy. SPDX-License-Identifier: Apache-2.0
 """
 from pathlib import Path
 import numpy as np
-from scipy.optimize import minimize_scalar
 import hashlib
 root=Path(__file__).resolve().parent
 if not (root/'raw').is_dir():root=Path.cwd()
@@ -21,56 +20,6 @@ inputs=[
 def data(f,h):
     a=load(f,h)
     return a[:,0],a[:,1::2],a[:,2::2]
-def profiles():
-    for inp in inputs:
-        x,y,s=data(*inp)
-        def score(b,i=0,j=1):
-            w=np.exp(-b*x*x)
-            return np.sum((y[:,j]-w*y[:,i])**2/(s[:,j]**2+w*w*s[:,i]**2))
-        def rscore(r):
-            a=np.array([-r,1.,r-1])
-            return np.sum((y@a)**2/((s*s)@(a*a)))
-        print(inp[0],'df',len(x)-1)
-        for i,j in [(0,1),(1,2)]:
-            opt=minimize_scalar(score,args=(i,j),bounds=(0,20),method='bounded')
-            print('G',i+1,j+1,'delta b, score',np.round([opt.x,opt.fun],5))
-        opt=minimize_scalar(rscore,bounds=(0,1),method='bounded')
-        print('affine reset, r and score',np.round([opt.x,opt.fun],5))
-def bounds():
-    x,y,s=data(*inputs[1])
-    for m,f in [(2,0),(3,0),(3,.01),(3,.02)]:
-        lo,hi=y-m*s-f,y+m*s+f
-        def at(d):return np.flatnonzero(np.isclose(x,d))[0]
-        l=lo[at(.1),1]
-        g=lo[at(.80),1]-hi[at(.80),2]
-        a=hi[at(1.3),0]
-        # Supremum tau_1 / infimum tau_2 for third-decade log bins.
-        eta=10**(-2/3)
-        r=max(g,0)**eta
-        bound=l**13*r
-        d1,d2=at(.65),at(.45)
-        bmin=np.log(lo[d1,1]/hi[d1,2])/x[d1]**2
-        bmax=np.log(hi[d2,1]/lo[d2,2])/x[d2]**2
-        print(m,f,'L,g,r,lower,observed upper, G lower and upper',np.round([l,g,r,bound,a,bmin,bmax],6))
-        if m==3 and f<=.01:assert bound>a and bmin>bmax
-        # Allow positive mixtures of centered Gaussian increments in the reference.
-        if m==3:
-            ga=lo[d1,1]-hi[d1,2]
-            stronger=l**13*max(ga,0)**eta
-            print('clock using .65 ns gap, lower, upper',np.round([ga,stronger,a],7))
-            assert stronger>a
-            for start in (.10,.20):
-                i=at(start)
-                weight=(x[d1]**2-x[d2]**2)/(x[d1]**2-x[i]**2)
-                upper=hi[i,2]**weight*hi[d1,2]**(1-weight)
-                print('reference .45 ns weight, required upper, observed lower',np.round([weight,upper,lo[d2,2]],7))
-                assert upper<lo[d2,2]
-    # Published fitted weights serve only as a separate consistency diagnostic.
-    t,u,e=load('Fig9b_a','8ce1551b097ce76e278d3876aded03c1').T
-    upper=(u[2]+2*e[2])**(t[6]/t[2]/10**(1/3))
-    lower=u[6]-2*e[6]
-    print('reset weights cross-check',t[[2,6]],upper,lower)
-    assert upper<lower
 def consistency():
     x,y,s=data(*inputs[1])
     v=np.array([1,-3,4,-4,3,-1])
@@ -99,48 +48,35 @@ def consistency():
             print(law,m, 'guaranteed upper on box fraction',
                   ((err+1/m)/(3*s[:,:2]+.02)).max(axis=0))
             assert ((err+1/m)<3*s[:,:2]+.02).all()
-def forecast():
+def forecast_check():
+    x,y,s=data(*inputs[1])
     T2=load('Fig6_coherence_time','0cb095a78a767ec132a378c86b4fb0c1')[1,1]
-    R=load('FigS4a_time_traces','9f614a4a0ef3ef7e141a0bf33f43ce36')[:,1:3].mean(axis=0).sum()
-    print('T2, total rate as labeled',T2,R)
-    # Short-lag pair model at t=32 us, d=.50 ns. Gaussian and complete resets
-    # agree exactly at d. V is an assumed single-photon fringe visibility.
-    r=.54;B=3.;d=.50;V=.8
-    h=np.exp(-2*d/T2);z=np.exp(-B*d*d)
-    b=-np.log(r+(1-r)*z)/(d*d)
-    prob=lambda c:(1+V**2*c/2)/2
-    G=lambda j:h**j*np.exp(-b*(j*d)**2)
-    J=lambda j:h**j*(r+(1-r)*np.exp(-B*(j*d)**2))
-    assert abs(G(1)-J(1))<1e-12 and J(2)>G(2)
-    print('h,z,b,C1,G2,J2,Delta',np.round([h,z,b,G(1),G(2),J(2),J(2)-G(2)],7))
-    N=100000
-    print('two settings, expected hours at quoted rate, 2 us bin',2*N/R**2/2e-6/3600)
-    print('Gaussian binning bound for OU over 31-33 us',6*(B*d*d*2/(31*np.e))**2/4*h*h)
-    print('Gaussian fourier closure error for h relative error 3%',G(2)*(.97**-2-1))
-    # Wider uniform bin for a finite acquisition, with rates set at bin centre.
-    t=np.linspace(22,42,40001)
-    rg=np.exp(np.log(1-b/B)*t/32)
-    rj=r**(t/32)
-    vals=lambda f: (f[0],f[1],f[1]-f[0]**4/h**2)
-    mean=lambda a:(a[0]/2+a[-1]/2+np.sum(a[1:-1]))/(len(a)-1)
-    for F in [lambda m:mean(h**m*z**((1-rg)*m*m)),lambda m:mean(h**m*(rj+(1-rj)*z**(m*m)))]:
-        print('20 us uniform bin C1, C2, D',np.round(vals([F(1),F(2)]),6))
-    print('20 us pair-hours label rate and 1 kcps',np.round([2*N/rr**2/20e-6/3600 for rr in (R,1000)],4))
-    rng=np.random.default_rng(831097)
-    for name,fn in [('Gaussian',G),('reset',J)]:
-        # Check the characteristic functions by drawing increments.
-        eps=rng.normal(size=300000)*np.sqrt(2*(b if name=='Gaussian' else B))
-        if name=='reset':eps[rng.random(len(eps))<r]=0.
-        arr=np.array([np.cos(j*d*eps).mean()*h**j for j in [1,2]])
-        print(name,'direct increment simulation',np.round(arr,6))
-        np.testing.assert_allclose(arr,[fn(1),fn(2)],atol=.003)
-        C=lambda j:2*(2*rng.binomial(N,prob(fn(j)),size=30000)/N-1)/V**2
-        c1,c2=C(1),C(2)
-        stat=c2-c1**4/h**2
-        print(name,'mean, sd, 1%, 99%, fraction above midpoint',np.round([stat.mean(),stat.std(),*np.quantile(stat,[.01,.99]),np.mean(stat>(J(2)-G(2))/2)],6))
+    base=np.exp(-2*x/T2)
+    b=-np.log(.54+.46*np.exp(-3*.25))/.25
+    for name,z in [('Gaussian',np.exp(-b*x*x)),('redraw',.54+.46*np.exp(-3*x*x))]:
+        v=base*z
+        bad=abs(v-y[:,0])>3*s[:,0]+.02
+        i=np.flatnonzero(np.isclose(x,1)).item()
+        print('withdrawn:',name,sum(bad),len(x),v[i],y[i,0],s[i,0])
+        assert sum(bad)==(6 if name=='Gaussian' else 14)
+    # Decimal check of the common limiting curve using the original digit strings.
+    from decimal import Decimal as D, localcontext
+    with localcontext() as ctx:
+        ctx.prec=60
+        rows=[list(map(D,line.split())) for line in (raw/(inputs[1][0]+'.txt')).read_text().splitlines() if line.strip() and not line.startswith('#')]
+        assert len(rows)==27
+        for j in [1,3]:
+            gaps=[]
+            for row in rows:
+                d=row[0]
+                v=(-D('.80552')*d-D('2.75143')*d*d).exp()
+                gaps.append(3*row[j+1]+D('.02')-abs(row[j]-v))
+            print('column',j,'limiting curve min slack',min(gaps),'at delay',rows[gaps.index(min(gaps))][0])
+            assert min(gaps)>D('.0018')
+    q=np.exp(-12*10**(-1/6))
+    print('q_max at rate 12',q)
+    assert q<.00029
 if __name__=='__main__':
     consistency()
-    profiles()
-    bounds()
-    forecast()
+    forecast_check()
     print('PASS')

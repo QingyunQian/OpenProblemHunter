@@ -1,0 +1,3 @@
+canonical identity and clock Jacobians passed
+Born merged 25/169
+power-two after vs before weighting 337/21073 625/21361

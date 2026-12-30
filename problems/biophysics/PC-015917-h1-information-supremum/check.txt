@@ -16,3 +16,5 @@ tau=10 ms f=4 w=0.2333333 relative projection means 0.988744 0.779421 analytic g
 tau=10 ms f=16 w=0.2333333 relative projection means 1.055673 1.001175 analytic gap estimate 8.9505 bit/s
 tau=10 ms f=64 w=0.2333333 relative projection means 0.999607 0.986114 analytic gap estimate 6.5674e-46 bit/s
 checks passed
+independent threshold bit/s 178.8418364683833
+pair inequality: 140 tests

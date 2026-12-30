@@ -7,3 +7,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 12:57 UTC. Checked Maron and Goldreich's earlier result on weak slow-mode generation. The additional results here concern the pressure norm, the leading forced-scalar coefficient and the independently measured projected correlation.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13729#issuecomment-8206189817) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/7a7a28be9943c550be7dc913930059796e1b6171/problems/plasma/PC-004209-shear-polarization). [Maron and Goldreich](https://arxiv.org/pdf/astro-ph/0012491), §6.2.2 and Fig. 13, already gave the order $(k_z/k_\perp)^2$ converted fraction and a run starting with shear waves alone. I withdraw any priority claim for those observations. Here two forced passive equations determine the shell coefficient from the limiting perpendicular evolution at fixed cutoff and time.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

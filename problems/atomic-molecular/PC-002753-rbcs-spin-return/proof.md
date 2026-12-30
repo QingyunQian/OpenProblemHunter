@@ -1,4 +1,10 @@
-# A censored-return theorem and a thermal phase test for hyperfine-dependent RbCs loss
+# PC-2753 · A censored-return and thermal phase test for hyperfine-dependent RbCs loss
+
+**Partial result.** Conditional kinetic comparison. The microscopic cause of the hyperfine dependence is unresolved.
+
+Gregory et al. already fitted both longer lifetimes and inelastic loss and reported the ambiguity. I compare the lifetime and branching values explicitly and isolate the added return-kernel and phase-resolution tests.
+
+[Gregory et al.](https://arxiv.org/pdf/2109.08016), RbCs + RbCs results, already fitted the longer-residence and light-independent inelastic alternatives and found that the data could not decide between them. I do not claim priority for that observation. The contribution here is the conditional return-kernel equivalence, a thermal resolution check, and a proposed longer-window comparison.
 
 The hyperfine-resolved number gains do not uniquely identify the microscopic mechanism. I give an exact observational equivalence, quantify the required spin-exchange and residence changes, and independently test the phase explanation. In a coherent return model at the stated statistical round-trip time, **thermal resolution** matters enough to change the conclusion from a phase scan. A constant phase shift produces far less contrast than the central observations once the thermal integral is resolved.
 
@@ -48,6 +54,10 @@ A pure-residence reading gives .615, 1.945 and 6.137 ms. If the outgoing count s
 
 [Man et al., Eq. (49)](https://arxiv.org/pdf/2203.13598) gives \(\Omega=.06\) for the estimated Rb couplings. With the same correlation spectrum and density, reaching order-one mixing requires a matrix element larger by roughly 17 or a squared spectral strength larger by about 278. This argument concerns extensive mixing. It does not bound an isolated near-degenerate exit, an interaction-induced coupling, or the diagonal state dependence of a phase. Spin conservation does not imply identical diagonal phases.
 
+## Comparison to the published kinetic fits
+
+For the pure residence model Gregory et al. give $0.8(3)$ ms, $2.1(1.3)$ ms and a lower bound of 3.3 ms at 68% confidence for 5, 4a, 4b. The corresponding point estimates here are .615, 1.945 and 6.137 ms. The last should not be interpreted as a resolved lifetime. For their alternative model the authors constrain the return time to the ground-state range and find a 4a inelastic lifetime centered at .2 ms with limits .1 to .7 ms and a 4b upper bound of .13 ms. The reciprocals of our fitted removal rates are .141 and .0274 ms. The return fractions $1.624/(1.624+d)$ are .186 and .0426, to compare with their central .2 and upper bound .08. These numbers are compatible at the descriptive level. Reuse of the same experiment, cycle averaging, plot reading and the chosen common exposure prevent interpreting this as an independent validation.
+
 ## Independent phase test
 
 [Jóźwiak and Karman](https://arxiv.org/pdf/2610.41075) exhibit state-dependent phases in Fig. 3a. I test the mechanism using a separate implementation of a fixed-delay core, retaining energy winding of the round-trip phase. It is a deep-core approximation. This test does not establish how the authors discretized their calculation.
@@ -95,3 +105,5 @@ The refined elastic fit with three phases has \(Q=14.08\) at \(B=1.08\) and abou
 For a dark interval of 7.5 ms (equivalent to .1 kHz at the same duty) the two kinetic fits predict 4a gains of .410 versus .077 and 4b gains of .197 versus .017. A box or pulsed dark hold with independent confinement control would avoid assuming that a slowly chopped trap remains stable. Even better, measure state-resolved products after a controlled single dark hold. Long-lived complexes return at late times in the phase-space scenario. The exchange model predicts appearance of the complementary hyperfine products, with large conditional probabilities above. A phase-only elastic mechanism does not produce those products and can be tested independently with a narrow collision-energy distribution. The existing censored number measurement alone cannot make that distinction.
 
 [References and reproducibility](README.md)
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002753/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13921#issuecomment-8207527638) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/ffb1ef264803e887b9091a12b2e5cc3bf6178fe2/problems/atomic-molecular/PC-002753-rbcs-spin-return) · [Sources and checks](README.md)

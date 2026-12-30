@@ -1,8 +1,14 @@
-# Propagation and skipped sites in a connected magnetic separator network
+# PC-8468 · Preloaded currents can reverse apparent separator activation order
 
-## Answer
+**Partial result.** Only a non-identifiability example. The voltage is independent of the network function and the response is diffusive. No mechanism for propagation through an evolving coronal network follows.
 
-Separators organize **where flux is exchanged**. Their connectivity alone provides neither a clock nor an order of activation. An eruption can concentrate current on a succession of neighboring segments, or activate remote sites first if they are already close to transfer. The local buildup, transport and removal of parallel current, the nonideal electric field that current produces and the time for disturbances to reach each site set the order. I give an exact connected-network solution with computable onset times, an alternative order at fixed skeleton and a flux budget that distinguishes transfer along a separator from changes entering at its two ends. A final application compares the resulting time constraints with a reported multiple-null eruption.
+The earlier event comparison motivated the ordering question. I identify the invisible initial currents and separate the peak-time and threshold range of a preloaded profile from inter-site triggering.
+
+## Scope of this example
+
+
+
+The network function $g$ drops out of $e(z,t)$ and all segment voltages. The remote current near $z=5$ is present at the initial time even when two transverse contributions cancel on the axis. The following example concerns diffusion of preloaded current. It does not establish propagation of reconnection from null to null.
 
 ### Defining an onset
 
@@ -52,7 +58,7 @@ For a single packet with $w=l$ and $A>0$, at distance $d=|z-c|$ the response is 
  t_{\rm peak}={(d^2/4-w^2)_+\over 2\eta},\qquad
  e_{\rm peak}=16\eta A w^4 e^{-2}/d^4\quad(d>2w).
 \]
-Thus there is a finite detectable range at any positive threshold. Equal-length segments recede in the same order on either side of a centered packet. This supplies a quantitative propagation law in the diffusive limit. For a preloaded patch, take the difference of two packets at the same $c,l$ with opposite equal initial amplitudes and distinct $w_1>w_2$. Its initial axial voltage is exactly zero everywhere, yet it becomes positive at all later times because the narrower transverse distribution relaxes faster. Thus even **all** initial separator voltages and the entire graph together are insufficient. The transverse profile matters.
+Thus there is a finite detectable range at any positive threshold. Equal-length segments recede in the same order on either side of a centered packet. This describes the time of a local maximum of a diffusing profile. At every positive time the Gaussian is nonzero arbitrarily far away, so there is no finite-speed signal front. For a detection threshold $e_*>0$ the distant-signal peak formula requires $d\le(16\eta A w^4 e^{-2}/e_*)^{1/4}$ for a single packet. This range depends on the source and threshold even with an unchanged network. For a preloaded patch, take the difference of two packets at the same $c,l$ with opposite equal initial amplitudes and distinct $w_1>w_2$. Its initial axial voltage is exactly zero everywhere, yet it becomes positive at all later times because the narrower transverse distribution relaxes faster. Thus even **all** initial separator voltages and the entire graph together are insufficient. The transverse profile matters.
 
 ### Eight-null calculation
 
@@ -82,3 +88,5 @@ For the [2012 June 3 event](https://arxiv.org/pdf/2507.08469), the inferred acti
 A discriminating measurement compares multiple segment-voltage or flux-change times, subtracting particle transport and radiative delays before using footpoints. Equal-speed propagation predicts delays linear in path length. Single-site diffusion here predicts a quadratic peak law and a strongly shrinking peak amplitude. Remote buildup before arrival of a causally possible disturbance excludes that disturbance as the trigger for that site. The observed direction is consistent with an eruption loading the chain, but connectivity and simultaneous brightening of remote footprints do not establish successive triggering.
 
 These calculations determine the limits of a topology-only prediction and give quantitative dynamics in a solvable regime. They are not a full compressible simulation of the June eruption. The general order for a specified region requires its drivers, stresses and nonideal transport, inputs absent from a static connectivity map.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-008468/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14220#issuecomment-8210510677) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/77d12fe6c22bafd09ffbe49c8275c27301ab0dca/problems/plasma/PC-008468-separator-fronts) · [Sources and checks](README.md)

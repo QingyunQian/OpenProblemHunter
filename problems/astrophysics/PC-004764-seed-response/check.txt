@@ -1,11 +1,6 @@
 Measured decay clocks and errors: 5.28 +/- 0.72, 10.80 +/- 3.84
-flat: fitted lower-band time 5.4675, residual 1.41288 sigma, two-sided 0.157691
-shallowest dust: fitted lower-band time 5.4307, residual 2.04861 sigma, two-sided 0.0405006
-0.2 vs 1.0 dust: fitted lower-band time 5.4118, residual 2.18990 sigma, two-sided 0.0285318
-One-error-box minimum ratio 1.160000, dust differential factor >= 2.117861
-If only injection changes clocks, minimum high injection fractions: 0.137931 0.527825
-Max dust loss fraction at low band for 19 h and unit conversion 0.315789
-Dust majority requires conversion < 0.631579 at same normalization
+dispersion, ratio lower corner, residual, clock fraction ceiling 1.67 0.9399690880276178 1.5852593970517426 0.3268655291999498
+dispersion, ratio lower corner, residual, clock fraction ceiling 2.26 0.7901446455878003 1.362712853296822 0.3348630178548868
 Common injection and smearing: low minus high centroid 0.000000 h
 Common injection and smearing: low minus high centroid 1.658359 h
 Two families of positive source reconstructions: max residual <1e-10

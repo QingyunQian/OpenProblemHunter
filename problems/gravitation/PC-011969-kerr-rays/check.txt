@@ -1,0 +1,5 @@
+PASS divided-difference weight
+PASS outgoing indicial power
+PASS 820 two-ray growth cases
+PASS 8 exact finite interpolation systems
+atomic domination controls passed

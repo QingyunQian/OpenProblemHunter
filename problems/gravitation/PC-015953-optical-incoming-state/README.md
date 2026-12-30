@@ -1,13 +1,25 @@
-# PC-15953 · Microscopic incident channels and their prepared state
+# PC-15953 · Preparation-dependent input occupations in two linear analogue models
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015953/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015953/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13899#issuecomment-8207501560) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/02387094ce9bcf2a473d72856cf8602402914d6e/problems/gravitation/PC-015953-optical-incoming-state)
 
-A lattice polariton provides an explicit case where two precursor oscillators are folded from beyond the first zone edge. A separate three-resonance calculation evaluates the input for a published optical analogue. Equation (2) tests the local vacuum directly and gives nonzero numbers for a preparation switch at unchanged final dispersion.
+**Partial result.** For linear material waves the microscopic symplectic pullback fixes the entrance number and gives a necessary and sufficient rest-vacuum criterion. In a subluminal resonator lattice two short-wave precursors fold from past the first zone edge and a specified switch populates them by 0.003987 and 0.003912. A published three-pole optical profile gives separate, preparation-dependent input predictions.
 
-Run `python3 verify.py` with NumPy. The script solves the full continuum dispersion, checks symplectic normalization, compares two quench methods and finds folded lattice roots. All numbers are theoretical predictions.
+The uniform switch is prescribed. Preparation during formation of a physical material horizon remains to be derived.
 
-[Proof](proof.md) · [Research record](log.md)
+Corley and Jacobson already exhibited bosonic lattice precursors identified modulo a reciprocal vector. The new comparison is of the occupation maps at fixed final parameters in two explicit models. I withdraw the earlier characterization of lattice work as exclusively fermionic.
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with NumPy. Compare the [output](check.txt).
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-015953/)
+
+[Original lattice problem](https://arxiv.org/pdf/hep-th/9709166) · [Floquet and local quenches](https://arxiv.org/pdf/2204.06583) · [Quantized optical model and material parameters](https://arxiv.org/pdf/1207.3833)
+
+Text and data CC BY 4.0. Code Apache-2.0.

@@ -1,14 +1,24 @@
-# PC-12967 · Stationary word frequencies with directional lexical turnover
+# PC-12967 · Renewal dynamics for near-Zipf ranks and a head-turnover bound
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-012967/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012967/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13450#issuecomment-8203475832) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c7f0351e9fb7f12ced7d46345c0372492a72389f/problems/interdisciplinary/PC-012967-lexical-flux)
 
-A model of changing context demand and competition for usage gives near-Zipfian frequencies, superlinear traffic across frequency thresholds and several scales of rank diversity. The same model admits correlated topic shocks and unusually stable function and core words at matched ranks. The frequency and flux exponents are linked, so fixing the response to rarity in one range predicts the flux exponent in another.
+**Partial result.** Decelerating growth g/(1+age) in log demand and replacement hazard b/(1+age) give stationary typical rank exponent g/(b−1). At b=2, expected losses from a protected top K are at most t K(K+1)/(n+1). Bounded rank-block exchanges replace the half-vocabulary jumps.
 
-Run `python3 -B verify.py` with NumPy for a synthetic simulation of the joint process. The empirical comparison uses published summaries. The construction establishes a possible mechanism and makes falsifiable predictions. It does not identify a unique historical cause.
+A stochastic construction. The rate ratio, amount of mixing and time unit have no independent corpus calibration.
 
-## Sources and scope
+Pechenick et al. document a persistent head and Cocho et al. study rank-dependent steps. I replace the old imposed spectrum by the stationary law of a renewal model and compare the new bounded exchanges with those observations.
+
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with NumPy. The [output](check.txt) gives a fixed-seed stochastic check, not the proof.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-012967/)
 
 - [Piantadosi (2014)](https://sites.socsci.uci.edu/~lpearl/courses/readings/Piantadosi2014InPress_ZipfsLaw.pdf) on changing frequencies and context dependence.
 - [Pechenick, Danforth and Dodds](https://arxiv.org/pdf/1503.03512), especially Figures 4 and 5, for the English-fiction frequency and flux slopes.

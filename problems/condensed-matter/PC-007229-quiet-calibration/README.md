@@ -4,7 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007229/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [AI session record](trace/session_trajectory_redacted.jsonl) · [Revision log](log.md)
 
-A microscopic existence criterion for abelian fusion uses quietly calibrated regional quantum instruments supported on each buffered region $\bar R=R\cup B_R$, exact/asymptotic nondemolition on sharp sectors, and single-valued joins and enlargements on common enclosures (Items 1–2 of `proof.md`, with the auxiliary local patch-record clause removed as unnecessary). It accepts translation-invariant Pauli codes with unique infinite-volume vacuum (via coarse-grained stabilizer syndrome instruments) and two-dimensional bulk abelian anyon phases (via outer-minus-hole annular boundary charge instruments), is preserved under stable quasi-local phase equivalence (spectral flow and product ancillas), and rules out the nontrivial Lin–Levin model via a seventeen-tube repetition bound even under arbitrary relabellings of linked species.
+I add an input calibration test. The regional charge effects must agree in every background with a fixed quiet function of sharp internal defect records. The threaded toric relabelling fails on both winding-one words. For translation-invariant Pauli codes use the local check projectors and for abelian anyons use contractible packet charges. The existing obstruction in the nontrivial Lin–Levin model already applies without this additional test.
+
+The local check or packet resolution is fixed before comparing spectators. The new proof includes joint-instrument transport and the distinction between coherent charge readout and a diagnostic refinement.
 
 Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B verify.py` using Python 3.10 or later, standard library only. The calculation checks selected identities and examples. The general argument is in the proof.
 

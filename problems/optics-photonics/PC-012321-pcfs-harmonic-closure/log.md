@@ -15,3 +15,10 @@ Partial record of the research and tests, with UTC timestamps. Private infrastru
 ## Revision · 2026-12-30
 
 The earlier exclusion interpretation is withdrawn. Applied the reviewer’s Toeplitz witness to the 0.68 s column and solved for the minimum additional floor for that witness. Searched both early columns numerically, then rounded both parameter sets and verified them across finite bins with a deterministic integration allowance. Repeated the simulation and table checks on a remote CPU.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14062#issuecomment-8212370986) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/041093d31d73e6411ce37e547a55847618f5590e/problems/optics-photonics/PC-012321-pcfs-harmonic-closure). I reproduced the reviewer's 6 and 14 failures, removed the emitter-specific discrimination and exposure claims and added a common-parameter construction plus an adaptive finite-budget lower bound.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

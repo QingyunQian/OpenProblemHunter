@@ -88,3 +88,58 @@ def project():
 if __name__=='__main__':
     analyze(Path(__file__).with_name('table.dat'))
     project()
+
+
+def audit():
+    rng=np.random.default_rng(12542)
+    rows={}
+    for line in Path(__file__).with_name('table.dat').read_text().splitlines():
+        a,g,lo,hi,*c=line.split()
+        rows[a,g]=np.linspace(float(lo),float(hi),21),np.array(c,int)
+    for a in ['171','193','211']:
+        A,x=rows[a,'MR']
+        B,y=rows[a,'HR']
+        # Equal mixture of densities uniform in each of the original histogram bins.
+        def law(E):
+            def cdf(G,z):
+                return np.interp(E,G,np.r_[0,z.cumsum()/z.sum()])
+            f=(cdf(A,x)+cdf(B,y))/2
+            v=np.diff(f)
+            v[0]+=f[0];v[-1]+=1-f[-1]
+            assert abs(v.sum()-1)<1.e-10
+            return v
+        def diagnostic(block):
+            def draw(E,num):
+                n,r=divmod(num,block)
+                units=block*rng.multinomial(n,law(E),size=20000)
+                if r:units+=r*rng.multinomial(1,law(E),size=len(units))
+                return units.cumsum(1)
+            cx=draw(A,x.sum())
+            cy=draw(B,y.sum())
+            # Ranks compared on all positive-length common cells meeting (0.1,0.9).
+            # Lower and upper MR ranks for each HR cell. Strict comparisons by integers.
+            lo=np.zeros(len(cx))
+            hi=np.full(len(cx),np.inf)
+            for j in range(20):
+                yl=cy[:,j-1] if j else np.zeros(len(cx),int)
+                yh=cy[:,j]
+                left=np.maximum(10*yl,y.sum())
+                right=np.minimum(10*yh,9*y.sum())
+                keep=left<right
+                i=(10*y.sum()*cx<=x.sum()*left[:,None]).sum(1)
+                k=(10*y.sum()*cx<x.sum()*right[:,None]).sum(1)
+                lo[keep]=np.maximum(lo[keep],max(B[j]-.001,0)/(A[i[keep]+1]+.001))
+                good=keep&(A[k]>.001)
+                hi[good]=np.minimum(hi[good],(B[j+1]+.001)/(A[k[good]]-.001))
+            print(a,'cluster size',block,'incompatible fraction',np.mean(lo>hi))
+        for block in (1,3,6):
+            diagnostic(block)
+        # Minimum discrepancy in cumulative probability forced by disjoint intervals.
+        for scale in (.5,1.):
+            al,ah=scale*np.maximum(A[:-1]-.001,0),scale*(A[1:]+.001)
+            bl,bh=np.maximum(B[:-1]-.001,0),B[1:]+.001
+            h=np.r_[ah,bh]
+            gap=max(max((x[ah<=t].sum()/x.sum()-y[bl<=t].sum()/y.sum()),
+                        (y[bh<=t].sum()/y.sum()-x[al<=t].sum()/x.sum())) for t in h)
+            print(a,'scale',scale,'CDF gap lower bound',gap)
+audit()

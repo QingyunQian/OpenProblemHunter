@@ -1,14 +1,24 @@
-# PC-6057 · A two-sided shock-speed model for the compressional decorrelation envelope
+# PC-6057 · Conditional shock dephasing and sensitivity to side correlation
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-006057/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-006057/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13957#issuecomment-8207973534) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/59772e2f5f983df494531b46e8041211a9960fc6/problems/cosmology/PC-006057-shock-speed-dephasing)
 
-The speed of a weak relativistic shock samples an average of the two sides, suppressing dephasing by a specific factor. The two published velocity dispersions alone predict a width 0.06859. Keeping the nonlinear jump law and calibrating only the carrier gives 0.06682. The tests use the four reported fit summaries and include a second flow as a control.
+**Partial result.** The jump-weighted closure gives width 0.06859 at zero side correlation. Plausible changes in an unmeasured correlation move it through about 0.062–0.083. The reference estimate 0.070 gives a comparable residual.
 
-Run `python3 -B verify.py` using Python 3.12 with NumPy and SciPy. The calculation checks selected identities and examples. The general argument is in the proof.
+The side covariance and weighted speed distribution are missing. The model does not establish the cause of the measured damping or predict both the carrier and width independently.
 
-## Sources and scope
+The source already reports a simple width estimate. The additional result is the dependence on the two-sided velocity law and a direct comparison of its sensitivity with the fit spread.
+
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with NumPy and SciPy. Compare [check.txt](check.txt). The additional inequalities in the response to review are analytic.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-006057/)
 
 [Strong-transition simulations, Eq. 43 and Tables 3, 4, 6 and 7](https://arxiv.org/html/2505.17824v1), [Li, Zhang and He on swept waves](https://arxiv.org/abs/1303.2768), [equal-time spectral modeling](https://arxiv.org/abs/2604.02240).
 

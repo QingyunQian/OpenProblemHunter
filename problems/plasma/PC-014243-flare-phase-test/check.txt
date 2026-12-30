@@ -26,3 +26,6 @@ constructed finite-packet CCF lag 273.75
 mix, power eigenvalues 0 [-0.       -0.        0.        3.457885]
 mix, power eigenvalues 0.3 [-0.        0.        0.056943  3.727852]
 PASS
+projected error and ceiling 0.010018416630745411 0.010110343542012606
+projected error and ceiling 0.010184166307454154 0.011050619611651711
+projected error and ceiling 0.010552498922362232 0.013140121988627499

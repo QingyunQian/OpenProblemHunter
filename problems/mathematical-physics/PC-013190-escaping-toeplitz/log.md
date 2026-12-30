@@ -8,3 +8,10 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 05:54:50 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13344#issuecomment-8202594401) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/16c57ff513f5cb03c320527cc5ca85d0ddc4a911/problems/mathematical-physics/PC-013190-escaping-toeplitz). The review identified the quantum properness convention after Definition 3.6 of Le Floch and Vũ Ngọc. I withdraw the unrestricted answer and add a quantitative no-escape estimate and lower bound for the opposite-sign comparison.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

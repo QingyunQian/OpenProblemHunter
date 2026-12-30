@@ -62,3 +62,14 @@ print("Rotation rate required at 600 km for residual 70 and 1800 km/s:",
       70*sqrt(exp(1))/w,1800*sqrt(exp(1))/w)
 print("Frame intervals for < half-width displacement at 1800 km/s",480/3600,1200/3600)
 print("PASS")
+
+# Time-dependent unit-Jacobian translations, equal endpoints at t=0.
+for shift in [-2.,0.,3.]:
+    u=np.array([.4,-.1])
+    B=np.array([.3,.2])
+    e=np.array([1.,0.])
+    for h in (1.e-4,1.e-6):
+        ref=((B+shift*e)*h-(B+shift*e)*(-h))/(2*h)
+        res=u-ref
+        assert np.linalg.norm(ref+res-u)<1.e-12 and abs(res[0]-(.1-shift))<1.e-12
+    print('reference tangent, local tangent, sum',ref[0],res[0],u[0])

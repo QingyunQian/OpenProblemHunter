@@ -1,0 +1,4 @@
+PASS 24 signed cubic commutator identities
+PASS extrinsic-curvature bracket and opposite signs
+PASS illustrative noncommuting two-vertex pencil
+aggregate rank two, joint rank zero

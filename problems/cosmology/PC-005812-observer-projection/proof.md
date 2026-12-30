@@ -1,8 +1,12 @@
-# When infinite reheating surfaces have finite observer weight
+# PC-5812 · Conditional Gram increments for projected reheating weights
 
-## Answer
+**Partial result.** The record vectors, overlaps and amplitudes for the open bubble and collision surfaces are unknown here. Identification, finiteness and the physical weight ratio remain undetermined.
 
-The local Wheeler–DeWitt (WDW) rule plus the cosmological central dogma (CCD) does **not** determine whether different visible portions are the same degrees of freedom. Equality of physical observations, finiteness of the joint record space and finiteness of the projected WDW norm are separate properties. I give tests for all three. A finite record space with exact hyperbolic symmetry forces orbitwise identification. Conversely, if increasingly distant records decorrelate while their amplitudes stay uniformly nonzero, the relative weight diverges.
+Hassfeld et al. motivate the alternatives. I restrict the result to the abstract projector model, with an incremental formula for singular and nearly dependent records.
+
+## Conditional analysis
+
+This abstract model takes a local Wheeler–DeWitt (WDW) projector rule and the cosmological central dogma (CCD) as motivation. The examples are toy models with freely specified records. Equality of physical observations, finiteness of the joint record space and finiteness of the projected WDW norm are separate properties. I give tests for all three. A finite record space with exact hyperbolic symmetry forces orbitwise identification. Conversely, if increasingly distant records decorrelate while their amplitudes stay uniformly nonzero, the relative weight diverges.
 
 Use a physical positive inner product, as needed for the projector rule of Hassfeld et al. Take a de Sitter comparison event with weight $0<w_B<\infty$. A finite patch ensures finiteness for finite state components there but need not give a nonzero denominator. For a Hilbert vector $\Psi$, every orthogonal projection already has weight at most $\|\Psi\|^2$. The interesting case in the source is a locally defined, nonnormalizable WDW solution.
 
@@ -57,4 +61,14 @@ $$
 $$
 Take $v_j|a_j|^2=2^{-j}$. For $v_j=1$ the weight is one. For $v_j=2^{-j}$ it is infinite. Both sources are square integrable because $\sum v_j^2|a_j|^2\le1$, and both currents are one with identical channel allocation. A lower bound on velocities, equivalently an upper bound on residence times here, restores finiteness. This tests nonuniqueness in the sourced projector prescription without imposing hyperbolic covariance on the channel speeds. The translation generators illustrate the logical alternatives and do not purport to specify the gravitational Hamiltonian.
 
-Consequently no unique quantum identification or Minkowski-to-de-Sitter number follows from the stated premises. A finite effective reheating algebra with finite amplitudes, a physical overlap kernel with a bounded restricted state, or sufficient dynamical control of residence can each give finiteness. An infinite exposed subset with nondecaying amplitudes and decorrelating records gives divergence, including for an exposed collision surface. Selecting among these alternatives requires the physical record algebra and the WDW solution on it.
+The examples give no Minkowski-to-de-Sitter number for either physical surface. A finite effective reheating algebra with finite amplitudes, a physical overlap kernel with a bounded restricted state, or sufficient dynamical control of residence can each give finiteness. An infinite exposed subset with nondecaying amplitudes and decorrelating records gives divergence, including for an exposed collision surface. Selecting among these alternatives requires the physical record algebra and the WDW solution on it.
+
+## A sequential diagnostic conditional on the missing inputs
+
+The missing information can be separated record by record. For an existing list write $G,b$ for its Gram matrix and amplitudes, $g=U^\dagger u$ for the new overlaps and $\beta$ for the new amplitude. Set $s=1-g^\dagger G^+g$. The new weight minus the old weight equals
+$$
+ \Delta w=\frac{|\beta-g^\dagger G^+ b|^2}{s}\qquad(s>0).
+$$
+Indeed $u-UG^+g$ is orthogonal to the old space and has squared norm $s$. For $s=0$ the numerator must vanish by consistency and the increment is zero. For a countable dense enumeration the sum of increments divided by $w_B$ gives the ratio, possibly infinite, by monotone exhaustion of the finite-span supremum. In particular nearly parallel records need not have a negligible effect. For residual norm $2^{-j}$ a residual amplitude $2^{-j}$ adds unit weight at every step, whereas $4^{-j}$ contributes a summable $4^{-j}$. The actual $s$ and residual amplitudes must come from the constraint and physical inner product, including for collision reheating.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005812/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14143#issuecomment-8209742611) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/6cbf68a416c9c9983575ee6265e7c8985c411797/problems/cosmology/PC-005812-observer-projection) · [Sources and checks](README.md)

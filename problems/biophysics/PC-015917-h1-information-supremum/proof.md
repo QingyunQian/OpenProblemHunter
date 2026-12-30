@@ -1,10 +1,10 @@
-# Why mean and peak constraints can fail to select an H1 response
+# PC-15917 · Spectrum-dependent attainment of a binned H1 information supremum
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** The flat projection conclusion concerns maximizing sequences for the specified spectrum only. No experimental optimum, near-optimality exclusion or finite efficiency gap from the figure is claimed.
 
-## Result
+Brenner et al. measured projections and Bialek posed the optimization. I add the independent-sample counterexample suggested in review and a lagged-information diagnostic, and withdraw extrapolation to measured near-optimal shapes.
 
-For the explicitly specified Gaussian stimuli and binned spike model below, **there is no maximizing response**, even among measurable functions. The supremum is 178.84 bits/s for the reference rates. All maximizing sequences become two-level in value, yet every fixed-resolution projection of their normalized rates tends to one. This disagrees with the measured projections across the four stimulus variances. The distinction between values and resolved shape matters. A rapid alternation of high and low rates can approach the supremum while a single sharp threshold generally cannot.
+For the explicitly specified Gaussian stimuli and binned spike model below, **there is no maximizing response**, even among measurable functions. The supremum is 178.84 bits/s for the reference rates. All maximizing sequences become two-level in value, yet every fixed-resolution projection of their normalized rates tends to one. This is a statement about a limit in the constructed model. The distinction between values and resolved shape matters. A rapid alternation of high and low rates can approach the supremum while a single sharp threshold generally cannot.
 
 ## A model fixed independently of the test curves
 
@@ -80,6 +80,20 @@ On the 1200 by 961 pixel second stencil of page 4, the normalized abscissa runs 
 | velocity | 998–1046 | 0.80 to 1.49 | 56–77 | 1.515–3.601 | 1 |
 | derivative | 804–853 | −1.98 to −1.28 | 693–733 | 0.529–0.973 | 1 |
 
-Even allowing rounded envelopes of 0.04 and 1.5 on the two velocity bands gives over 37-fold contrast in the plotted responses, against unity in the optimizing limit. The derivative departure in the third strip is weaker at its upper edge and more sensitive to graphical error. These are display comparisons, not confidence intervals. Interpreting each plotted curve by interpolation over the indicated bands, *any* positive weighting within a band stays within its envelope. The discrepancy in the velocity direction suffices. For example the explicit stripes with 64 periods per rms unit give conditional means about 1.000 and 0.986 on the corresponding rounded negative and positive bands, for either correlation time. The measured collapse with variance alone therefore cannot validate information optimality over all nonlinearities.
+Even allowing rounded envelopes of 0.04 and 1.5 on the two velocity bands gives over 37-fold contrast in the plotted responses, against unity in the optimizing limit. The derivative departure in the third strip is weaker at its upper edge and more sensitive to graphical error. These are display comparisons, not confidence intervals. Interpreting each plotted curve by interpolation over the indicated bands, *any* positive weighting within a band stays within its envelope. The discrepancy in the velocity direction suffices. For example the explicit stripes with 64 periods per rms unit give conditional means about 1.000 and 0.986 on the corresponding rounded negative and positive bands, for either correlation time. The contrast comparison refers only to the asymptotic limit in this model. It supplies no performance gap at a practical tolerance.
 
 The result solves the optimization for the stated spike generation and stimulus class. It does not imply that the cell implements rapid stripes. Additional constraints such as a slope limit, stimulus noise before the nonlinearity, or physiological spike history could change both attainment and the answer. The no-attainment proof uses the spectrum above. We do not assume that the unspecified experimental covariance has precisely that decomposition, or infer raw two-dimensional data or joint sampling errors from the figure.
+
+
+## Dependence on the input spectrum and a finite-gap diagnostic
+
+The construction of §2 uses infinitely many distinct persistence rates. Remove that structure and take independent Gaussian samples at 2 ms, with features $s_n,s_{n-1}$. Threshold the first at its upper $q/b$ quantile and set the two levels to $0,b$. The output bits are independent by construction and equality holds in the entropy bound. The normalized velocity projection is the indicator of the upper region divided by $q/b$, far from flat. Thus neither nonattainment nor limiting flatness transfers to general experimental stimuli merely from the two filters, the rate limits or a nominal correlation time.
+
+A diagnostic applicable to **any** such binned model uses the pair covariance $c_\ell$ of spikes at lag $\ell>0$. The information gap per bin is at least
+$$
+ I(Y_0;Y_\ell)+E[h(p)-p h(b)/b]
+ \ \ge\ 8c_\ell^2/\ln 2+E[h(p)-p h(b)/b].
+$$
+The first inequality follows by conditioning the output entropy on one past bit. For the second, the four probabilities of the joint pair differ from their product values by $(c_\ell,-c_\ell,-c_\ell,c_\ell)$, so total variation is $2|c_\ell|$ and Pinsker gives the stated constant. This can exclude a proposed accuracy using measured lag statistics. The plotted projections alone provide neither this covariance nor the full conditional entropy. I make no inference about a 96%-efficient threshold, or about how close a response constrained by the experimental projections can come to the supremum. The experimental spectrum and full response map remain to be supplied.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015917/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14230#issuecomment-8210519978) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/20ab83d344796341961db44c921d22f465fabfec/problems/biophysics/PC-015917-h1-information-supremum) · [Sources and checks](README.md)

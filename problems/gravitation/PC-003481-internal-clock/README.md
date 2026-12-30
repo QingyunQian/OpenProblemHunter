@@ -2,12 +2,6 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003481/) · **Full solution**
+The model contribution is an explicit coupled torus sector, group-averaging measure, relational projectors and record-error bounds. Chataignier, Kiefer and Tyagi (§2, Eq. 6) already give the induced-product weights via stabilizer invariance. The revision credits that derivation and uses finite-dimensional Gleason on a three-dimensional slice, so direction symmetry is redundant. Normalized noncontextual finite additivity on all physical projectors and zero weight for absent branches suffice.
 
-Several scalar doublets with nonzero spatial frequencies form an exact coupled Einstein sector on a torus. Group averaging gives a positive physical product from the Wheeler–DeWitt constraint away from zero clock momentum. Consistent, noncontextual record refinements and an explicit symmetry assumption then fix the Born weights.
-
-[Exact checks](verify.py) cover the canonical transformation, the clock measure and a refinement counterexample.
-
-[Proof](proof.md) · [Research record](log.md)
-
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+[Proof](proof.md) · [History](log.md). Run python3 -B verify.py for the canonical and measure [checks](check.txt). Text and data CC BY 4.0. Code Apache-2.0.

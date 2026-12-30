@@ -1,0 +1,6 @@
+equilibrium traffic 0 vacua and outcome 5/8 3/8 93/200
+equilibrium traffic 1 vacua and outcome 5/8 3/8 93/200
+equilibrium traffic 1000000000000 vacua and outcome 5/8 3/8 93/200
+equilibrium traffic 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 vacua and outcome 5/8 3/8 93/200
+exact current, network and stability checks passed
+Fluctuation share for unready entry: 1000/1001

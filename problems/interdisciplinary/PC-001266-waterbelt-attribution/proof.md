@@ -1,6 +1,10 @@
-# When dark bare ice gives a reachable tropical waterbelt
+# PC-1266 · Waterbelt hysteresis conditional on a prescribed bare-ice belt
 
-## Answer in an energy-conserving aquaplanet
+**Partial result.** No snow budget predicts the exposure. The heat capacities affect no entry of the steady W/H table, and the ice layers enter that table only via their series conductance.
+
+Hörner and Voigt provide the physical context. I add a static single-skin reduction with matching basal feedback, distinguishing the fixed-exposure factorial comparison from an interactive snow prediction.
+
+## Conditional model with prescribed exposure
 
 A threshold matters more than a single percentage. In the experiment below, with the ocean-convergence and both cloud switches on, allowing dark exposed ice gives an **8.616 W m\(^{-2}\)** interval of waterbelt states on slow cooling (43.45–217.47 ppm in the specified forcing conversion). Brightening just this ice to snow albedo removes that interval. Without the cloud feedback the interval is 9.773 W m\(^{-2}\). With neither ocean convergence nor enhanced cloud masking there is a stable low-latitude branch when bare ice is dark, but it is **inaccessible from the temperate branch**. Its width would be misleading as a measure of the Jormungand contribution.
 
@@ -56,6 +60,10 @@ For a harmonic with frequency \(\omega\) the forcings cancel in the global mean 
 \]
 with index 1 denoting the first row and column. The water gain is \(1/|6+i\omega C_o|\). Means follow directly by setting \(\omega=0\). This solves the full periodic response without marching through spin-up. In particular the annual bifurcation diagram is independent of the heat capacities **only while the response stays in the unmelted linear regime with the specified snow cover**. Storage still controls the excursion toward melting. The model isolates the dark-ice effect conditional on the dry zone surviving multilayer thermodynamics. Predicting the zone itself under intense surface melt would require a snow and latent-heat closure.
 
+### Exact steady zero-storage control
+
+At fixed margin and within the unmelted linear regime the lower two steady equations give the same flux $j=g_0(T_s-T_1)=g_1(T_1-T_2)=g_2T_2$. Thus $j=G T_s$ with $G=(g_0^{-1}+g_1^{-1}+g_2^{-1})^{-1}=0.88$. The single skin equation is $(6+G)T_s=Z$ and the redistributed basal term is $\int_{\rm ice}G T_s\,dA$. These coincide pointwise with the mean column equations including their global feedback. Setting capacities to zero and keeping this conductance therefore reproduces **every W and H entry**, not merely the all-on contrast. Storage affects transient harmonics and the melt check. The fixed exposure profile with dry edge 0.388 is an input. No sublimation, snow mass balance or latent heat calculation predicts that edge.
+
 ## Margin continuation and stability
 
 Use the usual two-sided temperature criterion for a sharp albedo jump. On slow time the edge retreats poleward if \((T_o(y^-)+T_s(y^+))/2>0\), using annual means. Equivalently \(\dot y\) is a positive mobility times this mean, with the thermal cycle equilibrated at each \(y\). This defines the slow-margin limit, avoiding a fictitious switch based on an individual warm day. The series conductance \(G=(1/g_0+1/g_1+1/g_2)^{-1}=0.88\). Write \(R_o,R_i\) for the annual surface inputs, \(B_o=6,\ B_i=6+G\). Set
@@ -105,3 +113,5 @@ The verifier follows all 16 edge curves by Gauss quadrature separately on ocean 
 The diurnal transfer gain is 0.03620 K per W m\(^{-2}\), versus 0.14535 with storage neglected. Annual gain is 0.14447. Adding both cycle amplitudes in absolute value gives a conservative pointwise excursion check. On the default margin grid from 0.10 to 0.86, bracketing all relevant folds, the largest sampled ice surface maximum is −0.665 K and the smallest sampled ocean minimum is +3.051 K. Extrapolation down to 0.05 would permit melting (+1.612 K in the maximum test). The small-margin continuation below 0.10 is used only to check the mathematical diagram. No prediction of the subsequent frozen state, its deglaciation threshold, or a melt-season feedback there is made. The sensitivity rows are parameter variations of the annual closure.
 
 Heat-capacity effects in a melting snowpack, ocean dynamics and cloud microphysics can change the inputs themselves. The numbers are for the displayed idealized model in the slow forcing limit. The portable attribution is to compute matched dark-versus-bright differences in *reachable* intervals with those other controls held or separately varied, check the thermal validity of the branches, and report interaction and hysteresis independently.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001266/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14333#issuecomment-8211913232) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/a33fae251c4eccd123f580b14531c284211ede6e/problems/interdisciplinary/PC-001266-waterbelt-attribution) · [Sources and checks](README.md)

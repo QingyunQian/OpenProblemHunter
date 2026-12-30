@@ -1,6 +1,6 @@
 # What can be learned about frequency paths without resolving a jump?
 
-**Partial result.** The two early 1 mW PCFS columns admit both a stationary single-rate Poisson redraw law and continuous OU diffusion within 3s+0.02, even integrating over finite bins. The 0.68 s column fails a necessary positive-semidefiniteness test for every increment law with common positive weights, exponential homogeneous coherence and T₂ ≤ 3.8 ns. I withdraw the exclusions inferred from that column. A matched-contrast harmonic test can discriminate the specified models with independent calibration.
+**Partial result.** The old pair forecast is withdrawn. The 32 μs column excludes both design points under my own tolerance. A common limiting curve fits all 54 early ordinates with slack exceeding 0.0018. Two distinct finite-rate path laws, continuous OU and Poisson redraw, then fit simultaneously with a common linewidth and variance, yet admit arbitrarily small separation away from zero lag. A uniform finite independent-pair budget cannot be inferred under these assumptions. The late-column PSD obstruction remains.
 
 ## 1. Test the reference before comparing clocks
 
@@ -15,7 +15,7 @@ $$
 $$
 With archived central values $y_j$ and tabulated errors $s_j$ from the 0.68 s column, $Q(y)=-6.078168$. Independent interval variation of each ordinate by $3s_j+f$ gives the exact box maximum $Q(y)+\sum |c_j|(3s_j+f)$. Even at $f=.02$ this is $-0.5873975$. The extra floor must reach **at least 0.0226071** to pass this one test. Passing would be necessary only. A non-Gaussian increment law would still fail. Delay-dependent normalization, the homogeneous response, weights and calibration must be rechecked before interpreting this column. The reduced table alone cannot resolve which assumption fails.
 
-The older three-column clock and mixture calculations in the verifier are retained as historical algebra diagnostics. Neither discriminates mechanisms once the common observation model fails. The fitted weights in Fig. 9b are likewise model dependent.
+The earlier three-column clock and mixture calculations cannot discriminate mechanisms once the common observation model fails. The fitted weights in Fig. 9b are likewise model dependent.
 
 ## 2. Both early columns admit one process across the bins
 
@@ -30,28 +30,30 @@ For the first law draw independent centered Gaussian frequencies of variance $B$
 
 There is a general finite-resolution limitation. Smooth a finite-rate reset trajectory by causal interpolation over the preceding $\epsilon$ seconds, for example with a moving average. The new trajectory is continuous and agrees with the original at both endpoints except with probability at most $2\lambda\epsilon$. Every contrast changes by at most $4\lambda\epsilon$, uniformly in $d,t$. Conversely a continuous process sampled on a fine time mesh and held between updates approximates all these bounded characteristic functions by dominated convergence. Randomizing the mesh origin restores stationarity. This proves the limitation for broad path classes. The smoothed paths need not be Gaussian and the held paths need not be independent resets.
 
-## 3. A harmonic closure at the same photon lag
+## 3. A common interior witness, including finite bins
 
-Measure $C(d)$ and $C(2d)$ at the same narrow lag. Independently calibrate the homogeneous visibility factors $H$ using rapid pairs well past antibunching but before appreciable wandering, with a short-lag extrapolation and a laser transfer calibration. Interleave optical settings and monitor the orthogonal channel. With $h=H(d)$ and $H(2d)=h^2$, form
-\[
- D=C(2d)-C(d)^4/h^2 .
-\]
-For a general calibrated envelope use $H(2d)[C(d)/H(d)]^4$ as the subtraction. For Gaussian increments $D=0$ at each lag, regardless of correlation time. For Gaussian-envelope jumps put $z=e^{-Bd^2}$ with stationary angular variance $B$. Then
-\[
- D/h^2=q+(1-q)z^4-[q+(1-q)z]^4>0
-\]
-by strict convexity for $0<q,z<1$. A positive result detects a nontrivial variance mixture. Other non-Gaussian mechanisms can also produce it.
+The old matched design fails before any power calculation. Against the 32 μs column the Gaussian and redraw curves violate respectively 6 and 14 of 27 boxes. At 1 ns the predictions are 0.151291 and 0.258941, with observed 0.012515 and error bar 0.036991. I withdraw both the proposed discrimination claim for this emitter and the acquisition times.
 
-Use $T_2=2.57564$ ns from Fig. 6 and a planning point $q=.54$ near Fig. 9b at 32 μs. Take $B=3$ rad²/ns² as a design value on the observed broadening scale, **as a prospective contrast comparison independent of the early feasibility fits**. Choose $d=.50$ ns, within the existing 1.30 ns delay range. Match the Gaussian width by requiring identical first contrast .51362. The second contrasts are .15129 and .25894. The predicted gap .10765 remains useful even with a 3% relative error in $h$, shifting the Gaussian subtraction by at most .00951 here.
+In fact the two mechanisms need not be separated at all in the closure of the allowed predictions. Take **the same** $a=0.80552$, $B=2.75143$ in both laws. For the limiting contrast
+$$
+ C_*(d)=\exp(-a|d|-Bd^2)
+$$
+the smallest absolute slack $3s+.02-|C_*-y|$ is 0.00483229 in column one (0.45 ns) and 0.00181309 in column two (0.70 ns). These are minima over all 27 archived settings in each column. To find an interior point, intersect the strips in $(a,B)$ obtained by taking logs of the positive endpoints and omit lower endpoints at or below zero. A rational rounding of an interior solution suffices. The verifier uses the original decimal strings with 60-digit arithmetic. Even an error of $10^{-8}$ would leave both minima above 0.0018.
 
-Binning can itself make a positive residual. For OU motion, $u(t)=\exp[-Bd^2(1-e^{-t/T})]$ has $|u'|\le Bd^2/(et)$ uniformly in $T$. Taylor's bound on the Jensen gap of $u^4$ is $6\,\mathrm{Var}(u)$. In 31–33 μs this bounds the residual by .000219 after multiplication by $h^2$. For a wider uniform 22–42 μs bin, directly integrating the matched OU and reset curves gives .00145 and .10770 respectively. Both rates in that calculation are fixed by their values at 32 μs.
+Set $q=\exp(-Lt)$, $z=\exp(-Bd^2)$. Since $z^s$ is convex in $s$,
+$$
+ z\le z^{1-q}\le (1-q)z+q\le z+q.
+$$
+Multiplication by the homogeneous factor cannot increase the width of this interval. Thus both the inter-model gap and the error from the common limit are bounded by $q$, uniformly over every optical delay. For both early lag bins, $t\ge10^{-1/6}$, so every $L\ge12$ gives width below 0.00029. This survives any common positive normalized bin weights. It supplies finite-rate data witnesses without a center-bin approximation. The fitted $T_2=2/a$ respects the lifetime bound.
 
-## 4. Statistical feasibility
+## 4. Statistical consequence
 
-Randomize the common interferometer phase uniformly across trials while keeping it effectively constant within a pair. For output-port labels $\pm1$ and single-photon fringe visibility $V$, the product has mean $V^2 C/2$ from averaging two cosines. Thus the probability of equal labels is $(1+V^2 C/2)/2$. Use both same-port and opposite-port pairs with dead-time correction. Randomization or stratified phase cycling, background calibration and independent pairs matter.
+Suppose the experiment has $N$ independent pairs and a minimum positive accessible lag $t_0$ in the same time units. Settings may depend on past binary outcomes. In the phase-averaged model the equal-port probability is $1/2+V^2 C/4$, with calibrated $0\le V\le1$. Couple the setting choices and the uniform random number for each binary draw up to the first mismatch. At any common history the mismatch probability is at most $e^{-Lt_0}/4$. A union bound then controls the total variation distance of the transcript laws by $N e^{-Lt_0}/4$. Every equal-prior classifier has error at least
+$$
+ \tfrac12\max\{0,1-N e^{-Lt_0}/4\}.
+$$
+Indeed its excess success over a coin toss is at most half the difference in probabilities of the event that it selects redraw. Given any finite budget and any positive tolerance, increase $L$ within the passing family to bring this lower bound within that tolerance of one half. Consequently even adaptive designs have minimax error one half over these two unbounded-rate classes under the stated observation model.
 
-At $V=.8$ assumed and $10^5$ independent pairs **per setting**, 30,000 synthetic two-setting experiments give standard deviations .0151 for $D$ in either case. The Gaussian 99th percentile is .0343 and the jump 1st percentile is .0716. Direct simulation of the frequency increments separately checks the analytic contrasts. These are planning distributions under stated assumptions.
+This is a conditional impossibility statement. Sending the rate to infinity is a formal limit and can violate slow spectral wandering. A measured rate ceiling, access to shorter lags, a separately fixed homogeneous envelope, or observations of correlated photon sequences would require a new analysis. The box witness alone implies no acquisition time. None of this makes the late column consistent.
 
-At total detected rate $R$ and bin width $w$, the ideal available positive-lag pair rate is $R^2 w$ for flat intensity correlation. Taking the Fig. S4a parallel-channel rates literally as labeled gives $R=153.3$ Hz, a scale estimate rather than a measured 1 mW rate for the proposed run. At 20 μs width this implies about 118 hours for both settings, versus 2.78 hours at 1,000 counts/s. The narrow 2 μs bin costs ten times as long. These are optimistic exposure times. Use block uncertainties over phase cycles, discard reused photons or correct the effective sample size, and allow extra acquisition for calibration. If the instrument drifts by a substantial fraction of the predicted gap, the result is inconclusive.
-
-[Verifier](verify.py) · [Numerical output](check.txt) · [Data provenance](README.md)
+[Reproduction and attribution](README.md)

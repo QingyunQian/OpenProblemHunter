@@ -7,3 +7,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 07:29–07:31 UTC. Reopened the timing and VHE papers to verify the band comparison and location condition. Recorded separately what can be inferred from a peak lag, the full pulse and the decay scale.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13451#issuecomment-8203705868) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c7f0351e9fb7f12ced7d46345c0372492a72389f/problems/astrophysics/PC-004764-seed-response). The observational ambiguity is established in the literature. I retain the positive injection construction and give a dispersion sensitivity check, withdrawing the event-level exclusion and the minimum feeding claim.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

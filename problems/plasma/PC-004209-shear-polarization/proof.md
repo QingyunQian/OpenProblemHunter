@@ -1,4 +1,8 @@
-# Finite-time leakage of shear polarization in strong Alfvénic interactions
+# PC-4209 · A finite-time shell coefficient for shear-to-pseudo conversion
+
+**Partial result.** Partial result at fixed Galerkin cutoff. The pressure estimate requires the unknown solution. A power law across inertial scales would require additional scale-uniform coefficient and shell-energy estimates. The packet runs span one interaction time.
+
+[Maron and Goldreich](https://arxiv.org/pdf/astro-ph/0012491), §6.2.2 and Fig. 13, already gave the order $(k_z/k_\perp)^2$ converted fraction and a run starting with shear waves alone. I withdraw any priority claim for those observations. Here two forced passive equations determine the shell coefficient from the limiting perpendicular evolution at fixed cutoff and time.
 
 ## Observables
 
@@ -65,3 +69,14 @@ Use a strict componentwise two-thirds dealiasing mask, Fourier pressure projecti
 Oblique excludes $k_3=0$. The three perpendicular shells also include generated $k_3=0$ modes. At $\epsilon=.25$ the three respective shear correlations are .0201, .0120 and −.0747 with sample standard deviations .076, .139 and .072. At minus-to-plus gradient ratio 0.6 they become .512, .066 and −.314. The latter oblique $f_s=.99780$ and $r_s=.505$ illustrate that the near-zero correlation in the first ensemble is not required by shear preservation. These small ensembles illustrate dynamics and scatter, without precise population inference.
 
 For seed 310 at $\epsilon=.25$ the oblique leakage is .0050814 at $24^3$, $30^3$ and $42^3$, and with halved time step at $30^3$, at printed precision. The last-shell correlation changes from −.07238 to −.07332 between the coarsest and finest grids. In the paired ensemble reducing aspect ratio from .25 to .125 reduces the oblique leakage by a factor of about 3.64, approaching the quadratic regime. Within one run the intermediate shell can have greater fractional conversion than either neighbor. Neither a universal dependence on $p$ alone nor a signed correlation can be inferred from critical balance alone.
+
+
+## What the prefactor can and cannot tell us
+
+In the two cosine example above put unit amplitude on each incident mode and take the shell to contain both incident and both product wavevectors with their negatives. At zero time $-\Delta P=\sin(x+\epsilon z)\sin(y+\epsilon z)$. The difference wave has zero parallel gradient. The sum wave has pressure $-\cos(x+y+2\epsilon z)/(4+8\epsilon^2)$. The squared parallel source norm is $\epsilon^2/[8(1+2\epsilon^2)^2]$ per sign. In the sum mode the conversion from parallel to pseudo power multiplies by $1+2\epsilon^2$. Dividing by the initial total energy one, the leakage starts at
+$$
+ \frac{\epsilon^2}{4(1+2\epsilon^2)}t^2+O(t^3).
+$$
+In particular the small-aspect prefactor starts at $t^2/4$. By contrast, rotating the second perpendicular wavevector to be parallel to the first and choosing its shear direction accordingly keeps perpendicular scales, parallel scales and incoming energies fixed but kills both advective products. There is no leakage. This shows explicitly why an aspect-ratio order estimate leaves even the vanishing of the prefactor undecided. For general packets the time-dependent pressure is unknown until the flow is solved. Neither this short-time comparison nor finite-cutoff smooth dependence gives a scale-uniform positive prefactor or a bound as the cutoff grows.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004209/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13729#issuecomment-8206189817) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/7a7a28be9943c550be7dc913930059796e1b6171/problems/plasma/PC-004209-shear-polarization) · [Sources and checks](README.md)

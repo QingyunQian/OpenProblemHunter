@@ -94,39 +94,80 @@ for lo,hi in [(20,70),(20,100),(20,140),(30,100),(40,140)]:
 print("Reconstructed profile")
 compare(20,100,rec)
 compare(20,140,rec)
-from scipy.interpolate import CubicSpline
+
 print('near wall')
 for hi in (35,40,45,50,55,60):
     compare(20,hi,f)
     ix=z<=hi
     print('fit coefficients log and power',np.polyfit(np.log(Y[ix]),f[ix],1),
           np.polyfit(Y[ix]**.25,f[ix],1))
-def digest(x):
-    return sha256(x.T.astype('<f8').tobytes()).hexdigest()
-assert digest(anchors)=='c8b7be1a3e5f3538730b67f6418d8f41897773e8c9fcb516816881c436d061d5'
-assert digest(rawR)=='b1e9661c2fb3e5ca621908945fdb0ffc7b8ff458a2e071c6d44b719675f655fb'
-print('anchor rows',anchors,digest(anchors))
-print('budget 12 to 65',rawR.shape,digest(rawR))
-xx=rawR[1]
-terms=rawR[[2,3,5,6,7]]*np.array([-1.,-1.,-1.,-1.,1.])[:,None]
-za,fa=anchors
-for step in (1,2,3):
-    ix=z<=45
-    test=z[ix]
-    assert xx[0]<=za.min() and xx[::step][-1]>test.max()
-    def predict(ar):
-        G=CubicSpline(xx[::step],ar[:,::step],axis=1).antiderivative(2)
-        slopes,offsets=np.polyfit(za,G(za).T,1)
-        pieces=G(test)-slopes[:,None]*test-offsets[:,None]
-        return np.vstack([np.polyval(np.polyfit(za,fa,1),test),pieces])
-    pieces=predict(terms)
-    estimate=pieces.sum(0)
-    t=np.log(Y[ix])
-    amp=lambda y:np.polyfit(t,y,1)[0]
-    print('stride predicted actual slope maxerr rmse',step,amp(estimate),amp(f[ix]),max(abs(estimate-f[ix])),np.mean((estimate-f[ix])**2)**.5)
-    print('signed slopes',*[round(amp(part),6) for part in pieces])
-    print('slope when held constant above 20')
-    for j in (0,1,2,4):
-        tmp=terms.copy()
-        tmp[j,xx>=z[0]]=tmp[j,np.flatnonzero(xx>=z[0])[0]]
-        print(j,amp(predict(tmp).sum(0)))
+import h5py
+fn='LM_Channel_5200_1d_energy_spectra.h5'
+root=Path(os.environ.get('LM_DATA_DIR',Path(__file__).parent))
+path=root/fn
+with open(path,'rb') as stream:
+    h=sha256()
+    for buf in iter(lambda:stream.read(2**20),b''):h.update(buf)
+assert h.hexdigest()=='92cb1394d42d447eb36d39e23bc6b492e8c2ee2a28610257f1fc91bd7f3429f2'
+sel=z<=45
+def fits(u):
+    t=np.log(Y[sel])
+    s,a=np.polyfit(t,u,1)
+    b,c=np.polyfit(np.exp(t/4),u,1)
+    el=s*t+a-u
+    ep=b*np.exp(t/4)+c-u
+    return np.array([s,b,np.mean(el**2)**.5,np.mean(ep**2)**.5])
+def report(label,u):
+    print(label,*np.round(fits(u),7))
+report('DNS',f[sel])
+with h5py.File(path) as Fh:
+    zz=Fh['Y_plus'][:]
+    keep=(zz>=20)&(zz<=45)
+    np.testing.assert_allclose(zz[keep],z[sel],rtol=1e-9)
+    tau=Fh['u_tau'][0]
+    Re=Fh['Re_tau'][0]
+    for axis,cuts in [('kx',(500,1000,2000)),('kz',(100,200,400))]:
+        k=Fh[axis][:]
+        dk=k[1]-k[0]
+        np.testing.assert_allclose(np.diff(k),dk)
+        e=Fh['Euu_'+axis][:,keep]*dk/tau**2
+        total=e.sum(axis=0)
+        rem=f[sel]-total
+        print(axis,'max absolute discrepancy',np.max(abs(rem)))
+        assert max(abs(rem))<.015
+        report('total',total)
+        report('profile minus total',rem)
+        for cut in cuts:
+            ix=k<=2*np.pi*Re/cut
+            large=e[ix].sum(axis=0)
+            small=e[~ix].sum(axis=0)
+            np.testing.assert_allclose(fits(small)[:2]+fits(large)[:2],fits(total)[:2],atol=1.e-10)
+            report(str(cut)+' short',small)
+            report(str(cut)+' long',large)
+        if axis=='kx':ref=total
+        else:print('axis discrepancy',max(abs(total-ref)))
+    assert max(abs(total-ref))<1.e-11
+
+pairs={
+'0550':('5f5aa9f476525388897235794b1e8eaac3e67dce868392ee6e01a48d651f2d12','6e56f48957c81f6b1bb50dc772fc17f61eb8554049e7a8f663e3ad07a64bdacd'),
+'1000':('49af700da7b044dd9559b807dfe0bfbea0a74b74c9369acf06b716ec7e339f14','a954c18f7bce35eced212d3ec30a617da408df3e17829eac6a8bb30323a12caa'),
+'2000':('47fff705bd69c7337d9105fd96cee5837688a989d264a89987d03b7a4c73346f','b24ef3f48b27c2ebf400459c4896ec213384cb721278c72af8e89338420e49ff')}
+for case,(vh,eh) in pairs.items():
+    base='LM_Channel_'+case+'_'
+    vp=root/(base+'vel_fluc_prof.dat')
+    ep=root/(base+'1d_energy_spectra.h5')
+    assert sha256(vp.read_bytes()).hexdigest()==vh and sha256(ep.read_bytes()).hexdigest()==eh
+    Y,z,f=np.loadtxt(vp,comments='%')[:,:3].T
+    sel=(z>=20)&(z<=45)
+    report(case+' DNS',f[sel])
+    with h5py.File(ep) as Fh:
+        np.testing.assert_allclose(Fh['Y_plus'][:][sel],z[sel])
+        for axis,cut in [('kx',1000),('kz',200)]:
+            k=Fh[axis][:]
+            e=Fh['Euu_'+axis][:,sel]*k[1]/Fh['u_tau'][0]**2
+            short=e[k>2*np.pi*Fh['Re_tau'][0]/cut].sum(axis=0)
+            total=e.sum(axis=0)
+            print(axis,'n and profile difference',sel.sum(),max(abs(total-f[sel])))
+            report('total',total)
+            report('short',short)
+            report('long',total-short)

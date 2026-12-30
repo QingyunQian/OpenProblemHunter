@@ -1,4 +1,8 @@
-# Why two variance laws give similar near-wall fits
+# PC-9537 · Scale-resolved near-wall variance across four channel Reynolds numbers
+
+**Partial result.** Partial explanation for channel spectra and the geometry of the two regressions. Neither a dynamical closure nor a universal pipe and boundary-layer law is established.
+
+Lee and Moser supply the DNS. Following review, I withdraw the circular slope reconstruction and all frozen-term directional inferences. The new comparison fits both laws to independent wavelength sums, changes cutoffs and repeats the same split at three additional Reynolds numbers.
 
 ## What determines the profile
 
@@ -41,17 +45,40 @@ $$
 $$
 This follows by applying the inverse of $-d^2/dz^2$ with zero endpoint data. Use linear interpolation of each budget term between nodes and integrate its product with the linear pieces of $G$ exactly. Near $z=50.10$ the chord gives 7.9987, with contributions of approximately $+100.8355,+9.0244,-60.1265,-51.3342$ from $P,T,H+D,-E$. The tabulated finite-sample balance residual contributes another $+0.0055$ when subtracted under the integral. The sum gives 6.4035 against 6.4034 measured. The maximum error across the band is 0.00627 without this correction and 0.00104 when using tabulated $V$ directly. The large signed contributions are Green integrals in a fixed endpoint convention, not separate positive variance fractions. Their cancellation explains why small budget inaccuracies matter. With the endpoints supplied, the exact balance simply recovers the variance from its own second derivative. This checks interpolation and signs only.
 
-### A separate slope test with inner anchors
 
-Hold out **all** variance values at $z\ge20$ during the construction. Use six other measurements at $14\le z<20$ (14.815 through 19.669). From the budget at $12\le z\le65$ use only $-P,-T,-H,-D,+E$. For each term $g_i$ take the default not-a-knot cubic spline and its second antiderivative $G_i$. Write $L_a(y)$ for the line fitted by least squares to $y$ on the six anchor nodes. Predict
+### Why the earlier slope check is withdrawn
+
+Writing the tabulated residual as $r=P+T+V+H+D-E$ makes the proposed source $-P-T-H-D+E=V-r$. Even a held-out variance band is reconstructed from its own curvature up to residuals. This cannot establish the physical origin of its slope. I also withdraw the single-term direction claims. Changing a constant replacement at $z=20.7$ to one near 30 or the band mean reverses signs, as the reviewer observed.
+
+### Which wavelengths carry the variation?
+
+A different test uses the archived one-dimensional energy spectra of Lee and Moser. Select the same $20\le z\le45$ by wall units for all four simulations. This band was chosen descriptively on the 5200 variance profile as explained below. Write $Y=y/\delta$ with channel half-height $\delta$. Use the archive wavenumbers and modal arrays, including mode zero, without doubling. For a split at wavelength $L^+$, compute
 $$
- \widetilde F=L_a(F)+\sum_i[G_i-L_a(G_i)].
+ F_{\rm short}(Y)=\frac{\Delta k}{u_\tau^2}
+ \sum_{k>2\pi Re_\tau/L^+} E_{uu}(k,Y),\qquad
+ F_{\rm long}=F_{\rm spectrum}-F_{\rm short}.
 $$
-This removes all arbitrary integration constants and uses neither $V$ nor the measured balance residual. The estimator can miss the slope through small systematic errors in the terms, through sparse sampling or through alternate assumptions about their variation. These are diagnostics on one DNS. They are not an independent turbulence closure.
+Use an inclusive long bin. Streamwise and spanwise splits are different marginal decompositions and must not be added. No profile value or budget term enters the spectral sums. Fit each part to $a+b\ln Y$ and separately to $c+dY^{1/4}$, giving both regressions the same free intercept convention. At 5200 the largest discrepancy of total spectra between directions is below $7\,10^{-14}$. The maximum absolute mismatch with the separately archived profile is 0.010351 or less. I keep the profile residual rather than imposing agreement.
 
-On the 20–45 test nodes, the signed contributions to the slope against $\ln Y$ from the anchor line and the five pieces in the stated order are $-1.51365,-115.67437,+18.96272,+36.73326,0,+58.60305$. The net is $-2.88899$ compared with measured $-2.89623$, with RMS profile error .00250. Repeating with only every second or third budget node starting at the first gives slopes $-2.88871,-2.88762$ and RMS errors .00261 and .00305.
+|5200 component|$b$|$d$|log RMS|power RMS|
+|---|---:|---:|---:|---:|
+|spectrum total|−2.89752|−41.7771|.01864|.02811|
+|streamwise short, 1000|−1.59000|−22.9402|.01092|.00871|
+|streamwise long, 1000|−1.30752|−18.8369|.01502|.02147|
+|spanwise short, 200|−2.76455|−39.8329|.02321|.03853|
+|spanwise long, 200|−.13297|−1.9442|.01835|.01765|
+|profile minus spectrum|+.00130|+.0188|.000065|.000057|
 
-**Which variations matter?** Replace one budget term at a time above 20 by its first sampled value in the band and repeat the entire calculation with the same six anchors. The slopes for holding $P,T,H,E$ fixed separately are $-36.04,+13.00,-1.55,+10.05$. The decrease in production therefore prevents an excessively steep decline. Transport changing from a sink toward a source and the decay of dissipation oppose the resulting flattening. Pressure redistribution supplies a smaller but resolved shift. These are signed sensitivities of the budget integral. Freezing one field while retaining the others does not produce another Navier–Stokes solution.
+For this streamwise split the two classes contribute comparable slopes but prefer different fits by RMS. For the spanwise split most of the slope sits in the short modes. The latter have *larger* power-law RMS than the total, so their remaining curvature is partially cancelled in the sum. Additivity of fitted slopes follows from linear regression. Neither constancy of a component across Reynolds numbers nor its preferred fit follows from that identity.
+
+|nominal $Re_\tau$|nodes|spectral $b$|streamwise short $b$|streamwise long $b$|short RMS log / power|long RMS log / power|
+|---|---:|---:|---:|---:|---:|---:|
+|550|17|−3.43824|−1.60051|−1.83772|.01445 / .01025|.01874 / .02943|
+|1000|16|−3.25433|−1.58502|−1.66931|.01123 / .00857|.01680 / .02563|
+|2000|17|−3.07357|−1.58086|−1.49271|.01139 / .00851|.01528 / .02292|
+|5200|20|−2.89752|−1.59000|−1.30752|.01092 / .00871|.01502 / .02147|
+
+Thus for the fixed streamwise split at 1000 wall units the short-mode log slope varies by less than .020 across the four runs, while the long-mode slope changes by .530. A quarter power fits the short contribution more closely and a log fits the long contribution more closely in each run. This empirical statement could have failed in any of the other runs. It is conditional on the split. At 5200 moving it to 500 or 2000 changes the short slope to −.917 or −2.166, and the preference for the power fit reverses at 2000. Moving the spanwise cut from 100 to 400 changes the long slope from −1.486 to +.374. The verifier includes both fits for these controls. The shorter and longer wavelengths need not correspond to distinct eddy species. These are descriptive comparisons in a channel, with neither a universal threshold nor a claim of statistically significant RMS ordering.
 
 ## Why the fitted curves are close
 
@@ -77,3 +104,5 @@ Use native nodes with equal weights. Start at 20 wall units, the near-20% shear 
 On the selected band the fitted profiles are $-7.16903-2.89623\ln Y$ and $19.28908-41.75830 Y^{1/4}$. Their closeness follows from the correlation after refitting. The narrow band does not select an asymptotic theory.
 
 A discriminating measurement would track the log-coordinate curvature ratio $F_{tt}/F_t=1+zF''/F'$ where the slope is resolved. The two exact laws give 0 and $1/4$, respectively. Near zero slopes this statistic is ill-conditioned. Wide bands, fixed coefficients across stations or independent budget observations are preferable there. Equation (3) applies equally to pipes and boundary layers. The numerical budget split and error values above are for the channel only.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009537/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13473#issuecomment-8212792509) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/fbcc06ff3d2d70b624ff4d0cd4d41612776d6921/problems/fluid-dynamics/PC-009537-wall-variance) · [Sources and checks](README.md)

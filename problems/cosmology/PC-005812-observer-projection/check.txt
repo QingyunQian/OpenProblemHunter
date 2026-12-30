@@ -16,3 +16,4 @@ channels, speed, current, projected norm squared 64 slow 1.0 64.0
 boost eigenvectors checked for hyperbolic dimension 2
 boost eigenvectors checked for hyperbolic dimension 3
 PASS
+Gram increments verified for both residual rates

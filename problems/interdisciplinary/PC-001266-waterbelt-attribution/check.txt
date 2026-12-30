@@ -17,10 +17,10 @@ JOMC | lower entry exit W H y_min | cooling interval in ppm | turning y
 1101 -0.12909 -1.51088 6.13446 0.0 0.0 0.22302 | - | [0.22302 0.45133 0.81356]
 1110 -10.59072 -0.81777 -0.55872 9.77295 0.25905 0.19661 | [ 38.676 240.311] | [0.19661 0.51332 0.62393]
 1111 -9.96834 -1.35207 -0.55807 8.61627 0.794 0.19767 | [ 43.447 217.471] | [0.19767 0.49772 0.65994]
-max refinement error 8.615330671091215e-14
+max refinement error 3.952393967665557e-14
 max ice T extrapolating through y=0.05 1.612224408394337
-sampled maximum ice T and minimum ocean T incl seasonal, 0.10 through 0.86 -0.6651858959011256 3.0514482910669547
-independent thermal solve max error 3.197442310920451e-14
+sampled maximum ice T and minimum ocean T incl seasonal, 0.10 through 0.86 -0.6651858959011256 3.051448291066964
+independent thermal solve max error 2.4868995751603507e-14
 dry-edge sensitivity. y_d W(1000) W(1010) W(1110) W(1111)
 0.3 0.0 0.0 5.72916 4.53262
 0.34 0.0 1.30865 7.67854 6.49349
@@ -33,3 +33,4 @@ heating peak sensitivity. H W(0100) W(0110) W(1100) W(1110)
 20 0.0 0.0 0.0 7.64605
 25 0.0 0.0 0.0 8.70715
 30 0.0 0.0 0.46517 9.77295
+static column G, skin and basal response 0.8800000000000001 0.14534883720930233 0.12790697674418602

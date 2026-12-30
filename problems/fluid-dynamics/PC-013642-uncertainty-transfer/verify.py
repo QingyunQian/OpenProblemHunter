@@ -69,17 +69,63 @@ def compare(t,u,dx,L,E,G,m):
     base = E[hi].sum()/energy(u[:1])[0][hi].sum()
     print("%.2f %.5f %.6f %.5f %.5f %.5f" % (t,1-coh,D,pred,coh,base),flush=True)
 
+
+def applied(x):
+    return x*forcing/np.sum(energy(x)*forcing,axis=axes)[:,None,None,None,None]
+def dot(a,b):
+    return np.sum(weight*(a.conj()*b).real)
+def norm(a):
+    return np.sqrt(dot(a,a))
+def residual(t,U):
+    b=U[:1]
+    ens=U[1:]
+    m=ens.mean(0,keepdims=True)
+    E=energy(m)[0]
+    G=energy(ens).mean(0)
+    lo=(K2>=4)&(K2<12)
+    D=-.5*np.log(E[lo].sum()/G[lo].sum())/(G[lo]@K2[lo]/G[lo].sum())
+    H=np.exp(-D*K2)
+    h=H*b
+    def B(x):
+        return transfer(x)-applied(x)
+    A=B(ens).mean(0,keepdims=True)-B(m)-H*B(b)+B(h)
+    F=applied(ens).mean(0,keepdims=True)-H*applied(b)
+    target=A+F
+    q=-K2*h
+    fit=dot(target,q)/dot(q,q)
+    r=target-fit*q
+    assert abs(dot(r,q))<1.e-10
+    assert np.allclose(target,transfer(ens).mean(0,keepdims=True)-H*transfer(b)-B(m)+B(h))
+    print('stress',t,*[float('%.7g'%x) for x in (norm(A),norm(F),norm(target),fit,norm(r)/norm(target),norm(m-h)/norm(b))],flush=True)
+
+
+# Matched material probes advected by low modes of each realization.
+def wind(u,x):
+    coeff=u[:,:,forcing]*weight[forcing]
+    phase=np.exp(1j*(x@K[:,forcing]))
+    return (phase@coeff.transpose(0,2,1)).real
+X=np.broadcast_to(np.array(list(np.ndindex(4,4,4)))*np.pi/2,(len(u),64,3)).copy()
+
 data = diagnose(u)
 L0 = data[1]
 prev = data[0]
 integ = 0.
 for i in range(1,401):
-    u = step(u)
+    p=wind(u,X)
+    u=step(u)
+    X+=dt*.5*(p+wind(u,X+dt*p))
     if i%2 == 0:
         data = diagnose(u)
         integ = integ+dt*(prev+data[0])
         prev = data[0]
     if i%50==0:
         compare(i*dt,u,*data)
+        residual(i*dt,u)
+        x=(X[1:]-X[:1]).reshape((-1,3))
+        rms=np.mean((x*x).sum(1))**.5
+        cov=np.cov(x.T,bias=True)
+        lam=np.linalg.eigvalsh(cov)
+        a=abs(np.exp(4j*x).mean(0))
+        print('probes time rms eigen-ratio min-max-absCF iso prediction',i*dt,rms,lam[-1]/lam[0],min(a),max(a),np.exp(-16*rms**2/6),flush=True)
 print("max shell discrepancy of integrated nonlinear budget", "%.6f" % max(abs(L0+integ-data[1])))
 assert np.all(np.isfinite(u)) and max(abs(L0+integ-data[1])) < .02

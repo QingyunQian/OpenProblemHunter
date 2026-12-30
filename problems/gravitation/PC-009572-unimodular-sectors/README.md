@@ -1,13 +1,25 @@
-# PC-9572 · A graph-preserving unimodular constraint and physical sectors
+# PC-9572 · Joint projections with component-wide spin damping and a one-vertex existence test
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009572/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009572/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13520#issuecomment-8204475724) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/cfc981c27d52684711a20622d53a421701818135/problems/gravitation/PC-009572-unimodular-sectors)
 
-The construction uses arbitrary finite minimal $SU(2)$ spin networks and a soft ordering with all spins present. Compact component operators give exact fixed-constant projections subject to a further local kernel test, volume-weighted physical inner product and unitary four-volume time. A three-loop graph gives nonzero sectors of both signs. The sector statement is for this choice of quantization.
+**Partial result.** The regulated pencil has a common-kernel projection on finite graphs. A nonzero integration constant of either sign is exhibited for a three-loop flower and disjoint copies only. Aggregate eigenvalues need not survive the local tests.
 
-[verify.py](verify.py) uses SymPy 1.14.0 for the classical sign test and a finite example of noncommuting local equations. The physical projection and nontriviality proofs are analytic.
+The regulator is nonlocal within each component. The local classical symbol is a fixed-graph statement. Existence of nonzero sectors on connected multivertex graphs remains open.
 
-[Proof](proof.md) · [Research record](log.md)
+Gielen and Neves proposed the common label. I specify the regulated projection, isolate its spectator dependence and give a two-constraint control illustrating the unresolved joint condition.
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with SymPy. The [checks](check.txt) are symbolic controls for the proof.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-009572/)
+
+[Vertex proposal](https://arxiv.org/pdf/2607.27344) · [Unimodular LQC](https://arxiv.org/abs/1007.0735) · [Group averaging](https://arxiv.org/abs/gr-qc/9504018) · [Volume](https://arxiv.org/abs/gr-qc/9711031) · [Quantum spin dynamics](https://arxiv.org/abs/gr-qc/9606089) · [Graph-preserving framework](https://arxiv.org/abs/0711.0119)
+
+Text and data CC BY 4.0. Code Apache-2.0.

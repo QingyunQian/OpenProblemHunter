@@ -1,6 +1,10 @@
-# A graph-preserving unimodular constraint with a physical sector decomposition
+# PC-9572 · Joint projections with component-wide spin damping and a one-vertex existence test
 
-I give **one** vacuum real-$SU(2)$ quantization. The physical answer is an orthogonal Hilbert sum of fixed-integration-constant sectors, with a spectral test for which vectors in an aggregate eigenspace actually solve every local equation. There are nonzero sectors of both signs. A soft spin and inverse-volume prescription in the ordering is important. A bare formal sum over all real values with a Lebesgue measure would in general miss these solutions.
+**Partial result.** The regulator is nonlocal within each component. The local classical symbol is a fixed-graph statement. Existence of nonzero sectors on connected multivertex graphs remains open.
+
+Gielen and Neves proposed the common label. I specify the regulated projection, isolate its spectator dependence and give a two-constraint control illustrating the unresolved joint condition.
+
+I give **one** vacuum real-$SU(2)$ quantization. The physical answer is an orthogonal Hilbert sum of fixed-integration-constant sectors, with a spectral test for which vectors in an aggregate eigenspace actually solve every local equation. Both signs are exhibited only on the three-loop flower and disjoint copies. A soft spin and inverse-volume prescription in the ordering is important. A bare formal sum over all real values with a Lebesgue measure would in general miss these solutions.
 
 The starting idea of imposing a cosmological-constant constraint at each vertex with a common additional label appears in [Gielen and Neves, Eqs. (18)–(21)](https://arxiv.org/pdf/2607.27344). The construction below specifies the operators, solves the common-kernel problem by compact spectral projections, and fixes a normalization of physical states. It works on all finite minimal embedded graphs on a compact oriented spatial manifold, with no symmetry reduction or upper spin cutoff. It is a master-constraint implementation. No off-shell representation of the full hypersurface-deformation algebra or uniqueness of the regularization is claimed.
 
@@ -12,7 +16,7 @@ Use the usual holonomy-flux Hilbert space and impose Gauss by invariant intertwi
 
 The construction first operates within each connected graph component $c$. Exclude an identically zero *component volume* from the physical norm as described in §3. In particular it does not assign the empty graph at arbitrary $\lambda$ as evidence for a spectrum. Vertices of zero volume inside nonzero-volume components are allowed, and their local equations must still hold.
 
-## 2. Explicit local regularization
+## 2. Vertex stencil before spectral damping
 
 Here are details to fix the quantization beyond abstract spectral assumptions. We use the [volume construction](https://arxiv.org/abs/gr-qc/9711031), [extrinsic-curvature bracket trick](https://arxiv.org/abs/gr-qc/9606089) and the graph-preserving approach of [Giesel and Thiemann](https://arxiv.org/abs/0711.0119), with the following choices.
 
@@ -59,6 +63,10 @@ Fix an area $A_0>0$, write $a_P=\hbar\kappa|\gamma|$, $\delta=a_P^{3/2}$, and us
 $$
  D=\exp\!\left[-(a_P/A_0)^4\sum_{e\in c} j_e(j_e+1)\right].
 $$
+This regulator is **component-wide**. In a spin basis a matrix element of the raw vertex operator between labels $j,j'$ is multiplied by $D(j)D(j')$ before volume dressing. A remote unchanged edge of spin $k$ therefore contributes $\exp[-2(a_P/A_0)^4 k(k+1)]$ even if the stencil never touches it. This effect has no distance cutoff. Both $D$ and the component volume dressing preclude strict vertex locality at finite regulator.
+
+The rationale is a regulated approximation to the classical vertex constraint on a fixed finite graph. Symmetric insertion preserves the adjoint pairing of matrix elements, and the volume factors in $C_v$ cancel in the nondegenerate principal symbol. More precisely on regular fixed-flux packets $V^{1/2}W$ has leading scalar one, with correction of order $\delta/V$ away from zero volume. The two spin factors also tend to one on this scaling. This only recovers the intended local classical symbol to leading order. Neither that argument nor the compact spectral construction is uniform as the number of spectator edges grows. Replacing the regulator by a purely vertex-local one can leave infinitely many spectator blocks unsuppressed, so no such replacement is made here.
+
 All spins are retained. This is a choice of soft regularization **kept in the theory**. For fixed classical edge fluxes on a fixed graph $j=O(\hbar^{-1})$, hence $D=1+O(\hbar^2)$. Together with the volume factor below it leaves the classical principal symbol unchanged on nondegenerate data. The spectral conclusions need not hold if one discards it at fixed $\hbar$.
 
 Let $P_+$ project off $\ker V$ and use the positive support $\mathcal H_+$. Set
@@ -108,7 +116,7 @@ There is also a label-free constraint description on each connected component. I
 
 Time translation on (6) is multiplication by $\exp[-i\lambda(T-T_0)/\hbar]$. It is unitary and strongly continuous, with self-adjoint generator given by $\lambda$ on the square-summable weighted domain $\sum_\lambda \lambda^2\|f_\lambda\|^2<\infty$. Equivalently the fixed-label equations use $C_v-i\hbar V_v\partial_T$. The local residuals, Gauss invariance and graph symmetry invariance are all preserved. Relative phases of different constants are allowed. A direct sum of eigenspaces does not by itself imply a superselection rule for every observable.
 
-## 5. Nonzero sectors actually occur
+## 5. Existence on a single vertex and disjoint copies
 
 It is necessary to check that the common-kernel prescription is not empty or confined to zero-volume solutions. Take a vertex with three self-loops, with paired opposite tangents along three independent axes. These can be embedded without additional intersections. There is only one local equation and $B_v=I$. We prove that the raw symmetric operator $R_v$ has both positive and negative expectation values on finite gauge- and symmetry-invariant vectors of positive volume support. This suffices because $DW$ is invertible on each finite positive volume block; replacing such a trial vector $u$ by $(DW)^{-1}u$ gives the same sign for $A_v$. Compact self-adjointness then supplies actual eigenvectors with both signs.
 
@@ -134,3 +142,9 @@ Finally the raw operator (2) is homogeneous in $\hbar$ with overall factor $\hba
 Take several disjoint copies of such a graph and identical nonzero eigenvectors with a common eigenvalue. Their tensor product satisfies every local equation and survives component permutations. The loops may be placed in distinct knotting classes with the same local data. The prescription also acts on connected many-vertex graphs without restricting spins or intertwiners to agree at different sites. On those graphs one must apply (5), and some joint kernels may be empty. The construction proves existence of nondegenerate component solutions and nontrivial time phases, not semiclassical richness on every graph.
 
 The choice of a compact regularized component operator and a volume completion is substantive. The result is the physical Hilbert space for this quantization. It does not identify the spaces for other orderings, imply a continuous Lebesgue spectrum, or establish a continuum gravitational limit of the physical inner product. For comparison the homogeneous unimodular construction is discussed by [Chiou and Geiller](https://arxiv.org/abs/1007.0735).
+
+## Joint solvability remains a separate test
+
+Already in a two-constraint pencil take $B_1=B_2=I/2$, $A_1=\operatorname{diag}(1,2)$ and $A_2=\operatorname{diag}(2,1)$. Their sum has eigenvalue 3 everywhere but the first residual has no kernel at 3. This elementary control illustrates the missing step. It is not a gravitational counterexample. A connected graph with two or more interacting vertices and a nonzero common eigenvalue has not been constructed here.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009572/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13520#issuecomment-8204475724) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/cfc981c27d52684711a20622d53a421701818135/problems/gravitation/PC-009572-unimodular-sectors) · [Sources and checks](README.md)

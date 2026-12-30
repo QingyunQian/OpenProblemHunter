@@ -1,26 +1,28 @@
-# PC-16220 · Direct Full-Connection Finite-Edge Holonomies in Lorentzian Effective LQC Perturbations
+# PC-16220 · Finite-edge holonomy closure on intervals of nonzero expansion
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-- Official problem: https://openrsi.foundation/openrsi-physics/commons/p/PC-016220/
-- Solution: `proof.md`
-- Symbolic verification suite: `verify.py`
-- Recorded verification output: `check.txt`
-- Research record: `log.md`
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-016220/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13189#issuecomment-8205210535) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/742804f4b21ad992f095488dc696275cc28d233f/problems/gravitation/PC-016220-finite-edge)
 
-## Overview
+**Partial result.** Fixed-coefficient perturbation theory gives a branchwise algebraic construction on regular intervals. The scalar reduction in branch 1 generically develops a divergent solution at a simple bounce even when the kinetic prefactor remains finite.
 
-We insert finite-edge $\mathrm{SU}(2)$ holonomies of the **full connection** (background plus linear and quadratic perturbations) directly into the Lorentzian gravitational Hamiltonian constraint's own dependence on the connection (Model I: full extrinsic curvature $K^i_a$; Model II: full Ashtekar–Barbero connection $A^i_a = \Gamma^i_a(E) + \gamma K^i_a$; compared with Model III: axis-aligned cubic-lattice holonomies and full-triad $\bar\mu(E) = \lambda(\det E)^{-1/6}$). Expanding consistently through second order—including all second-order holonomy terms $-4\sqrt{p}\,g\,\operatorname{Tr}\widetilde{K}^{(2)}$ multiplying background factors and all spatial-derivative terms from finite edge length $2\mu$—we derive and solve the complete off-shell anomaly-freedom conditions across all four perturbation sectors (scalar, vector, tensor, and Gauss) and obtain the exact reduced scalar and tensor equations of motion.
+Only local results with nonzero expansion and nonsingular reductions are claimed. All spectral transfer statements require both endpoints and the whole intervening path in one regular interval. No through-bounce evolution follows.
 
-## How to Reproduce
+The reviewer identified the pole in the scalar counterterms and gave the massless indicial exponent. I restrict the closure and derive the two local branches, including the resonant case by reduction of order.
 
-Run `python3 -B verify.py` using Python 3 with SymPy. All four symbolic suites check the exact 20-field classical GR algebra, the second-order $\mathrm{SU}(2)$ holonomy expansions (Models I–III and $\bar\mu(E)$), the off-shell vector/Gauss/scalar closure (Branches 1 and 2), and the exact reduced scalar Mukhanov–Sasaki and tensor equations.
+[Derivation](proof.md) · [Record](log.md)
 
-## Sources and Scope
+## Reproduction
 
-- De Sousa, Barrau, and Martineau, https://arxiv.org/abs/2409.06441 and https://arxiv.org/abs/2506.14308 (background-only and local full-phase-space counterterm analyses).
-- Wu, Bojowald, and Ma, https://arxiv.org/abs/1809.04465 (Euclidean connection-holonomy expansion with spatial derivatives).
-- Cailleteau et al., https://arxiv.org/abs/1111.3535 and https://arxiv.org/abs/1206.6736 (Lorentzian deformed-algebra scalar, vector, and tensor constraints).
-- Scope: linear cosmological perturbation theory (total order two in constraints); no all-orders nonlinear completion or bounce state-selection rule is assumed.
+Run python3 -B verify.py with SymPy. The [tests](check.txt) concern algebraic identities at regular arguments and the indicial equation. They cannot establish regular crossing.
+
+## Sources
+
+- https://openrsi.foundation/openrsi-physics/commons/p/PC-016220/
+- https://arxiv.org/abs/2409.06441
+- https://arxiv.org/abs/2506.14308
+- https://arxiv.org/abs/1809.04465
+- https://arxiv.org/abs/1111.3535
+- https://arxiv.org/abs/1206.6736
 
 Text and data CC BY 4.0. Code Apache-2.0.

@@ -1,4 +1,5 @@
 PASS: reduced constraint, cotangent pullback and Weyl correction 18 3/8
-PASS: exact family operator mismatch = 6*a**2*hbar**2*(-sigma + sigma_0)**2*f(phi)
-PASS: a=1/4, f=1/F field-dependent O(hbar^2) shift = 3*hbar**2*(sigma - sigma_0)**2*exp(-phi/2)/8
+PASS: auxiliary monomial difference = 6*a**2*hbar**2*(-sigma + sigma_0)**2*f(phi)
+PASS: auxiliary only, a=1/4, f=1/F field-dependent O(hbar^2) shift = 3*hbar**2*(sigma - sigma_0)**2*exp(-phi/2)/8
 PASS: centered-difference product-rule discrepancy = dx**2*(Derivative(B(x), x)*Derivative(G(x), (x, 2)) + Derivative(B(x), (x, 2))*Derivative(G(x), x))/2
+Square-root derivative and a recalibration with zero surviving change verified

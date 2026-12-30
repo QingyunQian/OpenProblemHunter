@@ -1,12 +1,30 @@
-# PC-7807 · Commuting and the British output exponent
+# PC-7807 · Boundary sensitivity of the British commuting intervention
+
+**Partial result.** One London unit and local authorities elsewhere, with fixed residence and calibrated production. A full functional urban-area crosswalk remains open.
+
+Existing work models spatial interactions, predictive commuter inputs and commuting equilibrium. This calculation combines measured bilateral worker conservation with independent production restrictions and endogenous destination sorting, then tests baseline and paired uncertainties for the exponent and district-level changes. The revision distinguishes two orders of aggregation, reconserves labor and refits each uncertainty comparison.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-With the same workers required to work in their district of residence, my 2011 British short-run structural estimate of the change in the arithmetic-mean output exponent is **−0.08666**, from 1.15624 to 1.06957. This accounts for about 55% of the fitted departure from unit elasticity in this specification. It lies within the baseline slope uncertainty, yet just over half the districts have an absolute change of residual exceeding the baseline log-mean uncertainty. Outside London a shift of −0.04206 largely removes the initial superlinearity. Its paired uncertainty is materially smaller than the uncertainty in the initial slope. The distinction matters for deciding whether an isolated model suffices.
+## Reaggregating before intervention
+
+Combining London's 32 rows into a single workplace and residence unit gives 347 observations. My preferred comparison on this geography is **1.06317 to 1.02187**. All other authorities keep their administrative boundaries. Internal London commuting is permitted. Holding the group's observed output $Y_C$ fixed at baseline and recalibrating a single productivity constant, its counterfactual is
+$$
+Y_C'=\left(\sum_C Y_j\right)\left(\frac{\sum_C R_j}{\sum_C L_j}\right)^\gamma.
+$$
+Within-London flows appear in both labor totals. Their endpoints need no reassignment under this intervention. This is an aggregate production model, with no claim that it recovers heterogeneous workplace-level effects within London. Fit the same two regressions and recompute all influences at the new geographic scale, retaining London as a regional cluster. The table gives 95% half-widths using HC1 and regional clustering, respectively. The paired estimates difference the two influence vectors before computing either uncertainty.
+
+| unit and order | shift | baseline HC1 | baseline clustered | paired HC1 | paired clustered |
+|---|---:|---:|---:|---:|---:|
+| merge then intervene | −.04130 | .05661 | .08190 | .01708 | .01407 |
+| intervene then merge | −.04907 | .05661 | .08190 | .01986 | .01938 |
+| original districts | −.08666 | .13250 | .22099 | .09367 | .07573 |
+
+Summing the individual counterfactuals instead forces even intra-London commuters back to their own boroughs and preserves borough productivity heterogeneity. It changes the estimand. With London aggregated first, the shift is smaller than either baseline half-width but larger than either paired half-width. District magnitude and paired HC1 interpretation thus depend on the boundary choice. These reference intervals omit production-parameter uncertainty and have few clusters. No functional-boundary result for all British cities follows. The remaining district calculations are comparisons.
 
 ## Data and units
 
-Use administrative workplace and residence districts as the city unit, including the hinterland districts of the same system. The boundaries are the published 2011 commuting zones at local-authority level, **not** functional urban areas formed by absorbing suburbs until journeys are internal. This is especially important in London. Results for its districts concern separation within the metropolis. I report systems with and without London and stratify by resident population. This is a specific British answer, not a universal coefficient.
+In the original district comparison use administrative workplace and residence districts as the city unit, including the hinterland districts of the same system. The boundaries are the published 2011 commuting zones at local-authority level, **not** functional urban areas formed by absorbing suburbs until journeys are internal. This is especially important in London. Results for its districts concern separation within the metropolis. I report systems with and without London and stratify by resident population. This is a specific British answer, not a universal coefficient.
 
 The [2011 commuting workbook](https://data.london.gov.uk/download/29jjq/04761f51-f805-4153-8570-b559a745c960/place-residence-place-work-local-authorities-uk-2011.xlsx) has 404 UK residence rows and 30,008,634 workers. Use sheet 3 and check every row total including the four special columns. Restrict the intervention to Great Britain, for which a consistent crosswalk is possible. In the [ONS local-authority GVA(I) workbook](https://www.ons.gov.uk/file?uri=/economy/grossvalueaddedgva/datasets/regionalgvaibylocalauthorityintheuk/1997to2015/regionalgvaibylainuk.xls) use the 2011 column of Population and Total GVA, aggregating Westminster with the City of London, and Cornwall with the Isles of Scilly. Two spelling aliases are required for the Vale of Glamorgan and Na h-Eileanan Siar. This yields 378 distinct matched districts, population 61,470,827 and nominal workplace gross value added £1,392,222 million. These experimental ONS figures include apportionment from larger geographies, in part using fixed shares. Administrative output allocation can therefore be a source of systematic error. The census is a snapshot proxy for the workforce producing annual GVA. It does not measure hours, skills or every job.
 
@@ -99,3 +117,5 @@ For Great Britain setting $\delta=0$ gives −.08314. Varying $\gamma$ to .50 an
 ## Data and literature links
 
 [GLA WU01UK catalogue](https://ckan.publishing.service.gov.uk/dataset/place-of-residence-by-place-of-work-local-authority1) · [GLA workbook](https://data.london.gov.uk/download/29jjq/04761f51-f805-4153-8570-b559a745c960/place-residence-place-work-local-authorities-uk-2011.xlsx) · [ONS catalogue](https://www.ons.gov.uk/economy/grossvalueaddedgva/datasets/regionalgvaibylocalauthorityintheuk) · [ONS 1997–2015 workbook](https://www.ons.gov.uk/file?uri=/economy/grossvalueaddedgva/datasets/regionalgvaibylocalauthorityintheuk/1997to2015/regionalgvaibylainuk.xls) · [UK 2011 share](https://fred.stlouisfed.org/data/LABSHPGBA156NRUG) · [Department for Transport review](https://assets.publishing.service.gov.uk/media/6706522a3b919067bb482e7e/dft-agglomeration-transport-appraisal-new-developments-research-directions.pdf) · [Altmann](https://arxiv.org/abs/2006.14140) · [Commuting network effect](https://publications.pik-potsdam.de/pubman/item/item_26151_2/component/file_26352/26151oa.pdf?mode=download#page=3) · [Intercity mobility networks](https://www.sciencedirect.com/science/article/abs/pii/S0264275126006062) · [Monte et al.](https://pubs.aeaweb.org/doi/10.1257/aer.20151507)
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007807/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14228#issuecomment-8210517134) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/20ab83d344796341961db44c921d22f465fabfec/problems/interdisciplinary/PC-007807-commuting-output) · [Sources and checks](README.md)

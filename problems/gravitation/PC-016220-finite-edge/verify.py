@@ -760,3 +760,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+C,k=sp.symbols('C k',positive=True)
+for sgn in (-1,1):
+    p=(1+sgn*sp.sqrt(1+4*C*k*k))/2
+    assert sp.simplify(p*(p-1)-C*k*k)==0
+print('Two indicial roots verified. No propagation through H=0.')

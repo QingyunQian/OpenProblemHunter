@@ -1,14 +1,16 @@
-# PC-12321 · Two viable frequency processes and a PCFS consistency test
+# PC-12321 · Two PCFS laws with arbitrarily small contrast separation inside both early data boxes
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-012321/) · [Solution](proof.md) · [Check](verify.py) · [Research record](log.md)
 
-The two early 1 mW PCFS columns admit both a stationary single-rate Poisson redraw law and continuous OU diffusion within 3s+0.02, even integrating over finite bins. The 0.68 s column fails a necessary positive-semidefiniteness test for every increment law with common positive weights, exponential homogeneous coherence and T₂ ≤ 3.8 ns. I withdraw the exclusions inferred from that column. A matched-contrast harmonic test can discriminate the specified models with independent calibration.
+The old pair forecast is withdrawn. The 32 μs column excludes both design points under my own tolerance. A common limiting curve fits all 54 early ordinates with slack exceeding 0.0018. Two distinct finite-rate path laws, continuous OU and Poisson redraw, then fit simultaneously with a common linewidth and variance, yet admit arbitrarily small separation away from zero lag. A uniform finite independent-pair budget cannot be inferred under these assumptions. The late-column PSD obstruction remains.
+
+I reproduced the reviewer's 6 and 14 failures, removed the emitter-specific discrimination and exposure claims and added a common-parameter construction plus an adaptive finite-budget lower bound.
 
 ## Reproduction
 
-Run `OPENBLAS_NUM_THREADS=1 python3 -B verify.py` with NumPy and SciPy from this directory. The script checks the deposited file digests (including reconstruction of CRLF), reproduces the deterministic bounds and fits, and simulates both the frequency increments and the photon statistics. The raw input tables are in [raw](raw/). Compare [check.txt](check.txt).
+Run `python3 -B verify.py` with NumPy. The code checks the source digests and both failed predictions, verifies early-bin fits and the strict common slack, and tests the PSD witness. See [output](check.txt) and [tables](raw/).
 
 ## Sources and scope
 

@@ -1,13 +1,27 @@
-# PC-6904 · Relative thresholds and minimal integration kernels
+# PC-6904 · Threshold slices and field-dependent alphabets for the K3 banana
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-006904/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-006904/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14072#issuecomment-8209184363) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/high-energy/PC-006904-relative-kernels)
 
-The same K3 periods admit continuously many extra independent letters through a one-vertex attachment. For fixed relative input the solution gives a support and rank construction with exact-form, pole and monodromy tests. In particular the two-dimensional equal-mass banana at order zero requires exactly three kernels over its period field. Their power poles are at most simple, yet terms cannot all be individually single-valued at zero.
+**Partial result.** Allowing every moving threshold slice obstructs a universal finite alphabet. For the banana graph the three-class statement assumes the full period field. A smaller coefficient field admits a two-letter iterated representation.
 
-Run [verify.py](verify.py) in standard Python 3.8+. It checks the differential-operator identities, sample threshold residue matrices including ramification, the normalized bubble recurrence and elementary representative changes. The analytical proof gives the minimality and nonexistence statements.
+Only the unrestricted slice comparison and the specified relative systems are treated. No criterion from periods, moduli and singular fibres alone is established.
 
-[Proof](proof.md) · [Research record](log.md)
+The review points out the known modular representation in Eq. (2) of arXiv:2207.12893. I derive the ordered double integration that reconciles it with the full-period-field count and separate independent invariants from moving slices.
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with the standard library. [Results](check.txt) include the symmetric-square identities, residue tests and an exact polynomial check of the ordered integration.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-006904/)
+
+[Snowmass](https://arxiv.org/pdf/2203.07088) · [SAGEX §4.4](https://arxiv.org/pdf/2203.13014) · [BKV period equation](https://arxiv.org/pdf/1406.2664) · [Multi-scale systems](https://arxiv.org/pdf/2504.17757) · [Canonical constructions](https://arxiv.org/pdf/2503.20655) · [Three equal masses](https://arxiv.org/abs/2511.19245) · [Four unequal masses](https://arxiv.org/abs/2507.23061)
+
+[Three-loop banana integral, Eq. (2)](https://arxiv.org/pdf/2207.12893).
+
+Text and data CC BY 4.0. Code Apache-2.0.

@@ -33,3 +33,18 @@ view angle, sigma before and after beam by direct images, quadrature prediction 
 90 0.1666253 0.1848351 0.1848351
 120 0.1520367 0.1717997 0.1717997
 150 0.1440335 0.1647594 0.1647594
+171 cluster size 1 incompatible fraction 0.59605
+171 cluster size 3 incompatible fraction 0.89065
+171 cluster size 6 incompatible fraction 0.95415
+171 scale 0.5 CDF gap lower bound 0.108869607873195
+171 scale 1.0 CDF gap lower bound 0.059723457092927035
+193 cluster size 1 incompatible fraction 0.9779
+193 cluster size 3 incompatible fraction 0.9976
+193 cluster size 6 incompatible fraction 0.9988
+193 scale 0.5 CDF gap lower bound 0.19474456449246358
+193 scale 1.0 CDF gap lower bound 0.11591303187941837
+211 cluster size 1 incompatible fraction 0.9673
+211 cluster size 3 incompatible fraction 0.9908
+211 cluster size 6 incompatible fraction 0.9968
+211 scale 0.5 CDF gap lower bound 0.13876863876863876
+211 scale 1.0 CDF gap lower bound 0.14526214526214531

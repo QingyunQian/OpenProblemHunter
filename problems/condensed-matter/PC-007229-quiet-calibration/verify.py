@@ -28,3 +28,16 @@ for x in product(range(4),repeat=2):
         assert Q(x+(0,)+y)==(Q(x)+Q(y))%4
         count+=1
 print("Z4 syndrome joins checked", count)
+
+# Quiet calibration fixes four pairs of Z2 labels. Enumerate all permutations
+# of the threaded outcomes fixing the filled label.
+words=list(product(range(2),repeat=2))
+allowed=[]
+for rem in permutations(words[1:]):
+    mapping=dict(zip(words,[words[0],*rem]))
+    if all(mapping[w]==w for w in words):
+        allowed.append(mapping)
+assert len(allowed)==1
+twist={(g,q):(g,q^g) for g,q in words}
+assert sum(twist[w]!=w for w in words)==2 and twist not in allowed
+print('Matched toric records: one permitted map, spectator shift fails in both winding sectors')

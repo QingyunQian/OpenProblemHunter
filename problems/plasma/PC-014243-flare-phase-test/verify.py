@@ -61,3 +61,15 @@ for w in (0,.3):
     print("mix, power eigenvalues",w,np.round(eig,6))
     assert np.count_nonzero(eig>1.e-8)==(1 if w==0 else 2)
 print("PASS")
+
+h=A@u
+P0=np.eye(len(h))-np.outer(h,h.conj())/np.vdot(h,h)
+e=.03*(A@v)
+eps=.01
+for power in (.1,1.,3.):
+    S=power*np.outer(h+e,(h+e).conj())+eps*np.eye(len(h))
+    delta=np.linalg.norm(e)
+    lim=(np.linalg.eigvalsh(S)[-1]+eps)/(np.linalg.norm(h)-delta)**2
+    resid=np.linalg.eigvalsh(P0@S@P0)[-1]
+    assert resid<=eps+lim*delta**2+1e-12
+    print('projected error and ceiling',resid,eps+lim*delta**2)

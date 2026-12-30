@@ -149,6 +149,15 @@ expected_disc = (
 assert sp.simplify(disc_series - expected_disc) == 0
 
 print("PASS: reduced constraint, cotangent pullback and Weyl correction", tests, square)
-print("PASS: exact family operator mismatch =", expected_shift)
-print("PASS: a=1/4, f=1/F field-dependent O(hbar^2) shift =", shift_F_inv)
+print("PASS: auxiliary monomial difference =", expected_shift)
+print("PASS: auxiliary only, a=1/4, f=1/F field-dependent O(hbar^2) shift =", shift_F_inv)
 print("PASS: centered-difference product-rule discrepancy =", expected_disc)
+
+P,U,f=sp.symbols('P U f', positive=True)
+D=U-f*P**2
+assert sp.simplify(sp.diff(-sp.sqrt(D),P,2)-f*U/D**sp.Rational(3,2))==0
+J=sp.Matrix([[2,1],[3,4]])
+grad=sp.Matrix([[1,7]])
+xi=sp.Matrix([2,3])
+assert grad*xi-grad*J.inv()*(J*xi)==sp.zeros(1,1)
+print('Square-root derivative and a recalibration with zero surviving change verified')

@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 19:31:20 UTC. Remote single-thread Python and NumPy checks passed. At 64 equal-amplitude records the respective weights were 1, 3.820895522 and 64. Equal-current truncations differed in projected norm as predicted. The exact statements use boundedness on the full record span.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14143#issuecomment-8209742611) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/6cbf68a416c9c9983575ee6265e7c8985c411797/problems/cosmology/PC-005812-observer-projection). Hassfeld et al. motivate the alternatives. I restrict the result to the abstract projector model, with an incremental formula for singular and nearly dependent records.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

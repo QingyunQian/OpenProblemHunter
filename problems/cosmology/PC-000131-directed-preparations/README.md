@@ -1,13 +1,25 @@
-# PC-131 · Observation probabilities from directed preparation currents
+# PC-131 · Directed preparation currents with entry-relaxation bias
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-000131/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-000131/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14219#issuecomment-8210509067) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/77d12fe6c22bafd09ffbe49c8275c27301ab0dca/problems/cosmology/PC-000131-directed-preparations)
 
-A causal lineage gives visit weights. At each resolved preparation section cancel the maximal common traffic with its reverse before sampling quantum outcomes. This cancels arbitrary reversible equilibrium traffic, gives a total-variation bound for imbalance and avoids expansion-driven youngness. The proposal specifies a typicality rule for finite nonzero directed reward and requires a boundary law and a physical gate convention.
+**Partial result.** Matched forward and reverse traffic cancels. A reversible two-state gate entered with ready probability p contributes [a−(a+b)p]₊/(a+b+κ) per visit. Even a small transient can dominate ordinary observers.
 
-Run `python3 verify.py` with the standard library to reproduce the two-vacuum example, the reversible-background checks and a stability test using rational arithmetic. The general argument and its physical assumptions are in the proof.
+Conditional measure prescription. Suppression of Boltzmann observers requires a separate assumption on entry or the total visit-weighted transient. Its validity in de Sitter vacua is unresolved.
 
-[Proof](proof.md) · [Research record](log.md)
+Vilenkin distinguishes fluctuations from ordinary observers. The review exposed the difference between rate balance and stationary entry. I add the exact transient threshold and reproduce the dominant-fluctuation example.
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B verify.py with the standard library. Compare [check.txt](check.txt). The additional inequalities in the response to review are analytic.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-000131/)
+
+[Freivogel](https://arxiv.org/abs/1105.0244) · [Vilenkin](https://arxiv.org/pdf/hep-th/0611271) · [Bousso](https://arxiv.org/abs/1112.3341) · [Khoury and Wong](https://arxiv.org/pdf/2205.11524)
+
+Text and data CC BY 4.0. Code Apache-2.0.
