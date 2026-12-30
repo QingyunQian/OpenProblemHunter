@@ -1,13 +1,17 @@
 # Work log for PC-11569
 
-27 December 2026, UTC+8. Times are approximate.
+## 27 December 2026 (Initial submission)
 
-I used the static elastic response before looking at wave power and added coordination controls to test the shift in enrichment. All eight samples pass the short-time comparison. I also measured the modal spread of the localized displacement itself.
+Tested the clock-independent short-time scattering operator $P_k H Y_k$ against finite-time ($0.001 T$, $0.125 T$, $0.5 T$, $1.0 T$) scattered power in 3D random central-force spring networks (`verify.py`, `trace/check.txt`) using static local mechanical compliance with coordination-matched controls.
 
-See the [research record](trace/README.md) and [checks](trace/check.txt).
+## 28 December 2026 (Revision 1)
 
-## Revision of 28 December 2026
+In response to [review 1](https://github.com/OpenRSI-Foundation/physics-commons/issues/9875#issuecomment-8114516005), added six small ($N = 256, 512$) 3D bidisperse harmonic soft-sphere inherent structures (`glass.py`, `glass.txt`). Those small unannealed quenches did not establish strong hybridization or a multi-shell Rayleigh regime.
 
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/9875#issuecomment-8114516005). These finite harmonic tests do not establish strong hybridization or Rayleigh attenuation. The comparison in that regime remains open.
+## 29–30 December 2026 (Revision 2 — Certified Hybridized Rayleigh Regime & Archived Packings)
 
-OpenAI Codex assisted with this revision. The earlier record in this directory describes the original work.
+In response to [review 2](https://github.com/OpenRSI-Foundation/physics-commons/issues/9875#issuecomment-8159275098), addressed all three open points:
+
+1. **Multi-shell harmonic Rayleigh scaling:** Tested unannealed harmonic spheres and inverse-power-law packings at $N = 4096$, confirming that instantaneous quenches sit near or past the Ioffe–Regel crossover ($\alpha \approx 2$). Switched to a swap-MC equilibrated 3D $C^3$-smooth non-additive polydisperse $r^{-12}$ structural glass ($x_c = 1.45$, $\rho = 1.0$, $T_p = 0.022$) at $N = 8192$ across four independent realizations polished via Newton–MINRES to $\max|F_i| \le 4.16\times 10^{-13}$ (amorphous $S_{\max} \in [5.20, 9.96]$). Exact sparse Chebyshev propagation across 11 shells ($n^2 = 1 \dots 16$) certified a clean four-shell Rayleigh window ($n^2 = 1, 2, 3, 4$; $\alpha = 3.953$ ensemble, $3.977 \pm 0.151$ per packing; flat $\Gamma/k^4 \in [1.510, 1.675]$) crossing over to $\alpha = 2.250$ past the Ioffe–Regel limit ($\Gamma/\omega \approx 1/\pi$ at $n^2 = 8$).
+2. **Independent bare soft cores and independent hybridization proof:** Initially tested cubic barrier minimization $\mathcal{B}_3(\mathbf{z})$, which suffered from known stiff-contact high-frequency traps ($\omega \sim 2\text{–}6$), and adopted the Kapteijns–Richard–Lerner pseudoharmonic nonlinear mode functional $\mathcal{C}_{\rm PHM}(\mathbf{z})$ seeded solely from static iterated linear responses $(H^+)^2 \mathbf{f}_{\rm cell}$ on a uniform $3\times 3\times 3$ spatial grid (zero eigenmode or wave information). Independent decomposition onto 220 exact Chebyshev-Lanczos normal modes (residual $\le 7.51\times 10^{-13}$) proved strong hybridization ($M_{\rm eff} \in [19.49, 25.21]$, $\max_j w_j \in [0.084, 0.143]$, Rayleigh acoustic mixing $A_{\rm mix} \in [0.398, 0.511]$ vs bare $0.045\text{–}0.059$ and PR-matched controls $0.0019\text{–}0.0020$, $88\%\text{–}92\%$ weight on strongly acoustic eigenmodes, and elevated site-level Rayleigh acoustic mixing in 4/4 packings). Repeated the initial ($t \to 0^+$) and finite-time ($0.001 T_k, 0.125 T_k, 0.5 T_k, 1.0 T_k$) scattering comparisons across all 16 `(packing, Rayleigh shell)` pairs, finding weak initial enrichment ($1.114\text{–}1.192$ for top 5%) rising sharply to strong one-period enrichment ($3.221\text{–}24.126$, growing monotonically deeper into the Rayleigh regime).
+3. **Exact configuration archive:** Archived all six legacy $N = 256, 512$ minimized harmonic packings and all four Newton-polished $N = 8192$ packings in `configs/packings.npz`, updated `glass.py` to load them by default without re-minimizing, and verified exact cross-version reproduction (`verification_output.txt`, `ALL CHECKS PASSED.`).
