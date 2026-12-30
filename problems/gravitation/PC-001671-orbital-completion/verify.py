@@ -123,3 +123,37 @@ for i in range(3):
     assert s.expand(-dy.dot(a) + n[i] * f - (-a[i] + t * n[i])) == 0
     assert s.expand(-rot.dot(a) + a.cross(n)[i]) == 0
 print("generator translation signs OK")
+
+# 7. Radiating shear on a tilted cut. x = cos(theta), det(q)=1.
+# C^{xx}=w A, C^{phi phi}=-A. The two Christoffel terms cancel.
+x, u, v, a, M = s.symbols("x u v a M", real=True)
+w=(1-x**2)**2
+A=u+u**2/2
+C=w*A
+assert s.cancel(x*C/(1-x**2)-x*(1-x**2)*A)==0
+def dd(B):
+    return s.diff(B,x,2)
+F=a*x
+Cp=C.subs(u,v-F)
+# Only the value of the original m on u=0 is used.
+at=lambda z:s.expand(z.subs(v,F))
+naive=M+at(dd(Cp)-dd(C).subs(u,v-F))/4
+news=s.diff(Cp,v)
+corrected=naive+at(s.diff(F,x)*s.diff(news,x)/2
+                    +s.diff(F,x)**2*s.diff(news,v)/4)
+modified=naive-at(dd(Cp))/4
+assert s.expand(corrected-M)==s.expand(modified-M)==0
+mean=lambda z:s.integrate(z,(x,-1,1))/2
+assert s.expand(mean(naive-M)-2*a**2/15)==0
+assert s.expand(mean(x*naive)-4*a/15)==0
+print("raw tilted-cut energy, z-momentum errors",mean(naive-M),mean(x*naive))
+print("after news correction",mean(corrected-M),mean(x*corrected))
+# General non-affine cut tests the Hessian term as well as the gradient.
+F=x+x**2/3
+Cp=C.subs(u,v-F)
+news=s.diff(Cp,v)
+graph=dd(at(Cp))-at(dd(Cp))
+chain=at(2*s.diff(F,x)*s.diff(news,x)+s.diff(F,x)**2*s.diff(news,v)
+         +s.diff(F,x,2)*news)
+assert s.expand(graph-chain)==0
+print("non-affine graph chain rule OK")

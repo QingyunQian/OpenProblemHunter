@@ -97,11 +97,46 @@ $$
  \left[-r'^2\zeta'_A+\frac1{16}\tilde D_A|C'^{(r')}|^2\right]d\Omega}_{G'_i(r')}
  \;-\;\frac1{4\pi}\int_{S^2}\tau_i[F]\,m_{\mathcal S}\,d\Omega . \tag{1'}
 $$
-When $F(x')=u_*$ is constant, $D_A F=0$ so $\tau_i[u_*]=u_* n_i$ and (1') reduces identically to (1). Moreover, for any Poincaré cut $F(x')=F_0+\mathbf F\cdot\mathbf n$ (all $\ell\le1$ cuts, including every Poincaré translate of $u=u_*$), the identity $(D^A n_i)(D_A n_j)=\delta_{ij}-n_i n_j$ simplifies the normal multiplier pointwise on $S^2$ to an $\ell\le1$ harmonic:
+**The mass density in (1').** Work first at null infinity. The normal term there is a limiting prescription. Use only the primed data to compute it. Write $[A]_F(x)=A(F(x),x)$ and let $D$ *inside* brackets act at fixed $u'$. Denote the tensor news by $\mathscr N'=\partial_{u'}C'$ (distinct from the angular aspect $N_A$). Define
+$$
+ m_{\mathcal S}=[m']_F+
+ \frac14\left(D_A D_B[C'^{AB}]_F-[D_A D_B C'^{AB}]_F\right). \tag{1a}
+$$
+Thus the correction is
+$$
+ \frac12 D_A F[D_B\mathscr N'^{AB}]_F+
+ \frac14 D_A D_B F[\mathscr N'^{AB}]_F+
+ \frac14 D_A F D_B F[\partial_{u'}\mathscr N'^{AB}]_F .
+$$
+The first term by itself can change a dipole even for a Poincaré translation. In particular, restricting the unmodified primed mass aspect to the graph is insufficient.
+
+To see why (1a) works, change only the retarded-time origin at infinity to $v=u'-F(x)$, keeping the same sphere and restoring Bondi gauge. For a general pullback $u_{\rm old}=u_{\rm new}+s f(x)$ at infinity, put $\mathfrak m=m-\tfrac14 D_A D_B C^{AB}$. The infinitesimal metric transformation [Flanagan and Nichols, Eqs. (2.18a,b)](https://arxiv.org/pdf/1510.03386#page=4) gives
+$$
+ \delta C_{AB}= f\dot C_{AB}-2(D_A D_B f)^{\rm TF},\qquad
+ \delta m=f\dot m+\tfrac14\dot C^{AB}D_A D_B f+\tfrac12 D_A f D_B\dot C^{AB}.
+$$
+Expanding $D_A D_B(f\dot C^{AB})$ cancels both extra news terms in $\delta\mathfrak m$. Commuting derivatives on the unit sphere gives $2D^A D^B(D_A D_B f)^{\rm TF}=\Delta(\Delta+2)f$. Thus $\partial_s\mathfrak m_s=f\partial_u\mathfrak m_s+\tfrac14\Delta(\Delta+2)f$. Integrating this transport equation and the shear equation to $s=1$ yields
+$$
+ \mathfrak m_{\rm new}(u,x)=\mathfrak m_{\rm old}(u+f,x)+\tfrac14\Delta(\Delta+2)f,\qquad
+ C_{\rm new}(u,x)=C_{\rm old}(u+f,x)-2(D D f)^{\rm TF}.
+$$
+These agree with [Chen, Wang, Wang and Yau, Theorems 3.1–3.2](https://arxiv.org/pdf/2305.04617#page=9) for the identity angular map. Only the Bondi coordinate transformation is used, without assuming stationary radiation data or a vacuum mass evolution equation.
+
+Take old data primed, $f=F$ and $v=0$. Adding the double divergence of the transformed shear divided by four cancels the pure $F$ term and gives precisely (1a). Hence it is the ordinary Bondi mass aspect in the cut-adapted system on its constant cut. For $Y=1,n_i$, integrating $Y D_A D_B[C'^{AB}]_F$ twice by parts gives zero by trace-freeness. The required moment formula is therefore
+$$
+ P_{\mathcal S}[Y]=\frac1{4\pi}\int Y\,[m'-\tfrac14 D_A D_B C'^{AB}]_F\,d\Omega.
+$$
+This formula is independent of which translated chart supplies the data. Indeed under $u=u'+f_a$ one has $\Delta(\Delta+2)f_a=0$, and evaluating $\mathfrak m'$ at $F=u_*-f_a$ cancels the retiming exactly. Its four moments thus reduce to the ordinary constant-cut Bondi moments in the original chart. This comparison proves the equality *after* computing the quantity from primed data. It uses no boost transformation law.
+
+**Radiative check.** Put $x=\cos\theta$, $w=(1-x^2)^2$ and $A=u+u^2/2$. Take smooth axisymmetric shear $C^{xx}=w A$, $C^{\varphi\varphi}=-A$ and $m(0,x)=M$. The area density in these coordinates is one and the double divergence is $\partial_x^2(w A)$ since the two Christoffel terms in the first divergence cancel. Use $u=u'-a x$ and $F=a x$. The transformed shear has $A=A(u'-a x)$. At the graph the raw primed mass differs from $M$ by $2ax(1-x^2)+a^2 w/4$. Its spurious energy and longitudinal momentum are $2a^2/15$ and $4a/15$, respectively. Equation (1a) cancels both pointwise errors in the density. The verifier also tests the Hessian term for a non-affine cut.
+
+**Finite radius.** In (1') the displayed mass integral uses the limiting data. For the single-sphere realization on a Poincaré graph use the finite momentum replacement below. On a general graph (1a) uses primed asymptotic data and their derivatives, without a claim that the arbitrary higher moments can be recovered from one finite sphere.
+
+When $F(x')=u_*$ is constant, $D_A F=0$ so $\tau_i[u_*]=u_* n_i$ and the limiting charge agrees with the limit of (1). Moreover, for any Poincaré cut $F(x')=F_0+\mathbf F\cdot\mathbf n$ (all $\ell\le1$ cuts, including every Poincaré translate of $u=u_*$), the identity $(D^A n_i)(D_A n_j)=\delta_{ij}-n_i n_j$ simplifies the normal multiplier pointwise on $S^2$ to an $\ell\le1$ harmonic:
 $$
  \tau_i[F](x') = (F_0+F_j n_j)n_i + F_j(\delta_{ij}-n_i n_j) = F_0\,n_i + F_i . \tag{3}
 $$
-Hence for every Poincaré cut the normal term in (1') pairs directly with the Dougan–Mason four-momentum $P_r=(E_r,\mathbf p_r)$ at every finite radius as $-F_0 p_{r,i}-F_i E_r$, with limit $-F_0 p_i-F_i E$ and no dependence on higher multipoles of $m_{\mathcal S}$.
+For every Poincaré graph the limiting normal term is $-F_0p_i-F_i E$. At finite radius use $-F_0p_{r,i}-F_i E_r$ with the Dougan–Mason momentum on the marked spheres and its assumed large-sphere convergence. This agrees with (1) on a constant cut and differs from the limiting normal pairing by $o(1)$, without identifying the finite and asymptotic momenta.
 
 ### Direct computation of the spatial-translation shift $-E\mathbf a$
 

@@ -4,3 +4,6 @@ all 9/9 non-axisymmetric geometric null-cone shift integrals = 0 OK
 finite-translation Schwarzschild Bondi pullback (N'_x = -3Ma, k'_z = -Ma) OK
 divergent orbital removal and all four translation components OK
 generator translation signs OK
+raw tilted-cut energy, z-momentum errors 2*a**2/15 4*a/15
+after news correction 0 0
+non-affine graph chain rule OK
