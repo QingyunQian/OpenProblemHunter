@@ -9,3 +9,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 23:02:36 UTC. Recomputed slope contributions using the printed output. Mode removal in the diagnostic changed the slope from −1.299 to −0.914 for the restrictive subset. Documented the time-block variation and limits of the octave comparison.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14320#issuecomment-8211670612) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c4d370ed477bd74dcc91d2ed7638a59662381ef7/problems/plasma/PC-007138-signed-elsasser-budget). The new block audit measures the drift identified in review. Cho and Lazarian studied forcing and condensation. The contribution here is the signed decomposition with the storage term retained.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -239,3 +239,12 @@ if longfile:
     assert ci(peakboot[6]-peakboot[1])[0]>0
     assert ci(overall)[0]>0
 print("Checks passed")
+
+print('cycle phase-oriented mean difference over peak and box interval')
+for i,k in enumerate(cycles):
+    par=np.where(np.arange(B)%2==0,1,-1)
+    y=curves[:,i]
+    h=y.mean((0,1))[:38].max()
+    g=(y[:,0]-y[:,1]).mean(1)
+    x=g*par
+    print(k,fm([x.mean()/h,*ci((weights@x)/h),g[::2].mean()/h,g[1::2].mean()/h]))

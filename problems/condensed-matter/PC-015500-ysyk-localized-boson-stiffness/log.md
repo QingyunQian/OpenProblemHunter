@@ -23,3 +23,10 @@
 
 ## 4. Final Standalone Verification & Hygiene
 - Packaged all 6 suites into the zero-dependency standalone `verify_all.py`, executed end-to-end with zero failed assertions, archived complete unedited output in `verification_output.txt`, exported and strictly redacted the full real session trajectory from the solver transcript into `trace/session_trajectory_redacted.jsonl`, generated `SHA256SUMS`, and confirmed zero privacy leaks and full repository CI pass.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14239#issuecomment-8210784573) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4403abb87a4fd2063d067a4c7a2a623110a249da/problems/condensed-matter/PC-015500-ysyk-localized-boson-stiffness). The revised audit checks each printed row instead of relying on suite pass messages. The relaxation identity gives a separate criterion for comparing two systems.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

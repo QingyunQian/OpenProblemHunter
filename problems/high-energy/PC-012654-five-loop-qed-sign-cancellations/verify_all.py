@@ -1,31 +1,4 @@
-#!/usr/bin/env python3
-"""Independent Verification Suite for PC-012654 (Partial Result):
-Sign Cancellations Among Finite Five-Loop Electron Magnetic-Moment Graphs.
-
-Self-contained verification (requires only numpy, scipy, sympy) testing:
-  Suite 1 (Proved Theorem 1 & Theorem 2.3): Exact 1-loop R_xi self-energy, Landau-gauge
-           vanishing, exact Delta_s(rho; xi) (including Delta_s(-1; xi) = xi/2), longitudinal
-           Ward identity, IR-UV duality sum rule, and exact 2x2 soft-delta induction for pure
-           1-loop SE chains S^(n)(p).
-  Suite 2 (Proved Theorem 2.1 & 2.2): Exact 2-loop analytical benchmarks (Graphs 1-4 vs Volkov
-           arXiv:1807.05281, noting Graph 1's negative total sign despite +pi^2/18 IR piece),
-           exact R_xi dependence of planar ladder a_4^(2)(xi) verified by direct 4D quadrature.
-  Suite 3 (Explicit Numerical Evaluations, Sec. 5.1): First-principles vertical-contour Cauchy
-           evaluation of ALL 8 pure SE-chain graphs (2L-5L) matching Volkov to <= 0.09%,
-           demonstrating wide individual +m^2/-m^2 ratios (0.541x to 4.815x, NOT 1.17^r),
-           two-sided amplification, and Landau/Feynman/Yennie IR-UV gauge trade-off.
-  Suite 4 (Proved Theorem 3 & 3L #23 L^1 Evaluation): Zero-free-parameter verification of the
-           1-loop-subgraph / Ward-sum polynomial M^2-shift identities against Volkov's 3-loop
-           arXiv:2202.03642 Table 1 (noting higher-loop Delta U_k enter general graphs), exact
-           2-3 loop off-shell global lower bound & cross-topology incompatibility, and the
-           bipolar L^1 integrand floor on 3L #23 at M^2 = -1000 m^2.
-  Suite 5 (Empirical Dataset Checks, Sec. 5.2-5.5): Exact sign-rule domain across all 9 Set V
-           classes from arXiv:1909.08015 (55.95%, 71.62%, 83.64% in k=1; opposite-sign dominance
-           in k>=2; 50.30% across all 3,213 graphs), empirical Set V class-sum ratios (rough
-           ~1.17^r class-sum heuristic only), three-tier hierarchy, empirical (-1)^n_vI 5-loop
-           sector sums, and lepton-loop Sets I-VI hierarchy.
-"""
-
+"""Numerical checks and symbolic benchmarks. Suite 4 tests conjectured shifts conditionally. The three-loop input values are Monte Carlo estimates."""
 from __future__ import annotations
 
 import math
@@ -386,7 +359,7 @@ def run_suite_3():
 
 def run_suite_4():
     print("\n" + "=" * 78)
-    print("SUITE 4 (PROVED + 3L #23 L^1): Polynomial M^2-Shift Law & 2-3 Loop Obstructions")
+    print("SUITE 4 (CONDITIONAL + 3L #23 L^1): Polynomial M^2-Shift Law & 2-3 Loop Obstructions")
     print("=" * 78)
     a1_0 = -55.0 / 24.0 + math.pi**2 / 18.0 + (math.pi**2 / 3.0) * math.log(2.0) - 0.5 * ZETA3
     a2_0 = -1.0 / 24.0 - math.pi**2 / 18.0
@@ -395,7 +368,7 @@ def run_suite_4():
     assert abs(ds_m1 - 0.5) < 1e-15
 
     # 4a. Zero-free-parameter check on 1-loop-UV-subgraph / Ward-sum combinations in 3L (1,2,0) (arXiv:2202.03642 Table 1)
-    #     (Individual graphs 1, 3, 4, 9 also depend on the 2-loop shift constant Delta U_2(rho), which cancels in 1+4+3+9.)
+    #     (Individual graphs 1, 3, 4, 9 also depend on subgraph-specific two-loop constants, which cancels in 1+4+3+9.)
     t1 = {
         1: (-1.68013, 0.00035, -0.97296, 0.00081),
         2: (-0.09677, 0.00049, -0.61030, 0.00180),
@@ -433,7 +406,7 @@ def run_suite_4():
     print(f"  [PASS] Numerical check (3L #23 at M^2 = -1000 m^2): signed={v23_1000:+.4f}, poly={v23_poly:+.4f},")
     print(f"         yet L^1 integrand norm int|I(u)|du = {l1_23_1000:.4f} ({l1_23_1000/abs(v23_1000):.1f}x bipolar cancellation).")
 
-    # 4c. Exact global lower bound & cross-topology root incompatibility on 2L (1,1,0) and 3L (1,1,1) / #8
+    # 4c. Numerical conditional minimum & cross-topology root incompatibility on 2L (1,1,0) and 3L (1,1,1) / #8
     a21_0, a22_0, a23_0 = -2.908437, +6.533883, -3.204367
     sum_3L111 = a21_0 + a22_0 + a23_0
     ds_grid = np.linspace(0.0, 3.5, 35001)
@@ -451,8 +424,8 @@ def run_suite_4():
     assert min_3L111 / sum_3L111 > 2.8
     assert s_2L_at_opt / s_2L[0] > 7.5
     assert abs(a8_at_opt) / 2.12328 > 2.7
-    print(f"  [PASS] Exact 2-3 loop off-shell bound & incompatibility:")
-    print(f"         3L (1,1,1) global min = {min_3L111:.4f} ({min_3L111/sum_3L111:.2f}x vs sum {sum_3L111:+.4f}) at ds={ds_opt:.4f};")
+    print(f"  [PASS] Conditional grid scan for the off-shell surrogate:")
+    print(f"         3L (1,1,1) grid min = {min_3L111:.4f} ({min_3L111/sum_3L111:.2f}x vs sum {sum_3L111:+.4f}) at ds={ds_opt:.4f};")
     print(f"         at ds={ds_opt:.4f}, 2L (1,1,0) grows {s_2L_at_opt/s_2L[0]:.2f}x ({s_2L[0]:.3f} -> {s_2L_at_opt:.3f}) and 3L #8 grows {abs(a8_at_opt)/2.12328:.2f}x (-2.123 -> {a8_at_opt:+.3f}).")
 
 
@@ -564,3 +537,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Global minimization of the conditional surrogate over x>=0 (floating-point inputs)
+def candidates():
+    A=-55/24+math.pi**2/18+math.pi**2*math.log(2)/3-ZETA3/2
+    B=-1/24-math.pi**2/18
+    pol=[np.poly1d(v) for v in [[.5,A,-2.908437],[-1,B-A,6.533883],[.5,-B,-3.204367]]]
+    points=[0.]+[r.real for p in pol for r in p.r if np.isreal(r) and r.real>0]
+    for k in range(8):
+        q=sum((p if k&(1<<j) else -p) for j,p in enumerate(pol))
+        points.extend(r.real for r in np.polyder(q).r if np.isreal(r) and r.real>=0)
+    v,x=min((sum(abs(p(z)) for p in pol),z) for z in points)
+    print('conditional minimum and argument',v,x,'central input sensitivity',(.000022+.000031+.000020))
+    assert 1.21<v<1.22 and 2.3<x<2.31
+if __name__=='__main__':candidates()

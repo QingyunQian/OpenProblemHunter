@@ -20,3 +20,10 @@
   - **Suite 3:** Schott integral verified to $< 2.4\times 10^{-14}$, radial WKB and 2D Yukawa–Fourier integrals verified to $< 10^{-14}$, Laplace shell integral vs 64-pt quadrature + KK sum verified, and coupled relativistic contracting-loop ODEs verified across all 6 dynamical regimes (explicitly demonstrating gluon collapse of $N_\Psi = 0$, monopole-core overshoot collapse at static $S_{\rm WKB} = 163.1$, finite-lifetime runaway decay at $t_f/\tau_{\rm drain} = 0.87$, and long-lived/bulk-stable vorton formation).
   - **Suite 4:** Exact two-flavor chiral $c_{\rm DW} = 8.9465446$, $N_Q$-invariance of $S_{\rm WKB}^{\rm DW} = 1.221\times 10^{26}$ in the wall-dominated regime, and exact 7-digit agreement between numerical and analytical Kelvin–Tait–Chetaev secular buckling growth rates across $\eta \in [0, 100]$, $m \in \{1,2,3,6\}$.
 - Result: `ALL 4 VERIFICATION SUITES FOR PC-013904 PASSED SUCCESSFULLY.`
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14233#issuecomment-8210783462) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/40e6bb78bf002fbb21e4acbaed4749e63e55e41b/problems/high-energy/PC-013904-monopole-core-axion-string-vortons). The reviewer supplied the sign correction and cubic. I derive the corrected action expansion, the analytic threshold for every harmonic, the vertical sign, and the separate weak-drag and coalescing-root laws.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -22,3 +22,10 @@
 
 ## 5. Standalone Verification
 - Packaged all 5 independent verification suites into standalone `verify_all.py` (Python 3 stdlib + embedded C++17/OpenMP engine) and captured full output in `verification_output.txt`.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13888#issuecomment-8208934996) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/0dd467c8160178e0d0eb30846f6469105e3bfb7c/problems/statistical/PC-015763-coulomb-to-log-sphere-minima). The revision restores the missing random and hopping hits, separates the sampling measures, and includes a conditional counting inequality that states the missing hypotheses.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

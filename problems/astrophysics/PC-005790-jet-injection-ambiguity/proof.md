@@ -1,8 +1,8 @@
-# Sharp bounds on where a limb-brightened jet injects its electrons
+# PC-5790 · Sharp deposition limits for a limb-brightened jet with Bohm-capped transverse diffusion
 
-## Result and target
+**Partial result.** Model-specific sharp bound. The field band is an additional prior. No inference of a measured jet fraction, mechanism for super-Bohm transport or minimum source length is made.
 
-There is no unique acceleration map from optically thin synchrotron brightness, linear polarization and kinematics, even with resolved profiles and known diffusion. The sharp outer-layer fraction for the data constructed below is **the entire interval [0,1]**. Both endpoints have nonnegative injection, ordinary diffusion down the density gradient in the sense \(J_r=-\kappa \partial_r N\), synchrotron cooling and the same total injected power. I give every profile in this interval, show how further measurements select one, and quantify a recovery experiment. This is an inverse result and a calibrated synthetic test. It does not assign a measured heating fraction to M87.
+The review identified the transport scale issue. I derive and attain limiting inequalities for spatially variable diffusion, including exact saturation of the Bohm cap.
 
 Use a steady, uniform-in-length segment of proper radius \(R=0.01\) pc and proper length \(L=10R\) in a longer cylindrical flow. Use the bulk rest frame for the transport, source and power. End fluxes cancel. The velocity is axial, \(\beta=0.58\), at \(23^\circ\) to the line of sight, giving apparent speed \(0.486c\) and Doppler factor \({\cal D}=1.748\). Put \(u=r/R,\ a=0.85\). The outer layer is \(a<u<1\). Count *local direct injection* into \(50\le\gamma\le1500\), with power density
 \[
@@ -46,7 +46,7 @@ There is no radial leakage at the axis or outer edge. With \(\bar C=2\int_0^1uC\
 \]
 The energy flux across either Lorentz-factor boundary is proportional to \(\gamma\dot\gamma N\), independent of \(\gamma\), so the two energy-boundary terms cancel in the band power balance.
 
-## Every fraction, including the extremes
+## Benchmark with artificially large constant diffusion
 
 For any \(0\le f\le1\), prescribe the two power densities
 \[
@@ -76,10 +76,26 @@ Densities are in \({\rm erg\,s^{-1}\,cm^{-3}}\), powers in \({\rm erg\,s^{-1}}\)
 \]
 This interface correction avoids differentiating an entire noisy source map. An outward flux reduces the required local power. For an independently established constant field in this steady model, \(h\) would be proportional to \(C\), an additional restriction that is testable and may even reject a proposed profile through negative inferred injection.
 
-## How to break the ambiguity
 
-1. Use two-sided proper motions and brightness asymmetry to constrain the bulk speed and angle, with separate pattern speeds if necessary. Use matched-beam spectral and Faraday-corrected \(Q,U\) profiles to test the direction and pitch assumptions. For an axisymmetric straight cylinder the chord matrix in the verifier performs the projection. For helical geometry or varying velocity use the directional Stokes weights on each chord and fit both sides. A failure of the predicted EVPA or polarization fraction rules out the ordered example, without establishing a heating fraction.
-2. Absolute \(h\) can be obtained independently from resolved external inverse-Compton emission in the Thomson regime on a known, dynamically weak photon bath, sampling the same electrons, or from \(C\) with independently calibrated \(B\). Constrain \(\kappa\) by time-resolved transverse spreading of localized particles at fixed energy, approximately \(\Delta {\rm Var}(r_\perp)=2\kappa\Delta t'\) per local Cartesian coordinate before boundaries and substantial cooling. In a nonuniform segment include the measured time derivative, axial divergence, escape and all loss terms in \(Q=\partial_t N+\nabla\cdot J+\partial_\gamma(\dot\gamma N)\). Infer \(P\) by energy integration and the layer share by flux balance. If there is distributed reacceleration in energy space, separating that from fresh injection requires measuring or modeling the energy flux too.
-3. A quantitative test uses the same 120 annuli, 131 transverse samples and Gaussian beam. In the power-law interior a calibrated weak external tracer is proportional to \(h\). Write its projected profiles at \(f=0,1\) as \(m_0,m_1\) and use \(Z\) for a projected constant. The free additive constant in \(h\) is a nuisance. With \(d\) the component of \(m_1-m_0\) orthogonal to \(Z\), the unbiased linear estimate is \(d^t({\rm data}-m_0)/\|d\|^2\). The tracer assumes band-selective or spectrally reconstructed electron normalization. The injected \(f=0.8\) gives exactly 0.8 without noise. Independent Gaussian errors of 1% of the peak **per convolved sample** predict standard error 0.03288. The 2,000 trials gave mean 0.80024 and standard deviation 0.03334. These are conditional synthetic uncertainties, excluding nuisance errors in the field geometry, velocity, seed field and diffusion. Correlated errors require covariance weighting.
+## Sharp limiting interval with a local Bohm cap
 
-Thus the specified data can give the total in this loss model but no nontrivial bound on where that power was supplied. A local fit equating emissivity and acceleration would miss both endpoint solutions.
+The original $\eta=0.2$ construction is a mathematical benchmark. No transport mechanism has been demonstrated that would support it in an ordered field. Impose instead $0<\kappa\le r_gc/3$ with the ultrarelativistic convention $r_g=\gamma m_ec^2/(eB)$ in Gaussian units. Specify a conservative rounded field band **as a separate prior**, $B_l=.018$ G, $B_h=.080$ G, containing the previous explicit examples. It is not inferred from the maps. Keep the same separable energy dependence but permit a spatially varying coefficient. The cap becomes
+$$0<\eta(u)\le E(B)=\frac{m_ec^3}{3eB A B_*^2 R^2}.$$
+Thus the earlier constant is about 2.6 to 11.6 million times the ceiling within this band.
+
+Require continuous positive piecewise smooth h, continuous radial flux, no endpoint leakage and nonnegative injection, with no bound on the local injection rate. Put $C_0=0.0714271471,C_1=1$ to the indicated precision, $M=\bar C$, $j=u\eta h'$. Then
+$$j'=u(C-q)\le uC,\quad f=f_0+2j(a)/M,\quad f_0=(1-a^2)/M.$$
+In zone i write $L_i=C_i(B_*/B_h)^2$, $U_i=C_i(B_*/B_l)^2$. The field restriction says $L_i\le h\le U_i$. At the interface $L_1\le h(a)\le U_0$. Set
+$$G_i(h)=\frac{2E(B_*)}{3\sqrt{C_i}}h^{3/2},\qquad G_i'(h)=E(B).$$
+On an increasing segment $dG_i/du\ge j/u$, with the reverse inequality on a decreasing segment. Both are equalities for the local Bohm value.
+
+For $j(a)=J>0$, integrating the upper bound on $j'$ back into the core gives $j(u)\ge C_0(u^2-b^2)/2$ on $b\le u\le a$, where $b^2=a^2-2J/C_0$. A larger J making this square negative violates the axis condition. Thus
+$$I(J)=\int_b^a\frac{C_0(u^2-b^2)}{2u}\,du\le G_0(U_0)-G_0(L_0).$$
+For $j(a)=-J<0$, integrate forward into the rim. With $d^2=a^2+2J$ the edge condition requires $d\le1$, and
+$$O(J)=\int_a^d\frac{d^2-u^2}{2u}\,du\le G_1(U_0)-G_1(L_1).$$
+Both left sides increase strictly from zero (differentiate under the integral, noting the moving endpoint has zero integrand). The equality roots are approximately $J_+=0.00010731654$ and $J_-=0.00013268847$. Hence the sharp **closure** of the fraction range is
+$$[f_0-2J_-/M,\ f_0+2J_+/M]\simeq [0.84238673,0.84384526].$$
+
+To see sharpness use $\eta=E(B)$ throughout. For any $0<J<J_+$ use zero flux up to b and the quadratic lower envelope to a. Choose $h(a)$ strictly between $L_1$ and $U_0$ sufficiently close to $U_0$ to fit the required rise in $G_0$. Immediately outside a, decrease j linearly from J to zero over a short interval, then leave it zero. The further rise in $G_1$ tends to zero with the interval width. Similarly for $J<J_-$ start with zero flux, decrease it linearly to $-J$ just inside a and take $j=(u^2-d^2)/2$ from a to d and zero thereafter. Choose $h(a)$ sufficiently close to but below $U_0$ and a sufficiently short ramp so the core stays below $U_0$ and the rim ends above $L_1$. In both cases integrate $G_i'=dG_i/dh$ via $dG_i/du=j/u$ with the chosen common interface height. The ramp has $j'<0$ and hence $q\ge0$. The quadratic segment has $q=0$. Zero flux everywhere realizes $f_0$. Approaching either extremum may require narrow spatial features, so this is a continuum result without a minimum source length. Imposing a gradient limit or a different field band changes the problem. No extrapolation to a particular measured jet is intended.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005790/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14306#issuecomment-8211468780) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8cf5eb5fd236c8ceb39ca919da58fe682a336067/problems/astrophysics/PC-005790-jet-injection-ambiguity) · [Sources and checks](README.md)

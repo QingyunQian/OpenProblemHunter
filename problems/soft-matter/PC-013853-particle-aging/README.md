@@ -1,48 +1,24 @@
-# PC-13853 · Particle-resolved stress release and startup overshoot after cyclic training
+# PC-13853 · Phase cancellation and particle accounting during early cyclic conditioning
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-013853/)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013853/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14272#issuecomment-8211027546) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/caf6b8001f8da31de43fc2c36e8895ff9fc26494/problems/soft-matter/PC-013853-particle-aging)
 
-In 144 independently prepared 3D Hertzian glasses with balanced conditioning and training phases, the ensemble startup direction gap falls below 1% RMS of peak by the first measured training cycle. From cycles 1 to 32, contact changes with nonaffine displacement of at least 0.06 mean diameters constitute 2.81% of particle-steps and contribute −1.521 × 10⁻⁶ to a variance change of −1.931 × 10⁻⁶. The 49.65% of labels experiencing such events contribute +0.305 × 10⁻³ to the +0.304 × 10⁻³ increase in startup peak above the extended flow reference.
+**Partial result.** The phase-oriented mean direction gap at cycle 32 is −3.09% of peak, although the pooled signed mean is about 0.15%. The cycle 1 to 32 particle accounting includes the early transient. The two-direction peak and the excess above extended flow both increase on that interval.
 
-[Derivation and results](proof.md) · [Reproduction script](verify.py) · [Run output](check.txt) · [Research record](log.md)
+I withdraw the post-memory interpretation. Neither a symmetric preparation within each phase nor a joint late change in width and overshoot has been established. Both cycle 4 to 32 intervals include zero.
+
+The 144-box rerun adds a parity-oriented contrast with box-level uncertainty to the earlier stress-variance and startup decompositions. This directly tests the cancellation identified in review.
+
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run `python3 -IB verify.py` with NumPy, g++ and a temporary directory with about 250 MB free. Use a single CPU thread. A full run takes roughly 10–15 minutes on the reference CPU with load-dependent variation. Tested with g++ 13.3 and NumPy 2.2.6. To keep and audit all raw text files separately, run
+Run python3 -B verify.py with NumPy and g++ supporting C++17. This rebuilds the simulation and computes both sets of diagnostics. Compare [check.txt](check.txt), especially the final seven rows. Columns after cycle are oriented mean, lower and upper bounds, even mean, odd mean, all divided by the fixed sample peak.
 
-```sh
-g++ -O3 -std=c++17 -ffp-contract=off condition.cpp -o glass
-./glass 144 .005 32 1600 con.cycle con.late > con.box
-python3 -IB verify.py con.box con.cycle con.late
-```
+## Sources
 
-The arguments are the box count, training amplitude, training cycles, steps per cycle, per-cycle path and extended startup path. A dash for the per-cycle path with an extended path runs the extended readouts alone. Omitting the final path runs the short tests and cycle tracking alone. The two passes use the same seeds. The verifier checks the linked particle stresses at rest and at strain 0.3072 exactly. The source files generate all data without downloads.
-
-- `con.box` has box, cycle, particle, local stress, nonaffine displacement and contact symmetric-difference count since the last sampled state, strain half-range, cell shear, recovery strain change, preshear flow, then 48 sign-adjusted startup stresses per direction.
-- `con.cycle` has box, cycle, particle, recovered stress, displacement and changed contacts since the preceding cycle, additional hold strain drift, additional hold macroscopic stress, first hold strain change, and additional hold particle stress.
-- `con.late` has box, cycle, sign, particle, recovered stress, sign-adjusted stress at 0.3072 and three sign-adjusted block averages. The first two files use 0 for the pre-conditioning baseline. Differences involving that baseline are excluded from the aging accounting.
-
-Reference SHA-256 values, which may be platform dependent, are
-
-```text
-7fcc1e12efd11a63b0c914146b38b029221a1681b33e2d84eddd92bc77fbd521  con.box
-6a2e85faee04b7f29a022ded0753755e755320817d0f6f33266492485d646c8d  con.cycle
-2e063e91178da77d62a15521b3ecf1e0e351a834231123f64c52320e93a60d2d  con.late
-```
-
-Optional negative control omitting the conditioning step
-
-```sh
-g++ -O3 -std=c++17 -ffp-contract=off age.cpp -o control
-./control 144 .005 32 1600 control.cycle > control.box
-python3 -IB verify.py control.box control.cycle
-```
-
-## References
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-013853/)
 
 - Edera et al., [Mechanical Tuning of Residual Stress, Memory, and Aging in Soft Glassy Materials](https://journals.aps.org/prx/pdf/10.1103/PhysRevX.15.011043), Phys. Rev. X 15, 011043 (2025), [journal record](https://journals.aps.org/prx/abstract/10.1103/PhysRevX.15.011043), [preprint](https://arxiv.org/abs/2402.08293).
 - Chen et al., [Microstructural and rheological training and memory of nanocolloidal soft glasses under cyclic shear](https://arxiv.org/abs/2312.17696), Phys. Rev. Materials 9, 025601 (2025).
-
-Text and original data CC BY 4.0. Code Apache-2.0. Source materials remain under their respective terms.

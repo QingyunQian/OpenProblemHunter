@@ -1,0 +1,7 @@
+xc, vn/Tn, Esph/Tn 0.0018977167039284243 1.0657974830038541 36.517559995785504
+850 error reduction factors vs UV (order 6 absolute error / order 8 absolute error)
+1.3664772727272732
+0.9574468085106381
+950 error reduction factors vs UV (order 6 absolute error / order 8 absolute error)
+1.994594594594595
+1.827586206896553

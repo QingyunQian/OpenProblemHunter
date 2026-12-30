@@ -8,3 +8,10 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - At 21:35:55–57, launched the combined raw-mode reconstruction using the cached public downloads and original raster windows. At 21:37:20–22, the regenerated and original measured tables had the same SHA-256 as recorded in the README. Checked the original and comparison studies for earlier estimates and the distinction between an individual maximum and a large-city average. No universal plateau is asserted.
 
 [Molinero and Thurner, Supplement Eq. 13](https://arxiv.org/pdf/1908.07470) · [Brazilian centrality study](https://arxiv.org/abs/2502.12006) · [Boeing](https://journals.sagepub.com/doi/full/10.1177/23998083261446991) · [Code and UCDB input link](https://github.com/gboeing/street-network-models) · [UCDB input archive](https://drive.usercontent.google.com/download?export=download&id=1UrHub0mX0LwybpEOKmwHgEvUgrMj0C7y&confirm=t) · [Harvard Dataverse indicators](https://dataverse.harvard.edu/api/access/datafile/11058506) · [Indicator metadata](https://dataverse.harvard.edu/api/access/datafile/11058507) · [Morocco edges](https://dataverse.harvard.edu/api/access/datafile/10962149) · [Spain edges](https://dataverse.harvard.edu/api/access/datafile/10962235) · [GHS-POP](https://registry.opendata.aws/ghs-pop/) · [GHS-BUILT-H](https://registry.opendata.aws/ghs-built-h/)
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14249#issuecomment-8210788228) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e30754a66b53dc5c6c8492ff188be86bcc03e2a9/problems/interdisciplinary/PC-007810-city-dimensions). I distinguish maxima of cell averages from maximum building levels and give an explicit monotone sensitivity calculation and country-specific crossing thresholds.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

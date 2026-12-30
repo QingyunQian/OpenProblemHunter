@@ -45,15 +45,15 @@ SUITE 3 (NUMERICAL): 8 Pure SE Chains (2L-5L), Individual Ratios & R_xi Trade-Of
   [PASS] Observed R_xi trade-off: Landau #1546 = -144.36; Yennie(-m2) shrinks #1546 by 4.73x yet blows up #602 by 8.45x.
 
 ==============================================================================
-SUITE 4 (PROVED + 3L #23 L^1): Polynomial M^2-Shift Law & 2-3 Loop Obstructions
+SUITE 4 (CONDITIONAL + 3L #23 L^1): Polynomial M^2-Shift Law & 2-3 Loop Obstructions
 ==============================================================================
   [PASS] 3L (1,2,0) Diag 8 shift (1L subgraphs only): pred=+0.83998, Volkov=+0.83913(0.00172) [0.49 sigma]
   [PASS] 3L (1,2,0) Diag 2 shift (1L subgraphs only): pred=-0.51298, Volkov=-0.51353(0.00187) [0.30 sigma]
   [PASS] 3L (1,2,0) Ward sum (Delta U_2 cancels):     pred=-0.65400, Volkov=-0.65637(0.00502) [0.47 sigma]
   [PASS] Numerical check (3L #23 at M^2 = -1000 m^2): signed=-0.0825, poly=-0.0825,
          yet L^1 integrand norm int|I(u)|du = 1.2131 (14.7x bipolar cancellation).
-  [PASS] Exact 2-3 loop off-shell bound & incompatibility:
-         3L (1,1,1) global min = 1.2129 (2.88x vs sum +0.4211) at ds=2.3067;
+  [PASS] Conditional grid scan for the off-shell surrogate:
+         3L (1,1,1) grid min = 1.2129 (2.88x vs sum +0.4211) at ds=2.3067;
          at ds=2.3067, 2L (1,1,0) grows 7.86x (0.654 -> 5.139) and 3L #8 grows 2.79x (-2.123 -> +5.919).
 
 ==============================================================================
@@ -76,3 +76,4 @@ SUITE 5 (EMPIRICAL DATA): Exact Sign-Rule Domain, Class-Sum Heuristic & Tiers
 ==============================================================================
 ALL 5 SUITES PASSED
 ==============================================================================
+conditional minimum and argument 1.2126230565327862 2.306659705033092 central input sensitivity 7.3e-05

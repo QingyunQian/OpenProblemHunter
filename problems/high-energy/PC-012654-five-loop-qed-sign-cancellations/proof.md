@@ -1,8 +1,8 @@
-# Partial Analytical and Numerical Analysis of Sign Cancellations Among Finite Five-Loop Electron Magnetic-Moment Graphs (PC-012654)
+# PC-12654 · Subgraph-specific subtraction shifts and a conditional three-loop cancellation minimum
 
-> **Scope and Classification (`partial result`):** This work establishes **exact analytical theorems** at 1 loop, 2 loops, for pure 1-loop self-energy chains (soft-$\delta$ asymptotics), and for Volkov's multi-constant $M^2$-shift polynomial identities and 2–3 loop off-shell obstructions (Theorems 1–3), combined with **first-principles numerical evaluations** of 8 pure self-energy chain graphs across 2–5 loops and **empirical statistical observations** across Volkov's published 2–5 loop datasets (Section 5). Several general questions explicitly remain open: a general all-loops analytical proof of cancellation growth across arbitrary topologies, a general sign law across the $k \ge 2$ spanning-photon classes (where the simple crossing rule $-(-1)^{\mathrm{cr}(G)}$ fails), and a general all-loops proof of an off-shell cancellation lower bound at arbitrary $M^2 < 0$.
+**Partial result.** The multiloop subtraction constants require subgraph labels. Formula (14) is a numerical hypothesis and the old Theorem 3 and unconditional off-shell bound are withdrawn. The general sign problem is unresolved.
 
----
+I distinguish changed subgraph operations, give all three reference amplitudes with their source, and replace the grid minimum by a global candidate calculation for the surrogate.
 
 ## 1. Problem Formulation and Exact Definitions
 
@@ -84,28 +84,22 @@ As $\delta = 1 - z \to 0^+$ with $\xi < 3$, $W_\Sigma \sim \frac{3-\xi}{2}\ln\de
 
 ---
 
-## 4. Theorem 3 (Proved): Exact Multi-Constant Polynomial $M^2$-Shift Law and Exact 2–3 Loop Off-Shell Obstructions
 
-**Theorem 3 (Multi-Constant Polynomial $M^2$-Shift Law and Exact Off-Shell Obstructions on Specific Classes).**
-1. *(Exact multi-constant polynomial shift law)* Changing the subtraction point in eq. (1) from $M^2 = +m^2$ to $M^2 = \rho m^2$ ($\rho \le 1$) shifts every 1-loop $U$-subtracted self-energy by $(1-U_\rho)\Sigma_1 = (1-U_1)\Sigma_1 - \Delta_s(\rho)(\slashed{p}-m)$, every 1-loop $U$-subtracted non-$\mathrm{infragr}$ vertex by $(1-U_\rho)\Gamma_{1\mu} = (1-U_1)\Gamma_{1\mu} + \Delta_s(\rho)\gamma_\mu$, and every $k$-loop proper non-$\mathrm{infragr}[G]$ UV subgraph ($k \ge 2$) by a finite constant $\Delta U_k(\rho) \equiv s_k(\rho m^2) - s_k(m^2)$ multiplying $(\slashed{p}-m)$ or $-\gamma_\mu$. Expanding Volkov's forest operator $\mathcal{R}_G^{\mathrm{new}}$ therefore expresses every graph amplitude $a_G(\rho)$ as an **exact finite polynomial in the full tuple of $k$-loop subtraction constants $\{\Delta_s(\rho), \Delta U_2(\rho), \dots, \Delta U_{L-1}(\rho)\}$** whose coefficients are lower-loop finite graph values evaluated at $M^2 = +m^2$.
-   - In particular, $a_G(\rho)$ reduces to a polynomial in the **single** 1-loop constant $\Delta_s(\rho)$ whenever all proper non-$\mathrm{infragr}[G]$ UV subgraphs of $G$ are 1-loop (or in Ward combinations where higher-loop $\Delta U_k$ cancel identically):
-     * 2-loop Class $(1,1,0)$: $a_1(\rho) = a_1(1) + \Delta_s(\rho)$, $a_2(\rho) = a_2(1) - \Delta_s(\rho)$.
-     * 3-loop Class $(1,1,1)$:
-       $$a_{23}(\rho) = a_{23}(1) - a_2(1)\Delta_s + \tfrac{1}{2}\Delta_s^2, \quad a_{22}(\rho) = a_{22}(1) + \big(a_2(1) - a_1(1)\big)\Delta_s - \Delta_s^2, \quad a_{21}(\rho) = a_{21}(1) + a_1(1)\Delta_s + \tfrac{1}{2}\Delta_s^2. \tag{14}$$
-     * 3-loop Class $(1,2,0)$ (`arXiv:2202.03642` Table 1; `arXiv:2308.11560` Table I):
-       - Diag 8 (2 SEs on one leg, no 2-loop UV subgraph): $\Delta a_8(\rho) = -2a_2(1)\Delta_s + 2A_1^{(2)}\Delta_s^2$; at $\rho = -1$ ($\Delta_s = \frac12$), $\Delta a_8 = +0.83998$ vs. Volkov $+0.83913(172)$ ($0.49\sigma$).
-       - Diag 2 (1 SE + 1 V on one leg, no 2-loop UV subgraph): $\Delta a_2(\rho) = (-a_1(1)+a_2(1))\Delta_s - 2A_1^{(2)}\Delta_s^2$; at $\rho = -1$, $\Delta a_2 = -0.51298$ vs. Volkov $-0.51353(186)$ ($0.30\sigma$).
-       - Ward sum $1+4+3+9$ (where the 2-loop constants $\Delta U_2(\rho)$ cancel identically by Ward identity): $\Delta(a_1+a_4+a_3+a_9) = 2(a_1(1)+a_2(1))\Delta_s$; at $\rho = -1$, $-0.65400$ vs. Volkov $-0.65637(504)$ ($0.47\sigma$).
-       *(By contrast, individual 3-loop graphs `1, 3, 4, 9` that contain proper 2-loop UV subgraphs depend on BOTH $\Delta_s(\rho)$ and $\Delta U_2(\rho)$, and at 5 loops graphs depend on $\{\Delta_s, \Delta U_2, \Delta U_3, \Delta U_4\}$!)*
-2. *(Exact $M^2$-invariance of on-shell subsets and $(k,0,0)$ classes)* By Volkov's combinatorial equivalence theorem (`arXiv:2308.11560`), every on-shell equivalence subset sum $S_k$ is strictly independent of $M^2$, and every graph with no proper non-$\mathrm{infragr}[G]$ UV subgraphs (in particular every graph in the $(k,0,0)$ classes such as 2-loop $(2,0,0)$ and 5-loop `V(9) = (5,0,0)`) is individually independent of $M^2$.
-3. *(Exact global lower bound and cross-topology incompatibility on 2–3 loop benchmark classes)* From the exact polynomials (14) (verified over all $\rho \le 1$, i.e. $\Delta_s(\rho) \in [0, \infty)$, in Suite 4 of `verify_all.py`):
-   - The three graphs of 3-loop Class $(1,1,1)$ have no common real zero in $\Delta_s$, enforcing the exact global lower bound
-     $$\min_{\rho \le 1} \sum_{i \in \{21,22,23\}} |a_i(\rho)| = 1.2129 \quad \text{vs. sum } +0.4211 \quad (2.88\times\text{ cancellation}), \tag{15}$$
-     attained at $\Delta_s^* = 2.3067$ ($\rho^* \approx -3{,}700$).
-   - At that same $\Delta_s^* = 2.3067$, 2-loop Class $(1,1,0)$ grows $7.86\times$ (from $\sum|a| = 0.654$ at $M^2 = +m^2$ to $5.139$) and `3L #8` flips sign and grows $2.79\times$ (from $-2.123$ to $+5.919$).
-   *(This proves rigorous off-shell persistence on the exact 2-loop and 3-loop benchmark classes and on all $M^2$-invariant on-shell subsets / $(k,0,0)$ classes; proving an analogous all-graphs lower bound analytically at 4 and 5 loops—where $\Delta U_2, \Delta U_3, \Delta U_4$ enter—remains open.)*
+## 4. Subgraph dependence and a conditional optimization
 
----
+The earlier Theorem 3 is withdrawn. In particular the following are not asserted to be graph identities just because they pass numerical tests. For each prepared self-energy subgraph H the local shift in $U$ is
+$$\Delta_H^S(\slashed p-m),\quad \Delta_H^S=s_H(\rho m^2)-s_H(m^2),$$
+and for a vertex H it is $\Delta_H^V\gamma_\mu$ with $\Delta_H^V=a_H(\rho m^2)-a_H(m^2)$. Signs reverse for $1-U$. The mass term in (1) is unchanged. The two shifts are related by the displayed Ward identity only when its hypotheses hold, for instance for an appropriate sum of insertions with consistent charge normalization. Individual vertices at the same loop order need not share any subtraction function. In a fixed regulated forest term, expanding each occurrence as its reference operation plus its difference gives a sum over subsets of the changed occurrences by distributivity. In nested forests the inputs themselves can be contracted or previously subtracted graphs, so labels must retain that context. This observation alone does not prove the finiteness of each expanded coefficient upon regulator removal.
+
+**Numerical hypothesis (14).** Let $x=\Delta_s\ge0$ and $A,B$ be the Feynman-gauge reference two-loop numbers $a_1,a_2$ in Section 3. Write
+$$
+p_{21}=c_{21}+Ax+x^2/2,\quad
+p_{22}=c_{22}+(B-A)x-x^2,\quad
+p_{23}=c_{23}-Bx+x^2/2.
+$$
+The test is conditional on these trial shifts. The sum is constant by cancellation of both coefficients. That necessary check cannot establish diagram-by-diagram validity. The respective central inputs are **−2.908437(22), +6.533883(31), −3.204367(20)** at $+m^2$, from [Volkov, Table VI, rows 21–23](https://arxiv.org/pdf/1807.05281#page=28). They are Monte Carlo estimates.
+
+**Conditional minimum replacing (15).** For these trial polynomials the minimum of $\sum|p_i|$ on the nonnegative half-line is found by testing zero, nonnegative real roots of the polynomials and nonnegative stationary points of all eight signed sums. Indeed the objective diverges at infinity and is one signed sum on each open sign interval. Constant pieces are accounted for by endpoints. Including additional stationary points outside their sign intervals is harmless when the actual absolute objective is evaluated. The earlier grid gave 1.2129. The candidate calculation gives about **1.212623 at 2.306660**, for the displayed central inputs. For fixed A,B a perturbation of the three constants changes the minimum by at most the sum of absolute perturbations, by the triangle inequality uniformly in x in both directions. Taking each perturbation no larger than the corresponding reported uncertainty gives 0.000073 as a sensitivity scale, not a guaranteed confidence bound. Neither the Monte Carlo data nor the unproved shift ansatz imply an exact off-shell obstruction. Other three-loop shifts and Ward combinations in the test script are numerical diagnostics only.
 
 ## 5. First-Principles Numerical Evaluations and Empirical Observations (2–5 Loops)
 
@@ -197,19 +191,6 @@ Empirically, at $M^2 = -m^2$, $\mathrm{mean}|a_i|$ spans $151\times$ across the 
 
 ---
 
-## 6. Summary of Proved Results vs. Open Questions
-
-- **Rigorously proved here (Theorems 1–3):**
-  1. Exact 1-loop $R_\xi$ spectral form of Volkov's $(1-U)\Sigma_1$, exact rational shift $\Delta_s(-1;\xi) = +\xi/2$ canceling the $+\xi/2$ threshold constant while leaving $\frac{3-\xi}{2}\ln(1/\delta)$ intact, Ward opposite $W_\Gamma = -W_\Sigma$, and the $\xi$-invariant IR–UV duality sum rule $c_{\mathrm{IR}}(\xi) + 2c_{\mathrm{UV}}(\xi) = 3/2$.
-  2. Exact 2-loop $R_\xi$ amplitudes for Classes $(1,1,0)$ and $(2,0,0)$, including $a_4^{(2)}(\xi) = \frac{\xi^2}{16} - \frac{11\xi}{24} + \frac{5}{8} + \frac{3-\xi}{36}\pi^2$ (Yennie-gauge cancellation of $\pi^2/18$ at $\xi = 3$), and the exact $2\times 2$ soft-$\delta$ induction (12) for pure 1-loop SE chains.
-  3. Exact multi-constant polynomial $M^2$-shift law in $\{\Delta_s(\rho), \Delta U_2(\rho), \dots\}$, exact $M^2$-invariance of on-shell subsets and $(k,0,0)$ classes, and exact global lower bound ($2.88\times$ on 3-loop $(1,1,1)$) and cross-topology root incompatibility across 2–3 loop benchmarks.
-- **Explicitly numerical / empirical observations (Section 5) and open problems:**
-  1. First-principles vertical-contour Cauchy evaluations of 8 pure SE chains (2–5 loops) matching Volkov to $0.004\%$–$0.09\%$, quantifying two-sided amplification, the IR–UV gauge trade-off, the `3L #23` bipolar $L^1$ floor, and wide individual $+m^2/-m^2$ ratios (`0.541×`–`4.814×`).
-  2. Empirical analysis of Volkov's 3,213 five-loop graphs: three-tier hierarchy, 99.05% localization in $n_{\mathrm{uv}} \ge 1$, empirical $(-1)^{n_{vI}}$ alternation at 5 loops, exact class-by-class domain of $-(-1)^{\mathrm{cr}}$ (56%, 72%, 84% in $k=1$; reversed in $V(4), V(6), V(8), V(9)$; 50.3% overall), and the rough `~1.17` class-sum heuristic.
-  3. **Open:** an all-loops analytical proof of amplitude growth and $(-1)^{n_{vI}}$ alternation, a general proved sign law covering $k \ge 2$ classes and subleading constants, and an all-loops analytical lower bound on off-shell cancellations at arbitrary $M^2 < 0$.
-
----
-
 ## Verified References
 
 1. S. Volkov, *Calculation of the total five-loop QED contribution to the electron magnetic moment*, https://arxiv.org/abs/2404.00649 (2024).
@@ -219,3 +200,5 @@ Empirically, at $M^2 = -m^2$, $\mathrm{mean}|a_i|$ spans $151\times$ across the 
 5. S. Volkov, *Numerical calculation of high-order QED contributions to the electron anomalous magnetic moment*, https://arxiv.org/abs/1807.05281 (2018).
 6. S. Volkov, *New method of computing the contributions of graphs without lepton loops to the electron anomalous magnetic moment in QED*, https://arxiv.org/abs/1705.05800 (2017).
 7. S. Volkov, *Calculation of the five-loop QED contribution to the electron anomalous magnetic moment: Status and prospects* (FFK 2021), https://arxiv.org/abs/2111.00291 (2021).
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012654/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13169#issuecomment-8205209054) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/742804f4b21ad992f095488dc696275cc28d233f/problems/high-energy/PC-012654-five-loop-qed-sign-cancellations) · [Sources and checks](README.md)

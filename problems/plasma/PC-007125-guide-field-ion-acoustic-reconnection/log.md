@@ -22,3 +22,10 @@
 - **Calibration catch 1 (1D $B=0$ trapping & grid aliasing):** In 1D unmagnetized drift PIC at moderate $u_d$, single-mode electron trapping saturates early unless weak $B$ provides Larmor detrapping; moreover, coarse $\Delta x = 0.5\lambda_{De}$ allowed high-$k_1$ cyclotron grid aliasing at $\Omega_{ce}/\omega_{pe} = 2$. Refining to $\Delta x = 0.25\lambda_{De}$ eliminated aliasing and cleanly reproduced the full non-monotonic ECDI peak and complete quenching at $\Omega_{ce}/\omega_{pe} = 5.0$.
 - **Calibration catch 2 (Nonlinear parallel-driven heating flip):** 2D parallel-driven PIC across $\Omega_{ce}/\omega_{pe} \in \{0, 0.5, 2, 5\}$ directly confirmed both the surge in oblique+perp wave energy ($36\% \to 87\%$) and the nonlinear anisotropy flip from $T_{i,\parallel} > T_{i,\perp}$ to $T_{i,\perp} > T_{i,\parallel}$.
 - **Final Verification:** Packaged all 6 analytical, dispersion, and live compiled C++17 PIC verification suites into `verify_all.py` and verified `ALL 6 VERIFICATION SUITES PASSED`.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14387#issuecomment-8212575667) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ce23f4a8b58471724b852bfd2475b8f8c561afff/problems/plasma/PC-007125-guide-field-ion-acoustic-reconnection). This revision separates the component peaks, removes the low-beta extrapolation of Corollary 4 and retracts the asserted corroboration in the old Section 6.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

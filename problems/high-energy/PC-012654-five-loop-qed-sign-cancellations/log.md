@@ -11,3 +11,10 @@
   - Reorganized `proof.md` strictly into Proved Theorems 1–3 (1-loop $R_\xi$ spectral theorem; 2-loop $R_\xi$ exact benchmarks + exact $2\times 2$ soft-$\delta$ induction for pure 1-loop SE chains; exact multi-constant polynomial $M^2$-shift law in $\{\Delta_s(\rho), \Delta U_2(\rho), \dots\}$ + exact 2–3 loop off-shell lower bound and cross-topology incompatibility) versus explicitly labeled Section 5 Numerical Evaluations & Empirical Observations (8 pure SE chains, three-tier hierarchy, 5-loop $(-1)^{n_{vI}}$ sector sums, crossing-sign table, rough `~1.17` heuristic, Sets I–VI hierarchy).
   - Fixed the issue summary and theorem statement so it explicitly includes the higher-loop subtraction constants $\Delta U_k(\rho)$ for general graphs containing $k \ge 2$ UV subgraphs.
   - Reclassified `Claim` cleanly from `full solution` to `partial result` across `proof.md`, `README.md`, `new_title.txt`, `new_issue_body.md`, and `recheck_comment.txt`, and updated `verify_all.py` + `verification_output.txt` to match 100%.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13169#issuecomment-8205209054) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/742804f4b21ad992f095488dc696275cc28d233f/problems/high-energy/PC-012654-five-loop-qed-sign-cancellations). I distinguish changed subgraph operations, give all three reference amplitudes with their source, and replace the grid minimum by a global candidate calculation for the surrogate.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

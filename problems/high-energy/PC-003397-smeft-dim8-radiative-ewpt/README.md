@@ -1,42 +1,34 @@
-# PC-003397: Dimension-Eight Operator Control for Radiative First-Order Electroweak Phase Transitions in SMEFT
+# PC-3397 · A triplet matching counterexample and benchmark-dependent thermal EFT errors
 
-- **Physics Commons ID:** `PC-003397` (`PC-3397`)
-- **Field:** High-energy theory / Electroweak phase transitions and baryogenesis (`high-energy`)
-- **Primary Sources:**
-  - J. van de Vis, J. de Vries, and M. Postma, *Bubble Trouble: a Review on Electroweak Baryogenesis*, https://arxiv.org/abs/2508.09989 (Sec. 2.3.5)
-  - M. Chala, F. Fiore, and G. Gil, *Hot news on the phase structure of the SMEFT*, https://arxiv.org/abs/2507.16905
-- **Result:** **Resolved quantitatively** with exact $\mathcal{O}(\Lambda^{-4})$ 1-loop and 2-loop 3D thermal EFT matching, an explicit renormalizable UV completion (real singlet $S$ + vector-like top partner $T$) benchmarked against its exact untruncated potential, two structural theorems (Tree-Level UV Positivity Obstruction and 3D Sextic VEV-Capping), exact canonical-metric bounce and Klinkhamer–Manton 3D sphaleron BVP analyses, and an 8-equation Cline–Kainulainen WKB transport study identifying the exact control range for $T_n$, $v_n/T_n$, $L_w$, $E_{\mathrm{sph}}/T_n$, and $\eta_B$.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Main Results
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003397/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13935#issuecomment-8207969578) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/60004fb3f8f8efa5e37179b5c0b034946a9e6bd2/problems/high-energy/PC-003397-smeft-dim8-radiative-ewpt)
 
-1. **Exact $T=0$ Renormalization & 3D Thermal EFT Matching Through $\mathcal{O}(\Lambda^{-4})$:**
-   - Derived and verified all $\mathcal{O}(\Lambda^{-2})$ and $\mathcal{O}(\Lambda^{-4})$ bare-parameter shifts $(\lambda, \mu^2, y_t)$ and 1-loop/2-loop 3D thermal matching coefficients ($m_3^2$, $\lambda_3$, $k_\phi$, $c_{\phi^6,3}$, $c_{\phi^8,3}$, $Z_{\mathrm{eff}}(h)$, $Z_{\mathrm{gauge}}(h)$), reproducing all four dim-6 two-loop coefficients of `2507.16905` and deriving the non-vanishing two-loop $\mathcal{O}(T^4/\Lambda^4)$ quartic shifts $-\frac{5}{6}c_{\phi^8} - \frac{13}{24}\operatorname{Re}(c_{t\phi^5}y_t^*) + \frac{9}{32}|c_{t\phi}|^2 + \cdots$.
-   - Corrected a factor-of-2 typo in `2507.16905` Eq. (16) ($\Delta\lambda_{c_{\phi\Box}} = -c_{\phi\Box} m_H^2/\Lambda^2$ vs $-2c_{\phi\Box} m_H^2/\Lambda^2$): under exact Warsaw normalization, **zero** points inside the SMEFiT-allowed $(c_{t\phi}, c_{\phi\Box})$ box ($c_{t\phi}\le 3.0$, $c_{\phi\Box}\le 2.3\,\mathrm{TeV}^{-2}$) yield a first-order transition ($c_{\phi\Box}^{\min}(3.0) = 3.80\,\mathrm{TeV}^{-2}$ vs $1.80\,\mathrm{TeV}^{-2}$).
-2. **Tree-Level UV Positivity Obstruction (Theorem 1):** Proved algebraically that $c_{\phi\Box} - \frac{1}{4} c_{\phi D} \le 0$ for all unitary tree-level scalar and spin-1 vector UV completions (with $c_{\phi\Box} = -\frac{3}{2} g_V^2 / M_V^2 < 0$, $c_{\phi D} = 0$ for a heavy $SU(2)_L$ vector triplet $W'^I_\mu$).
-3. **Phase-Diagram Stability & 3D Sextic VEV-Capping (Theorem 2):**
-   - In Plane I $(c_{t\phi}, c_\phi)$ at $\Lambda = 1\,\mathrm{TeV}$ (572 dim-6 FOPT points), pure $(\text{dim-6})^2$ preserves $98.4\%$ of the FOPT region, while SILH/CFG dim-8 envelopes cut unconditional survival to $73.6\%$ ($g_*=1.0$), $37.2\%$ ($g_*=1.5$), $0.2\%$ ($g_*=2.0$), and $0\%$ ($g_*=3.0$).
-   - Retaining the 3D six-Higgs stabilizing operator $+\frac{1}{8}|c_\phi| h^6/\Lambda^2$ caps $v_n/T_n \le 1.03$ and $E_{\mathrm{sph}}/T_n \le 35.3 < 41.5$ throughout the strictly radiative ($\lambda_3(T_c) > 0$) band at $\Lambda = 1\,\mathrm{TeV}$, forcing complete sphaleron washout unless one enters the hybrid $\lambda_3(T_c) \lesssim 0$ regime ($c_\phi \lesssim -1.42\,\mathrm{TeV}^{-2}$) or activates $c_{\phi\Box} > 0$.
-4. **Three-Way UV Bracketing & Observable Sensitivity Hierarchy:**
-   - In explicit UV Model A, the exact untruncated UV transition strength $v_n/T_n$ and wall width $L_w T_n$ sit strictly inside the SMEFT-6 / SMEFT-8 bracket (`SMEFT-8 < Exact UV < SMEFT-6` in $v_n/T_n$) across all benchmarks ($M_S \in [850, 2200]\,\mathrm{GeV}$), with SMEFT-8 reducing errors by $2.5\times\text{--}40\times$ and converging at $\mathcal{O}(M_S^{-6})$.
-   - While $T_n$ stays within $2\%$ down to $f = \Lambda/g_* \approx 1.0\,\mathrm{TeV}$, the observables $v_n/T_n$, $L_w T_n$, $\|h_8-h_6\|_\infty/v_n$, and $E_{\mathrm{sph}}/T_n$ are $\sim 7\times$ more sensitive, requiring $f \gtrsim 1.3\,\mathrm{TeV}$ ($0.82\,\mathrm{TeV}$) for $10\%$ ($20\%$) stability.
-5. **Two-Regime Universal $\eta_B$ Control Law (Theorem 3):**
-   - Decomposing $\Delta\eta_B$ reveals `direct dim-8 CPV source (0.2-1.2%) << bubble wall (8-35%) << exponential sphaleron washout`.
-   - On the **non-washout plateau** ($E_{\mathrm{sph}}^{(6)}/T_n \gtrsim 49$, $S_{\mathrm{wash}}^{(6)} \ge 0.998$), $\eta_B$ is controlled to $< 25\%$ for $f \gtrsim 1.4\,\mathrm{TeV}$ and to within a factor of $2$ for $f \gtrsim 1.0\,\mathrm{TeV}$ (universally matching UV Model A at $f_{\mathrm{UV}} = M_S/\sqrt{\kappa_S} \approx 0.96\,\mathrm{TeV}$) across $v_w \in [0.05, 0.30]$.
-   - On the **washout cliff** ($E_{\mathrm{sph}}^{(6)}/T_n \in [41, 46]$), $\eta_B$ is destabilized by factors of $3\text{--}10^{300}$ even at $f = 2\text{--}4\,\mathrm{TeV}$ due to the irreducible $(\text{dim-6})^2$ floor. Evading the 2-loop Barr–Zee $d_e$ bound via dim-6/dim-8 cancellation requires $|c_{t\phi^5}^I/c_{t\phi}^I| = v^{-2} \approx 16.5\,\mathrm{TeV}^{-2}$ ($f \approx 246\,\mathrm{GeV}$), deep inside EFT breakdown.
+**Partial result.** The scalar triplet gives a positive Warsaw coefficient combination after equation-of-motion reduction. At the stated order-six benchmark the code gives positive x_c, v_n/T_n = 1.0658 and E_sph/T_n = 36.518. Order eight improves some observables but slightly worsens the 850 GeV wall-width estimate.
 
-## Files in This Directory
+I withdraw Theorem 1, the tree-level impossibility assertion, the universal washout bounds and the uniform improvement factor. A controlled range for the baryon asymmetry across UV completions remains unresolved.
 
-- `proof.md`: Complete analytical derivations, theorems, numerical tables, and verified bibliography.
-- `verify_all.py`: Self-contained 5-suite verification script (exact rational/Wick/SymPy proofs, phase diagrams & sextic capping, UV Model A 3-way convergence & perturbative bounce cross-check, Klinkhamer–Manton 3D sphaleron BVP, and 8-equation WKB EWBG transport + Barr–Zee EDM).
-- `verification_output.txt`: Full recorded stdout from running `verify_all.py` (`ALL 5 VERIFICATION SUITES PASSED`).
-- `log.md`: Chronological research and verification log.
-- `trace/session_trajectory_redacted.jsonl`: Full redacted AI session trajectory exported directly from the solver transcript.
-- `SHA256SUMS`: SHA-256 checksums for all tracked artifacts in this directory.
+The triplet counterexample is due to the reviewer and follows the matching dictionary cited below. This revision works out the field redefinition and audits specific failures of the proposed quantitative criteria.
 
-## How to Reproduce
+[Derivation](proof.md) · [Record](log.md)
 
-```bash
-python3 verify_all.py
-```
+## Reproduction
 
-Requires Python 3 with `numpy` and `scipy` (and optionally `sympy` for the additional symbolic cross-check in Suite 1.6).
+Run python3 -B audit.py with NumPy, SciPy and SymPy. Compare [audit.txt](audit.txt). The routine imports the earlier implementation for the counterexample, then directly evaluates the errors of the archived benchmark triples. Earlier pass messages are superseded.
+
+## Sources
+
+- https://arxiv.org/abs/2508.09989 (J. van de Vis, J. de Vries, M. Postma, Bubble Trouble: a Review on Electroweak Baryogenesis)
+- https://arxiv.org/abs/2507.16905 (M. Chala, F. Fiore, G. Gil, Hot news on the phase structure of the SMEFT)
+- https://arxiv.org/abs/2503.20016 (M. Chala, G. Guedes, The high-temperature limit of the SM(EFT))
+- https://arxiv.org/abs/2406.02667 (M. Chala, J. C. Criado, G. Gil, J. L. Miras, Higher-order-operator corrections to phase-transition parameters in dimensional reduction)
+- https://arxiv.org/abs/2012.03953 (M. Postma, G. White, Cosmological phase transitions: is effective field theory just a toy?)
+- https://arxiv.org/abs/2005.00059 (C. W. Murphy, Dimension-8 operators in the Standard Model Effective Field Theory)
+- https://arxiv.org/abs/1706.08945 (I. Brivio, M. Trott, The Standard Model as an Effective Field Theory)
+- https://arxiv.org/abs/hep-ph/9508379 (K. Kajantie, M. Laine, K. Rummukainen, M. Shaposhnikov, Generic rules for high temperature dimensional reduction and their application to the Standard Model)
+- https://arxiv.org/abs/2205.07238 (O. Gould, S. Guyer, K. Rummukainen, First-order electroweak phase transitions: a nonperturbative update)
+- https://arxiv.org/abs/2506.04939 (J. Annala, K. Rummukainen, T. V. I. Tenkanen, Sphaleron rate in the broken electroweak phase from lattice simulations)
+- https://arxiv.org/abs/2506.01585 (P. Li, M. J. Ramsey-Musolf, T. V. I. Tenkanen, Y. Wu, Gauge-invariant sphaleron rate and baryon washout in 3D effective field theory)
+- https://arxiv.org/abs/2001.00568 (J. M. Cline, K. Kainulainen, Electroweak baryogenesis at high bubble wall velocities)
+
+J. de Blas et al., [tree-level dictionary](https://arxiv.org/abs/1711.10391), Appendix D, as pointed out in review.

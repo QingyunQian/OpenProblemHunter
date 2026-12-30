@@ -1,6 +1,8 @@
-# Particle-resolved stress release and startup overshoot after cyclic training
+# PC-13853 · Phase cancellation and particle accounting during early cyclic conditioning
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** I withdraw the post-memory interpretation. Neither a symmetric preparation within each phase nor a joint late change in width and overshoot has been established. Both cycle 4 to 32 intervals include zero.
+
+The 144-box rerun adds a parity-oriented contrast with box-level uncertainty to the earlier stress-variance and startup decompositions. This directly tests the cancellation identified in review.
 
 ## Setup and controls
 
@@ -21,9 +23,9 @@ After each integer cycle, make a copy for a 600-step zero-target recovery. All m
 
 Intervals in this report are 95% percentile intervals from 4,096 resamples of whole independent boxes with replacement within the four sign groups. Both startup directions, all particle labels and all times from a given box stay together. Peak searches are repeated in each resample. The intervals quantify between-box uncertainty for this model and protocol.
 
-## Identifying the training interval
+## Pooled diagnostic
 
-The directional test is applied **before** averaging the two signs. Let $D$ be the forward minus sign-corrected reverse ensemble curve over all 48 bins, and $P$ the peak of their mean. Estimate the noise scale by resampling the *paired* difference, subtracting the observed $D$ from each replicate. Test $\operatorname{rms}(D)$ against these centered norms. For a scale of the possible remaining asymmetry, add the 95th percentile of the centered norms to the observed norm and divide by the observed $P$ (triangle inequality with a bootstrap error radius).
+The original directional test pools training phases for each startup direction. Let $D$ be the forward minus sign-corrected reverse ensemble curve over all 48 bins, and $P$ the peak of their mean. Estimate the noise scale by resampling the *paired* difference, subtracting the observed $D$ from each replicate. Test $\operatorname{rms}(D)$ against these centered norms. For a scale of the possible remaining asymmetry, add the 95th percentile of the centered norms to the observed norm and divide by the observed $P$ (triangle inequality with a bootstrap error radius).
 
 | Cycle | RMS gap / peak | Error-radius upper estimate | Centered test $p$ | Signed peak gap / peak, 95% interval |
 |---|---:|---:|---:|---:|
@@ -34,7 +36,11 @@ The directional test is applied **before** averaging the two signs. Let $D$ be t
 
 At each measured training age from 1 onward the upper estimate is under 4% and the absolute observed gap in peak heights is under 1% of $P$. The stress distribution's skewness is −0.030 [−0.074, 0.015] at cycle 1 and −0.005 [−0.051, 0.039] at 32. Mean absolute residual macroscopic stress is about $3\times10^{-5}$ at 1 and $2\times10^{-5}$ at 32. The further mean recovered strain over the extra hold is −0.00005 [−0.00113, 0.00099] at 1 and −0.00064 [−0.00135, 0.00004] at 32. Mean **absolute** further drift in individual boxes is 0.00508 and 0.00388 respectively, versus half-range training strains 0.110 and 0.087. Doubling the hold gives a similar decrease in stress variance.
 
-Thus the first observed loss of the initial direction signal is at 1, with finite precision. This refers to the **ensemble over both training phases**. The individual phase groups can still have about 3–6% RMS asymmetry, and individual small boxes have fluctuations. Keeping the original positive preshear but omitting the two conditioning cycles leaves a detectable ensemble direction signal even at 32 (RMS gap 3.53%, centered test $p=0.00122$). This negative control is why the comparison below uses the conditioned ensemble.
+## Why pooling fails
+
+For box b let \(d_b\) be its sign-corrected direction difference averaged over 48 bins. The original statistic uses a phase-pooled curve. Instead calculate \(\langle(-1)^b d_b\rangle/P\), with the original sample's peak fixed as the scale for this additional diagnostic. The parity is the training-phase sign up to convention. At cycle 32 even and odd means in units of P are −0.02938 and +0.03237. Their pooled average is about 0.0015, yet the oriented contrast is −0.03088. At cycles 2, 4, 8, 16 and 32 the pointwise 95% box-bootstrap intervals are respectively [−0.0590,−0.0199], [−0.0617,−0.0191], [−0.0535,−0.0110], [−0.0500,−0.0088] and [−0.0509,−0.0095]. At cycle 1 this particular interval includes zero. Even a vanishing signed average would not establish symmetry of the curve. By Cauchy–Schwarz the absolute mean is only a lower bound for the oriented curve RMS. The review's roughly 4–6% oriented RMS is consistent with cancellation.
+
+I therefore withdraw the proposed memory-loss time. The endpoints 1 and 32 below define an early-transient-inclusive contrast, without any memory-loss criterion. The particle identities are additive across both phases and do not depend on directional symmetry.
 
 ## Particle accounting
 
@@ -104,8 +110,10 @@ For a stricter comparison, rank the particles in each box by initial $|q|$, part
 
 ### Interpretation and limits
 
-The rate of nonaffine contact rearrangements falls steeply after the initial direction signal has disappeared. Release and replenishment of local stresses almost cancel. The small imbalance on rearranging steps accounts for most of the narrowing, and the labels participating in those steps later support an increased excess startup load. Both facts are measured on the same labels. They need no hypothesis that overshoot is a universal function of one variance.
+The rate of nonaffine contact rearrangements falls steeply during the transient. Release and replenishment of local stresses almost cancel. The small imbalance on rearranging steps accounts for most of the narrowing, and the labels participating in those steps later support an increased excess startup load. Both facts are measured on the same labels. They need no hypothesis that overshoot is a universal function of one variance.
 
 The flow reference matters. The last eight bins of the short startup trace span only 0.2624–0.3072 and can still be in the transient. Using them gives a smaller contrast change of 0.101 [−0.074, 0.264] in the same $10^{-3}$ units. The extended readouts provide three blocks of 24 points at much larger strains. The means after cycles 1 and 32 are respectively (4.96, 4.86, 4.92) and (4.83, 4.93, 4.86) in these units. The reported excess uses all three blocks. It is a finite-strain measure.
 
-Most of the aging in these small boxes occurs early. From cycle 4 to 32 alone, intervals for both variance change and peak shift include zero. Some steps broaden the distribution. This simulation does not determine a long-time logarithmic law, an infinite-volume limit or the numerical effect size in the original solvent model. It resolves the particle accounting in a specified near-flow-stress glass with an ensemble-symmetric readout.
+Most of the aging in these small boxes occurs early. From cycle 4 to 32 alone, intervals for both variance change and peak shift include zero. Some steps broaden the distribution. This simulation does not determine a long-time logarithmic law, an infinite-volume limit or the numerical effect size in the original solvent model. It resolves the particle accounting in a specified near-flow-stress glass with a phase-pooled readout.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013853/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14272#issuecomment-8211027546) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/caf6b8001f8da31de43fc2c36e8895ff9fc26494/problems/soft-matter/PC-013853-particle-aging) · [Sources and checks](README.md)

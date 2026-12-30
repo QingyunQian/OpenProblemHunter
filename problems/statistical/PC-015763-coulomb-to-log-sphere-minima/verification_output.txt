@@ -1,66 +1,25 @@
-==============================================================================
-SUITE 1: Exact Triangular-Lattice Ewald Shear Modulus eta(s) & s -> 0+ Limit
-==============================================================================
-  s=       1 | eta(s) = 0.2450644737 | eta(s)/s = 0.2450644737 | Bowick05 Table I = 0.245065 (|diff|=5.26e-07)
-  s=     0.5 | eta(s) = 0.0904383509 | eta(s)/s = 0.1808767018 | Bowick05 Table I = 0.090439 (|diff|=6.49e-07)
-  s=    0.25 | eta(s) = 0.0379554522 | eta(s)/s = 0.1518218088 | Bowick05 Table I = 0.037955 (|diff|=4.52e-07)
-  s=   0.125 | eta(s) = 0.0172653864 | eta(s)/s = 0.1381230913 | Bowick05 Table I = 0.017265 (|diff|=3.86e-07)
-  s=  0.0001 | eta(s) = 0.0000125010 | eta(s)/s = 0.1250102642
-  EXACT s -> 0+ limit: mu_0 * A_C = eta_tilde(0) = 0.125000000000000 (|err vs 1/8| = 1.39e-16)
-  Universal stiffness ratio: Y_1(N) / Y_0(N) = 8 * eta(1) * sqrt(N / (4*pi)) = 0.5530513 * sqrt(N)
-  [PASS] Suite 1 passed.
-
-==============================================================================
-SUITE 2: Canonical Riemannian Gradient Flow Invariance, Algorithm Sensitivity & Bias
-==============================================================================
-  N | N1_cat | GF_inv(1e-8==1e-10) | f_cat_GF | f_LBFGS | f_NCG   | f_basin_GF | f_HT_GF | same_gs
-  32 |      2 |                 2/2 | 0.50000  | 0.50000 | 0.50000 |    0.96875 | 0.49999 | 1
-  56 |      3 |                 3/3 | 0.66667  | 0.66667 | 0.66667 |    0.83553 | 0.66667 | 0
-  72 |      5 |                 5/5 | 0.40000  | 0.60000 | 0.40000 |    0.89623 | 0.39808 | 1
-  92 |     22 |               22/22 | 0.04545  | 0.09091 | 0.04545 |    0.27532 | 0.03884 | 1
- 108 |     29 |               29/29 | 0.03448  | 0.06897 | 0.03448 |    0.31343 | 0.02748 | 1
- 112 |     41 |               40/41 | 0.02439  | 0.04878 | 0.04878 |    0.45455 | 0.02007 | 1
- 116 |     81 |               n/a   | 0.01235  | 0.01235 | 0.01235 |    0.03397 | 0.01003 | 0
- 119 |     86 |               n/a   | 0.01163  | 0.01163 | 0.01163 |    0.05497 | 0.00955 | 1
- 122 |     92 |               n/a   | 0.01087  | 0.01087 | 0.01087 |    0.01263 | 0.00882 | 1
-  Summary: RK45 tight==ultra invariance = 101/102 | Mean basin-volume bias (N>=72) = 7.71x
-  [PASS] Suite 2 passed.
-
-==============================================================================
-SUITE 3: Localized Defect Surgery, Riemannian Hessian Certification & 2^K Product
-==============================================================================
-  CK(4,0) N=162 | single-dipole: E1_trapped=9/20, Phi_0^GF_trapped=0/20
-  CK(5,1) N=312 | single-dipole: E1_trapped=5/5, Phi_0^GF_trapped=5/5 [Q1=18, Q0=18, dE0=0.018429, lam4(H1)=2.573905, lam4(H0)=0.258889] | 2^5-1 product: E1=31/31, Phi_0^GF=31/31
-  CK(4,3) N=372 | single-dipole: E1_trapped=5/10, Phi_0^GF_trapped=5/10 [Q1=16, Q0=16, dE0=0.055228, lam4(H1)=1.806394, lam4(H0)=0.174762] | 2^5-1 product: E1=28/31, Phi_0^GF=27/31
-  [PASS] Suite 3 passed.
-
-==============================================================================
-SUITE 4: Large-N Scar (N=432) & 12-Rosette (N=1632) Structural Comparison
-==============================================================================
-  N= 432 (12-scar vs CK(6,1)): Q1=36, Q0=36 | dE0=-0.036153, dE1=-0.519699 | dE1/dE0=14.374911 vs Y1/Y0=11.494955 (ratio=1.250541)
-  N=1632 (12-rosette vs CK(11,3)): Q1=132 (12*ros), Q0=132 (12*ros) | dE0=-0.612644, dE1=-14.341263 | dE1/dE0=23.408811 vs Y1/Y0=22.342177 (ratio=1.047741)
-  N=1632 (12-scar comp vs 12-rosette): comp[Q0=106, ros=0, scars=12] | dE0=+0.450278, dE1=+9.360329 | dE1/dE0=20.787896 vs Y1/Y0=22.342177 (ratio=0.930433)
-  [PASS] Suite 4 passed.
-
-==============================================================================
-SUITE 5: Model Selection (Constant vs Power-Law vs Exponential) & Zero-Hit Test
-==============================================================================
-  f_HT_GF (N=60..240) (n=30):
-    Constant   : f = 0.04293 | RSS = 45.4687 | AIC = 14.47
-    Exponential: f = 0.5823 * exp(-(0.02180 +/- 0.00400) * N) | RSS = 22.0769 | AIC = -5.20
-    Power-law  : f = 1.564e+04 * N^(-(2.708 +/- 0.479)) | RSS = 21.2137 | AIC = -6.40
-    dAIC(Const - Exp) = +19.67 | dAIC(Power - Exp) = -1.20
-  f_basin_GF (N=60..240) (n=30):
-    Constant   : f = 0.16340 | RSS = 59.9444 | AIC = 22.77
-    Exponential: f = 4.3875 * exp(-(0.02751 +/- 0.00406) * N) | RSS = 22.6971 | AIC = -4.37
-    Power-law  : f = 6.253e+05 * N^(-(3.205 +/- 0.529)) | RSS = 25.9620 | AIC = -0.34
-    dAIC(Const - Exp) = +27.14 | dAIC(Power - Exp) = +4.03
-  Zero-hit likelihood P(0/160 at N=300 and 0/192 at N=400):
-    Constant floor (f >= 0.01): p = 0.0291 (rejected at p < 0.03)
-    Power-law fit             : p = 0.1821
-    Exponential fit           : p = 0.8213
-  [PASS] Suite 5 passed.
-
-==============================================================================
-ALL 5 VERIFICATION SUITES PASSED (332.7s)
-==============================================================================
+column, include 360, sizes 1 False 30
+power log scale, slope, AIC 9.641602701394302 -2.6896993235900255 -14.66795196386483
+exp log scale, slope, AIC -0.4626515289106856 -0.02186885163097257 -13.941811510380187
+column, include 360, sizes 1 True 31
+power log scale, slope, AIC 7.809048797601034 -2.294221430503231 -12.955396661645885
+exp log scale, slope, AIC -1.4036867772277855 -0.013524580450014347 -5.336901983528049
+column, include 360, sizes 2 False 30
+power log scale, slope, AIC 9.657443010381105 -2.707872368741502 -6.396471863082542
+exp log scale, slope, AIC -0.5407798724626933 -0.021801735405692767 -5.199926443982298
+column, include 360, sizes 2 True 31
+power log scale, slope, AIC 7.722178429261225 -2.29022879628093 -4.899681145901869
+exp log scale, slope, AIC -1.4952818855747287 -0.013338052823748149 1.6149033136359634
+column, include 360, sizes 3 False 30
+power log scale, slope, AIC 13.346033621693417 -3.205194498290383 -0.3368690842540092
+random starts only P(0), P(1 at 360,0 elsewhere) 0.16302573505112186 0.06294083889002115
+exp log scale, slope, AIC 1.478769218607561 -0.027511001769879844 -4.368741857638822
+random starts only P(0), P(1 at 360,0 elsewhere) 0.8098046921522041 0.017050323345721916
+column, include 360, sizes 3 True 31
+power log scale, slope, AIC 12.268832591653183 -2.9727270151187146 -0.7486127920604213
+exp log scale, slope, AIC 0.5153369914373145 -0.01896813392049813 2.409021243437202
+random hits [(300, 0, 160), (360, 1, 96), (400, 0, 96)]
+basin hopping hits [(300, 1, 96), (360, 0, 96), (400, 0, 96)]
+P <= 1 under p=.01 for 352 random trials 0.13247375467976766
+P = 0 at sizes 300 and 400 only 0.0763149839065938
+P <= 1 for 288 hypothetical iid hopping trials 0.2162777358965894

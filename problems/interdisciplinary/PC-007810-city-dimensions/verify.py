@@ -63,3 +63,10 @@ for minimum in [130000,250000,500000]:
     width=student.ppf(.975,len(g)-1)*g.std(ddof=1)/np.sqrt(len(g))
     print('pairs',minimum,len(g),'MAR ESP diff width max-size-ratio',fmt(ratio[u].mean(),ratio[v].mean(),g.mean(),width,np.maximum(N[u]/N[v],N[v]/N[u]).max()),'alt gaps',fmt(*((z[u]-z[v]).mean() for z in alts)))
     if minimum==500000:print([(rows[s]['city'],rows[t]['city']) for s,t in zip(u,v)])
+
+from scipy.optimize import brentq
+for c in ['MAR','ESP']:
+    ix=(country==c)&(N>=500000)
+    def proxy(t):
+        return (di/(dpp+np.log(mean_h)/np.log(max_h*t)))[ix].mean()
+    print(c,'base, 8 percent, multiplier for 0.79, 0.82',proxy(1),proxy(1.08),*[brentq(lambda t:proxy(t)-target,1,1000) for target in [.79,.82]])

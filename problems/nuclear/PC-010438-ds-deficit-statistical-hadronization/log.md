@@ -20,3 +20,10 @@
 - Constructed the first-principles LQCD heavy-quark Damköhler thermalization + core–corona coalescence–fragmentation model (Model I) using continuum 2+1-flavor HotQCD $2\pi T D_s(T)$ (arXiv:2302.08501), 1D+3D cooling, disk-averaged escape chord $\langle L \rangle = \frac{8}{3\pi}R_\perp$, and geometric corona skin $d_{\mathrm{skin}} = 0.30\ \mathrm{fm}$.
 - Conducted head-to-head fits comparing Model 0 (4D CE-SHMc), Model I (PDG-M and RQM-M), Model II (1D local $V_S^{(c)}$), and Model III (naive light core–corona). Verified that Model I achieves $\chi^2/\mathrm{dof} = 2.44/6$ ($p = 0.875$) on hadronic $D_s^+/D^0$ ($4.87/17$, $p = 0.998$ globally across all 18 open-charm points) and uniquely survives both ALICE Run 3 pp flatness and central Pb-Pb $p_T$-differential collapse.
 - Ran the full standalone production script `verify_all.py` (6 modules, 55.7 s total runtime) and captured verbatim stdout in `verification_output.txt`, confirming `ALL 6 VERIFICATION MODULES PASSED` including the full $(T_c, \tau_0)$ sensitivity audit.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14352#issuecomment-8212144764) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8318a025a03ef6edcb9fa722d02641c4786abb63/problems/nuclear/PC-010438-ds-deficit-statistical-hadronization). Following the review, only the four hadronic meson points enter the diagnostic. The electron–positron fragmentation level is an input. A local convolution criterion replaces the earlier all-volume claim.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -24,3 +24,10 @@
 - Uncovered the **3D Sextic VEV-Capping Theorem** in Study 4: retaining $c_{\phi^6, 3}$ caps $v_n/T_n \le 1.03$ ($E_{\mathrm{sph}}/T_n \le 35.3$) throughout the strictly radiative $\lambda_3(T_c) > 0$ band of Plane I at $\Lambda = 1\,\mathrm{TeV}$.
 - Quantified the **Two-Regime Universal $\eta_B$ Control Law**, establishing $f_{\min} = (\Lambda/g_*)_{\min} \approx 1.0\,\mathrm{TeV}$ (factor-of-2) / $1.4\,\mathrm{TeV}$ ($< 25\%$) on the non-washout plateau ($E_{\mathrm{sph}}^{(6)}/T_n \gtrsim 49$), corroborated identically by explicit UV Model A at $f_{\mathrm{UV}} = M_S/\sqrt{\kappa_S} \approx 0.96\,\mathrm{TeV}$.
 - Packaged all five independent verification suites into self-contained `verify_all.py` and verified that all suites pass cleanly (`ALL 5 VERIFICATION SUITES PASSED`).
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13935#issuecomment-8207969578) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/60004fb3f8f8efa5e37179b5c0b034946a9e6bd2/problems/high-energy/PC-003397-smeft-dim8-radiative-ewpt). The triplet counterexample is due to the reviewer and follows the matching dictionary cited below. This revision works out the field redefinition and audits specific failures of the proposed quantitative criteria.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

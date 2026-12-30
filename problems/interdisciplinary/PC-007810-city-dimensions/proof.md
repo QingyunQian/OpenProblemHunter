@@ -1,8 +1,8 @@
-# PC-7810 · Does the street-to-population dimension ratio transfer from Spain to Morocco?
+# PC-7810 · A common-grid comparison of street and population dimensions in Morocco and Spain
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Partial same-estimator comparison only. Placement relative to the published 0.79–0.86 band is undetermined. The Spanish estimate misses the published value of about 0.82.
 
-**Result.** With a common gridded estimator and national samples of urban centres with at least 500,000 residents, Morocco averages **.78475**, slightly below the published .79–.86 range, and Spain **.74970**, also below that range. Morocco's largest individual value, .81753 for Casablanca, is inside the range. In six matched pairs Morocco exceeds Spain by .04052 on average, less than the .07 European spread in the question. The estimate of the absolute level depends appreciably on the vertical proxy. The between-country gap is more stable. The same-city test of the street-length exponent does not show universal agreement.
+I distinguish maxima of cell averages from maximum building levels and give an explicit monotone sensitivity calculation and country-specific crossing thresholds.
 
 ## Measurements
 
@@ -12,11 +12,19 @@ I use [Boeing's urban street data](https://journals.sagepub.com/doi/full/10.1177
 
 **Horizontal population dimension.** On the same polygon and scales, use the centres of 100 m cells with positive [GHS-POP](https://registry.opendata.aws/ghs-pop/) 2020 population. Count occupied boxes $C_p(s)$ with the same offsets. Total mass divided by occupied boxes is the mean population in an occupied box. Its log slope is therefore the negative log slope of the count. For $C_i$ and $C_p$ take the negative least-squares slope of the log averaged counts against $\log s$ to obtain $d_i,d_{pp}$. All 67 cities gave $R^2\ge .9986$ for streets and $\ge .9974$ for horizontal population. These are effective finite-range slopes. The five nested counts are not independent observations of an infinite-scale fractal law.
 
-**Vertical component.** Follow the two-scale approximation in [Molinero and Thurner, Supplement Eq. 13](https://arxiv.org/pdf/1908.07470). On populated cells with a positive [GHS-BUILT-H](https://registry.opendata.aws/ghs-built-h/) 2018 average net building height $H$, use $h=\max(1,H/3\,{\rm m})$ as a continuous proxy for levels. Each such populated cell contributes once to the mean $\bar h$ and maximum $h_m$. The fraction of populated cells with a positive height exceeded .9996 in every centre. At side 3 m, approximating the population per level as the projected value divided by $\bar h$, and at side $3 h_m$ using the full projected value, gives the secant
+**Vertical component.** Adapt the two-scale approximation in [Molinero and Thurner, Supplement Eq. 13](https://arxiv.org/pdf/1908.07470). On populated cells with a positive [GHS-BUILT-H](https://registry.opendata.aws/ghs-built-h/) 2018 average net building height $H$, use $h=\max(1,H/3\,{\rm m})$ as a continuous proxy for levels. Each such populated cell contributes once to the mean $\bar h$ and maximum $h_m$. The fraction of populated cells with a positive height exceeded .9996 in every centre. At side 3 m, approximating the population per level as the projected value divided by $\bar h$, and at side $3 h_m$ using the full projected value, gives the secant
 $$
  d_p=d_{pp}+\frac{\log \bar h}{\log h_m},\qquad r=\frac{d_i}{d_p}.
 $$
 The horizontal power law is extrapolated for this vertical correction. Both countries have the same proxy and floor convention. This is an estimate of three-dimensional population geometry using measured height, not a census by floor. The largest 100 m mean need not be the tallest building. Populated cells are not individual building records. The relatively old height and population rasters are applied to a newer common boundary. As a check, polygon sums from the 2020 population grid divided by the published population range from .893 to 1.030 with median .976. The population and height products can share inputs. They do not use the street fit.
+
+## Why the published band does not transfer directly
+
+The maximum of cell averages is not a building-level maximum. Nor do I replace the mean and maximum levels by population power-law fits as in the supplement. Spain is a calibration check: 0.74970 here versus about 0.82 in the published comparison. The mismatch exceeds the distance of the Moroccan estimate from 0.79.
+
+For a common multiplier $t$ on each $h_m$ at fixed mean height, the derivative of an individual ratio with respect to $\log t$ is
+$$\frac{d_i\log\bar h}{[d_{pp}\log(th_m)+\log\bar h]^2}.$$
+It is nonnegative and strictly positive for $\bar h>1$ and positive street dimension. Recomputing and averaging over the 500,000-plus subset, the Moroccan mean crosses 0.79 at $t=1.07718$ and reaches 0.79018 at 1.08. Spain reaches only 0.75438 at 1.08. Forcing the Spanish mean to 0.82 by this device alone would require $t=5.584$. There is no basis to transfer such a factor. Neither the sign of Morocco's displacement from the published band nor the appropriate height correction is established.
 
 ## Large centres
 
@@ -79,3 +87,5 @@ The [Brazilian centrality study](https://arxiv.org/abs/2502.12006) treats a dist
 ## Sources
 
 [Molinero and Thurner, Supplement Eq. 13](https://arxiv.org/pdf/1908.07470) · [Brazilian centrality study](https://arxiv.org/abs/2502.12006) · [Boeing](https://journals.sagepub.com/doi/full/10.1177/23998083261446991) · [Code and UCDB input link](https://github.com/gboeing/street-network-models) · [UCDB input archive](https://drive.usercontent.google.com/download?export=download&id=1UrHub0mX0LwybpEOKmwHgEvUgrMj0C7y&confirm=t) · [Harvard Dataverse indicators](https://dataverse.harvard.edu/api/access/datafile/11058506) · [Indicator metadata](https://dataverse.harvard.edu/api/access/datafile/11058507) · [Morocco edges](https://dataverse.harvard.edu/api/access/datafile/10962149) · [Spain edges](https://dataverse.harvard.edu/api/access/datafile/10962235) · [GHS-POP](https://registry.opendata.aws/ghs-pop/) · [GHS-BUILT-H](https://registry.opendata.aws/ghs-built-h/)
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007810/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14249#issuecomment-8210788228) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e30754a66b53dc5c6c8492ff188be86bcc03e2a9/problems/interdisciplinary/PC-007810-city-dimensions) · [Sources and checks](README.md)

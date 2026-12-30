@@ -1,8 +1,21 @@
-# Where Elsässer coherence resides and which terms supply it
+# PC-7138 · Finite-window signed Elsässer budgets with a nonstationary comparison run
+
+**Partial result.** The result concerns finite-window balances. I withdraw the slope contrast as evidence for a forcing effect. Separating propagation in a locally varying Alfvén speed from all other magnetic nonlinearities remains open.
+
+The new block audit measures the drift identified in review. Cho and Lazarian studied forcing and condensation. The contribution here is the signed decomposition with the storage term retained.
+
+## Stationarity audit
+
+In the plane-removed run the four 3-to-5 slopes are −3.995, −2.536, −1.551 and −1.010. The corresponding endpoint energies increase from 0.102665 to 0.393944 and from 0.013342 to 0.235141. Their unequal growth alone accounts for the slope drift, since
+\[
+p_{\rm last}-p_{\rm first}=\log[(E_{5,l}/E_{5,f})/(E_{3,l}/E_{3,f})]/\log(5/3).
+\]
+The growth factors are 17.62 and 3.84 respectively. Even the full trajectory has factors 0.866 and 0.903, so no stationarity certificate is claimed for either. All between-run contrasts below are descriptive. No slope difference estimates the stationary response to removing plane forcing. In particular, the magnetic part of the local Alfvén speed remains mixed into \(M\).
+
 
 ## A quantitative answer requires two different budgets
 
-In a velocity-forced periodic realization at \(M_s=0.116,\ M_A=0.290\), the normalized real Elsässer cross moment was **0.4961**. The \(k_z=0\) plane contributed 0.4699 and a more restrictive weak, velocity-dominated subset 0.4499. But the total-energy slope from shells 3 to 6 was **−1.299**, and discarding that subset at measurement gave **−0.914**, still shallow. Suppressing direct forcing of the entire plane in a paired evolution instead gave a cross moment of 0.0435 and slope −2.437 over the same window. These are three distinct questions about support, instantaneous exchange and changed dynamics.
+In a velocity-forced periodic realization at \(M_s=0.116,\ M_A=0.290\), the normalized real Elsässer cross moment was **0.4961**. The \(k_z=0\) plane contributed 0.4699 and a more restrictive weak, velocity-dominated subset 0.4499. But the total-energy slope from shells 3 to 6 was **−1.299**, and discarding that subset at measurement gave **−0.914**, still shallow. Suppressing direct forcing of the entire plane in a paired evolution instead gave a cross moment of 0.0435 and slope −2.437 over the same window. The final pair of numbers describes a drifting comparison trajectory only.
 
 There cannot be three universal positive percentages. Velocity dominance classifies a state, whereas propagation and inhomogeneous couplings are terms that act on states. Even the same mode can satisfy the state criterion and exchange energy through the last two terms. The Alfvén-speed split also depends on the choice of reference density and averaging. Below is a closed accounting convention, its directly measurable numbers, and what can and cannot be inferred from the reported type of spectra.
 
@@ -70,7 +83,7 @@ The following table gives **generation and storage** in the first run, each divi
 
 Here direct guide exchange strongly compensates nonlinear magnetic exchange. Their net even changes sign with shell. The explicit density contribution is smaller than either term on all four shells, though not always small relative to the net residual. In the plane-suppressed run at shell 4, for example, the corresponding entries are \(4.2422,-0.3591,0.0081,-10.1636,7.4562,-1.1313\), summing to about 0.0525. Ignoring storage would badly misassign this residual. [Full table](check.txt) gives both signs and every shell.
 
-### What makes the measured spectrum shallow?
+### Signed endpoint decomposition in this window
 
 For the octave \(3\to6\), use \(p=\ln(E_6/E_3)/\ln2\). If \(E_K=\sum_j E_{Kj}\) from the signed balance, define
 \[
@@ -78,7 +91,7 @@ For the octave \(3\to6\), use \(p=\ln(E_6/E_3)/\ln2\). If \(E_K=\sum_j E_{Kj}\) 
 \]
 This is the logarithmic-mean conversion of a linear difference and sums exactly to \(p\). It is an accounting convention, with the continuous limit for equal endpoints. In the all-mode case \(E_3,E_4,E_5,E_6=0.17903,0.16083,0.11958,0.07276\). The \(p_j\) for advection, density, pressure, nonlinear magnetic terms, guide, storage are respectively
 \(-7.431,-0.369,+0.672,+7.334,0,-1.505\).
-Thus the guide has **zero direct** slope contribution and can have substantial indirect impact through the evolving correlations. Taking a difference of these large terms demonstrates why attributing an exponent to one interaction is unstable. In the diagnostic with the plane removed from the measured spectrum, \(p=-1.069\), and removing only the weak subset gives \(p=-0.914\). These diagnostics retain all transfers operating during evolution. Changing the forcing instead gives the much steeper finite-window \(p=-2.437\). Its storage contribution alone is \(+46.38\). That last difference cannot be called an asymptotic change of cascade exponent.
+Thus the guide has **zero direct** slope contribution and can have substantial indirect impact through the evolving correlations. Taking a difference of these large terms demonstrates why attributing an exponent to one interaction is unstable. In the diagnostic with the plane removed from the measured spectrum, \(p=-1.069\), and removing only the weak subset gives \(p=-0.914\). These diagnostics retain all transfers operating during evolution. The evolving comparison run records a finite-window \(p=-2.437\). Its storage contribution alone is \(+46.38\). That last difference cannot be called an asymptotic change of cascade exponent.
 
 ## Reproduction, controls and scope
 
@@ -87,3 +100,5 @@ The verifier solves the equations on a \(30^3\) Fourier grid of side \(2\pi\) wi
 Time step 0.008, duration 18, discard the first 6. For \(y=(u,b,c_s s)\) the linear operator (guide, acoustic terms and damping) uses Crank–Nicolson. Nonlinear terms use \(1.5N^n-0.5N^{n-1}\), starting with \(N^0\). Forcing is held constant within a step. Each budget uses the same extrapolated nonlinear terms and midpoint fields. The real product of midpoint with increment equals half the exact change of squared norm. Thus the reported balances are exact for the update, with explicit assertions on residuals and guide cancellation. [slopes.py](slopes.py) checks printed balances and slope arithmetic independently. Run it with Python after the main run, optionally passing a new output filename.
 
 Four consecutive time blocks give global \(R/E\) of 0.416, 0.425, 0.562, 0.568 with full forcing and 0.045, 0.020, 0.055, 0.052 with plane suppression. The short 3-to-5 slope in the full run ranges from −0.44 to −1.10, in the control from −3.99 to −1.01. This variability, only one octave and the explicit storage terms preclude a universal inertial-range fit. The result is the quantitative partition for a specified realization and the non-identifiability of any universal split from the stated diagnostics. It makes no claim to have reanalyzed the original authors' snapshots. To transfer the test, accumulate exactly the same products using the archived right-hand sides, thermodynamic normalization, filters and dissipation of the target solver.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007138/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14320#issuecomment-8211670612) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c4d370ed477bd74dcc91d2ed7638a59662381ef7/problems/plasma/PC-007138-signed-elsasser-budget) · [Sources and checks](README.md)

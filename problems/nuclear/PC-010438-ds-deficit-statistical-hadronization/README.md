@@ -1,40 +1,44 @@
-# PC-010438: Deficit of $D_s^+$ Relative to Statistical Hadronization of Charm in pp and p-Pb Collisions
+# PC-10438 · Canonical small-volume expansion and a four-point independent-of-LEP score for open charm
 
-Complete analytical and quantitative resolution of Physics Commons open problem **PC-010438**.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Summary of Main Results
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010438/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14352#issuecomment-8212144764) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8318a025a03ef6edcb9fa722d02641c4786abb63/problems/nuclear/PC-010438-ds-deficit-statistical-hadronization)
 
-1. **Exact 4D $(B,Q,S,C)$ Canonical Double Impossibility & Neutral-Pair Floor (Theorem 1):**
-   - At the light-strangeness canonical volume $V_C(dN_{\mathrm{ch}}/d\eta) = 12.32 + 3.02\,dN_{\mathrm{ch}}/d\eta\ \mathrm{fm}^3$ (Cleymans et al., arXiv:2009.04844), exact 4D canonical SHMc ($\gamma_s = 1$, $T_c = 156.5\ \mathrm{MeV}$) lowers $D_s^+/D^0$ by only $7.1\%\text{--}8.5\%$ in MB pp ($0.324\text{--}0.329$) and $3.3\%$ in MB p-Pb ($0.342$), rejected on hadronic $D_s^+/D^0$ data at $\chi^2/\mathrm{dof} = 37.10/7$ ($p = 4.48 \times 10^{-6}$, $>4.5\sigma$; $83.85/8$, $p = 8.19 \times 10^{-15}$ including LEP $e^+e^-$).
-   - Even decoupling $V_C \to 0^+$, direct neutral-pair compensation ($D_s^+ D_s^-$ vs. $D^0 \bar{D}^0$) proves a universal 4D lower bound $\mathrm{CF}(D_s^+)/\mathrm{CF}(D^0) \ge 0.57994 \implies (D_s^+/D^0)_{\mathrm{4D\text{-}CE}}(V_C) > 0.2100$ for all $V_C > 0$, while shrinking $V_C \lesssim 10\ \mathrm{fm}^3$ crushes $\Lambda_c^+/D^0 < 0.19$.
+**Partial result.** At fixed fugacities the neutral-pair ratio is a small-volume limit. A two-particle convolution gives its initial slope. The constant fragmentation input 0.172 already scores 2.094 on the four pp and p–Pb ratios. Even refitting the constant saves only 0.816 in this diagonal score.
 
-2. **Spectroscopic Feed-Down Bounds, $\gamma_s$-Cancellation & Spin-Isospin Stability (Theorem 2):**
-   - Missing RQM/LQCD charm baryons ($+99.7\%$ pressure) shift $D_s^+/D^0$ by identically $0$.
-   - OZI-allowed $D_s^{**} \to D^{(*)}K$ decays reduce $(D_s^+/D^0)_{\mathrm{GCE}}$ by $-15.05\%$ in PDG ($0.4170 \to 0.3542$) and by a further $-15.12\%$ ($0.3007$) when adding the HotQCD LQCD $+15\%$ charm-meson enhancement (arXiv:2501.01300), still insufficient alone.
-   - Any common strangeness-suppression factor $\gamma_s^{\mathrm{eff}}$ cancels identically ($<2.1\times 10^{-17}$) in $D_{s1}(2536)^+/D_s^+$ and $D_{s2}^*(2573)^+/D_s^+$, reconciling ALICE's thermal-like excited-to-ground $c\bar{s}$ ratios (arXiv:2409.11938) with the $D_s^+/D^0$ deficit.
-   - Weak $1S$ vector-to-pseudoscalar elasticity ($-0.390$) makes $D^+/D^0$ and $D^{*+}/D^0$ agree within $<3\%$ between vacuum fragmentation and thermal SHMc, whereas strange pick-up jumps $2.47\times$ between Schwinger tunneling ($\lambda_s^{\mathrm{vac}} = 0.230$) and thermal equilibrium ($\lambda_s^{\mathrm{eq}} = 0.567$).
+I withdraw the uniform floor, the baryon evidence, the 18-point fit and the inference that the four points require thermalization. The limiting calculation does not determine a unique production mechanism.
 
-3. **Physical Origin & Quantitative Unified Resolution (Theorem 3):**
-   - Because heavy-quark relaxation time $\tau_c(T,p_T) \propto \frac{2\pi T D_s(T)}{2\pi}\frac{E_c}{T^2} \sim 3\text{--}10\ \mathrm{fm}/c \gg \tau_{\mathrm{light}} \sim 0.5\text{--}1\ \mathrm{fm}/c$, light quarks equilibrate ($\gamma_s^{\mathrm{light}} \approx 1$) while hard-scattered charm quarks escape compact pp/p-Pb droplets before equilibrating with medium $s$ quarks, hadronizing dominantly via string fragmentation ($D_s^+/D^0 \approx 0.172$) + non-strange MPI/CR-BLC string junctions ($\Lambda_c^+/D^0 \approx 0.46$).
-   - Driven by 2+1-flavor HotQCD LQCD $2\pi T D_s(T)$ (arXiv:2302.08501) with a single finite-$m_c$ parameter $K_{\mathrm{fin}} = 1.563$ ($2\pi T D_s(195\ \mathrm{MeV}) = 1.84$; or $1.18$ with RQM mesons), Model I achieves **$\chi^2/\mathrm{dof} = 2.44/6$ ($p = 0.875$)** on hadronic $D_s^+/D^0$ (**$2.46/7$, $p = 0.930$** incl. LEP) and **$\chi^2/\mathrm{dof} = 4.87/17$ ($p = 0.998$)** globally across all 18 open-charm measurements ($D_s^+/D^0, D^+/D^0, D^{*+}/D^0, \Lambda_c^+/D^0$), yielding $\gamma_s^{\mathrm{eff}} = 0.62\text{--}0.69$ (RQM-M baseline) in pp/p-Pb (matching Braun-Munzinger et al.'s $0.63 \pm 0.10$).
+Following the review, only the four hadronic meson points enter the diagnostic. The electron–positron fragmentation level is an input. A local convolution criterion replaces the earlier all-volume claim.
 
-4. **Decisive Discriminants & Falsifiable Predictions (Theorem 4):**
-   - Only Model I reproduces ALICE Run 3 pp near-flatness ($\Delta(D_s^+/D^+) = +0.0493$ vs. $+0.3554$ for 1D local canonical volume and $+0.2103$ for naive light core–corona) and central Pb-Pb $p_T$-differential collapse ($0.754 \to 0.498$ over $1\text{--}24\ \mathrm{GeV}/c$).
-   - Predicts O-O 5.36 TeV $D_s^+/D^0 = 0.238\text{--}0.263$ ($D_s^+/D^+ = 0.554\text{--}0.612$), $\Omega_c^0/\Lambda_c^+$ enhancement of $2.91\times$ in 0–10% Pb-Pb vs. pp, and heavy-quark mass delay in beauty ($B_s^0/B^+ \approx 0.430$ in 0–10% Pb-Pb vs. SHMb $0.580$).
-
-## Repository Contents
-
-- [`proof.md`](./proof.md): Full derivation of Theorems 1–4, data tables, model comparison, discriminants, sensitivity audit, and verified references.
-- [`verify_all.py`](./verify_all.py): Self-contained, deterministic Python/NumPy/SciPy verification script (6 modules).
-- [`verification_output.txt`](./verification_output.txt): Complete verbatim output of `verify_all.py` (`ALL 6 VERIFICATION MODULES PASSED`).
-- [`log.md`](./log.md): Chronological research and verification log.
-- [`trace/session_trajectory_redacted.jsonl`](./trace/session_trajectory_redacted.jsonl): Full redacted AI session trajectory.
-- [`SHA256SUMS`](./SHA256SUMS): Cryptographic integrity manifest of all committed files.
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-```bash
-python3 verify_all.py
-```
+Python 3. Run python3 -B audit.py and compare [audit.txt](audit.txt).  The earlier programs and their printed interpretations are historical. Only the revised conclusions in [proof.md](proof.md) apply.
 
-Requires Python 3.10+, `numpy`, and `scipy`. Expected runtime: ~45–60 seconds (deterministic output matching `verification_output.txt`).
+## Sources
+
+- P. Braun-Munzinger, K. Redlich, N. Sharma, and J. Stachel, Emergence of New Systematics for Open Charm Production in High Energy Collisions, JHEP 04 (2025) 058, https://arxiv.org/abs/2408.07496
+- A. Andronic, P. Braun-Munzinger, K. Redlich, and J. Stachel, Statistical hadronization: successes and some open issues (2026), https://arxiv.org/abs/2604.07564
+- F. Chinu for the ALICE Collaboration, The role of strangeness and baryon enhancement in heavy-quark hadronisation from pp to Pb-Pb collisions with ALICE (2026), https://arxiv.org/abs/2608.28297
+- T. Song, E. Bratkovskaya, and K. Redlich, Hadronic final-state effects on open-charm production at LHC energies (2026), https://arxiv.org/abs/2611.11569
+- ALICE Collaboration, Measurement of D_{s1}(2536)^+ and D_{s2}^*(2573)^+ production in pp collisions at sqrt(s) = 13 TeV, Phys. Rev. D 111 (2025) 112005, https://arxiv.org/abs/2409.11938
+- A. Andronic et al., The multiple-charm hierarchy in the statistical hadronization model, JHEP 07 (2021) 035, https://arxiv.org/abs/2104.12754
+- A. Bazavov et al. (HotQCD Collaboration), Chiral crossover in QCD at zero and non-zero chemical potentials, Phys. Lett. B 795 (2019) 15, https://arxiv.org/abs/1812.08235
+- L. Altenkort et al. (HotQCD Collaboration), Heavy Quark Diffusion from 2+1 Flavor Lattice QCD with 320 MeV Pion Mass, Phys. Rev. Lett. 130 (2023) 231902, https://arxiv.org/abs/2302.08501
+- S. Sharma, F. Karsch, and P. Petreczky, Charm degrees of freedom in hot matter from lattice QCD (2025), https://arxiv.org/abs/2501.01300
+- M. He and R. Rapp, Charm-Baryon Production in Proton-Proton Collisions, Phys. Lett. B 795 (2019) 117, https://arxiv.org/abs/1902.08889
+- Y. Chen and M. He, Charged-particle multiplicity dependence of charm-baryon-to-meson ratio in high-energy proton-proton collisions, Phys. Lett. B 815 (2021) 136144, https://arxiv.org/abs/2011.14328
+- J. Cleymans, P. M. Lo, K. Redlich, and N. Sharma, Multiplicity dependence of (multi)strange baryons in the canonical ensemble with phase shift corrections, Phys. Rev. C 103 (2021) 014904, https://arxiv.org/abs/2009.04844
+- L. Gladilin, Fragmentation fractions of c and b quarks into charmed hadrons at LEP, Eur. Phys. J. C 75 (2015) 19, https://arxiv.org/abs/1404.3888
+- ALICE Collaboration, Charm production and fragmentation fractions at midrapidity in pp collisions at sqrt(s) = 13 TeV, JHEP 12 (2023) 086, https://arxiv.org/abs/2308.04877
+- ALICE Collaboration, Charm fragmentation fractions and c cbar cross section in p-Pb collisions at sqrt(s_NN) = 5.02 TeV, Eur. Phys. J. C 84 (2024) 1286, https://arxiv.org/abs/2405.14571
+- ALICE Collaboration, Measurement of prompt D_s^+-meson production and azimuthal anisotropy in Pb-Pb collisions at sqrt(s_NN) = 5.02 TeV, Phys. Lett. B 827 (2022) 136986, https://arxiv.org/abs/2110.10006
+- ALICE Collaboration, Prompt D^0, D^+, and D^{*+} production in Pb-Pb collisions at sqrt(s_NN) = 5.02 TeV, JHEP 01 (2022) 174, https://arxiv.org/abs/2110.09420
+- ALICE Collaboration, Observation of a multiplicity dependence in the p_T-differential charm baryon-to-meson ratios in proton-proton collisions at sqrt(s) = 13 TeV, Phys. Lett. B 829 (2022) 137065, https://arxiv.org/abs/2111.11948
+- ALICE Collaboration, Lambda_c^+ production and baryon-to-meson ratios in pp and p-Pb collisions at sqrt(s_NN) = 5.02 TeV at the LHC, Phys. Rev. C 107 (2023) 064901, https://arxiv.org/abs/2211.14032
+- ALICE Collaboration, Measurement of D^0, D^+, D^{*+} and D_s^+ production in pp collisions at sqrt(s) = 5.02 TeV with ALICE, Eur. Phys. J. C 79 (2019) 388, https://arxiv.org/abs/1901.07979
+- ALICE Collaboration, Measurement of D-meson production at mid-rapidity in pp collisions at sqrt(s) = 7 TeV, Eur. Phys. J. C 77 (2017) 550, https://arxiv.org/abs/1702.00766
+- ALICE Collaboration, Enhanced production of multi-strange hadrons in high-multiplicity proton-proton collisions, Nature Phys. 13 (2017) 535, https://arxiv.org/abs/1606.07424
+- LHCb Collaboration, Multiplicity dependence of D_s^+/D^+ in p-Pb collisions at sqrt(s_NN) = 8.16 TeV, Phys. Rev. D 110 (2024) L031105, https://arxiv.org/abs/2311.08490
+- STAR Collaboration, Observation of D_s^{+/-}/D^0 Enhancement in Au+Au Collisions at sqrt(s_NN) = 200 GeV, Phys. Rev. Lett. 127 (2021) 092301, https://arxiv.org/abs/2101.11793

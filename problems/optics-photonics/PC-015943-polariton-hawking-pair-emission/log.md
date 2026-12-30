@@ -41,3 +41,10 @@ Every numerical and algebraic bug encountered during development was isolated, u
   - **Suites 4 & 5:** All 59 time-dependent covariance runs and quantitative theorem assertions passed (weak-gap ECO quasi-Planckianity $R^2_{\mathrm{Pl}} = 0.974$ saturating for $\delta M \le 0.02$; strong-gap `2311.01392` non-thermal broadband DC burst with $24\times$ lower flux; Protocol 2b transient decay; ramp-rate $\tau_r$ cooling vs. plateau invariance; Mass-Gap Protection $E_{\mathcal{N}} = 0.00707 > 0$ at $\alpha = 0.7956, \gamma = 0.020$ vs. sudden death $E_{\mathcal{N}} = 0$ at $\alpha = 0.10$; finesse-3000 classical $G^{(2)}$ contrast $2.31\times$).
   - **Suite 6:** Independent 40,000-trajectory RK4 TWA cross-check across four lossless and lossy regimes passed with $\chi^2/\mathrm{dof} \in [0.916, 1.060]$, diagonal relative error $0.60\%\text{--}0.67\%$, and all peak $|z| \le 1.57$.
 - Full real session trajectory exported and recursively redacted from the solver's live JSONL session transcript into `trace/session_trajectory_redacted.jsonl`, passing JSON validity, strict zero-leak audit, `SHA256SUMS` verification, and repository CI (`scripts/check_repo.py`).
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14432#issuecomment-8213048607) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/7a1968c9d07384bc79fed7c6da8e26779e7d520c/problems/optics-photonics/PC-015943-polariton-hawking-pair-emission). The new time series uses the original covariance engine and specifies what the positive-part diagnostic measures. A separate channel-overlap test below does not use this proxy.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
