@@ -20,7 +20,7 @@ Suites:
   5. Full statistical replay of the complete continuum/infinite-volume/slab 3D U(1)+Higgs lattice
      dataset, contrasting U(1)+Higgs vs SU(2)+Higgs (arXiv:2205.07238 Table I) at LO..N4LO across
      all three parameter mappings (matched m_H/m_V, matched x/x_crit, matched bare x) and the
-     Clausius-Clapeyron / magnetic free-energy diagnostic isolating Linde's infrared contribution.
+     unseparated O(g_3^6)+ free-energy residual diagnostic c_eff(x).
 
 Requires: Python 3, numpy, sympy, and a C++17 compiler (c++ / g++ / clang++).
 License: Code Apache-2.0.
@@ -2485,9 +2485,9 @@ def suite4_live_cpp_mc_verification():
         print("  [PASS] Live 10^3 MUCA spot-check:", res_line)
 
 
-def suite5_continuum_and_linde_ir_isolation():
+def suite5_continuum_and_differential_benchmark():
     print("\n" + "=" * 80)
-    print("SUITE 5: Continuum/FSS Extrapolations & Quantitative Linde-IR Isolation (U(1) vs SU(2))")
+    print("SUITE 5: Continuum/FSS Extrapolations & Differential N4LO Benchmark (U(1) vs SU(2))")
     print("=" * 80)
     rows = []
     for d in U1_LATTICE_DATASET:
@@ -2601,8 +2601,8 @@ def suite5_continuum_and_linde_ir_isolation():
                 print(f"    --> Paired capillary-wave sigma_3(inf area; x={x:.4f}, bG={bG:.1f}) = {ps[0]:.5f} +/- {es[0]:.5f} "
                       f"(NLO-lat)/lat = {(pt['sig3'][1]-ps[0])/ps[0]*100:+.1f}%")
 
-    # 5d. Quantitative SU(2) vs U(1) Magnetic Free Energy Diagnostic c_eff * (4 pi)^4
-    print("\n  --- 5d. Symmetric-Phase Nonperturbative Free-Energy Diagnostic c_eff = (yc_lat - yc_N4LO)*dp2_lat ---")
+    # 5d. Unseparated O(g_3^6)+ Free-Energy Residual Diagnostic c_eff(x) * (4 pi)^4
+    print("\n  --- 5d. Unseparated O(g_3^6)+ Free-Energy Residual Diagnostic c_eff(x) = (yc_lat - yc_N4LO)*dp2_lat ---")
     print("  SU(2)+Higgs (arXiv:2205.07238 Table I vs arXiv:2405.18349 N4LO):")
     su2_ceff_weak = []
     for row in SU2_LATTICE_TABLE:
@@ -2618,13 +2618,13 @@ def suite5_continuum_and_linde_ir_isolation():
             su2_ceff_weak.append((ceff * (4 * math.pi) ** 4, eceff * (4 * math.pi) ** 4))
         print(f"    x={x:7.5f} (u={x/X_CRIT_SU2:.3f}): dyc={dyc:+.5f} c_eff*(4pi)^4={ceff*(4*math.pi)**4:+7.2f}+/-{eceff*(4*math.pi)**4:4.2f} | "
               f"ddp2={ddp2:+.4f}, -(2/x)dyc={pred:+.4f} ({frac:+5.1f}%)")
-    # Weighted mean of SU(2) weak-transition plateau (x >= 0.064) with PDG chi2/dof scaling
+    # Weighted mean of SU(2) weak-transition unseparated residual (x >= 0.064) with PDG chi2/dof scaling
     w_s = np.array([1.0 / e**2 for _, e in su2_ceff_weak])
     v_s = np.array([v for v, _ in su2_ceff_weak])
     su2_plat = float(np.sum(w_s * v_s) / np.sum(w_s))
     chi2_s = float(np.sum(w_s * (v_s - su2_plat) ** 2))
     su2_plat_e = float(math.sqrt(max(1.0, chi2_s / (len(v_s) - 1))) / math.sqrt(np.sum(w_s)))
-    print(f"    --> SU(2) weak-transition magnetic plateau (x>=0.064): c_mag*(4pi)^4 = {su2_plat:+.2f} +/- {su2_plat_e:.2f} (PDG-scaled, chi2={chi2_s:.2f}/{len(v_s)-1})")
+    print(f"    --> SU(2) weak-transition residual mean (x>=0.064): c_eff*(4pi)^4 = {su2_plat:+.2f} +/- {su2_plat_e:.2f} (PDG-scaled, chi2={chi2_s:.2f}/{len(v_s)-1}; varies strongly with x from -82.2 to +60.8)")
     print("  U(1)+Higgs (this work, continuum extrapolated vs arXiv:2405.18349 App. B N4LO):")
     for x, d in sorted(u1_cont.items()):
         pt = u1_pert_orders(x)
@@ -2642,11 +2642,11 @@ def suite5_continuum_and_linde_ir_isolation():
     chi2_u = float(np.sum(w_u * (u1_weak_v - u1_plat) ** 2))
     u1_plat_e = float(math.sqrt(max(1.0, chi2_u / (len(u1_weak_v) - 1))) / math.sqrt(np.sum(w_u)))
     z_sep = (su2_plat - u1_plat) / math.hypot(su2_plat_e, u1_plat_e)
-    print(f"    --> U(1) weak-transition mean (x=0.14,0.18): c_eff*(4pi)^4 = {u1_plat:+.2f} +/- {u1_plat_e:.2f} (PDG-scaled, chi2={chi2_u:.2f}/1; "
-          f"separation from SU(2) magnetic plateau: {z_sep:.1f} sigma!)")
+    print(f"    --> U(1) weak-transition residual mean (x=0.14,0.18): c_eff*(4pi)^4 = {u1_plat:+.2f} +/- {u1_plat_e:.2f} (PDG-scaled, chi2={chi2_u:.2f}/1; "
+          f"empirical separation from SU(2) x>=0.064 mean: {z_sep:.1f} sigma)")
 
-    # 5e. Quantitative 3-mapping Linde IR excess Delta_IR = delta_pert^{SU(2)} - delta_pert^{U(1)}
-    print("\n  --- 5e. Quantitative Isolation of Linde's IR Error Excess across All 3 Mappings (N4LO) ---")
+    # 5e. Cross-theory N4LO relative-error difference Delta_diff = delta_pert^{SU(2)} - delta_pert^{U(1)}
+    print("\n  --- 5e. Cross-Theory N4LO Relative-Error Difference Delta_diff = delta_pert^{SU(2)} - delta_pert^{U(1)} across All 3 Mappings ---")
     su2_xs = np.array([r[0] for r in SU2_LATTICE_TABLE])
     su2_dp2_err = np.array([(su2_pert_orders(r[0])["dp2"][4] - r[3]) / r[3] * 100.0 for r in SU2_LATTICE_TABLE])
     su2_yc_err = np.array([(su2_pert_orders(r[0])["yc"][4] - r[1]) / su2_pert_orders(r[0])["yc"][0] * 100.0 for r in SU2_LATTICE_TABLE])
@@ -2661,7 +2661,7 @@ def suite5_continuum_and_linde_ir_isolation():
         ("Mapping C: matched bare x (x_U1 = x_SU2)", 1.0),
     ]:
         print(f"\n  [{map_name}]")
-        print(f"    {'x_SU2':>7s} {'x_U1':>7s} | {'SU2 dp2%':>9s} {'U1 dp2%':>9s} {'IR_exc':>9s} | {'SU2 yc%':>9s} {'U1 yc%':>9s} {'IR_exc':>9s}")
+        print(f"    {'x_SU2':>7s} {'x_U1':>7s} | {'SU2 dp2%':>9s} {'U1 dp2%':>9s} {'diff_pp':>9s} | {'SU2 yc%':>9s} {'U1 yc%':>9s} {'diff_pp':>9s}")
         for x_s in [0.01525, 0.025, 0.036, 0.045, 0.050, 0.060, 0.06444, 0.075]:
             x_u = x_s * scale_factor
             if x_u < u1_xs[0] - 5e-4 or x_u > u1_xs[-1] + 5e-4:
@@ -2679,7 +2679,7 @@ def main():
     suite2_nlo_surface_tension()
     suite3_counterterms_kklp_moore()
     suite4_live_cpp_mc_verification()
-    suite5_continuum_and_linde_ir_isolation()
+    suite5_continuum_and_differential_benchmark()
     print("\n" + "=" * 80)
     print("ALL 5 VERIFICATION SUITES PASSED!")
     print("=" * 80)

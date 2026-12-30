@@ -22,13 +22,13 @@ SUITE 3: Laine-Rajantie 2-Loop Counterterms, KKLP Table 3 & Moore O(a) Improveme
 ================================================================================
 SUITE 4: Live Portable C++17 Multicanonical Lattice MC Engine Verification
 ================================================================================
-  [PASS] [DS_TEST] compact=0 max_abs_err=3.541611e-14
-  [PASS] [DS_TEST] compact=1 max_abs_err=4.263256e-14
-  [PASS] [FREE_SCALAR_TEST] N=8 m2=0.5000000 exact=0.1941456 mc=0.1943012 +/- 0.0001567 z=0.99
-  [PASS] Live 10^3 MUCA spot-check: RESULT x=0.070000 bG=2.000000 L=10x10x10 imp=1 cmp=0 yc=0.042124 +/- 0.002765 dp2=0.782704 +/- 0.014986 dp4=0.743159 +/- 0.018475 sig=0.029359 +/- 0.001418 tunnels=52 sym=0.709831 bro=1.530034 time=8.0s
+  [PASS] [DS_TEST] compact=0 max_abs_err=3.974598e-14
+  [PASS] [DS_TEST] compact=1 max_abs_err=5.329071e-14
+  [PASS] [FREE_SCALAR_TEST] N=8 m2=0.5000000 exact=0.1941456 mc=0.1941506 +/- 0.0001019 z=0.05
+  [PASS] Live 10^3 MUCA spot-check: RESULT x=0.070000 bG=2.000000 L=10x10x10 imp=1 cmp=0 yc=0.060239 +/- 0.002335 dp2=0.670221 +/- 0.045568 dp4=0.507880 +/- 0.042303 sig=0.021117 +/- 0.003251 tunnels=48 sym=0.622744 bro=1.325075 time=7.7s
 
 ================================================================================
-SUITE 5: Continuum/FSS Extrapolations & Quantitative Linde-IR Isolation (U(1) vs SU(2))
+SUITE 5: Continuum/FSS Extrapolations & Differential N4LO Benchmark (U(1) vs SU(2))
 ================================================================================
   Embedded verified production lattice runs: 56
   [PASS] Compact KKLP check (x=0.0463, bG=4.0, 16^3, 273 tunnels): yc=0.12148+/-0.00193, dp2=3.468+/-0.356 (KKLP inf-V: yc=0.1246, dp2=3.30)
@@ -84,7 +84,7 @@ SUITE 5: Continuum/FSS Extrapolations & Quantitative Linde-IR Isolation (U(1) vs
   x=0.1000 bG= 2.0 16x16x48 (L=8.00x24.00): sig_raw=0.00709+/-0.00079 (raw+cap=0.02809) | LO=0.04452 NLO=-0.00342
   x=0.1400 bG= 1.5 16x16x48 (L=10.67x32.00): sig_raw=0.00188+/-0.00038 (raw+cap=0.01432) | LO=0.01920 NLO=-0.00975
 
-  --- 5d. Symmetric-Phase Nonperturbative Free-Energy Diagnostic c_eff = (yc_lat - yc_N4LO)*dp2_lat ---
+  --- 5d. Unseparated O(g_3^6)+ Free-Energy Residual Diagnostic c_eff(x) = (yc_lat - yc_N4LO)*dp2_lat ---
   SU(2)+Higgs (arXiv:2205.07238 Table I vs arXiv:2405.18349 N4LO):
     x=0.01525 (u=0.155): dyc=-0.00066 c_eff*(4pi)^4= -82.21+/-9.78 | ddp2=-0.0310, -(2/x)dyc=+0.0871 (-280.8%)
     x=0.01830 (u=0.186): dyc=-0.00070 c_eff*(4pi)^4= -70.62+/-56.88 | ddp2=+0.3488, -(2/x)dyc=+0.0760 (+21.8%)
@@ -94,7 +94,7 @@ SUITE 5: Continuum/FSS Extrapolations & Quantitative Linde-IR Isolation (U(1) vs
     x=0.06444 (u=0.656): dyc=+0.00497 c_eff*(4pi)^4= +60.83+/-4.40 | ddp2=-0.1779, -(2/x)dyc=-0.1542 (+86.7%)
     x=0.07500 (u=0.763): dyc=+0.00525 c_eff*(4pi)^4= +49.47+/-1.98 | ddp2=-0.1825, -(2/x)dyc=-0.1399 (+76.7%)
     x=0.08970 (u=0.913): dyc=+0.00673 c_eff*(4pi)^4= +50.65+/-6.01 | ddp2=-0.1534, -(2/x)dyc=-0.1500 (+97.8%)
-    --> SU(2) weak-transition magnetic plateau (x>=0.064): c_mag*(4pi)^4 = +51.33 +/- 2.89 (PDG-scaled, chi2=5.56/2)
+    --> SU(2) weak-transition residual mean (x>=0.064): c_eff*(4pi)^4 = +51.33 +/- 2.89 (PDG-scaled, chi2=5.56/2; varies strongly with x from -82.2 to +60.8)
   U(1)+Higgs (this work, continuum extrapolated vs arXiv:2405.18349 App. B N4LO):
     x= 0.0300 (u=0.102): dyc=-0.00190+/-0.00916 c_eff*(4pi)^4=-241.23+/-1161.31 [a2:-851.22+/-688.66] | ddp2=-0.4386+/-0.5506
     x= 0.0463 (u=0.157): dyc=+0.01217+/-0.00523 c_eff*(4pi)^4=+455.41+/-197.79 [a2:+146.97+/-116.97] | ddp2=-0.6678+/-0.0975
@@ -102,19 +102,19 @@ SUITE 5: Continuum/FSS Extrapolations & Quantitative Linde-IR Isolation (U(1) vs
     x= 0.1000 (u=0.339): dyc=+0.00158+/-0.00289 c_eff*(4pi)^4= +12.42+/- 22.70 [a2:-12.62+/-13.22] | ddp2=-0.0570+/-0.0163
     x= 0.1400 (u=0.475): dyc=-0.00378+/-0.00141 c_eff*(4pi)^4= -15.31+/-  5.82 [a2:-16.18+/- 3.64] | ddp2=+0.0020+/-0.0118
     x= 0.1800 (u=0.610): dyc=-0.00010+/-0.00372 c_eff*(4pi)^4=  -0.25+/-  8.74 [a2: -4.97+/- 4.98] | ddp2=+0.0116+/-0.0121
-    --> U(1) weak-transition mean (x=0.14,0.18): c_eff*(4pi)^4 = -10.68 +/- 6.95 (PDG-scaled, chi2=2.06/1; separation from SU(2) magnetic plateau: 8.2 sigma!)
+    --> U(1) weak-transition residual mean (x=0.14,0.18): c_eff*(4pi)^4 = -10.68 +/- 6.95 (PDG-scaled, chi2=2.06/1; empirical separation from SU(2) x>=0.064 mean: 8.2 sigma)
 
-  --- 5e. Quantitative Isolation of Linde's IR Error Excess across All 3 Mappings (N4LO) ---
+  --- 5e. Cross-Theory N4LO Relative-Error Difference Delta_diff = delta_pert^{SU(2)} - delta_pert^{U(1)} across All 3 Mappings ---
 
   [Mapping A: matched m_H/m_V (x_U1 = 4 * x_SU2)]
-      x_SU2    x_U1 |  SU2 dp2%   U1 dp2%    IR_exc |   SU2 yc%    U1 yc%    IR_exc
+      x_SU2    x_U1 |  SU2 dp2%   U1 dp2%   diff_pp |   SU2 yc%    U1 yc%   diff_pp
      0.0152  0.0610 |     +0.6%    +27.4%    -26.7% |     +1.3%     -4.3%     +5.6%
      0.0250  0.1000 |     +4.0%    +18.1%    -14.1% |     +1.1%     -2.8%     +4.0%
      0.0360  0.1440 |     +9.8%     -2.3%    +12.2% |     +2.7%     +8.5%     -5.8%
      0.0450  0.1800 |    +15.0%    -12.3%    +27.3% |     -5.3%     +0.3%     -5.6%
 
   [Mapping B: matched x/x_crit (x_U1 = 3.00 * x_SU2)]
-      x_SU2    x_U1 |  SU2 dp2%   U1 dp2%    IR_exc |   SU2 yc%    U1 yc%    IR_exc
+      x_SU2    x_U1 |  SU2 dp2%   U1 dp2%   diff_pp |   SU2 yc%    U1 yc%   diff_pp
      0.0152  0.0458 |     +0.6%    +43.3%    -42.7% |     +1.3%     -9.6%    +10.9%
      0.0250  0.0750 |     +4.0%    +17.1%    -13.1% |     +1.1%     -1.2%     +2.3%
      0.0360  0.1080 |     +9.8%    +14.2%     -4.4% |     +2.7%     -0.4%     +3.1%
@@ -123,7 +123,7 @@ SUITE 5: Continuum/FSS Extrapolations & Quantitative Linde-IR Isolation (U(1) vs
      0.0600  0.1801 |    +30.6%    -12.3%    +42.9% |    -31.0%     +0.3%    -31.3%
 
   [Mapping C: matched bare x (x_U1 = x_SU2)]
-      x_SU2    x_U1 |  SU2 dp2%   U1 dp2%    IR_exc |   SU2 yc%    U1 yc%    IR_exc
+      x_SU2    x_U1 |  SU2 dp2%   U1 dp2%   diff_pp |   SU2 yc%    U1 yc%   diff_pp
      0.0360  0.0360 |     +9.8%    +21.8%    -12.0% |     +2.7%     -3.0%     +5.8%
      0.0450  0.0450 |    +15.0%    +41.6%    -26.6% |     -5.3%     -9.1%     +3.9%
      0.0500  0.0500 |    +17.9%    +40.2%    -22.3% |     -9.7%     -8.6%     -1.1%

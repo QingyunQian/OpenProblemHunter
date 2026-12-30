@@ -35,9 +35,9 @@
 - Packaged and executed the self-contained 5-suite verification script `verify_all.py` (including live compilation & testing of the embedded portable C++17 MC engine): exited 0 in 15 seconds with `ALL 5 VERIFICATION SUITES PASSED!`.
 - Exported the full real redacted session trajectory from the solver `transcript.jsonl`, verified 0 privacy/leak hits across all deliverables, generated `SHA256SUMS`, and passed `scripts/check_repo.py` cleanly.
 
-
-## Revision of 31 December 2026
-
-[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13543#issuecomment-8204491188) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c90217b7ac47cf87a9aeacc23cc83788c0784078/problems/high-energy/PC-015639-u1-higgs-ir-benchmark). The revised comparison treats the same-order perturbative contribution identified in review explicitly as an unknown nuisance. The envelope bound is deterministic on the table, with no independence assumption on statistical errors.
-
-Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+### Phase 5: Revision-1 Audit & Claim Tightening
+- Audited all Suite 5d and Suite 5e numbers against reviewer revision-1 feedback and re-checked `arXiv:2405.18349` Sec. I verbatim (confirming that non-perturbative symmetric-phase magnetic contributions $F_{\mathrm{free}}^{\mathrm{non\text{-}pert}} \sim m_M^3 \sim g_3^6$ enter at the same $O(g_3^6)$ order as four-loop broken-phase diagrams).
+- Withdrew all unsupported headline Linde percentages (`~50-85% across all three mappings`, `~100% of the y_c runaway`, `<= 3-4% at strong transitions`) from `proof.md`, `README.md`, and the issue summary, replacing them with complete mapping-by-mapping, $x$-by-$x$ Suite 5e tables (including Mapping A stopping at $x_{\mathrm{SU}(2)} = 0.045$, Mapping B reaching $-42.7\text{ pp}$ at $x_{\mathrm{SU}(2)} = 0.0152$, and Mapping C giving $-22.3\text{ pp}$ at $0.050$ and $+12.9\text{ pp}$ at $0.0644$).
+- Dropped the identification of $c_{\mathrm{eff}}(x)$ with an $x$-independent Linde magnetic constant $c_{\mathrm{mag}}$ in `proof.md` Sections 4 and 6.2 and in `verify_all.py` Suite 5d labels, presenting $c_{\mathrm{eff}}(x)$ transparently as an unseparated, strongly $x$-dependent ($-82.2$ at $0.01525$ to $+60.8$ at $0.06444$) $O(g_3^6)+$ free-energy residual.
+- Reclassified the submission claim honestly to `partial result` (exact continuum 3D $\mathrm{U}(1)+\mathrm{Higgs}$ lattice benchmark, exact strict NLO $\sigma_3^{\mathrm{U}(1),\mathrm{NLO}}$, and mapping-explicit differential comparison against 3D $\mathrm{SU}(2)+\mathrm{Higgs}$, with $O(g_3^6)$ separation of broken-phase four-loop vs Linde magnetic terms remaining open).
+- Re-executed `verify_all.py` remotely (`ALL 5 VERIFICATION SUITES PASSED!`) and updated `verification_output.txt`.

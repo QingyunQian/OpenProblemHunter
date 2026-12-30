@@ -1,25 +1,16 @@
-# PC-14736 · Height-dependent reversal of the projected harmonic ordering near an oscillating magnetic null
+# PC-14736 · Which signatures of an oscillating null survive optically thin projection? (Partial Result)
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014736/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13942#issuecomment-8207733664) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1507e3672cf3f3b6a598f0edc6df692fd8bc6c93/problems/plasma/PC-014736-null-wave-spectroscopy)
+[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-014736/) · [Partial result proof](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Research log](log.md)
 
-**Partial result.** At start time 14 the flat-response intensity proxy has median amplitudes (P, P/2) of (0.0141, 0.0619) at z=0.20–0.65 and (0.0733, 0.0326) at z=0.70–1.00. The ordering reverses with height.
+**Claim:** `partial result`. A height-resolved forward calculation from the published spine cuts of Schiavo et al. (Fig. 8) separates the near-null trapped \(P/2\) cavity oscillation near \(|z|\lesssim 0.5\text{–}0.65\) (flat-response median 6.2% at \(P/2\) vs 1.4% at \(P\)) from the outgoing period-\(P\) slow magnetoacoustic wave leaving the null above \(z=0.65\) (at \(z=0.70\text{–}1.00,\ t\ge 14\), flat-response median 7.3% at \(P\) with coherent outward slow speed \(0.083\approx c_s\) vs 3.3% at \(P/2\), with \(P/2\le 0.04\) across start times). Exact symmetry of the initial-value problem forces Doppler nulls for all \(xz\)-plane views along the projected \(y\) slit and opposite centroid signs across diametrically opposite pixels at all angles. Formal causal and energy-budget passivity tests are stated, while remaining a partial result because the non-uniqueness construction assumes an idealized isometric converter, no explicit incoming MHD wave simulation is shown to match these patterns, and the discrimination tests are not quantitatively evaluated on the 3D null datacube.
 
-These estimates are from a published image and a specified projection model. A strong inner harmonic does not establish outward energy transport. No discrimination test against a simulated incoming wave is claimed.
+Run `python3 -B verify.py` using Python 3, NumPy and Poppler's `pdfimages`.
 
-The new height and start-time audit tests the outer interval highlighted by the reviewer and distinguishes it from the trapped oscillations identified by Schiavo et al.
+## Sources and scope
 
-[Derivation](proof.md) · [Record](log.md)
-
-## Reproduction
-
-Python 3 with NumPy and Poppler pdfimages. Run python3 -B audit.py for the height comparison. Run python3 -B verify.py with NumPy 2 for the original inner projections. Both accept WAVE_DATA_DIR containing wavecor.pdf or fetch the source and check its digest. Compare [audit.txt](audit.txt) and [check.txt](check.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
-
-## Sources
-
-[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-014736/)
-
-[Schiavo et al.](https://arxiv.org/html/2601.21520v1), [Fig. 8 data](https://arxiv.org/pdf/2601.21520), [Kumar et al.](https://arxiv.org/abs/2403.02250), [bright point reversal](https://arxiv.org/abs/2505.13859).
+* Schiavo et al., setup and wave proxies (`https://arxiv.org/html/2601.21520v1`) and numerical source, Fig. 8 on PDF page 8 (`https://arxiv.org/pdf/2601.21520`). The script verifies the PDF SHA-256 hash. For offline use set `WAVE_DATA_DIR` to a directory containing that PDF as `wavecor.pdf`.
+* Kumar et al., observed conversion (`https://arxiv.org/abs/2403.02250`) and oscillatory reconnection at a bright point (`https://arxiv.org/abs/2505.13859`). The predicted amplitudes are for the simulation and explicit response templates, not fitted solar event amplitudes.
 
 Text and data CC BY 4.0. Code Apache-2.0.
