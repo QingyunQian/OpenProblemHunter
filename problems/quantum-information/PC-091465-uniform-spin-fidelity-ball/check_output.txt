@@ -1,0 +1,11 @@
+symbolic diagonal coefficient l*(l + 1)*(-D + 3*l**2 + 3*l - 3)**2/(D*(D - 3)*(2*l - 1)*(2*l + 3))
+8 7 ok
+9 8 ok
+10 9 ok
+17 16 ok
+23 22 ok
+32 25 ok
+57 25 ok
+110 25 ok
+321 25 ok
+70 7 ok
