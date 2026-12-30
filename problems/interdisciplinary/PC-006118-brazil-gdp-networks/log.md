@@ -9,3 +9,10 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - 20:10:36–20:10:41. Added the tail-share and coverage calculations. At cap ten the excess share of the slope was 0.60123. The published methods and appendix give different dates in March–April. Only the aggregate window was used.
 - 20:10:57–20:11:00. Final verification included a 5,000-draw bootstrap over federal units, following 10,000 city draws with seed 6118. The trip gap now extended down to −0.00259. The report therefore distinguishes this from the robust pair discrepancy. A least-squares calculation cross-checked direct slopes.
 - By 20:12 the [Cascavel municipal code](https://www.ibge.gov.br/cidades-e-estados/ce/cascavel.html) had been checked and the omitted row sensitivity included. Reproduce with `python3 verify.py` as in the README.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14176#issuecomment-8210008793) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/65d9dfbca62b392cc150742add6ae92f3f639fc3/problems/interdisciplinary/PC-006118-brazil-gdp-networks). The Alencar data analysis now includes the constant benchmark, the low prediction error of inverse coverage and a two-alter observation law. See also the attribution correction in #12336.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -105,3 +105,14 @@ draws = rng.integers(len(groups),size=(5000,len(groups)))
 bs = np.array([stats(np.concatenate([groups[j] for j in js])) for js in draws])
 for lab,ci in zip(labels[:23],np.quantile(bs,[.025,.975],axis=0).T[:23]):
     print("state",lab,ci.round(5))
+
+naive=np.zeros_like(g)
+for reg in np.unique(region):
+    naive[region==reg]=g[use & (region!=reg)].mean()
+print('constant mean gap and CI, region CV',1-v[0],np.quantile(1-b[:,0],[.025,.975]),np.mean((naive[use]-g[use])**2)**.5)
+for h in [0.,.4,1.]:
+    adjusted=v[3]-2*h*(v[11]-1)
+    yy=np.log(N[ix]*P[ix]/(U[ix]/N[ix])**(2*h))
+    np.testing.assert_allclose(np.polyfit(x[ix],yy,1)[0],adjusted)
+    print('pair h, slope, gap interval',h,adjusted,np.quantile(b[:,3]-b[:,0]-2*h*(b[:,11]-1),[.025,.975]))
+print('pair h matching observed GDP slope',(v[3]-v[0])/(2*(v[11]-1)))

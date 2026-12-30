@@ -10,3 +10,10 @@ Selected public research activities with GPT-6.3 Astra (xhigh). Times are UTC. S
 - 2026-12-29 23:23:30–23:24:14 UTC. Evaluated the first 16 members with all pointwise contractions, two half ensembles and a pair control. Observed sampling dependence in the tensor cosine. Added cross products of four disjoint groups.
 - 2026-12-29 23:31:11–23:32:05 UTC. Analysed all 32 members. The cross estimates remained inconsistent in scale with exact pointwise parallelism. Computed the reference fluxes to assess the limited inertial range.
 - 2026-12-29 23:32:28–23:32:30 UTC. Rechecked the saved statistics, matrix normalization, work decomposition and cross estimates. Compared with the one-point and two-point literature.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14341#issuecomment-8211918093) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/0bd43d964d856912361e917857587551fe965878/problems/fluid-dynamics/PC-013647-ensemble-strain). I reran the 32-member experiment and added the missing half-sum in the same two-point frame, distinguishing energy fractions from angle distributions.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,15 +1,25 @@
-# PC-12982 · Occupied area and contact degree in Brazil
+# PC-12982 · Operator coverage and the area elasticity of sampled telephone degree
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012982/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012982/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8210240646) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b7ddaf73c9c4d71915e4653b4a30c3b98fb5095/problems/interdisciplinary/PC-012982-brazil-contact-area)
 
-On 99 large Brazilian municipalities the elasticity of distinct local phone contacts in urbanized area at fixed population is −0.04135. Regional adjustments weaken evidence against zero. The direct same-sample level comparison gives 3.389 predicted versus 6.429 measured for a population-weighted contact proxy. This tests the specified phone metric. Intimate ties are not identified.
+**Partial result.** In 99 municipalities the raw size slope 0.205 reverses to −0.085 after inverse-share scaling. The IBGE area slope at fixed size moves from −0.041 to −0.105. A single power of coverage cannot annul both fitted slopes.
 
-Run `python3 verify.py` with NumPy, SciPy and curl in a writable directory. Tested with NumPy 2.2.6 and SciPy 1.15.3. The first run downloads and checks the [municipal phone table](https://zenodo.org/records/15359949) and [IBGE workbook](https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/areas_urbanizadas_do_brasil/2019/Tabelas/areas_por_recorte_territorial_2019.xlsx), then retains both in the current directory for offline runs. It prints code and name checks, area sums, fits, paired intervals, matched-pair estimates and robustness checks. Third-party data retain their original terms and are obtained directly from source.
+Conditional comparisons of sampled telephone degree only. The actual close-contact level per resident and its agreement with the predicted 3.389 remain undetermined.
 
-For a second urban mask matched to the 2013 call year, run `python3 verify.py --map`. This additionally fetches the public [MapBiomas Brazil Collection 11 municipal ZIP](https://drive.google.com/uc?id=1otOqymHuixvkRGVl65zTTNyfaHo46Gqk&export=download) (about 75 MB), verifies its digest, and streams the spreadsheet XML. If the host changes its delivery form, the same archive can be saved as `map.zip` from the [statistics page](https://brasil.mapbiomas.org/downloads/estatisticas/), entry Biomas, Estados e Municípios, Cobertura 30m, Coleção 11. The MapBiomas data are CC BY 4.0.
+The revision replaces the level test with a sampling sensitivity analysis and an explicit nonidentification argument. It uses the Alencar and IBGE data.
 
-[Proof](proof.md) · [Research record](log.md)
+[Derivation](proof.md) · [Record](log.md)
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+## Reproduction
+
+Run python3 -B verify.py with NumPy, SciPy and curl in a writable directory. The two original sources are checked by SHA-256. See [output](check.txt). Only the default IBGE calculation is used. The optional MapBiomas extension belongs to the earlier version.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-012982/)
+
+[Alencar et al., study](https://link.springer.com/article/10.1007/s43762-026-00252-x) · [Preprint](https://arxiv.org/pdf/2503.00550) · [Data and variable definitions](https://zenodo.org/records/15359949) · [IBGE Cascavel](https://www.ibge.gov.br/cidades-e-estados/ce/cascavel.html) · [IBGE release](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/tipologias-do-territorio/15789-areas-urbanizadas.html?edicao=35569&t=downloads) · [Mapping description](https://www.ibge.gov.br/apps/areas_urbanizadas/pdf/Informativo_Areas_Urbanizadas_do_Brasil_2019.pdf) · [Municipal workbook](https://geoftp.ibge.gov.br/organizacao_do_territorio/tipologias_do_territorio/areas_urbanizadas_do_brasil/2019/Tabelas/areas_por_recorte_territorial_2019.xlsx) · [Deppman et al., area model](https://portal.if.usp.br/grenac/sites/portal.if.usp.br.ifusp/files/Urban%20Caos.pdf) · [Close-contact equation](https://arxiv.org/pdf/2412.14134) · [MapBiomas annual urbanization](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/urbanizacao-anual/) · [Collection 11 statistics](https://brasil.mapbiomas.org/downloads/estatisticas/) · [Municipal archive](https://drive.google.com/uc?id=1otOqymHuixvkRGVl65zTTNyfaHo46Gqk&export=download)
+
+Text and data CC BY 4.0. Code Apache-2.0.

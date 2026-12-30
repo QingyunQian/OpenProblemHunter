@@ -5,7 +5,7 @@ R=s.Rational
 bc=[R('.000334')*(T-381),R('-2.045')+R('.00469')*T,R('.323'),
     R('24.45')-R('.0552')*T,R('4.47'),R('4.91'),0,0,0,0]
 li=[R('.0004124')*(T-388),*map(R,['-.2097','.7974','1.294','-1.950','-2.5',
-                                  '38.63','25.29','163.7','136.7'])]
+                                  '38.63','25.29','16.37','13.67'])]
 def ang(co):
     A,B,C,D,E,F,H,I,J,K=co
     x,y=s.symbols('x y')
@@ -31,8 +31,8 @@ A,B,C,D,E,F,H,I,J,K=li
 lb=C+2*B-((E+F/2)**2/(4*I)+E**2/(3*I))
 print('Li derivative lower coefficient',float(lb))
 assert A.subs(T,380)+lb*R('.016')>0
-assert J-2*I+2*H>0 and K-3*I>0 and F-2*E>0
-lower=C-2*B+(E-3*D)*R('.032')+(I-4*H)*R('.032')**2+(K-2*J)*R('.016')**2
+assert J-2*I+2*H>0 and K-3*I<0 and F-2*E>0
+lower=C-2*B+(E-3*D)*R('.032')+(I-4*H)*R('.032')**2+(K-2*J)*R('.016')**2+(K-3*I)*R('.016')*R('.032')
 print('Li angular expression and small-box bound',ang(li),float(lower))
 assert lower>0
 for name,co in [('BC',bc),('Li',li)]:

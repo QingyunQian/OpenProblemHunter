@@ -51,6 +51,7 @@ def pair(ref,member,ell):
     # Use orthogonal lines separated by the nearest grid lag to the filter width.
     lag=max(1,int(np.floor(ell*n/(2*np.pi)+.5)))
     two=np.zeros(3)
+    hs=np.zeros(3)
     for j in range(3):
         h=resh(np.roll(ref,-lag,axis=j+1)-ref)
         h=h/np.linalg.norm(h,axis=1)[:,None]
@@ -60,7 +61,9 @@ def pair(ref,member,ell):
         b/=np.linalg.norm(b,axis=1)[:,None]
         E=np.stack([a,np.cross(a,b),b],axis=2)
         two+=direction_ratio(resh(np.roll(g,-lag,axis=j+1)-g),E)/3
-    return dict(local=one,relative=two,lag=lag)
+        hs+=direction_ratio(resh((np.roll(g,-lag,axis=j+1)+g)*.5),E)/3
+    assert np.isclose(hs.sum(),1.)
+    return dict(local=one,relative=two,half_sum=hs,lag=lag)
 def geometry(U,C,P,skip=1):
     D=strain(U)[::skip]
     C=C[::skip]
@@ -170,11 +173,13 @@ def display(data):
         print('\nstep',r['step'],'ell %.4f k* %.4f half trace %.6f'%(r['ell'],r['cutoff'] or 0,r['ET']))
         print('c, shares',c,np.array(r['frac']))
         print('T, sum, cancellation',T,round(r['net'],6),round(r['natural_cancel'],4))
-        print('mean cos^2\n',a,'\nmean degrees\n',np.array(r['degrees']))
+        print('mean cos^2\n',a)
+        print('mean degrees\n',np.array(r['degrees']))
         print('leading/compressive |cos|>.9 %.4f, separated mean cos^2 %.4f'%(r['tail'][0][2],r['tight']))
         print('stress cosine mean %.4f weighted %.4f quantiles'%(r['cosine'],r['cos_weighted']),np.array(r['cos_q']))
         print('transfer positive %.4f near parallel %.4f deviator residual %.4f'%(r['positive'],r['parallel'],r['frobenius_error']))
         print('pair local and relative shares, lag',np.array(r['pair']['local']),np.array(r['pair']['relative']),r['pair']['lag'])
+        print('pair half sum',np.array(r['pair']['half_sum']))
         cross=r['cross']
         den,num=np.mean(cross['products'],axis=0)
         assert np.isclose(1-num/den,cross['angular_deficit'])

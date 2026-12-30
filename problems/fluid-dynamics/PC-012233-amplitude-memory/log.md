@@ -9,3 +9,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 21:44 UTC. Repeated both tabulation checks with a weak-signal exclusion for log fits and a first-peak search restricted to scaled lags below 3, avoiding spurious maxima near a zero. Both summaries passed.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8211023878) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/a3376bd08b33f0ed3e564c72f5e8773ffc35335f/problems/fluid-dynamics/PC-012233-amplitude-memory). The new calculation reports both centerings, separates their zero-lag variance exactly and reruns the longer seed-777 test. The earlier per-mode summaries are superseded.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

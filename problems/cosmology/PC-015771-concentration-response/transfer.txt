@@ -1,0 +1,3 @@
+no transfer rms [0.         1.09573991 0.8626338 ] combined tail rms 0.9860991424485028
+DW rms [0.         0.22744613 0.26792648] combined tail rms 0.24851191350838064
+rarity rms [0.         0.23322244 0.2592679 ] combined tail rms 0.24658928545927236

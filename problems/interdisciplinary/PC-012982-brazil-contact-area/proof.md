@@ -1,8 +1,8 @@
-# PC-12982 · Occupied area and local phone contacts in Brazil
+# PC-12982 · Operator coverage and the area elasticity of sampled telephone degree
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Conditional comparisons of sampled telephone degree only. The actual close-contact level per resident and its agreement with the predicted 3.389 remain undetermined.
 
-**Answer for the specified observable.** In the 99 matched municipalities the estimated elasticity of mean distinct local phone contacts with respect to urbanized area at fixed population is **−0.04135**. Doubling area predicts about **2.83% fewer contacts**. The population-only comparison favors a small negative effect under paired resampling. It is compatible with zero under some cluster and regional adjustments. For the same sample, area scaling predicts **3.389** contacts at dimension two. The measured resident-weighted proxy is **6.429**, inconsistent with that level under paired resampling. Both findings concern observed local phone degree. A separate calibration would be needed to infer the number of psychologically close ties.
+The revision replaces the level test with a sampling sensitivity analysis and an explicit nonidentification argument. It uses the Alencar and IBGE data.
 
 ## Paired data
 
@@ -34,31 +34,23 @@ Deleting one municipality at a time gives [−0.04658, −0.03674] for the base 
 
 **Uncertainty.** With seed 12982 the script resamples complete municipalities with replacement 5,000 times, then resamples the 27 state or federal district blocks 5,000 times. Each fit is recomputed. Intervals use empirical percentiles 2.5 and 97.5. The base block interval is [−0.12389, −0.01764]. An HC3 sandwich interval with residual degrees of freedom is [−0.07362, −0.00909]. A conventional CR1 state sandwich with $t_{26}$ gives [−0.08421, 0.00151]. A restricted wild cluster test of zero, giving independent random signs to the null residuals by state and recomputing the absolute CR1 t statistic on 9,999 draws, gives a two-sided plus-one $p=0.0072$. With region and coverage controls it gives $p=0.1052$. These approximations have different behavior with few, uneven clusters. The weak negative association in the specified comparison is clearer than its robustness to regional confounding. No causal density effect follows.
 
-## Testing the predicted level in the same urban system
+## Why the resident level remains unidentified
 
 I use the [fractal-diffusion area result](https://portal.if.usp.br/grenac/sites/portal.if.usp.br.ifusp/files/Urban%20Caos.pdf) and the explicit close-contact relation before Eq. (3) of [Urban Scaling is hardwired in the human brain](https://arxiv.org/pdf/2412.14134). At $d=2$, $q-1=1-\beta$ and $n_c=1/(1-\beta)$. I estimate $\beta$ in the same municipalities, rather than inserting a value from a differently delimited system. This gives $0.70494$ with city interval [0.60151, 0.79895] and hence $\widehat n_c=3.38915$.
 
-For a uniformly chosen resident of the pooled system, the proxy mean is $M=\sum_i N_iK_i/\sum_i N_i$. Equal weighting of municipalities gives a second estimand. If all cities have the same contact number then either weighting should reproduce it. To avoid division by a noisy quantity close to zero, test $D=M(1-\beta)-1=0$ jointly, re-estimating both factors on each resample. For $\beta<1$ its sign is the sign of $M-n_c$. All resampled area exponents here were below one.
 
-| Weights | Mean contacts | City 95% interval for mean | $D$ | City 95% interval for $D$ | State-block 95% interval for $D$ |
-|---|---:|---:|---:|---:|---:|
-| Resident | 6.42880 | [5.40189, 7.33201] | 0.89687 | [0.20876, 1.47061] | [0.34622, 1.70960] |
-| Municipality | 5.10667 | [4.92808, 5.30758] | 0.50677 | [0.02472, 1.01027] | [0.03576, 1.30998] |
+The operator counts contacts between sampled users with the same municipality of residence (Alencar et al., Eq. 3). There are two selection steps, into the ego sample and into its counted alters. An occasional call can enter K while an intimate tie can be entirely absent. The observed share $p=U/N$ ranges from 0.07975 to 0.30489. It is neither known alter coverage nor a measurement of tie strength.
 
-The raw city mean looks close to five if the external $\beta=0.80$ is used. The mismatch appears when measured in this same sample. The marginal slope of $\log K$ on $\log N$ is itself 0.20479 [0.18396, 0.22183]. Thus a near-zero conditional area elasticity would still fall short of a city-independent contact count.
+For sensitivity only, posit a latent proxy $Kp^{-h}$. The two OLS coefficients are affine in $h$ by linearity, respectively $0.204786-0.289799h$ for the simple size regression and $-0.041352-0.064088h$ for area conditional on size. Both statements use the IBGE area sample. For the latter, project log area off size as above and apply the resulting linear functional to $\log K-h\log p$.
 
-## A second map at the call date
+| h | population-weighted proxy | size slope | conditional area slope |
+|---|---:|---:|---:|
+|0|6.429|0.20479|−0.04135|
+|0.5|15.246|0.05989|−0.07340|
+|1|37.673|−0.08501|−0.10544|
 
-To check the time mismatch I also use [MapBiomas Brazil annual urbanization](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/urbanizacao-anual/), [Collection 11 national municipal statistics](https://brasil.mapbiomas.org/downloads/estatisticas/) under CC BY 4.0. In the [30 m coverage workbook](https://drive.google.com/uc?id=1otOqymHuixvkRGVl65zTTNyfaHo46Gqk&export=download) I sum class 24 urban hectares over biomes within each geocode and divide by 100 for km². I keep the 99 municipalities and the same 2010 census denominator. No administrative-area substitution is made.
+The first slope vanishes at 0.70665, while the second requires −0.64524. Thus no common power removes both **point** slopes. This result is conditional even within the sensitivity family. The two fitted zeros are not estimates of a known sampling mechanism. Once log share is included as an independent regressor the fitted area coefficient is invariant to h, since the changed outcome differs by a multiple of that regressor. Its city interval includes zero.
 
-| MapBiomas year | Area slope | Contact elasticity | Elasticity adjusted for region and $\log(U/N)$ | Predicted contacts |
-|---|---:|---:|---:|---:|
-| 2010, census year | 0.73556 | −0.05331 | −0.02870 | 3.78164 |
-| 2013, phone year | 0.72403 | −0.05185 | −0.02828 | 3.62355 |
-| 2019, IBGE map year | 0.70764 | −0.04959 | −0.02745 | 3.42045 |
+If instead true contacts are $cKp^{-h}$ with an unknown common positive conversion factor, any positive target mean, including 3.38915, can be matched by choosing $c$ equal to that target divided by the corresponding weighted proxy. More general municipality-dependent selection can absorb even the slopes. Hence these measurements do not establish agreement or disagreement with the resident prediction. A survey jointly recording close ties and their inclusion in this operator's sample could estimate both selection and conversion.
 
-With the 2013 map the base paired city interval is [−0.08275, −0.02035] and the state CR1 interval is [−0.09780, −0.00591]. The adjusted city interval is [−0.06323, 0.00942]. The resident-weighted discrepancy $D=0.77417$ has city interval [0.01034, 1.41111], only marginally excluding zero. For equal weighting of cities the discrepancy is 0.40930 with interval [−0.13754, 0.95561]. Thus the small negative population-matched association survives an alternative mask and year, while support for a level discrepancy depends on the weighting and map. The maps reuse the same phone observations and do not constitute independent samples.
-
-**What the comparison measures.** Occasional calls count, close contacts outside the carrier or city can be missed and intensity or reciprocity is unavailable. If true close degree were a constant multiple $sK$ of the measured degree, the elasticity would be unchanged and $s=0.52718$ would reconcile the resident-weighted level. No measurement here fixes that conversion. If $s$ varies systematically with urban area even the elasticity can differ. This is why the direct finding concerns the specified call-detail observable, as allowed by the question. It does not exclude a fixed cognitive inner circle. The intervals condition on the chosen proxies and selected set of large cities.
-
-**Increment.** The phone study documented size scaling. Here independent occupied-area data supply the residual variation and the same-sample test of the predicted count. A separate PC-6118 analysis of the phone release concerns GDP and individual degree distributions. No GDP, trips or fitted output law enter this test.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012982/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8210240646) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b7ddaf73c9c4d71915e4653b4a30c3b98fb5095/problems/interdisciplinary/PC-012982-brazil-contact-area) · [Sources and checks](README.md)

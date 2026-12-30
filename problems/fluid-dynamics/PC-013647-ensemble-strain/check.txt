@@ -16,6 +16,7 @@ leading/compressive |cos|>.9 0.4164, separated mean cos^2 0.7003
 stress cosine mean 0.5333 weighted 0.5509 quantiles [0.1078 0.5952 0.8733]
 transfer positive 0.9327 near parallel 0.0674 deviator residual 0.7874
 pair local and relative shares, lag [0.2231 0.2014 0.5755] [0.3263 0.3258 0.3479] 1
+pair half sum [0.2808 0.2305 0.4887]
 cross-estimates: k* 20.718, net 0.013752, angular deficit 0.60667
 half shares [0.2223 0.195  0.5827] Q13 0.6731 cosine 0.5029 transfer 0.012440
 half shares [0.2265 0.1945 0.579 ] Q13 0.6735 cosine 0.5005 transfer 0.013067
@@ -35,6 +36,7 @@ leading/compressive |cos|>.9 0.4289, separated mean cos^2 0.7064
 stress cosine mean 0.5451 weighted 0.5613 quantiles [0.123  0.6067 0.8769]
 transfer positive 0.9379 near parallel 0.0716 deviator residual 0.7816
 pair local and relative shares, lag [0.2159 0.2079 0.5761] [0.336  0.3055 0.3585] 2
+pair half sum [0.2726 0.225  0.5024]
 cross-estimates: k* 13.054, net 0.027953, angular deficit 0.66079
 half shares [0.2193 0.2024 0.5783] Q13 0.6791 cosine 0.5130 transfer 0.026642
 half shares [0.2182 0.2019 0.5799] Q13 0.6776 cosine 0.5106 transfer 0.027398
@@ -54,6 +56,7 @@ leading/compressive |cos|>.9 0.4235, separated mean cos^2 0.6956
 stress cosine mean 0.5368 weighted 0.5957 quantiles [0.1021 0.6043 0.8794]
 transfer positive 0.9316 near parallel 0.0734 deviator residual 0.7828
 pair local and relative shares, lag [0.2386 0.2521 0.5093] [0.3513 0.2822 0.3665] 3
+pair half sum [0.2873 0.2442 0.4684]
 cross-estimates: k* 8.826, net 0.049700, angular deficit 0.57715
 half shares [0.215  0.2227 0.5623] Q13 0.6592 cosine 0.4932 transfer 0.047632
 half shares [0.2134 0.2238 0.5628] Q13 0.6646 cosine 0.4996 transfer 0.048403
@@ -73,6 +76,7 @@ leading/compressive |cos|>.9 0.4548, separated mean cos^2 0.7079
 stress cosine mean 0.5602 weighted 0.6237 quantiles [0.1283 0.6317 0.8908]
 transfer positive 0.9381 near parallel 0.0873 deviator residual 0.7676
 pair local and relative shares, lag [0.2517 0.2741 0.4742] [0.3517 0.2607 0.3875] 4
+pair half sum [0.2782 0.2739 0.4479]
 cross-estimates: k* 5.829, net 0.074115, angular deficit 0.44038
 half shares [0.2135 0.2466 0.5399] Q13 0.6640 cosine 0.5087 transfer 0.069473
 half shares [0.212  0.2495 0.5385] Q13 0.6633 cosine 0.5070 transfer 0.072075
@@ -92,6 +96,7 @@ leading/compressive |cos|>.9 0.4877, separated mean cos^2 0.7256
 stress cosine mean 0.5948 weighted 0.6638 quantiles [0.1996 0.6633 0.8977]
 transfer positive 0.9519 near parallel 0.0965 deviator residual 0.7487
 pair local and relative shares, lag [0.2458 0.3015 0.4527] [0.3453 0.2567 0.398 ] 6
+pair half sum [0.2846 0.2773 0.4381]
 cross-estimates: k* 4.077, net 0.093941, angular deficit 0.39637
 half shares [0.2085 0.2601 0.5314] Q13 0.6711 cosine 0.5325 transfer 0.089990
 half shares [0.214  0.2636 0.5223] Q13 0.6555 cosine 0.5105 transfer 0.089665
@@ -111,6 +116,7 @@ leading/compressive |cos|>.9 0.5265, separated mean cos^2 0.7340
 stress cosine mean 0.6190 weighted 0.6986 quantiles [0.2044 0.6997 0.9195]
 transfer positive 0.9526 near parallel 0.1363 deviator residual 0.7258
 pair local and relative shares, lag [0.2468 0.3213 0.4319] [0.353  0.2406 0.4063] 7
+pair half sum [0.2885 0.2912 0.4203]
 cross-estimates: k* 3.043, net 0.111939, angular deficit 0.28117
 half shares [0.2126 0.2785 0.5089] Q13 0.6500 cosine 0.5166 transfer 0.106308
 half shares [0.2119 0.2744 0.5137] Q13 0.6599 cosine 0.5251 transfer 0.106061
@@ -130,6 +136,7 @@ leading/compressive |cos|>.9 0.5118, separated mean cos^2 0.7327
 stress cosine mean 0.6048 weighted 0.6889 quantiles [0.1741 0.6879 0.9114]
 transfer positive 0.9470 near parallel 0.1204 deviator residual 0.7355
 pair local and relative shares, lag [0.2647 0.3268 0.4085] [0.3653 0.2246 0.4101] 9
+pair half sum [0.3041 0.2903 0.4056]
 cross-estimates: k* 2.402, net 0.109537, angular deficit 0.24999
 half shares [0.2249 0.2869 0.4882] Q13 0.6363 cosine 0.4877 transfer 0.101751
 half shares [0.2223 0.2856 0.492 ] Q13 0.6390 cosine 0.4945 transfer 0.105241

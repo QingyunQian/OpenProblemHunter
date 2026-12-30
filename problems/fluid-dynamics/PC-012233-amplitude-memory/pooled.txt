@@ -1,0 +1,23 @@
+seed 12233
+N, nu, sample dt, duration 32 0.06 0.02 40.0
+mean speed squared and dissipation, max projected-gradient residual and budget error 4.552255637988644 0.9964527219416538 7.285262964414667e-17 6.938893903907228e-17
+mean dissipation in four time blocks [0.99061123 0.99842361 0.99005847 1.00671759]
+energy share for forced modes 0.7627464579386944
+4 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.04983 1.07329 1.14424 0.05571 0.75136 0.65864 0.10357
+5 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.04924 1.08894 0.94035 0.09808 0.84206 0.64655 0.14243
+6 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.04717 1.18089 1.01676 0.14016 0.97554 0.7829 0.18064
+7 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.04912 1.12568 1.09105 0.17333 0.94977 0.87171 0.21358
+8 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.05193 1.2629 1.05805 0.20607 1.07493 0.85878 0.24684
+9 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.05165 1.35291 1.16642 0.22269 1.16215 0.95986 0.26253
+seed 777
+N, nu, sample dt, duration 32 0.06 0.02 80.0
+mean speed squared and dissipation, max projected-gradient residual and budget error 4.481610683278498 1.006652939321416 8.644307294067627e-17 8.326672684688674e-17
+mean dissipation in four time blocks [1.03442125 0.99313544 0.99043714 1.00861793]
+energy share for forced modes 0.7564900720929724
+4 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.01795 1.31604 1.74977 0.02912 1.10207 1.23658 0.04676
+5 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.01819 1.33319 1.32137 0.06694 1.18473 1.08276 0.08381
+6 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.018 1.35812 1.67559 0.08589 1.2373 1.44205 0.10215
+7 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.02235 1.40681 1.5263 0.11865 1.27938 1.32263 0.13806
+8 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.02581 1.55338 1.55192 0.14744 1.41095 1.35106 0.16907
+9 center offset fraction, old rate 4-6, 6-8 and min rho, pooled rates and min rho 0.02718 1.66425 1.62771 0.16766 1.51702 1.42839 0.18995
+PASS

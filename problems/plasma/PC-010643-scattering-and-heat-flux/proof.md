@@ -1,10 +1,8 @@
-# Separating stream speed and pitch-angle scattering in the solar electron heat flux
+# PC-10643 · A boundary constraint on scattering sensitivity of solar electron heat flux
 
-## Result
+**Partial result.** Partial kinetic result only. This model cannot test the proposed mechanism for an appreciable observed heat-flux difference.
 
-Weaker scattering **can** steepen the decline at equal initial heat flux, but the effect can also reverse. In a focused, elastic kinetic model the reversal occurs even when the two winds have the same shape of the outward injection. In each such experiment fast and slow use a common shape. Which shape the pair shares matters. The ordering seen by Parker Solar Probe (PSP) persists in examples with either sign of the scattering effect. Thus that ordering does not identify the proposed cause.
-
-The test below compares the central third moment with the entire electron bulk speed determined from the evolving distribution. It includes both an analytic stationary solution and a two-boundary calculation to isolate sensitivity to the injected pitch angles.
+I replace the physical interpretation of the small sign changes by an exact flux decomposition and separate raw from boundary-normalized errors.
 
 ## 1. A steady kinetic pair
 
@@ -58,9 +56,22 @@ q_c &=-\frac{mn_c}{2}U(U^2+5T_c/m).
 \]
 The sum is positive throughout the reported tests. Rescale both populations together by \(Q/q(1)\) in each run, where \(Q=0.035\ {\rm W\,m^{-2}}\) simply sets units. All normalized results are independent of \(Q\). This fixes both the desired bulk speed and heat flux initially. It allows the coronal densities to differ, as they must in this family. At fixed \(u\) the trial scattering exchange compares \(q(x)/q(1)\), so no uniform density normalization can create the effect.
 
-## 3. Exact profiles and the causal control
+## 3. Small leverage at fixed injection
 
-Set \(W_0=250\) eV, \(E_b=470\) eV, \(p=1/2\). The physical pair uses 300 km/s with \(A=3\) and 600 km/s with \(A=12\). Their initial densities are 1309 and 697 cm\(^{-3}\) to the indicated precision. At 35 solar radii their speeds are about 299 and 597 km/s, with shell fractions 0.0316 and 0.0462. Compare the normalized solutions \(H_{u,A}(x)=q_{u,A}(x)/q_{u,A}(1)\).
+Write $f_b^{(n)}=n_b/(n_b+n_c)$ for the shell number fraction. The previous equations give exactly, with all temperatures in energy units,
+$$
+q/J=E_b+W-\tfrac52 T_c +mU^2
+-f_b^{(n)}[(E_b+W)(1+2K)-\tfrac52 T_c].
+$$
+This follows using $n_b U/J=f_b^{(n)}$ and $n_c U/J=1-f_b^{(n)}$. The core is isotropic in the solar frame. All particle current is carried by the shell. At $p=1/2$, $T_c=W/5$, so the leading term $E_b+W/2$ is independent of scattering. The fractional correction to the **raw** flux at $x=7$ can reach 13.5 percent at the faster speed. Much of this cancels in the ratio fixed at the inner boundary. For $A=3,12,40,100$ and the two speeds below, dividing the computed normalized flux by
+$$
+ x^{-2}(E_b+W(x)/2)/(E_b+W_0/2)
+$$
+gives a fractional difference from unity between −0.00824 and −0.00321 at 7. The verifier checks the exact decomposition independently for each case. Consequently the sign tests below concern small residuals around a nearly prescribed profile. A sizable effect would require relaxing the constraints, for example by allowing energy transfer between shells or an independently current-carrying core.
+
+
+
+Set \(W_0=250\) eV, \(E_b=470\) eV, \(p=1/2\). The model pair uses 300 km/s with \(A=3\) and 600 km/s with \(A=12\). Their initial densities are 1309 and 697 cm\(^{-3}\) to the indicated precision. At 35 solar radii their speeds are about 299 and 597 km/s, with shell fractions 0.0316 and 0.0462. Compare the normalized solutions \(H_{u,A}(x)=q_{u,A}(x)/q_{u,A}(1)\).
 
 | \(r/R_\odot\) | slow \(q\), W/m² | fast \(q\), W/m² | fast/slow | weak/strong at 600 km/s |
 |---:|---:|---:|---:|---:|
@@ -101,6 +112,8 @@ For broad outward injection (\(B_0=2\)) the proposed scattering effect occurs. N
 
 ## 5. Comparison and scope
 
-Halekas et al. report decreasing heat flux in all speed bins and smaller heat flux in faster streams near the Sun. They discuss lower carrying capacity in the fast wind. The calculation reproduces the direction of the ordering in the reference pair but gives only a sub-percent separation, and the proposed scattering contribution has no robust sign. This is a negative test of sufficiency as a general explanation, with a positive regime specified above. It is not a quantitative fit to PSP. Farther out the indices quoted by Štverák et al. for the total heat flux are about 2.84 (slow) and 2.44 (fast), another reason not to infer the inner slope difference from an amplitude ordering.
+Halekas et al. report decreasing heat flux in all speed bins and smaller heat flux in faster streams near the Sun. They discuss lower carrying capacity in the fast wind. The calculation reproduces the direction of the ordering in the reference pair but gives only a sub-percent separation, and the proposed scattering contribution has no robust sign. This boundary model cannot test scattering as an explanation of the observed amplitude. It is not a quantitative fit to PSP. Farther out the indices quoted by Štverák et al. for the total heat flux are about 2.84 (slow) and 2.44 (fast), another reason not to infer the inner slope difference from an amplitude ordering.
 
 Tang et al. varied scattering in a model including wave and collisional transport over 0.2–2.2 au and suggested the coronal comparison. The present test isolates elastic angular scattering. It neglects energy exchange with moving scatterers, a broadband halo, Parker-spiral effects and self-consistent wave and potential adjustment. It therefore does not rule out a larger effect in an inelastic or self-consistent model. Distinguishing a scattering explanation observationally requires inner-boundary pitch-angle and energy distributions, density and potential constraints, and the **fixed-speed scattering exchange** in addition to the fast/slow comparison. Equal coronal heat flux supplies only one scalar constraint.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010643/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14236#issuecomment-8210523144) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/fdaf5a193514f5826c7ebd8491c43f4df223c755/problems/plasma/PC-010643-scattering-and-heat-flux) · [Sources and checks](README.md)

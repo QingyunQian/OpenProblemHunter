@@ -12,3 +12,10 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - 2026-12-29 17:01 UTC. Recovered the stored first fields, verified their SHA-256 digests against the two archives and independently recomputed the triadic work with the ordered velocity gradient. [Audit output](audit.txt).
 
 References and problem links appear in [README.md](README.md).
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13963#issuecomment-8207974562) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f25bfe7b018c65eda48ba6b901113773d9ed814/problems/fluid-dynamics/PC-008619-active-flow-transfer). The revision limits the signed partition to direct transfer and shows that equal-time observables alone cannot identify the time scale.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

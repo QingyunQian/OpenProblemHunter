@@ -1,4 +1,8 @@
-# Sweeping rate and signed transfer in two strongly active flows
+# PC-8619 · Equal-time sweeping amplitudes and signed triad transfer in two active-flow boxes
+
+**Partial result.** Partial result. Whether a time of order 1/(k v0) acts on transfer remains open. No two-time or controlled-removal test was performed.
+
+The revision limits the signed partition to direct transfer and shows that equal-time observables alone cannot identify the time scale.
 
 ## Answer in two finite simulations
 
@@ -63,7 +67,7 @@ The next entries are ratios of sums of signed mean transfers over the main cuts 
 
 For $s=4$ the nontrivial low-advector RMS ratios $R_m$ range from 0.406 to 0.452 in c and 0.305 to 0.450 in d. These are indeed order one. The low-advector net is small and opposite to the mean upscale transfer in the full windows. Its sign varies across four consecutive time blocks. The in-band fraction remains 0.649–0.743 in c and 0.662–0.716 in d. The distinction between any IR leg and an IR advector is material. At $k_m=4.084$ in d the sorted flux is 0.132, of which 0.012 is any-IR and 0.083 in-band, but the low advector contributes −0.004. At low $k_m$ the UV part is substantial. Tightening the band to a factor two leaves only about 13% inside. Conversely $8K$ can exceed the numerical cutoff, so the last pair of rows cannot establish asymptotic locality. [All cut values](check.txt) are supplied for the factor-four partition.
 
-## 4. Test the clocks directly
+## 4. Equal-time scale fits
 
 Define $t_{\rm eff}=kE/|\Pi|$, $t_a=1/(kv_0)$, $t_e=(k^3E)^{-1/2}$ and $t_g=\sqrt{t_a t_e}$. All full-sample mean fluxes in the reported interval are positive. Fit a single multiplicative constant to each time by minimizing RMS log error, giving $C=\exp\langle\ln(t_{\rm eff}/t)\rangle_k$. Use equal shell weights. The scatter is the standard deviation of the log ratio. This also tests the inverse-flux prediction because the log errors change only in sign.
 
@@ -74,4 +78,10 @@ Define $t_{\rm eff}=kE/|\Pi|$, $t_a=1/(kv_0)$, $t_e=(k^3E)^{-1/2}$ and $t_g=\sqr
 
 The near equality of geometric prefactors transfers across boxes. On the inner and expanded windows the geometric scatter is 0.122 and 0.153 for c, 0.112 and 0.117 for d. Swept scatter there is 0.124 and 0.144 for c, 0.108 and 0.114 for d. The relative ranking can change with the window and blocks. The short ranges support the geometric scaling as a description, with no unique advantage or unit normalization. The fitted time is far longer than the reciprocal low-advector RMS rate.
 
-Indeed $E\propto k^{-3/2}$ implies $t_g\propto k^{-7/8}$ and would require $\Pi\propto k^{3/8}$. These relations are consistent with the fitted slopes but cannot prove the mechanism. The partition and cancellation test the additional dynamical assertion. They locate most of the **net** factor-four transfer in interactions that do not require widely separated modes, despite strong sweeping. A change in phase correlations mediated indirectly by remote modes is still possible. This measurement is of equal-time Fourier power and an RMS rate. It does not identify a two-time decorrelation function, or exclude an indirect influence without a controlled modification of the equation. There is no extrapolation to an infinite domain or universal exponent here.
+Indeed $E\propto k^{-3/2}$ implies $t_g\propto k^{-7/8}$ and would require $\Pi\propto k^{3/8}$. These relations are consistent with the fitted slopes but cannot prove the mechanism. The partition and cancellation test only which interactions carry signed flux. They locate most of the **net** factor-four transfer in interactions that do not require widely separated modes, despite strong sweeping. A change in phase correlations mediated indirectly by remote modes is still possible. This measurement is of equal-time Fourier power and an RMS rate. It does not identify a two-time decorrelation function, or exclude an indirect influence without a controlled modification of the equation. There is no extrapolation to an infinite domain or universal exponent here.
+
+## Why equal-time sorting cannot answer the temporal question
+
+For any stationary vector process of amplitudes $X(t)$ and any $a>0$, the time-changed process $X(at)$ has identical simultaneous statistics, including every algebraic triad product evaluated with fixed coefficients. Its two-time covariance at lag $s$ is instead $C(as)$. This is a statistical counterexample, not a second solution of the same evolution equation. It identifies the missing information in this diagnostic. Small direct power cannot exclude rapid phase decorrelation of the flux-bearing triads caused by large-scale advection. A new time-resolved triad experiment would be required to compare such decorrelation to the sweeping, turnover and geometric-mean clocks.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-008619/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13963#issuecomment-8207974562) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5f25bfe7b018c65eda48ba6b901113773d9ed814/problems/fluid-dynamics/PC-008619-active-flow-transfer) · [Sources and checks](README.md)

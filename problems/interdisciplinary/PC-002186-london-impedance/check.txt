@@ -1,0 +1,51 @@
+road km 33 14800.1 {'Camden': 285.4, 'City of London': 57.7, 'Hackney': 276.3, 'Hammersmith and Fulham': 223.6, 'Haringey': 356.1, 'Islington': 242.6, 'Kensington and Chelsea': 207.4, 'Lambeth': 375.4, 'Lewisham': 447.0, 'Newham': 415.9, 'Southwark': 396.0, 'Tower Hamlets': 299.6, 'Wandsworth': 430.4, 'Westminster': 342.2, 'Barking and Dagenham': 331.8, 'Barnet': 764.7, 'Bexley': 543.8, 'Brent': 486.2, 'Bromley': 901.0, 'Croydon': 777.0, 'Ealing': 588.8, 'Enfield': 643.2, 'Greenwich': 507.8, 'Harrow': 476.0, 'Havering': 651.7, 'Hillingdon': 740.2, 'Hounslow': 504.0, 'Kingston upon Thames': 344.1, 'Merton': 376.7, 'Redbridge': 536.7, 'Richmond upon Thames': 414.5, 'Sutton': 429.5, 'Waltham Forest': 426.8}
+jobs 3721231 1634397 2011 off-diagonal 2086834
+groups [array([16, 19, 11, 22]), array([18, 29, 26, 20]), array([15, 13,  7,  3]), array([ 1,  5, 30, 17]), array([ 6, 25, 27, 21]), array([23,  4,  9,  2]), array([12,  8, 10, 28]), array([24,  0, 14])] cells 930 trips 2011127
+km 0.0 DB loss 2.5211825
+DBL loss 2.5183025 gain 0.0028800 wins 7
+DBJ loss 2.5224717 gain -0.0012892 wins 6
+DBLJ loss 2.5210922 gain 0.0000902 wins 5
+km 0.0 DBR loss 2.487245
+DBRL loss 2.4877578 gain -0.0005128 wins 3
+DBRJ loss 2.4882746 gain -0.0010295 wins 2
+DBRLJ loss 2.4888329 gain -0.0015879 wins 2
+km 0.0 DBQ loss 2.4853535
+DBQL loss 2.4860223 gain -0.0006688 wins 0
+DBQJ loss 2.4864224 gain -0.0010689 wins 0
+DBQLJ loss 2.4869916 gain -0.0016381 wins 0
+km 0.2 DB loss 2.5211825
+DBL loss 2.4939197 gain 0.0272628 wins 8
+DBJ loss 2.5242913 gain -0.0031089 wins 2
+DBLJ loss 2.4884909 gain 0.0326916 wins 8
+km 0.2 DBR loss 2.487245
+DBRL loss 2.4862602 gain 0.0009848 wins 7
+DBRJ loss 2.4872876 gain -0.0000426 wins 5
+DBRLJ loss 2.4844370 gain 0.0028081 wins 7
+km 0.2 DBQ loss 2.4853535
+DBQL loss 2.4844152 gain 0.0009383 wins 7
+DBQJ loss 2.4855523 gain -0.0001987 wins 4
+DBQLJ loss 2.4827907 gain 0.0025628 wins 6
+km 0.1 DB loss 2.5211825
+DBL loss 2.4935680 gain 0.0276144 wins 8
+DBJ loss 2.5243303 gain -0.0031478 wins 2
+DBLJ loss 2.4880688 gain 0.0331137 wins 8
+km 0.1 DBR loss 2.487245
+DBRL loss 2.4862089 gain 0.0010362 wins 6
+DBRJ loss 2.4872951 gain -0.0000501 wins 5
+DBRLJ loss 2.4843183 gain 0.0029267 wins 7
+km 0.1 DBQ loss 2.4853535
+DBQL loss 2.4844084 gain 0.0009451 wins 7
+DBQJ loss 2.4855464 gain -0.0001929 wins 5
+DBQLJ loss 2.4827463 gain 0.0026072 wins 6
+km 0.05 DB loss 2.5211825
+DBL loss 2.4936540 gain 0.0275285 wins 8
+DBJ loss 2.5243087 gain -0.0031263 wins 2
+DBLJ loss 2.4881357 gain 0.0330468 wins 8
+km 0.05 DBR loss 2.487245
+DBRL loss 2.4862226 gain 0.0010225 wins 6
+DBRJ loss 2.4872922 gain -0.0000472 wins 5
+DBRLJ loss 2.4843348 gain 0.0029102 wins 7
+km 0.05 DBQ loss 2.4853535
+DBQL loss 2.4844031 gain 0.0009504 wins 7
+DBQJ loss 2.4855490 gain -0.0001955 wins 4
+DBQLJ loss 2.4827359 gain 0.0026176 wins 6

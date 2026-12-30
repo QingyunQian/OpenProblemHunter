@@ -1,16 +1,24 @@
-# PC-12233 · Radial transfer and the crossover of Fourier velocity magnitudes
+# PC-12233 · Direction-pooled Fourier amplitude decay in two forced finite-box runs
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-012233/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012233/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8211023878) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/a3376bd08b33f0ed3e564c72f5e8773ffc35335f/problems/fluid-dynamics/PC-012233-amplitude-memory)
 
-An exact modal budget isolates nonuniform advection. Two forced three-dimensional Navier–Stokes calculations resolve the sign change of the transfer covariance, the peak of the logarithmic decay rate, and subsequent near-exponential windows.
+**Partial result.** Pooling at equal wavevector length changes the late k=4 rate from 1.144 to 0.659 in the original parameter set. Changing seed and duration gives 1.237. Neither pooled series is monotone across k=4 through 9.
 
-Fast replication uses `python3 -B quick.py` and `python3 -B quick.py --alternate` on the saved tabulations, with NumPy. Compare [main summary](quick.txt) and [alternative summary](quick--alternate.txt). The alternative full simulation runs with `python3 -B alternate.py` and is recorded in [alternate.txt](alternate.txt). The two simulations use different random fields, viscosities, time steps and averaging windows. Each may take several CPU minutes. Turbulent trajectories can diverge between numerical environments.
+Finite-box description only. The high-Reynolds-number mechanism and a predictive slow-regime law remain open.
 
-Run `python3 -B verify.py` using Python 3 with NumPy and SciPy, OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. The calculation checks selected identities and examples. The general argument is in the proof.
+The new calculation reports both centerings, separates their zero-lag variance exactly and reruns the longer seed-777 test. The earlier per-mode summaries are superseded.
 
-## Sources and scope
+[Derivation](proof.md) · [Record](log.md)
+
+## Reproduction
+
+Run python3 -B pooled.py with NumPy, SciPy and one BLAS thread. See [output](pooled.txt). This runs both simulations. Other recorded numerical files use the previous convention. Chaotic paths can vary across platforms.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-012233/)
 
 [Gorbunova et al., §III C and Figs. 10–12](https://arxiv.org/pdf/2102.02858) report the modulus crossover and the minimum of the signed log derivative. [Canet's functional renormalisation group review](https://arxiv.org/abs/2205.01427) supplies the wider context of space-time correlations. The modulus budget below uses direct projection of the governing equation.
 

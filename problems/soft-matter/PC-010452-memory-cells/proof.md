@@ -1,6 +1,8 @@
-# Where a trained solid records a shear amplitude
+# PC-10452 · Finite-size readout maps and a first-yield consistency identity in a trained solid
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Finite-size QMEP readout description only. Blocking every possible first event restores the unextended return from any initial condition and does not locate memory storage.
+
+I withdraw the causal storage interpretation of freezing. The revised inference concerns the signed set difference of measured maps and an overlap bound.
 
 ## Question and diagnostic
 
@@ -12,7 +14,7 @@ I use the quenched mesoscopic elastoplastic model (QMEP) of [Kumar et al., Sec. 
 
 These sets can overlap. The global readout is the mean of the local nonreturn indicators, giving a cell-resolved accounting of the memory signal with no fit and no clustering threshold.
 
-## A sufficient set for the upper side of the memory
+## An endpoint consistency identity
 
 Write $e$ for the training amplitude, $h>0$ for the probe increment, $T$ for the trained zero-strain configuration and $R(a)$ for its clone after $0\to a\to-a\to0$. Let $D(a)$ be the sites where $R(a)$ and $T$ have different branch indices. The Hamming curve is $H(a)=|D(a)|/n$ on $n=L^2$ cells. The two-sided test uses $a=e-h,e,e+h$. Even if the readout at $e$ is imperfect, the exact positive contribution to $H(e+h)-H(e)$ is $|D(e+h)\setminus D(e)|/n$. The negative term is $-|D(e)\setminus D(e+h)|/n$. I call the positive set the outer reporters. The inner reporters use $e-h$ in place of $e+h$.
 
@@ -20,7 +22,7 @@ At $+e$ on the ordinary $R(e)$ path mark the sites of forward strength $\sigma_i
 
 **Intervention.** In a new copy undergoing readout at $e+h$, while outside the training interval on each side, immobilize the sites marked at the corresponding endpoint. Restore their original thresholds on reentry. Then the entire final configuration equals $R(e)$ exactly.
 
-Indeed, up to $+e$ the paths coincide. Until the first slip, local stresses change uniformly with slope 2. No unmarked site can yield on the extension and no marked site is allowed to. The return to $+e$ therefore retraces an elastic segment exactly. There is no stored plastic stress change to release when the constraints are removed. The same argument now applies at $-e$ because the entire intervening trajectory is identical. This also works for a nonperiodic trained state. It proves sufficiency of an endpoint map. It does not imply every site on it is necessary or that it is the full set of reporters. Elastic redistribution can make the latter much more extensive.
+Indeed, up to $+e$ the paths coincide. Until the first slip, local stresses change uniformly with slope 2. No unmarked site can yield on the extension and no marked site is allowed to. The return to $+e$ therefore retraces an elastic segment exactly. There is no stored plastic stress change to release when the constraints are removed. The same argument now applies at $-e$ because the entire intervening trajectory is identical. This argument works for every starting state, including untrained states. Because the mask blocks every possible first event, the identity cannot diagnose where training information is stored. Shuffling destroys this first-event coverage even without memory. It does not imply every site on it is necessary or that it is the full set of reporters. Elastic redistribution can make the latter much more extensive.
 
 As a control, repeat this operation using uniformly shuffled cell labels at each endpoint, preserving the respective counts. In that control the two trajectories may separate, so on reentry restore all ordinary thresholds and finish any resulting avalanche before proceeding. An additional replica with empty masks verifies that subdividing the readout at $\pm e$ does not change the final state.
 
@@ -58,7 +60,7 @@ The following are the cyclic means. $H_-,H_0,H_+$ denote the three unmodified re
 |24|.040|.0294|.0009|.0549|.0367|.0557 ± .0032|
 |24|.048|.0584|.0435|.0953|.0338|.0498 ± .0056|
 
-At $L=24,e=.040$ the persistent fraction is 32.71%. It accounts for 93.90% of inner reporters and 53.73% of outer reporters. Only 18.61% of outer reporters belong to the endpoint set. For $h=.001$ the latter set shrinks to 1.42% of the sample, contains 11.64% of the outer reporters and remains sufficient. At the low and high amplitudes the corresponding persistent shares of inner reporters are 99.65% and 83.32% for the standard probe. A readout stopping short typically misses some reversals of a persistently active cell. Extending the cycle can instead recruit new cells by redistribution from an initially small set of weak sites. The inner attribution is a count of where the signal is read. Only the outer attribution additionally has the causal intervention.
+At $L=24,e=.040$ the persistent fraction is 32.71%. It accounts for 93.90% of inner reporters and 53.73% of outer reporters. Only 18.61% of outer reporters belong to the endpoint set. For $h=.001$ the latter set shrinks to 1.42% of the sample, contains 11.64% of the outer reporters and remains sufficient. At the low and high amplitudes the corresponding persistent shares of inner reporters are 99.65% and 83.32% for the standard probe. A readout stopping short typically misses some reversals of a persistently active cell. Extending the cycle can instead recruit new cells by redistribution from an initially small set of weak sites. The inner attribution is a count of where the signal is read. Both sets mark readout locations. The intervention does not prove that these locations store the amplitude.
 
 For any mask of size $k$ define the directional pair statistic by counting pairs at each nonzero periodic displacement, dividing the pooled count by the sum of $k(k-1)/(n-1)$ over realizations. The denominator is exact for label shuffling within each realization. Average over the two positive axes, or the two diagonals at $(1,\pm1)$. Here are the values for outer reporters, plus one comparison for persistent activity.
 
@@ -89,3 +91,9 @@ Use shared disorder including branch sequences. For two persistent sets $U,V$, c
 Thus a common propensity to rearrange is detectable, strongest relative to chance at weak drive. The literal identity of persistently active cells fails. For the larger samples, overlap with a cycle is comparable to overlap with a second walk. Endpoint fragility is much less reproducible in absolute terms. A common global readout does not require common triggering cells. For example at $L=24,e=.040$ walk 1 gives $H_-,H_0,H_+=(.0283,.0124,.0522)$ with only 3.1% Jaccard overlap of its gate with the cyclic one. Its outer pair factors are 3.25, 1.70, 2.04.
 
 The result concerns memory detectable by the specified finite probes in a trained QMEP solid. At high amplitude the walk often has an imperfect return, so the outer contrast there is superposed on a nonzero background. No infinite-time equivalence of protocols, unique minimal support, structural predictor before training, or universal microscopic identity across different materials is assumed.
+
+## A finite-sample bound independent of the intervention
+
+The positive and negative sets in the signed difference obey $|D(e+h)\setminus D(e)|/n\ge H_+-H_0$. In particular at $L=24,e=.040$ the positive set occupies at least 0.0540 of the lattice on average to tabulation precision. The mean endpoint coverage is 0.0367. Even allowing maximal overlap, at least approximately 0.0173 of all cells must be positive reporters outside that mask. This uses only means over the same configurations. The observed overlap gives stronger evidence of separation between maps, without attributing information storage to either one.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010452/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14226#issuecomment-8210514241) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/38a3d796bf7737e18cb5ddf9c599553bb747efd8/problems/soft-matter/PC-010452-memory-cells) · [Sources and checks](README.md)

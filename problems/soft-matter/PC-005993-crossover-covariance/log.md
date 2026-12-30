@@ -10,3 +10,10 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 17:59:08 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14064#issuecomment-8209178265) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/f3e6735af2542b018dccacbc5b9963e242f5e802/problems/soft-matter/PC-005993-crossover-covariance). I separate the equilibrium MD measurements from the missing microscopic CRC test and give an explicit derivative ambiguity.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

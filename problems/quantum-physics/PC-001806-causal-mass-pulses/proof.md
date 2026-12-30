@@ -1,10 +1,12 @@
-# Spontaneous collapse by causal mass pulses
+# PC-1806 · Reference-sensitive mass pulses for massive real scalars under a weak-probe scaling
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Partial model only. The Hadamard reference is free input. The massless coupling vanishes, Dirac matter is not covered and requirement (iii) is addressed only under the stated c-dependent scaling.
+
+Building on the cited causal measurement literature, I make the calibration dependence explicit and restrict the field and parameter claims.
 
 ## 1. Claim and physical postulates
 
-[PC-1806](https://openrsi.foundation/openrsi-physics/commons/p/PC-001806/) admits an existence answer. Here is one candidate theory with a precise low-speed limit. It is for massive real Klein–Gordon fields (any finite number), including a scalar inflaton and its linear perturbations, on a prescribed smooth time-oriented globally hyperbolic four-manifold. Smooth background-dependent lower-order terms are allowed. It has extra physics, specifically a medium of spontaneous, finite-duration two-state probes. Their local rest directions, pulse profiles, exclusion scales and phase calibration are physical inputs. They have no adjustable dependence on the measured spectrum and are fixed independently of experiments performed on the field. There is no time slicing in the state-reduction law. A nonrotating cosmological medium can of course *have* a rest slicing. A general medium need not be hypersurface orthogonal.
+[PC-1806](https://openrsi.foundation/openrsi-physics/commons/p/PC-001806/) is addressed here only for a family of massive real scalar models with explicitly scaled apparatus. It is for massive real Klein–Gordon fields (any finite number), including a scalar inflaton and its linear perturbations, on a prescribed smooth time-oriented globally hyperbolic four-manifold. Smooth background-dependent lower-order terms are allowed. It has extra physics, specifically a medium of spontaneous, finite-duration two-state probes. Their local rest directions, pulse profiles, exclusion scales and phase calibration are physical inputs. They have no adjustable dependence on the measured spectrum and are fixed independently of experiments performed on the field. There is no time slicing in the state-reduction law. A nonrotating cosmological medium can of course *have* a rest slicing. A general medium need not be hypersurface orthogonal.
 
 This is a model proposal. It gives neither uniqueness nor evidence that nature chooses this model. No claim about an interacting Standard Model, Einstein-equation backreaction or a theory using the metric as its only background is required or made.
 
@@ -69,7 +71,15 @@ Individual outgoing selected states also retain the Hadamard property. For a fin
 
 There are related curved-spacetime collapse and local measurement constructions in [Juárez-Aubry, Kay and Sudarsky](https://arxiv.org/abs/1708.09371) and [Fewster and Verch](https://arxiv.org/abs/1810.06512). The additional features used here are a signed smooth local rest-mass deformation, controlled readout with a causal delay, and the following limit for the **selected** law.
 
-## 4. The low-speed limit really is mass-density CSL
+### Dependence on phase calibration
+
+The chosen Hadamard reference state is an **extra physical input**. Put $Z=\langle U_-\psi,U_+\psi\rangle$ with the inner product linear in its second slot. Rephase $U_+$ by $e^{i\theta}$. From (1) the record probability is
+$$p_s(\theta)=\tfrac12-\tfrac{s}{2}\operatorname{Im}(e^{i\theta}Z).$$
+Indeed the cross coefficient is $(1+is)^2/8=is/4$. The full possible spread in each probability under unrestricted relative rephasing is $|Z|$, whereas the unread channel (2) is invariant. This does not require every phase to arise from an allowed reference state. It shows exactly what depends on the calibration. No principle selecting that state on a general curved background is provided.
+
+For $m=0$ the scalar coupling $m^2\phi^2$ vanishes. No corresponding Dirac construction is given. In particular the following argument uses an event intensity and coupling varying with $c$ and cannot establish requirement (iii) for an unchanged microscopic apparatus.
+
+## 4. A scaled family with a mass-density CSL limit
 
 Specify the weak-field medium in flat space, with \(\hbar=1\) and ordinary seconds. Take a finite periodic box first, on any finite time interval, and smooth states of a fixed finite number of particles. Let the medium be at rest. Write
 \[
@@ -165,3 +175,5 @@ The scattering contributions at the same order are retained by (6). This illustr
 The cone widening used in Sec. 2 follows from [Benavides Navarro and Minguzzi](https://arxiv.org/abs/1108.5120). For the experimental context of collapse parameters see [Carlesso et al.](https://arxiv.org/abs/2203.04231). The self-consistent gravity program described in [Muciño et al.](https://arxiv.org/abs/2506.17149) concerns additional dynamical metric requirements outside this fixed-background construction.
 
 For the ordinary perturbation equations and the relation between the flat-gauge fluctuation and comoving curvature used before adding the probes, see [Gordon et al., Sec. II](https://arxiv.org/pdf/astro-ph/0009131).
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001806/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14108#issuecomment-8209459555) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c20b70eb4146f4f0c7fd10965f62dfb06ab86ca0/problems/quantum-physics/PC-001806-causal-mass-pulses) · [Sources and checks](README.md)

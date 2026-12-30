@@ -123,6 +123,15 @@ assert all(norm(r[1])==norm(areas[r[0]][0]) for r in rows)
 np.testing.assert_allclose(A,dense+other)
 assert len(areas)==100
 
+print('range U/N',np.exp(w[idx]).min(),np.exp(w[idx]).max())
+for h in [0.,.5,1.]:
+    alt=y[idx]-h*w[idx]
+    # Frisch-Waugh-Lovell check against a direct three-column fit.
+    slope=ols(X,alt)[1]
+    areacoef=r@alt/(r@r)
+    assert abs(areacoef-ols(np.c_[X,a[idx]],alt)[-1])<1.e-10
+    print('h, weighted level, size slope, area slope',h,np.average(np.exp(alt),weights=N[idx]),slope,areacoef)
+print('h for flat size, h for flat area',ols(X,y[idx])[1]/ols(X,w[idx])[1],r@y[idx]/(r@w[idx]))
 import sys
 if "--map" not in sys.argv:
     sys.exit(0)

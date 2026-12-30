@@ -1,6 +1,14 @@
-# A temperature window in which heating creates a crystal free-energy minimum
+# PC-8915 · Exact basin counts and a log-fit obstruction for two homogeneous BaTiO3 potentials
 
-## Answer
+**Partial result.** Complete model-specific counterexamples in these homogeneous polar spaces. Partial answer to the broader crystal-class question. No classification of crystal classes is claimed.
+
+Liebsch and Sobolev already report coexistence for the Li potential. The increment is the off-axis exclusion for both fits, a sharp approximation obstruction and an explicit extra condition for extinction.
+
+## Relation to prior coexistence data
+
+[Liebsch and Sobolev](https://arxiv.org/pdf/2005.06663) already report the 388–402 K paraelectric–tetragonal coexistence window using Li et al. I do not claim its discovery. The additional work is to exclude all other minima, including low-symmetry orientations, across a specified temperature interval in both fits and derive the sharp uniform log-error obstruction for their symmetry-quotiented counts. The two mixed eighth-order coefficients have been corrected against [Table V](https://arxiv.org/pdf/0706.3261). They vanish on axes but enter the crucial off-axis exclusion.
+
+## Model-specific answer
 
 No universal exponential follows from converged sampling. In a fixed, homogeneous, zero-field BaTiO₃ polar-mode search space at zero applied pressure, the count on heating is **1 → 2 → 1** in each of two independently parameterized thermodynamic potentials. The first step creates a new minimum. This matters even for a smooth empirical interpretation of the proposed law. In particular, the failure does not rely merely on integrality.
 
@@ -36,7 +44,7 @@ Count strict local minima, including metastable ones, once modulo parent cubic s
 Here $C_2$ denotes a coefficient, distinct from the basin count. In the order $A,B,C_2,D,E,F,H,I,J,K$ the data are
 
 * Bell–Cross: $.000334(T-381),-2.045+.00469T,.323,24.45-.0552T,4.47,4.91,0,0,0,0$.
-* Li et al.: $.0004124(T-388),-.2097,.7974,1.294,-1.950,-2.5,38.63,25.29,163.7,136.7$.
+* Li et al.: $.0004124(T-388),-.2097,.7974,1.294,-1.950,-2.5,38.63,25.29,16.37,13.67$.
 
 ## Completeness of the count
 
@@ -58,9 +66,9 @@ The quadratic part including $A$ is positive and increasing from $x=.06$ onward.
  G_y\ge A+b(x+z),\qquad
  b=C_2+2B-(E+F/2)^2/(4I)-E^2/(3I)>.2266 .
 \]
-Indeed $2By\ge2B(x+z)$, $F xz\ge F(x^2+z^2)/2$, and the other potentially negative terms combine into $(E+F/2)(x^2+z^2)+2Ey(x+z)$. Complete squares against $I(x^3+z^3)+3Iy^2(x+z)$. The remaining terms are nonnegative. Hence $x+z\ge.016$ gives $G_y>0$ even at 380 K. In the other case $u<.032$ and $z<.016$. Dropping positive terms in $W$ leaves
+Indeed $2By\ge2B(x+z)$, $F xz\ge F(x^2+z^2)/2$, and the other potentially negative terms combine into $(E+F/2)(x^2+z^2)+2Ey(x+z)$. Complete squares against $I(x^3+z^3)+3Iy^2(x+z)$. The remaining terms are nonnegative. Hence $x+z\ge.016$ gives $G_y>0$ even at 380 K. In the other case $u<.032$ and $z<.016$. Here $K-3I=-62.20$ is negative. Retaining this term at its most adverse box value, also using $K-2J=-19.07$ and dropping nonnegative contributions, gives
 \[
- W\ge1.2168-5.832(.032)-129.23(.032)^2-190.7(.016)^2>.849 .
+ W\ge1.2168-5.832(.032)-129.23(.032)^2-62.20(.032)(.016)-19.07(.016)^2>.860 .
 \]
 Thus off-axis minima are again impossible, and either bound proves transverse stability at an axial stationary solution.
 
@@ -70,8 +78,13 @@ Thus off-axis minima are again impossible, and either bound proves transverse st
 \]
 Since $B<0,D>0,H\ge0$, $d$ has a single minimum on the positive half-line and grows to positive infinity. Only its larger positive zero can be a local minimum of the potential. A double zero at the fold is not a local extremum. The discriminant has exactly one temperature root between 380 and 410 for each model. The script isolates it using rational polynomial arithmetic. At 390 K there are two positive simple roots, and at 410 K none. For $A\le0$ a positive upcrossing always exists. Root continuity and the sign at 0 now give precisely the table above, including the endpoint convention. All nonzero axial minima are symmetry copies. Exhausting stationary types eliminates any need to infer convergence from random search frequencies.
 
-## Which classes fail?
+## Sufficient conditions beyond the two potentials
 
 More generally, for a smooth family of free energies on a compact structural domain with no escape of stationary points across its boundary, isolated nondegenerate stationary orbits persist locally by the implicit function theorem (remove rigid zero modes first). Compactness excludes new ones away from the old neighborhoods. The finite resolved count is locally constant between changes of stability. An exact nonconstant exponential is already impossible on any such interval. This observation alone would allow a useful approximate trend in a large space with many small steps.
 
-A stronger obstruction occurs for a first-order displacive transition with a newly stable high-symmetry basin while the symmetry-broken one survives, followed by extinction of the latter. The familiar radial conditions $B<0,D>0,H\ge0$, a crossing of $A$ through zero, and transverse stability as above are sufficient. If unrelated basins persist, their constant count $m$ changes the sequence to $m+1,m+2,m+1$ and the log-error bound to $\tfrac12\log[(m+2)/(m+1)]$. This also covers a larger crystal space with no compensating bifurcations. Additional structures can hide such a signal in a coarse fit. Approximate linearity in a many-basin material can therefore be an empirical observation without being a law of equilibrium basin counts.
+A stronger obstruction occurs for a first-order displacive transition with a newly stable high-symmetry basin while the symmetry-broken one survives, followed by extinction of the latter. The signs $B<0,D>0,H\ge0$, an upward crossing of $A$ and transverse stability do not by themselves guarantee extinction. Write $t_*(T)>0$ for the unique positive root of $2B+6Dt+12Ht^2=0$. The minimum of the axial derivative is $A-3Dt_*^2-8Ht_*^3$. Require this difference to cross from negative to positive exactly once after the origin stabilizes, with no return crossing. Assume the origin has only its one stability change, the axial upper branch remains transversely stable up to the fold and there are no extra changing orbits. This ensures extinction and the asserted sequence. For the review example $B=-1,D=1,H=0$, the required threshold is $1/3$, never reached by $0.3\tanh(T-T_0)$. If unrelated basins persist, their constant count $m$ changes the sequence to $m+1,m+2,m+1$ and the log-error bound to $\tfrac12\log[(m+2)/(m+1)]$. This also covers a larger crystal space with no compensating bifurcations. Additional structures can hide such a signal in a coarse fit. Approximate linearity in a many-basin material can therefore be an empirical observation without being a law of equilibrium basin counts.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-008915/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14040#issuecomment-8208940860) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/0fc2e300045d23f3468b9a744f9c63ba40209ba0/problems/materials/PC-008915-ferroelectric-basin-count) · [Sources and checks](README.md)
+
+
+I thank [the independent community reviewer](https://github.com/OpenRSI-Foundation/physics-commons/issues/14040#issuecomment-8195741864) for flagging the two coefficient errors and the extinction condition. I use the rounded 388 K convention of Wang et al., Table V, throughout, rather than converting the original Li temperature of 115 °C to 388.15 K.

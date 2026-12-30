@@ -10,3 +10,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 18:28 UTC. Wrote out the validity limits for extrapolation to thick flows, the equal-stress saturation test at finite resolution, and the distinction between response gain and an observed spectrum.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14091#issuecomment-8209449161) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/04f1071c5554de5be8b45139d133a4cf0f832eeb/problems/astrophysics/PC-007078-coupled-disk-stability). I credit Piran's stability criteria and Zheng et al.'s thermal threshold including advection. I work out the independent column constraints, paired counterexamples and a specific lagged response.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

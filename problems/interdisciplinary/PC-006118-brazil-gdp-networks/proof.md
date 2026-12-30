@@ -1,8 +1,8 @@
-# PC-6118 · Which contacts can account for Brazilian municipal GDP scaling?
+# PC-6118 · Sensitivity of municipal GDP exponents to contact sampling and a constant baseline
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** Partial consistency analysis. The raw pair gap is conditional on sampling. Neither a contact effect nor a specific productivity function is identified.
 
-**Answer.** Across 99 large Brazilian municipalities the part of each user's degree above ten supplies 60.1% of the observed contact exponent in excess of one. Giving each user equal incremental output for at most ten contacts predicts a GDP exponent of 1.135, close to the observed 1.122. Valuing every pair of a user's contacts equally overshoots by 0.232, even allowing for dependence within states. A simple linear return to all contacts is also statistically compatible. This is an empirical accounting result. The exponent alone cannot select a unique return function, much less establish causality.
+The Alencar data analysis now includes the constant benchmark, the low prediction error of inverse coverage and a two-alter observation law. See also the attribution correction in #12336.
 
 ## Measurements and audit
 
@@ -26,6 +26,7 @@ A linear contact rule counts each contacted alter once, a cap models finite atte
 
 | User opportunity | Predicted exponent | Gap | 95% paired city interval for gap | Leave-region-out log RMSE |
 |---|---:|---:|---:|---:|
+| Constant 1 | 1 | −0.12235 | [−0.24509, 0.01871] | 0.61374 |
 | $k$ | 1.20419 | 0.08184 | [−0.04603, 0.22202] | 0.61019 |
 | $\log(1+k)$ | 1.09120 | −0.03115 | [−0.15568, 0.10851] | 0.60876 |
 | $\min(k,3)$ | 1.06492 | −0.05743 | [−0.18201, 0.08325] | 0.61114 |
@@ -68,4 +69,10 @@ $$
 $$
 At $h=1$ (a simple independent thinning benchmark for observable alters) the prediction falls to 0.91439. A value near 0.2824 would match the point estimate exactly, but that value uses GDP and has no independent validation. The proxy $p$ includes phone use and residence detection, so it need not be the probability of observing an alter. Internal convergence of sample means cannot rule out such systematic differences. More generally for any positive opportunity measure $F$, the productivity vector $Y_i/(N_i F_i)$ reproduces all city totals. This proves the nonidentification of a unique productivity law without additional restrictions. The fixed-return predictions above impose and test such restrictions. Because output predates measurement of contacts, they require persistent between-city patterns even for a proxy interpretation.
 
+The no-contact model predicts a common per-person output. Its held-out log RMSE is within 0.003 of the ten-contact cap and its exponent gap interval contains zero. No discrimination in favor of the cap follows. The thinned-degree benchmark ($D/p$) has held-out error about **0.550**, the lowest among the reported benchmarks (reviewer's rerun of the original script), despite missing the GDP slope. Slope matching and out-of-region prediction need not rank models alike.
+
+For two distinct alters, independent observation with probability $p^h$ gives joint inclusion $p^{2h}$. The implied exponent is therefore $1.35449-0.57960h$. At $h=1$ it is 0.77489 and at $h=0.4$ it is 1.12265. Equality at approximately 0.40053 is a retrospective fit. The positive gap and intervals for unadjusted pairs only apply at zero thinning. Ego selection, truncation at positive degree and correlated observation could all invalidate this illustration.
+
 **Increment.** The [original analysis](https://link.springer.com/article/10.1007/s43762-026-00252-x) and [preprint](https://arxiv.org/pdf/2503.00550) already report contact, trip and GDP scaling. Here direct population slopes replace multiplication of separate fitted exponents, which need not compose when residuals correlate with population. The new comparison uses whole user distributions, an additive attribution, paired output gaps, held-out predictions and a coverage sensitivity law. It concerns GDP scaling and uses no occupied-area regression. The separate PC-12982 question concerns a conditional area effect. I follow the corrected source distinctions in [upheld challenge #12336](https://github.com/OpenRSI-Foundation/physics-commons/issues/12336). No derivation is attributed here to the earlier urban scaling review, and the pair rule above is my explicit benchmark, independent of the Yang et al. random-interaction model.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-006118/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14176#issuecomment-8210008793) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/65d9dfbca62b392cc150742add6ae92f3f639fc3/problems/interdisciplinary/PC-006118-brazil-gdp-networks) · [Sources and checks](README.md)

@@ -142,3 +142,18 @@ for n,B,Rx in [(24,5,20),(48,5,20),(96,5,20),(48,2,20),(96,2,20),(48,12,20),(96,
     d=bvp(n,12,B,Rx)
     print(n,B,Rx,np.round(np.vstack((d/c,d[1]/c[0])),7))
 print("PASS")
+
+for u in [3.e5,6.e5]:
+    for A in [3.,12.,40.,100.]:
+        q,U,f=transport(7,u,A)
+        approx=e*u/49*(470+125/sqrt(7))
+        print('u,A,relative correction',u,A,q/approx-1)
+
+for u in [300000.,600000.]:
+    for A in [3.,12.,40.,100.]:
+        for x in [1.,7.]:
+            q,U,f=transport(x,u,A)
+            W=250/sqrt(x)
+            K=angular(A)[1]
+            assert abs(q*x*x/(e*u)-(470+W/2+m*U*U/e-f*((470+W)*(1+2*K)-W/2)))<1.e-9
+        print('normalized correction',u,A,normalized(7,u,A)*49*595/(470+125/sqrt(7))-1)

@@ -8,3 +8,10 @@ Selected public research activities with GPT-6.3 Astra (xhigh). Times are UTC. S
 - 2026-12-29 23:04–23:07 UTC. Searched for a direct CIP concentration prediction and reviewed the half-mass excursion-set prescription. Implemented a mass and redshift calculation using linear variance differences without the measured linear biases in the split.
 - 2026-12-29 23:07:02–23:07:09 UTC. Ran the transfer calculation, varying progenitor fraction and bin locations. Both tail signs agreed in every mass–redshift bin.
 - 2026-12-29 23:08:37–23:08:40 UTC. Added an alternative power-law calibration and its leave-one-out checks. Retained its larger errors in the output. The complete single-thread CPU run passed.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14314#issuecomment-8211474246) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/264022089db732764ae8a46efd0591d28604062b/problems/cosmology/PC-015771-concentration-response). The revision withdraws the half-mass attribution and adds a scale invariance argument and an independent reconstruction from rounded response factors.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

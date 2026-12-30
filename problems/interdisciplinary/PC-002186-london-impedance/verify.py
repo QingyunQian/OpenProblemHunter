@@ -64,7 +64,7 @@ def london():
     cent=moments[:,1:]/moments[:,0:1]
     r=np.linalg.norm(cent[:,None]-cent,axis=2)
     assert np.allclose(r,r.T) and 1500<moments[:,0].sum()<1650
-    return names,cent,r,np.stack([y01,y11])
+    return names,cent,r,np.stack([y01,y11]),geo
 
 
 from scipy.special import logsumexp
@@ -129,7 +129,7 @@ def report(y,features,k,groups):
     return beta,np.std(jack,axis=0)*np.sqrt(len(groups)-1),np.array(losses)
 
 def run():
-    names,c,r,yy=london()
+    names,c,r,yy,geo=london()
     L=roads(names)
     y=yy[1].copy()
     np.fill_diagonal(y,0)
@@ -152,35 +152,47 @@ def run():
     print('groups',groups,'cells',n*(n-1),'trips',y.sum())
     # Include origin to capture the opportunities at radius zero.
     W=(r[:,None,:]<r[:,:,None]).astype(float)
-    for variant,q,frac in [('main',J0,0),('alljobs',J,0),('midpoint',J0,.5),('prior',yy[0].sum(axis=0),0)]:
-        W1=W+frac*np.eye(len(r))[None,:,:]
-        F=dict(D=np.log(np.maximum(1,r[keep])),
-               L=np.log(np.maximum(1,(W1@L)[keep])),
-               J=np.log(np.maximum(1,(W1@q)[keep])),
-               B=np.not_equal.outer(b,b)[keep].astype(float))
-        if variant=='main':
-            i,j=np.where(~np.eye(n,dtype=bool))
-            z=np.stack([F[k][i,j] for k in 'LJ'],axis=1)
-            # Remove all 1 km bins and both endpoint dummies.
-            A=np.column_stack([np.eye(n)[i],np.eye(n)[j],np.eye(50)[np.floor(r[keep][i,j]).astype(int)]])
-            resid=z-A@np.linalg.lstsq(A,z,rcond=None)[0]
-            print('partial SD,corr',resid.std(0),np.corrcoef(resid.T)[0,1])
-            for s in (0,1):
-                cand=[]
-                for a in range(len(i)):
-                    ok=(abs(r[keep][i,j]-r[keep][i[a],j[a]])<0.25)&(abs(z[:,1-s]-z[a,1-s])<.10)
-                    h=np.argmax(abs(z[:,s]-z[a,s])*ok)
-                    cand.append((abs(z[h,s]-z[a,s])*ok[h],a,h))
-                _,a,h=max(cand)
-                for t in (a,h):
-                    print('matched',s,names[use[i[t]]],names[use[j[t]]],r[keep][i[t],j[t]],np.exp(z[t]))
-        print(variant)
-        Z={}
-        for k in (['D','L','J','DL','DJ','DLJ','DB','DBL','DBJ','DBLJ'] if variant=='main' else ['D','L','J','DLJ','DB','DBLJ']):
-            beta,jack,loss=report(y,F,k,groups)
-            Z[k]=loss
-            print(k,'beta',beta.round(5),'se',jack.round(5),'loss',round(loss.mean(),7))
-        for a,h in ([('D','L'),('D','J'),('D','DL'),('D','DJ'),('L','J'),('DL','DJ'),('D','DLJ'),('D','DB'),('DB','DBL'),('DB','DBJ'),('DB','DBLJ')] if variant=='main' else [('D','L'),('D','J'),('DB','DBLJ')]):
-            w=Z[a]-Z[h]
-            print(a,h,'gain',w.mean(),'fold SE',w.std()/np.sqrt(7),'wins',np.sum(w>0),w.round(5))
-if __name__=='__main__': run()
+
+    # Area integration on a regular lattice. The City and Westminster form one union.
+    def clouds(step):
+        patches={}
+        for feature in geo['features']:
+            rings=[np.radians(np.array(t)[:,:2]-[0.,51.5])*6371*[np.cos(np.radians(51.5)),1.] for t in feature['geometry']['coordinates']]
+            lo=rings[0].min(0)
+            hi=rings[0].max(0)
+            points=[]
+            for y0 in np.arange(lo[1]+step/2,hi[1],step):
+                xs=[]
+                for p in rings:
+                    a=p[:-1]
+                    h=p[1:]
+                    t=(a[:,1]>y0)!=(h[:,1]>y0)
+                    a,h=a[t],h[t]
+                    xs.extend(a[:,0]+(h[:,0]-a[:,0])*(y0-a[:,1])/(h[:,1]-a[:,1]))
+                xs.sort()
+                assert len(xs)%2==0
+                x0=np.arange(lo[0]+step/2,hi[0],step)
+                keepx=x0[np.searchsorted(xs,x0)%2==1]
+                if len(keepx):points.append(np.c_[keepx,np.full(len(keepx),y0)])
+            patches[feature['properties']['name']]=np.vstack(points)
+        return [np.vstack([patches[key] for key in name.split(',')]) for name in names]
+    def uniform(step):
+        m=np.empty_like(W)
+        for t,h in enumerate(clouds(step)):
+            for i in range(len(c)):
+                d=np.sort(np.linalg.norm(h-c[i],axis=1))
+                m[i,:,t]=np.searchsorted(d,r[i])/len(d)
+        assert np.all((m>=0)&(m<=1))
+        return m
+    for step in [0.,.20,.10,.05]:
+        Z=uniform(step) if step else W
+        D=np.log(np.maximum(1,r[keep]))
+        F=dict(D=D,B=np.not_equal.outer(b,b)[keep].astype(float),R=r[keep],Q=D**2,
+               L=np.log(np.maximum(1,(Z@L)[keep])),J=np.log(np.maximum(1,(Z@J0)[keep])))
+        for core in ['DB','DBR','DBQ']:
+            cv=report(y,F,core,groups)[2]
+            print('km',step,core,'loss',round(cv.mean(),7))
+            for suffix in ['L','J','LJ']:
+                z=report(y,F,core+suffix,groups)[2]
+                print(core+suffix,'loss %.7f gain %.7f wins %s'%(z.mean(),(cv-z).mean(),sum(z<cv)))
+if __name__=='__main__':run()

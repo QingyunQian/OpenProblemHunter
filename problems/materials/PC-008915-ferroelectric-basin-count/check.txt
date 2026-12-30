@@ -1,6 +1,6 @@
 BC angular certificate -469*T/50000 + u*(207*T/1250 - 1722/25) - 403*z/100 + 4413/1000
 Li derivative lower coefficient 0.22665559509687624
-Li angular expression and small-box bound 9519*r/25 - 12923*u**2/100 + 6083*u*z/100 - 729*u/125 - 1907*z**2/10 + 7*z/5 + 1521/1250 0.84902528
+Li angular expression and small-box bound 861*r/10 - 12923*u**2/100 - 311*u*z/5 - 729*u/125 - 1907*z**2/100 + 7*z/5 + 1521/1250 0.86111616
 BC axial fold temperatures K in [380,410]
 394.9779887991845 multiplicity 1
 BC 380 K: minima 1 nonzero |P| [0.22596334140388366]

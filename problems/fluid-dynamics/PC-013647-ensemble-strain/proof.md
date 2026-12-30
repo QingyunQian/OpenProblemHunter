@@ -1,6 +1,8 @@
-# Compression and cancellation in a conditional turbulence ensemble
+# PC-13647 · Half-sum and increment alignments in a finite conditional turbulence ensemble
 
-Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+**Partial result.** A 48-cubed low-Reynolds-number experiment without an identifiable constant-flux range. No inertial-range conclusion.
+
+I reran the 32-member experiment and added the missing half-sum in the same two-point frame, distinguishing energy fractions from angle distributions.
 
 ## Measurement
 
@@ -102,10 +104,16 @@ For a direct check take $w=u_1-u_{\rm ref}$ with member 1 and resolve its square
 
 [Ge, Rolland and Vassilicos (2023), Fig. 10 and accompanying text](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CF8F386F2EF2EE088CFE6CBE6E2857EE/S0022112023009679a.pdf/production_of_uncertainty_in_threedimensional_navierstokes_turbulence.pdf) report approximate pair shares 0.23, 0.19, 0.58 for F1/F2 in the present stretching-to-compression order in their similarity regime. Their [two-point study, Sec. 5 and Figs. 11–12](https://arxiv.org/pdf/2507.07314) reports enhanced strong compression alignment relative to stretching, with a weaker separation for the increments than one might infer from a one-point production argument.
 
-Here the local pair shares start at $(0.223,0.201,0.576)$ in snapshot 6, close to the reported similarity ratios. At snapshot 10 they are $(0.246,0.302,0.453)$ and by snapshot 12 they are $(0.265,0.327,0.409)$. The corresponding two-point triplets are $(0.326,0.326,0.348)$, $(0.345,0.257,0.398)$ and $(0.365,0.225,0.410)$. The two-point compression advantage over extension is modest. The ensemble weights continue to favor compression more strongly than the local pair as decorrelation progresses. A single difference vector has rank-one outer product and uses the reference strain, so its alignment need not agree with the principal axes of a conditional covariance in mean strain.
+Here the local pair shares start at $(0.223,0.201,0.576)$ in snapshot 6, close to the reported similarity ratios. At snapshot 10 they are $(0.246,0.302,0.453)$ and by snapshot 12 they are $(0.265,0.327,0.409)$. The corresponding two-point triplets are $(0.326,0.326,0.348)$, $(0.345,0.257,0.398)$ and $(0.365,0.225,0.410)$. For the increment the compression advantage over extension is modest. The half-sum behaves differently. The ensemble weights continue to favor compression more strongly than the local pair as decorrelation progresses. A single difference vector has rank-one outer product and uses the reference strain, so its alignment need not agree with the principal axes of a conditional covariance in mean strain.
+
+**Half-sum control.** At the same locations take $w_+=[w(x+r)+w(x)]/2$ and use the identical frame and energy weighting. In snapshots 6 through 12 the compressive shares are 0.4887, 0.5024, 0.4684, 0.4479, 0.4381, 0.4203 and 0.4056. At snapshot 6 the complete triplet is (0.2808, 0.2305, 0.4887). At 12 it is (0.3041, 0.2903, 0.4056). The compressive component is largest throughout, with a clearer preference at early lags than for the difference. At snapshot 12 its share is actually slightly smaller than the difference share. This distinguishes the two observables of Ge et al., Sec. 5.2, Fig. 11. Squared energy shares do not give a full angle distribution.
+
+**Resolution.** The measured $k_{\max}\eta$ is 0.875. The mean forward flux falls from 0.0888 at 2 to 0.0456 at 5 for mean dissipation 0.09993. No constant-flux interval has been resolved. The alignment comparison is a low-Reynolds-number box diagnostic.
 
 Use the natural stress $-C$ for the transfer decomposition. Adding a symmetric divergence-free tensor $G$ gives $\int G:D=\int \partial_j(G_{ij}U_i)=0$ by periodicity. This leaves the integrated work fixed while individual projected contributions can change. The measured angles and $c_i$ use the velocity covariance itself and are unchanged by such a rewrite of the mean equation. No assertion of pointwise alignment for all equivalent stresses follows.
 
 ## Reproducibility and scope
 
 [statistics.json](statistics.json) stores numerical summaries, the three-axis mean angle and mean squared cosine matrices, absolute weights and their variances, pairwise controls, split estimates and the SHA-256 for every analyzed input snapshot. Each raw file consists of three contiguous real float32 arrays in component, x, y, z order, with z fastest. [ensemble.cpp](ensemble.cpp) produces them. [verify.py](verify.py) checks the column and row normalizations, transfer contraction in two bases, totals, signs and cancellation. Snapshot bytes may vary across compiler, CPU and FFT library builds, especially after nonlinear error growth. The data address this reference trajectory. Different forcing protocols, independent reference fields, a resolution study and higher Reynolds numbers are needed to establish universality.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013647/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14341#issuecomment-8211918093) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/0bd43d964d856912361e917857587551fe965878/problems/fluid-dynamics/PC-013647-ensemble-strain) · [Sources and checks](README.md)

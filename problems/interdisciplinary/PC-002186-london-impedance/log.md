@@ -9,3 +9,10 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - 19:57:16–19:57:23, added a separate 2001 workplace proxy and direct fold-by-fold comparisons and reran all specifications. The older job map alone gave loss 2.56609. Distance won all eight splits against this earlier map.
 
 [ONS 2001 metadata](https://data.london.gov.uk/dataset/borough-commuting-patterns-census-2001-2npwx) · [SWS103 CSV](https://data.london.gov.uk/download/2npwx/4cef117c-e259-4066-a580-46a45f219368/commuting-patterns-borough.csv) · [ONS 2011 metadata](https://data.london.gov.uk/dataset/place-of-residence-by-place-of-work-local-authority-29jjq) · [WU01UK XLSX](https://data.london.gov.uk/download/29jjq/04761f51-f805-4153-8570-b559a745c960/place-residence-place-work-local-authorities-uk-2011.xlsx) · [Fixed polygons](https://raw.githubusercontent.com/radoi90/housequest-data/master/london_boroughs.geojson) · [DfT RDL0202a](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/71279/tsgb-2012.pdf) · [TfL §3.64–65](https://content.tfl.gov.uk/stt-socio-economic-year-2-final-report-may-2024.pdf) · [Urban scaling review](https://arxiv.org/abs/2111.08365) · [Molinero and Thurner](https://arxiv.org/abs/1908.07470) · [Street centrality](https://arxiv.org/abs/2502.12006)
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14168#issuecomment-8210004409) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2562f72e16a0c9bd8953ceced31416d08be4f192/problems/interdisciplinary/PC-002186-london-impedance). Following the review, I withdraw the conditional road claim and cross two flexible baselines with three spatial resolutions. The census parsing is shared with PC-2185.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

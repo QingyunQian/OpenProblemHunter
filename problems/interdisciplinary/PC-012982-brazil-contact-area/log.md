@@ -10,3 +10,10 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - 20:13:43–20:13:49. On a single CPU thread the full check added HC3 and CR1 intervals, a restricted wild cluster test, and matched pairs. The ordinary state t interval reached 0.00151. The 255 pairs within 5% in population gave −0.04377. All normalized names and area sums passed.
 - 20:15–20:19. Located [MapBiomas annual urbanization](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/urbanizacao-anual/) and its [30 m coverage statistics](https://brasil.mapbiomas.org/downloads/estatisticas/). The first download yielded a large-file information page. The public download form returned the Collection 11 archive at 20:18:23. The workbook audit identified the geocode, class and annual hectare fields in COVERAGE_11.
 - 20:19:59–20:21:15 by the remote UTC clock. The complete `python3 verify.py --map` run verified both sources, aggregated class 24 by municipality, and gave 2013 elasticity −0.05185 against −0.04135 with IBGE 2019. With 2013 land cover the equal-city discrepancy interval includes zero. The report records this qualification.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8210240646) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b7ddaf73c9c4d71915e4653b4a30c3b98fb5095/problems/interdisciplinary/PC-012982-brazil-contact-area). The revision replaces the level test with a sampling sensitivity analysis and an explicit nonidentification argument. It uses the Alencar and IBGE data.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

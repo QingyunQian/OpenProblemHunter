@@ -1,21 +1,25 @@
-# PC-15771 · Transferring a formation response from primordial amplitude to baryon compensation
+# PC-15771 · Empirical transfer of concentration-tertile responses across two perturbations
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-015771/)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015771/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14314#issuecomment-8211474246) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/264022089db732764ae8a46efd0591d28604062b/problems/cosmology/PC-015771-concentration-response)
 
-At fixed mass, moving probability across *fixed* concentration cuts changes the bias of the tails. A formation-history model calibrated only on a second response experiment predicts the two tail shifts for the twelve mass–redshift samples in the published CIP experiment. The main tests use the splitting, for which the overall abundance response cancels.
+**Partial result.** With signs and sizes calibrated from the primordial-amplitude response, the compensated baryon response gaps have high/low RMS 0.227/0.268. A different amplitude interpolation gives 0.233/0.259.
 
-[Derivation and results](proof.md) · [Reproduction script](verify.py) · [Run output](check.txt) · [Research record](log.md)
+Partial empirical relation. Neither the signs of the fitted coefficients nor a unique formation scale are derived.
+
+The revision withdraws the half-mass attribution and adds a scale invariance argument and an independent reconstruction from rounded response factors.
+
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-In Python 3 with NumPy 2.2.6, SciPy 1.15.3 and CAMB 2.1.0 run `python -B verify.py`. The two digitizations and analysis are included. The code computes three linear spectra, derives response coefficients, checks the inferred sign and compares the predictions with the digitized points. No simulation catalogue or external data download is needed. Approximate values from the figures are suitable for scale comparisons only.
+Run python3 -B transfer.py with NumPy. See [output](transfer.txt). This checks the tail residuals using the original digitizations and rounded factors from [the archived run](check.txt). The full CAMB calculation in verify.py was not rerun for this revision.
 
-## References
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-015771/)
 
 - [Barreira, Sec. 4.1 and Fig. 3, CIP response data](https://arxiv.org/pdf/2302.01927)
 - [Lazeyras et al., Fig. 4, primordial-amplitude calibration](https://arxiv.org/pdf/2209.07251)
 - [Zentner, Sec. VII C, halo formation times](https://arxiv.org/pdf/astro-ph/0611454)
-
-Text and original data CC BY 4.0. Code Apache-2.0. Source materials remain under their respective terms.

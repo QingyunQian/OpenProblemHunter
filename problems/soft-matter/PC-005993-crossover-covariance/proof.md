@@ -1,4 +1,8 @@
-# The CRC onset tangent and the residual virial response
+# PC-5993 · An onset tangent identity and three virial slope measurements
+
+**Partial result.** Partial result. The microscopic terms are unevaluated at all three points. Neither their dominance nor reconstruction of the slope differences is claimed.
+
+I separate the equilibrium MD measurements from the missing microscopic CRC test and give an explicit derivative ambiguity.
 
 ## Two slopes on the same line
 
@@ -15,6 +19,10 @@ The volume factor cancels on normalization. Among temperature tangents this scor
  D_g S_{\rm ex}/k_B=\beta^2\mathrm{Var}(U)(g-\gamma_{\rm eq}).
 \]
 These are equilibrium identities, including for this potential shifted continuously to zero at the cutoff. For exact hidden scale invariance \(U=h(\rho)\Phi(\tilde R)+u_0(\rho)\), \(\gamma_{\rm eq}=d\ln h/dx\) and the score vanishes. Even in that case the crossover follows the same tangent only if its defining information is invariant in reduced units or has cancelling responses.
+
+### Missing measurements and a degeneracy
+
+At all three state points neither the configurational entropy $S_c$, the threshold count $n(1)$ nor their derivatives were evaluated. The simulated virial slope and slopes inferred from the onset temperatures cannot rank the terms in the boxed identity. Even if the entire log product were measured, a factorization problem would remain in the absence of independent microscopic input. Locally transform $S_c$ to $e^f S_c$ and $1+n$ to $e^{-f}(1+n)$ for a smooth function vanishing at the reference point. The product is fixed and the two log derivatives shift by opposite derivatives of $f$. For an interior positive count, arbitrary finite gradients are possible in a sufficiently small neighborhood. This is a degeneracy of inference from the product alone, not an invariance of independently specified microscopic definitions.
 
 ### The additional CRC measurement
 
@@ -73,3 +81,5 @@ The binary mixture has 256 A and 64 B, unit masses, AA, AB, BB lengths \(1,0.8,0
 Deleting each of twelve equal contiguous blocks at a density in turn gives jackknife spreads .060, .042 and .024. Using only the last halves gives 5.243, 4.845 and 4.530. Seed variation and slow relaxation matter. The kinetic ratios are within one percent of target on each primary trajectory and the final center-of-mass-subtracted mean-square displacements exceed .83. These diagnostics do not guarantee full decorrelation or eliminate finite-size and onset-definition uncertainties.
 
 As a separate check, seed 6054 increases post-melt equilibration and production by a factor of four at the base step. Its three slopes are 5.260, 4.767 and 4.556 with final displacements squared of 4.55, 3.52 and 2.92. It preserves the decline and the opposing endpoint deviations. The small discrepancy at 1.4 is not resolved. At 1.2 the control shift exceeds the primary within-series jackknife spread, so the table digits are for reproduction only. Neither the sign of an exact pointwise derivative error nor the microscopic decomposition can be inferred from three temperatures alone. The microscopic formula specifies the missing measurements.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005993/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14064#issuecomment-8209178265) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/f3e6735af2542b018dccacbc5b9963e242f5e802/problems/soft-matter/PC-005993-crossover-covariance) · [Sources and checks](README.md)

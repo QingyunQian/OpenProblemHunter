@@ -1,15 +1,25 @@
-# PC-1806 · Spontaneous collapse by causal mass pulses
+# PC-1806 · Reference-sensitive mass pulses for massive real scalars under a weak-probe scaling
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Physics Commons question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001806/) · **Full solution**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001806/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14108#issuecomment-8209459555) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c20b70eb4146f4f0c7fd10965f62dfb06ab86ca0/problems/quantum-physics/PC-001806-causal-mass-pulses)
 
-One existence proposal for prescribed curved backgrounds. A spontaneous probe couples coherently to the rest-mass derivative of the matter action through a compact smooth change of the Klein–Gordon mass term. Its outcome becomes available only after causal collection. The proof treats both the selected and unread laws, the finite local energy cost, the weak-field limit to mass-density CSL, and the resulting curvature spectrum in a quadratic single-inflaton perturbation theory.
+**Partial result.** For the specified massive scalar probes the unread channel is phase independent but individual outcome probabilities have spread equal to the modulus of the branch overlap under relative rephasing. The CSL limit uses an explicitly scaled intensity and coupling.
 
-The theory adds a physical probe medium, with rest directions, spacetime profiles, spacing and phase calibration. It requires no choice of evolution foliation. It concerns massive scalar fields and makes no empirical claim about which collapse model is realized. The diffusion limit includes a specified weak-probe scaling with light speed. Keeping the event density fixed gives jump dynamics.
+Partial model only. The Hadamard reference is free input. The massless coupling vanishes, Dirac matter is not covered and requirement (iii) is addressed only under the stated c-dependent scaling.
 
-Run `python3 verify.py` using Python 3.9+ with no external dependencies. [The check](verify.py) covers the control/readout identity, Poisson decoherence limit and a forced oscillator test of the covariance formula. These are independent checks of components, not a CMB fit.
+Building on the cited causal measurement literature, I make the calibration dependence explicit and restrict the field and parameter claims.
 
-[Proof](proof.md) · [Research record](log.md)
+[Derivation](proof.md) · [Record](log.md)
 
-Text and data CC BY 4.0. Code, where present, Apache-2.0.
+## Reproduction
+
+Run python3 -B verify.py using NumPy and SciPy. See [recomputed output](check.txt). These illustrative checks do not establish a general field-theory limit.
+
+## Sources
+
+[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-001806/)
+
+[Juárez-Aubry, Kay and Sudarsky](https://arxiv.org/abs/1708.09371) · [Fewster and Verch](https://arxiv.org/abs/1810.06512) · [Verch, Theorem 3.6](https://arxiv.org/pdf/funct-an/9609004) · [Benavides Navarro and Minguzzi](https://arxiv.org/abs/1108.5120) · [Gordon et al.](https://arxiv.org/pdf/astro-ph/0009131) · [Collapse test context](https://arxiv.org/abs/2203.04231) · [Semiclassical gravity context](https://arxiv.org/abs/2506.17149)
+
+Text and data CC BY 4.0. Code Apache-2.0.

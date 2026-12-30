@@ -1,6 +1,24 @@
-# Joint thermal and inflow stability of magnetized, opaque AGN disks
+# PC-7078 · Column response tests for joint thermal and inflow stability in an opaque disk
 
-## Answer and domain
+**Partial result.** Conditional disk model. The cooling derivatives at fixed column and fixed temperature and the magnetic flux response during compression and mass exchange have not been determined for real AGN disks.
+
+I credit Piran's stability criteria and Zheng et al.'s thermal threshold including advection. I work out the independent column constraints, paired counterexamples and a specific lagged response.
+
+## Attribution and incremental test
+
+The background is [Piran, ApJ 221, 652 (1978)](https://doi.org/10.1086/156069) and [Zheng, Yuan, Gu and Lu (2011), Eq. 16](https://arxiv.org/pdf/1103.0347). The instantaneous thermal and secular criteria below ($A>0,B>0$ for nonmarginal long waves) are Piran's criteria expressed in response derivatives. For scattering opacity, insert $n=2\gamma$ in the hydrostatic law below. Multiplication of the fixed-column $A$ by $(1+g+nm)/2$ gives $5g+2(n+2)m-2$. With an advected fraction $f$ and $Q_{\rm adv}/Q^+\propto H^2$, it gives instead
+
+$$5g+2(n+2)m-2+f[6-8g-(8+2n)m].$$
+
+This is the negative of the thermal instability discriminant in Zheng et al. in the same convention for the advected fraction. The quarter-pressure threshold and the advective thermal condition therefore receive no novelty claim.
+
+The specific tests worked out here concern changing the independent column response at fixed thermal response, the opacity and mass-dependent flux inequalities, and an explicit finite stress-time transfer function. For example, for $0<m<1$, $g=0$, $n=2$, $c>0$, stability on the thermally damped branch requires
+
+$$\mu>\frac{1-2m}{2m}-\frac{4(1-m)\ell}{mc}.$$
+
+This is obtained by solving the combined secular inequality below. A measurement of $m$ and the thermal criterion alone leaves a full half-line of unstable column closures. The stress delay and the selected nonlinear loss law are model assumptions. No survey-level priority is asserted for such closures.
+
+## Domain
 
 Radiation dominance alone fixes neither mode. The discriminant for slow mass redistribution involves a *second*, independent response of the escaping flux to column mass. In the pure-radiation, constant-$\alpha$, radiatively cooled limit, let the effective transport depth obey locally
 $\bar\tau\propto P_{\rm rad}^{-s}\Sigma^\ell$.
@@ -112,3 +130,5 @@ $$
 A stationary turbulent input is filtered by this gain. Its maximum is at $\omega t=\sqrt{qB}$, a broad band for strong damping. Slow spatially varying stress offsets are compensated by mass redistribution. Fast ones are thermally filtered. The uniform $q=0$ case has no such low-frequency cancellation. In the presence of advective losses one must use just the surface-radiation derivatives in the output row, retaining total losses in the dynamics. A fluctuating external supply, direct coronal emission and reprocessing have different transfer functions.
 
 Thus stability allows substantial stochastic variability, enhanced response near weak damping and separate opacity-driven convection cycles. Jiang and Blaes found luminosity variations by factors of roughly 3–6 on year scales in one global iron-bump calculation. This is an example, not a general amplitude prediction. For $10^8 M_\odot$ at $20GM/c_{\rm light}^2$ with $\alpha=0.03$, $(\alpha\Omega)^{-1}\approx17$ days. The radial time estimate $(R/H)^2/(\alpha\Omega)$ at $H/R=0.005$ is about $1,860$ years. These are scale estimates, distinct from the exact derivative-dependent pole times. Absence of observed cycles over decades is weak evidence. A unique amplitude, long-term occupation fraction or limit period would require the input fluctuation spectrum, boundary feeding, radial coupling, flux evolution and the loss function away from the observed state. The opposite-sign constructions above demonstrate the ambiguity already at linear order.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007078/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14091#issuecomment-8209449161) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/04f1071c5554de5be8b45139d133a4cf0f832eeb/problems/astrophysics/PC-007078-coupled-disk-stability) · [Sources and checks](README.md)

@@ -122,3 +122,8 @@ def main():
     print('PASS')
 if __name__=='__main__':
     main()
+
+for ph,data in [(.83,5.2),(.95,4.6)]:
+    pred=-2.5*1.453*drag(ph,nu0)[0]
+    print(ph,'glass prediction, observed/predicted, required eta',pred,data/pred,-data/(2.5*1.453))
+    assert 0<pred<data

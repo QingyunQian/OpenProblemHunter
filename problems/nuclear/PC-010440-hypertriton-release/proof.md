@@ -1,8 +1,8 @@
-# A compact-release bound and four-channel hypertriton yields in a diluting gas
+# PC-10440 · Conditional bound and continuum split for compact Lambda-d release
 
-## Result
+**Partial result.** Partial model calculation. The initial fraction, survival law, interaction and drive are chosen inputs. No physical breakup probability or general thermal shortfall is established.
 
-An initially compact state can spread to halo dimensions without becoming a bound halo. Below I compute the asymptotic branching probabilities in a release model, including coherent time-dependent evolution and a diluting gas. I also give an analytic upper bound independent of the release packet's detailed shape. In this regime a population equal to the final thermal abundance falls well short of that abundance after evolution.
+This revision isolates the Lambda-d calculation, gives the exact dependence on the two assumed probabilities and limits the precursor comparison to these inputs.
 
 Section IV of [The Hypertriton Puzzle](https://arxiv.org/pdf/2410.05569) distinguishes persistence of a compact precursor from its eventual bound fraction. I use a $\Lambda d$ halo channel, motivated by [three-body calculations](https://arxiv.org/abs/nucl-th/9608026). The interactions below are an effective model. Their strengths are specified inputs, without a claim that the fireball potential or the precursor wave function is experimentally determined. I measure energy in MeV, distance in fm and time in fm/$c$.
 
@@ -67,7 +67,10 @@ This also holds for a coherent multichannel drive on the direct sum with its vac
 
 For the selected exponential field the area is 50 MeV fm/$c$. With $B=0.1,0.2,0.4$ the values of $p_R$ are 0.1641, 0.2236 and 0.3003. The collision-free bounds after driving are **0.2677, 0.3369, 0.4216**. Even with $f=1$ and no loss, reaching 90 percent would require respective areas of at least 328, 299, 264 MeV fm/$c$. These are necessary conditions. An energy shift proportional to the identity has zero width and cannot by itself help. For a different short-distance halo interaction one should replace $p_R$ by its actual interior norm.
 
-## Branching calculation
+## Conditional branching calculation
+
+Only the bound versus continuum split within the $\Lambda d$ sector is computed dynamically. Let $p$ be its conditional bound probability. The displayed weights are exactly $(Sfp,Sf(1-p),S(1-f),1-S)$ in table order. Varying the assumed $S,f$ over their unit squares gives bound probability anywhere in $[0,p]$, but the bound-to-continuum odds remain $p/(1-p)$ for $Sf>0$ and $p<1$. That is the prediction invariant to these two assumptions. There is no sourced breakup cross section or calculation of transitions into the $pn\Lambda$ sector here. The drive strength 10 MeV, duration parameter 5 fm/c and 1.4 fm well radius are illustrative inputs only.
+
 
 The code computes the exact vacuum overlap by quadrature and evolves the conditional first component with centered radial differences and midpoint Crank–Nicolson steps. The step is the unitary Cayley transform of the Hermitian discretization. It projects onto the lowest eigenvector of the **vacuum** grid Hamiltonian at time 30. Ignoring the remaining drive changes the probability by at most $W\tau e^{-6}/(2\hbar)<0.00032$ from the same differential inequality.
 
@@ -79,8 +82,10 @@ The code computes the exact vacuum overlap by quadrature and evolves the conditi
 
 The last column is the reciprocal of the final bound probability. Digits show reproducibility. At box size 160, halving the mesh and time step from $(0.02,0.025)$ to $(0.01,0.0125)$ changes $p(30)$ by less than $10^{-4}$. Extending the box from 120 to 160 on the middle mesh changes it by less than $5\cdot10^{-6}$. Removing the drive preserves the initial overlap at grid accuracy. These are convergence diagnostics. The preceding analytic obstruction is independent of the discretization.
 
-## Decision
+## Conditional implication
 
-In this regime even a protected lifetime, a low mean excitation and an attractive residual field do not convert a thermal number of compact clusters to a thermal number of halos. With the computed branching probabilities the shortfall requires five to ten times as many precursors, or an additional source. The collision-free bound shows why just reducing the assumed breakup cross section is insufficient. An extended initial halo tail, much larger off-diagonal coherent coupling, dissipative capture or continuing production from uncorrelated constituents could change this conclusion. Neither the separation energy nor the thermal yield alone fixes those inputs.
+For these specific model inputs even a protected lifetime, a low mean excitation and an attractive residual field do not convert a thermal number of compact clusters to a thermal number of halos. With the computed branching probabilities the shortfall requires five to ten times as many precursors, or an additional source. The collision-free bound shows why just reducing the assumed breakup cross section is insufficient. An extended initial halo tail, much larger off-diagonal coherent coupling, dissipative capture or continuing production from uncorrelated constituents could change this conclusion. Neither the separation energy nor the thermal yield alone fixes those inputs.
 
 [References and reproducibility](README.md)
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010440/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13791#issuecomment-8206809349) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/36b54d3d2c6659a5e20a9c3d23b9f784418ac97c/problems/nuclear/PC-010440-hypertriton-release) · [Sources and checks](README.md)

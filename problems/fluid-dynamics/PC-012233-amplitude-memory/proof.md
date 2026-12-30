@@ -1,8 +1,8 @@
-# Radial transfer and the crossover of Fourier velocity magnitudes
+# PC-12233 · Direction-pooled Fourier amplitude decay in two forced finite-box runs
 
-## Nonuniform advection and the reversal of radial transfer
+**Partial result.** Finite-box description only. The high-Reynolds-number mechanism and a predictive slow-regime law remain open.
 
-The initial decorrelation comes from triads that change the **length** of a Fourier velocity vector. The same advecting band produces a strong negative lobe in the delayed covariance of the amplitude rates. This brakes the initial loss, leaving a much smaller, approximately proportional transfer over a finite range of later delays. The result below separates the contributions without fitting any Fourier phases. It gives exact criteria for the crossover and a numerical test in two forced three-dimensional flows. The late rate depends on the flow.
+The new calculation reports both centerings, separates their zero-lag variance exactly and reruns the longer seed-777 test. The earlier per-mode summaries are superseded.
 
 ### 1. Radial projection in Fourier space
 
@@ -58,7 +58,7 @@ D_{B,k}(q)=K_B(t)/(k^2 C(0)),\quad
 Y_k(q)=\sum_B\int_0^q D_{B,k}(v)\,dv,\quad
 \rho_k(q)=1-\int_0^qY_k(v)\,dv .
 \]
-Then \(H/k=Y_k/\rho_k\). The first zero of \(\rho_k\sum_B D_{B,k}+Y_k^2\) from positive to negative gives \(kt_c\). This predicts the sign change, turnover and late rate from **which advecting modes** supply the short transfer and its anticorrelation. When the normalized transfer lobes move little in \(q\), \(t_c\) scales as \(1/k\). The remaining ratio \(Y_k/\rho_k\) in a later window need not be shell independent. The early collapse and loss of collapse at later times therefore do not imply a \(k^2t\) law for the modulus, as one might infer for the complex velocity from a sweeping theory.
+Then \(H/k=Y_k/\rho_k\). The first zero of \(\rho_k\sum_B D_{B,k}+Y_k^2\) from positive to negative gives \(kt_c\). Given the transfer correlations as inputs this reconstructs the sign change, turnover and late rate from **which advecting modes** supply the short transfer and its anticorrelation. When the normalized transfer lobes move little in \(q\), \(t_c\) scales as \(1/k\). The remaining ratio \(Y_k/\rho_k\) in a later window need not be shell independent. The early collapse and loss of collapse at later times therefore do not imply a \(k^2t\) law for the modulus, as one might infer for the complex velocity from a sweeping theory.
 
 An alternative explanation would be a slowly fluctuating amplitude common to the entire shell. This possibility can be tested without fitting a second decay. In each shell set \(b=\overline{a_{\bf k}}\), \(d_{\bf k}=a_{\bf k}-b\), where the bar averages directions. Because \(\bar d=0\) at every time, exactly
 \[
@@ -68,40 +68,22 @@ C(t)=\langle b(0)b(t)\rangle+
 \]
 This decomposition also tests whether the slower signal persists in directional fluctuations.
 
-### 3. Direct three-dimensional test
 
-The verifier evolves the forced viscous equations on a \(2\pi\) cube using a \(32^3\) real grid, transverse projection, spherical de-aliasing \(0<3|{\bf k}|<32\), rotational-form nonlinearity and two-step Adams–Bashforth time stepping after an Euler start. Negative damping on \(0<|{\bf p}|\le2\) supplies unit mean power per unit mass, normalized at every step. Start from projected isotropic random low-mode data, spin up for 12 units, then sample at twice the step. The main case has \(\nu=0.06\), step 0.01 and sample duration 40. The four consecutive block mean dissipations are 0.991, 0.998, 0.990 and 1.007. The check is a stationary finite-box approximation with cubic lattice symmetries, not a high-Reynolds-number extrapolation.
+### 3. Reference-time and direction means
 
-Each printed shell has radial half-width 0.5 and counts only one of each conjugate pair. Subtract a temporal mean for each coefficient separately so variation of the spectrum within a finite bin does not appear as nondecaying covariance. The instantaneous projected transfer is computed in two ways. For the total, \(u\times\omega\) and the advective form differ only by a gradient. For the low band, explicitly transform \(-u_{\le2}\cdot\nabla u\), with the remaining advectors obtained by subtraction. The largest discrepancy from dropping the gradient and the largest radial budget residual are both below \(10^{-15}\) in the main run. The antisymmetrized rate in (3) can also be compared with a centered difference of the measured covariance. The maximum absolute difference after division by shell radius is below 0.009 for all six shells. In the tabulations the radial budget uses directly measured transfers. The \(D\)'s in the quick analysis use numerical differentiation of their printed antisymmetric correlations, not a second numerical derivative of \(C\).
+Use the same $32^3$ periodic calculation in pooled.py, with $\nu=0.06$, step 0.01, sampling interval 0.02 and warmup 12. At each **exact** squared radius $s$ take a joint mean $\mu_s$ over times and one representative of each conjugate mode. The omitted conjugates have equal amplitude. Pool products of $A_i(t)-\mu_{s_i}$ and $A_i(t+\tau)-\mu_{s_i}$ over all available pairs and modes with $|\sqrt{s_i}-k|<0.5$. The fits are negative slopes of log normalized covariance versus time, equally weighted over lags in $6\le k\tau<8$. All these covariance ratios exceed the 0.025 reporting floor.
 
-| \(k\) | \(\Omega_k/k\) | low-band curvature share | \(kt\) at first sampled negative \(K\) | \(kt_c\) | peak \(H/k\) | low-band share of return lobe |
-|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 0.804 | 0.956 | 1.12 | 1.68 | 0.632 | 0.973 |
-| 5 | 0.785 | 0.943 | 1.10 | 1.50 | 0.559 | 0.934 |
-| 6 | 0.748 | 0.922 | 1.08 | 1.44 | 0.484 | 0.901 |
-| 7 | 0.701 | 0.911 | 1.12 | 1.40 | 0.429 | 0.916 |
-| 8 | 0.665 | 0.903 | 1.28 | 1.44 | 0.387 | 0.922 |
-| 9 | 0.635 | 0.898 | 1.26 | 1.44 | 0.348 | 0.895 |
+| k | seed 12233, T=40, individual | pooled | seed 777, T=80, individual | pooled |
+|---|---:|---:|---:|---:|
+|4|1.144|0.659|1.750|1.237|
+|5|0.940|0.647|1.321|1.083|
+|6|1.017|0.783|1.676|1.442|
+|7|1.091|0.872|1.526|1.323|
+|8|1.058|0.859|1.552|1.351|
+|9|1.166|0.960|1.628|1.428|
 
-Here \(t_c\) maximizes \(H\) in \(0<kt<3\), and the final column is the ratio of signed sums of \(D_{\le2}\) and total \(D\) between that maximum and \(kt=6\). The slopes turn over at similar \(kt\), although the prefactors vary appreciably as the cutoff is approached. Crucially, the **same band of nonuniform advectors** supplies most of the anticorrelation as well as most of the initial curvature.
+Individual centering removes a variance term. Write $\bar A_i$ for a mode's sample mean and $d_i=\bar A_i-\mu_{s_i}$. At zero lag the variance difference is exactly the average $d_i^2$, since the within-mode residual sums to zero. The code checks this and finds fractions 4.7 to 5.2 percent of pooled variance in the short run and 1.8 to 2.8 percent to rounding in the long run. At nonzero lag the end-truncated within-mode residuals have nonvanishing cross terms with $d_i$ in general. Recomputing products avoids a constant-offset approximation.
 
-For a later test take \(6\le kt<8\). The entries are dimensionless rates except for the last column, the largest residual of a straight-line fit to \(\log\rho\) on the stated interval.
+Neither run gives a monotonic late rate across all k. The pooled rates change substantially when seed and duration change together. Those two effects are confounded. The forced band carries about 76 percent of the energy in both runs. This cannot establish a scale-independent slow rate, a universal scaling law or dominance of that band at larger Reynolds number. The transfer identities above require correlation data as input and do not independently close the dynamics.
 
-| \(k\) | mean \(H/k\) | standard deviation over lags | low-band contribution | fitted \(\gamma_k/k\) | max log residual |
-|---:|---:|---:|---:|---:|---:|
-| 4 | 0.283 | 0.023 | 0.215 | 0.286 | 0.0129 |
-| 5 | 0.190 | 0.006 | 0.184 | 0.188 | 0.0035 |
-| 6 | 0.169 | 0.006 | 0.160 | 0.169 | 0.0037 |
-| 7 | 0.156 | 0.009 | 0.134 | 0.155 | 0.0043 |
-| 8 | 0.133 | 0.008 | 0.090 | 0.132 | 0.0037 |
-| 9 | 0.130 | 0.001 | 0.100 | 0.130 | 0.0004 |
-
-For \(k=5\) through 9 the late fitted rates in simulation time thus range roughly from 0.94 to 1.17. Compare the different rates in \(4\le kt<6\) printed in the quick analysis. A perfect exponential across both intervals is not required by the test or seen in all shells. In \(6\le kt<8\) the mean share in (5) from the common shell signal has magnitude below 0.15 in all shells. A positive slow shell background cannot account for the observed tail by itself. The much larger signal resides in angular contrasts.
-
-### 4. Robust and nonuniversal aspects
-
-A second calculation changes the starting field, viscosity to 0.05, step to 0.008 and duration to 32. Its mean dissipation is 0.996. Across the six shells the low-band curvature share is 0.860–0.933, and the first sampled negative transfer covariance occurs at \(kt=1.024\)–1.152. For shells 5–9 the first rate peaks occur at \(kt=1.44\)–1.68. For shells 6–9, on \(4\le kt<6\), the maximum log-fit residuals are below 0.005 and the fitted rates divided by radius range from 0.235 to 0.328. At later lags the rates drift. In particular shell 4 reaches *negative* connected covariance. No logarithm of a negative covariance is used in the fits. Ratios close to zeros are unstable. The scripts skip individual samples with \(|C/C(0)|<0.002\) and omit fits when any tabulated value in a window is below 0.025.
-
-Thus a change in sign of the **radial transfers produced by spatially varying low modes**, in the sense of their delayed covariance with the total amplitude rate, accounts for both the early loss and the reduction in decay rate in these NS runs. A delayed near-constant fractional transfer accounts for the finite exponential windows. The characteristic inverse-wavenumber time is set by the normalized transfer lobes, while the late rate uses their much smaller signed residual and is more sensitive to the flow. This is a band-resolved mechanism with cross terms, not an assertion that removing one band would leave every other statistic fixed.
-
-The calculation tests the budget independently of the cited simulations. It does not determine the band shares in their unpublished trajectories. A larger-box test would falsify the proposed low-band dominance if the normalized curvature and the negative lobe were instead supplied by local triads, or if their turnover were fixed in a different lag variable. Equations (1)–(5) would still apply and would locate that alternative mechanism.
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012233/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8211023878) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/a3376bd08b33f0ed3e564c72f5e8773ffc35335f/problems/fluid-dynamics/PC-012233-amplitude-memory) · [Sources and checks](README.md)

@@ -8,3 +8,10 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 21:19–21:23 UTC. Added a second transport calculation with a common outward shape and no incident shell at the outer edge. Extended the angular refinement from the middle concentration to both extremes. The final check passed and the isolated response retained opposite signs for concentrations 2 and 12.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+
+## Revision of 30 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14236#issuecomment-8210523144) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/fdaf5a193514f5826c7ebd8491c43f4df223c755/problems/plasma/PC-010643-scattering-and-heat-flux). I replace the physical interpretation of the small sign changes by an exact flux decomposition and separate raw from boundary-normalized errors.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
