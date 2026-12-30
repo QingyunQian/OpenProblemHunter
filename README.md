@@ -223,6 +223,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;4211](problems/PC-004211-local-frame-rmhd/) | **Local-field reduced MHD.** A moving-frame, compact-radial-filter RMHD formulation keeping the full high-pass field with an explicit RMS error budget. | Grade&nbsp;B |
+| [PC&#8209;6660](problems/plasma/PC-006660-reconnection-mass-frequency-convergence/) | **Reconnection convergence by observable class.** Five Vlasov–Maxwell theorems and 116 charge-conserving PIC runs up to physical m<sub>i</sub>/m<sub>e</sub> = 1836 classify exhaust and EDR wave convergence into four distinct classes with explicit tolerance boundaries. | Under&nbsp;review |
 | [PC&#8209;13325](problems/plasma/PC-013325-beam-driven-switchback-growth/) | **Beam-driven reversals stay kinetic.** Six expanding-box no-go theorems and dual 2D3V Hybrid-PIC + Hall-MHD simulations show ~10 d<sub>i</sub> ion-beam reversals cannot grow or merge into fluid-scale PSP switchbacks. | Under&nbsp;review |
 
 ### Soft matter

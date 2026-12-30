@@ -1,0 +1,53 @@
+================================================================================
+PC-006660 INDEPENDENT VERIFICATION SUITE
+================================================================================
+
+=== [SUITE 1] EXACT DIMENSIONLESS SCALE HIERARCHY & POWER BRIDGE (THEOREM 1) ===
+  Self-contained Faddeeva w(z) verified to <1e-12 (w(0)=1.00000000000003, w(i)=0.42758357615581)
+  All 10 exact dimensionless Vlasov-Maxwell identities verified to <1e-14 across (mu, tau).
+
+=== [SUITE 2] EXACT WHISTLER DISPERSION & PERTURBATIVE ERROR LAW (THEOREM 4a) ===
+  Exact whistler perturbation verified; accidental cancellation at (mu=64,tau=4,k*de=1): 0.046% vs breakdown at k*de=0.3: 12.32%.
+
+=== [SUITE 3] EXACT KINETIC LHDI DISPERSION & ANOMALOUS DRAG (THEOREM 4b) ===
+  Exact kinetic LHDI verified: gamma/wLH jumps 34.1x (mu=25 -> 1836); drag_scale jumps 11.9x (mu=25 -> 1836) and 3.39x (mu=100 -> 1836); tau=2->50 factor = 10.54%.
+
+=== [SUITE 4] EXACT RELATIVISTIC KINETIC BUNEMAN & CONVECTIVE THRESHOLD (THEOREM 4c) ===
+  Exact Buneman dispersion verified at mu=1836: tau=1 rel_suppression=42.4%, lam/de=6.24 (N_lam=0.66<1), G_conv(tau=1,4,8,50)=(0.11, 0.53, 1.07, 6.74).
+
+=== [SUITE 5] VERIFICATION OF ALL 116 REMOTE PIC RUNS (scan_data.json) ===
+  All 116 unique PIC runs (119 table entries incl. 3 shared reference anchors) conservation checks passed: max|divE-rho|=3.23e-11, max|divB|=1.14e-13.
+  Noise-floor law verified: 1/N_ppc ratios=(0.487, 0.505) vs 0.500; tau^2 scaling ratio=3.81 vs 4.00.
+  Numerical control verified: grid R_avg shift (0.50->0.33 de)=2.38%, TSC vs CIC energy drift reduction=16.2x, CIC FGI breakdown verified at dx/lDe=13.9.
+  2D GEM scaling verified (incl. TSC FGI fix & mu=100): R_avg spread=10.9%, uix spread=10.1%, uex/vAi ~ mu^0.436 across mu=16..100 (R^2=0.9733), TSC dE drop=(8.8x, 7.2x, 9.5x), WEk_net(tau=1.5/1.0)=0.586 vs theory 0.615.
+  2D3V LHDI physical-ratio campaign verified: dE_net/Eai ~ mu^0.592 (mu=64..1836, R^2=0.9382), mu^0.494 (mu=100..1836, R^2=0.9513), ratio(1836/100)=4.245 vs sqrt(18.36)=4.285; SNR wall at tau=8 verified (drag SNR=4.56).
+  1D3V EDR Debye-scale campaign verified: Buneman dE2/Eai2 ~ mu^1.032 (R^2=0.9923), t_pk ~ mu^0.393 (theory 1/3); Two-Stream dE2/Eai2 ~ tau^2.181 (full) / tau^1.920 (tau>=4, R^2=0.99650); finite-EDR tau=1 collapse=1.30% (TS), 0.45% (Bun).
+
+=== [SUITE 6] OBSERVABLE-DEPENDENT (mu, tau) TOLERANCE REGIONS (THEOREM 5) ===
+  Magnetotail (tau_phys=10):
+    eps=10%: Class I (R, u_ix): mu>=31, tau>=1.22 (joint: mu>=121, tau>=1.73)
+             Class II (u_ex/v_Ae, LHDI/E_Ae^2): mu>=169, tau>=3.04
+             Class III (Debye W_E/U_B): tau>=8.0, mu>=64
+             Class IV (unrescaled): u_ex/v_Ai needs mu>=1488; LHDI/E_Ai^2 needs mu>=1653; LHDI W_E/U_B needs tau>=9.53.
+  Magnetopause (tau_phys=50):
+    eps=10%: Class I (R, u_ix): mu>=31, tau>=1.22 (joint: mu>=121, tau>=1.73)
+             Class II (u_ex/v_Ae, LHDI/E_Ae^2): mu>=169, tau>=3.04
+             Class III (Debye W_E/U_B): tau>=8.0, mu>=64
+             Class IV (unrescaled): u_ex/v_Ai needs mu>=1488; LHDI/E_Ai^2 needs mu>=1653; LHDI W_E/U_B needs tau>=47.67.
+  MRX Lab (tau_phys=125):
+    eps=10%: Class I (R, u_ix): mu>=31, tau>=1.22 (joint: mu>=121, tau>=1.73)
+             Class II (u_ex/v_Ae, LHDI/E_Ae^2): mu>=169, tau>=3.04
+             Class III (Debye W_E/U_B): tau>=8.0, mu>=64
+             Class IV (unrescaled): u_ex/v_Ai needs mu>=1488; LHDI/E_Ai^2 needs mu>=1653; LHDI W_E/U_B needs tau>=119.18.
+
+=== [SUITE 7] LIVE C++17 COMPILATION & EXECUTION OF ALL THREE PIC SOLVERS ===
+  Compiled pic1d_edr cleanly.
+  Compiled pic2d_lhdi cleanly.
+  Compiled pic2d_rec cleanly.
+  Live 1D3V PIC (mu=1836, Lx=4 d_e): gauss=(7.4e-15, 1.7e-14), WE/UB jumps 23.3x from tau=1 (1.70e-03) to tau=8 (3.95e-02).
+  Live 2D3V LHDI PIC (mu=64, tau=2): gauss=(6.1e-14, 6.6e-14), drag/Eai=0.1121 vs noise=0.0538.
+  Live 2D3V GEM Reconnection PIC (mu=16, tau=1): gauss=1.9e-13, divB=2.8e-14, dE=2.57e-03, R_pk=0.2415, uix_pk=0.307, uex_pk/vAi=0.763.
+
+================================================================================
+ALL 7 VERIFICATION SUITES PASSED in 71.35s
+================================================================================
