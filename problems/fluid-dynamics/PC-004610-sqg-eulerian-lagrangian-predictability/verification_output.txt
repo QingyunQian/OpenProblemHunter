@@ -1,0 +1,75 @@
+==============================================================================
+PART 1: ANALYTICAL & PDE THEOREM VERIFICATION (PURE PYTHON STDLIB)
+==============================================================================
+[Thm 1] Riesz integral identity max rel err: 3.33e-04
+[Thm 1] Differential slope identity max abs err: u_perp=1.06e-05, theta=7.69e-06
+[Thm 1] Strict ordering z2_ut < z2_th < z2_up (when z2_up'<0): 100.0% (188 pts)
+[Thm 1] Bernard annihilation (Yaglom a=1): |L_par[r]| = 0.00e+00 (exact 0)
+[Thm 1] Bernard operator (K41 a=2/3): exact coef=-0.1389, rel err=3.41e-04
+[Thm 1] Bernard operator (Smooth a=2): exact coef=+0.7500, rel err=2.36e-04
+[Thm 2] Gaussian null: int=1.00000000, <chi>=0.14159265 (pi-3=0.14159265), CDF(7-4sqrt3)=0.50000000, P(chi<0.05)=0.425918 (exact 0.425918)
+[Thm 2] Pumir-Wilkinson exact Kendall-sphere PDF/CDF normalization: < 1e-8 PASS
+[Thm 2] Short-time ballistic: emp=0.17772 vs S2_th/3=0.18119
+[Thm 2] Short-time shape:     emp=68.01403 vs 8*S2_th/l0^2=69.57544
+[Thm 2] Universal Factor-8 ratio: emp=7.97307 (exact 8.00000)
+[Thm 3] FP PDE D=2: S1=1.78149 (ex 1.75583, 1.46%), kurt=5.6092 (ex 5.6000, 0.16%), Var(lnS)=3.5548 (ex 3.5544, 0.01%)
+[Thm 3] FP PDE D=4: S1=9.90791 (ex 9.83265, 0.77%), kurt=2.9530 (ex 2.9464, 0.22%), Var(lnS)=1.6329 (ex 1.6319, 0.06%)
+PART 1 PASSED!
+
+==============================================================================
+PART 2: LIVE C++17 COMPILATION, UNIT TESTS & END-TO-END SQG DNS VERIFICATION
+==============================================================================
+  [sqg_engine] === RUNNING SQG ENGINE UNIT SELF-TESTS ===
+  [sqg_engine] [TEST 1] Vectorized SoA 2D FFT roundtrip max err (N=128): 2.39149e-15
+  [sqg_engine] [TEST 2] Cubic B-spline M=64 grid_err=2.2121e-15 offgrid_err=1.30726e-05 grad_err=0.000330645
+  [sqg_engine] [TEST 2] Cubic B-spline M=128 grid_err=2.23859e-15 offgrid_err=8.52351e-07 grad_err=3.95517e-05 order=3.938953
+  [sqg_engine] [TEST 2] Cubic B-spline M=256 grid_err=2.67377e-15 offgrid_err=5.27188e-08 grad_err=5.18452e-06 order=4.015060
+  [sqg_engine] [TEST 3] Inviscid conservation (200 steps in 1.42446s): dE/E=4.33629e-15 dH/H=6.78219e-16 Riesz(S2u-S2th)/S2th=8.77068e-15
+  [sqg_engine] [BENCH] N=256 5 RK4 steps: 0.420529s (84.1059 ms/step)
+  [sqg_engine] ALL SELF-TESTS PASSED!
+  [sqg_fast] === SQG FAST ENGINE SELF-TESTS ===
+  [sqg_fast] [TEST 1] Inviscid dE/E=4.09325e-07 dH/H=5.2856e-07 Riesz=1.61503e-08 TangentPDE_vs_FD=0.00013472
+  [sqg_fast] [TEST 2] Exact Ito energy injection check (T=1, I=1, 200 ens): <E(1)>=1.00626 (expect ~1.00)
+  [sqg_fast] [BENCH] N=256 (fft_thr=1): 11.7692 ms/RK4-step
+  [sqg_fast] ALL FAST SELF-TESTS PASSED!
+  [Live G1_dnsOU] 128^2 shape W1 vs live DNS = 0.0048 (KS=0.0587)
+  [Live 128^2 DNS] E=2.658, eps=0.451, bal=0.771, lam_E=0.274, lam_L=0.786 (lam_E/lam_L=0.349)
+  [Live 128^2 Thm1] Riesz err=1.79e-08, ord(ut<th<up)=100.0%, Yaglom<0=True, S3_up>0=True
+  [Live 128^2 Thm2] Factor-8=7.237, min<chi>=0.0276 (Gauss 0.1416), PW W1=0.0026 vs Gauss W1=0.1034 (39.7x better)
+  [Live 128^2 Thm4] Shared-forcing twin: Ed_rel(T)=0.006 (<1 partial sync), d_twin_rms(T)=4.226
+PART 2 PASSED in 91.5s!
+
+==============================================================================
+PART 3: DETERMINISTIC RE-ANALYSIS OF MULTI-RESOLUTION DNS ARCHIVE (256^2-1024^2)
+==============================================================================
+--- 3A. Cross-Re Eulerian Scaling Breakdown & Lyapunov Exponents (5 runs) ---
+  R1_256   (N= 256, Re_VBT=  1630, Re_f=  832): Riesz=2.0e-08, int=1.30%, ord=100%, z2(ut/th/up)=1.44/1.48/1.58, z_mix(2/3/4)=0.79/1.36/1.86, skew=+0.094 | lam_E=0.386, lam_L=0.841 (ratio=0.459, <k>_err/k_eta=0.239)
+  R2_256   (N= 256, Re_VBT=  3934, Re_f= 1694): Riesz=1.5e-08, int=1.41%, ord=100%, z2(ut/th/up)=1.44/1.47/1.55, z_mix(2/3/4)=0.71/1.24/1.71, skew=+0.118 | lam_E=0.497, lam_L=0.967 (ratio=0.514, <k>_err/k_eta=0.228)
+  R3_512   (N= 512, Re_VBT=  8181, Re_f= 3162): Riesz=1.2e-08, int=3.08%, ord=100%, z2(ut/th/up)=1.45/1.47/1.54, z_mix(2/3/4)=0.78/1.25/1.64, skew=+0.111 | lam_E=0.578, lam_L=1.021 (ratio=0.566, <k>_err/k_eta=0.230)
+  R4_512   (N= 512, Re_VBT= 14365, Re_f= 6386): Riesz=1.3e-08, int=0.36%, ord=100%, z2(ut/th/up)=1.23/1.27/1.36, z_mix(2/3/4)=0.75/1.13/1.47, skew=+0.131 | lam_E=0.919, lam_L=1.592 (ratio=0.577, <k>_err/k_eta=0.234)
+  R5_1024  (N=1024, Re_VBT= 24275, Re_f= 9924): Riesz=1.9e-04, int=2.15%, ord=100%, z2(ut/th/up)=1.32/1.35/1.43, z_mix(2/3/4)=0.78/1.31/1.89, skew=+0.094 | N/A
+
+--- 3B. Triplet Dispersion, Kendall-Sphere Shape Law & Equal-Time Closure Audit (5 runs) ---
+  R1_256  : Factor-8(sz=0,2,4)=[6.94, 6.66, 6.49], min<chi>=[0.0221, 0.0345, 0.0537], PW W1=0.0013 vs Gauss W1=0.0989 (77x better)
+  R2_256  : Factor-8(sz=0,2,4)=[6.45, 6.92, 7.67], min<chi>=[0.0229, 0.0343, 0.0544], PW W1=0.0013 vs Gauss W1=0.0986 (73x better)
+    FP PDE W1(lnS) [R2_256]: FP_Sup_D4=0.849 < FP_YagPure_D4=1.316 < FP_Mix_D4=2.432
+    2D Closure G1_R2_dnsOU   : W1(lnS)=0.404, W1(chi)=0.0121
+    2D Closure G2_R2_k41OU   : W1(lnS)=1.526, W1(chi)=0.0389
+    2D Closure G3_R2_kraich  : W1(lnS)=1.826, W1(chi)=0.0535
+  R3_512  : Factor-8(sz=0,2,4)=[7.48, 7.63, 7.28], min<chi>=[0.0197, 0.0269, 0.0413], PW W1=0.0008 vs Gauss W1=0.1078 (132x better)
+  R4_512  : Factor-8(sz=0,2,4)=[7.22, 6.48, 6.16], min<chi>=[0.0252, 0.0325, 0.0497], PW W1=0.0012 vs Gauss W1=0.1014 (85x better)
+    FP PDE W1(lnS) [R4_512]: FP_Sup_D4=1.139 < FP_YagPure_D4=1.506 < FP_Mix_D4=2.541
+    2D Closure G1_R4_dnsOU   : W1(lnS)=0.604, W1(chi)=0.0161
+    2D Closure G2_R4_k41OU   : W1(lnS)=1.577, W1(chi)=0.0408
+    2D Closure G3_R4_kraich  : W1(lnS)=2.384, W1(chi)=0.0454
+  R5_1024 : Factor-8(sz=0,2,4)=[6.92, 6.89, 3.91], min<chi>=[0.0199, 0.0279, 0.0415], PW W1=0.0019 vs Gauss W1=0.1064 (56x better)
+
+--- 3C. Shared-Forcing Eulerian vs Lagrangian Predictability Audit (3 Regime-II runs) ---
+  T1_256_inv   (N= 256): alpha_E=nan, Ed_rel_end=0.009, tau_L_intr/tau_E=nan, tau_L_twin/tau_E=nan, tau_L_twin/tau_L_intr=nan
+  T2_256_inv   (N= 256): alpha_E=0.409, Ed_rel_end=0.155, tau_L_intr/tau_E=0.620, tau_L_twin/tau_E=0.620, tau_L_twin/tau_L_intr=0.999
+  T2_256_long  (N= 256): alpha_E=0.410, Ed_rel_end=0.401, tau_L_intr/tau_E=0.416, tau_L_twin/tau_E=0.418, tau_L_twin/tau_L_intr=1.005
+PART 3 PASSED!
+
+==============================================================================
+ALL VERIFICATION CHECKS PASSED (total wall time: 98.0s)
+==============================================================================
