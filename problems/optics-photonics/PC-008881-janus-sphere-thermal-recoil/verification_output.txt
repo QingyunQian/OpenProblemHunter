@@ -1,0 +1,173 @@
+====================================================================================
+PC-008881 FULL INDEPENDENT VERIFICATION SUITE (Au-SiO2 JANUS SPHERE THERMAL RECOIL)
+OpenMP threads: 6
+====================================================================================
+
+====================================================================================
+SUITE 1: Exact VSWF Momentum Operator Sign & Direct First-Principles Poynting Check
+====================================================================================
+  [1a] Im(G0) VSWF expansion relative error (l<=13): 1.336e-15
+  [1b] Direct Cartesian partial_z E_reg(P,l,m) = sum p_{z; mu',mu} E_reg(mu'):
+       (M,l=1,m=1): rel_err(+i k a)=7.90e-10  vs  rel_err(-i k a, MK Eq.13)=2.02e+00
+       (N,l=1,m=1): rel_err(+i k a)=1.19e-09  vs  rel_err(-i k a, MK Eq.13)=1.58e+00
+       (N,l=1,m=0): rel_err(+i k a)=5.76e-09  vs  rel_err(-i k a, MK Eq.13)=5.76e-09
+       (M,l=2,m=1): rel_err(+i k a)=6.58e-10  vs  rel_err(-i k a, MK Eq.13)=5.98e-01
+       (N,l=2,m=1): rel_err(+i k a)=1.33e-09  vs  rel_err(-i k a, MK Eq.13)=4.10e-02
+  [1c] 2-Dipole First-Principles Poynting Momentum Flux vs VSWF T-Matrix Trace:
+       Emitter(+d) + Pos-pol metal(-d) [Yagi-Uda, kd=0.05]   : Fz_T=+3.338206e-11  Fz_Poynt=+3.338206e-11  ratio=1.0000000000
+       Emitter(+d) + Neg-pol scatter(-d) [Born sign, kd=0.05]: Fz_T=-3.397555e-11  Fz_Poynt=-3.397555e-11  ratio=1.0000000000
+       Lossless diel(+d) + Lossy metal(-d) [Milton toy]      : Fz_T=-5.599011e-13  Fz_Poynt=-5.599011e-13  ratio=1.0000000001
+       Emitter(+d) + Pos-pol metal(-d) [Retarded, kd=1.5]    : Fz_T=+9.337360e-10  Fz_Poynt=+9.337360e-10  ratio=1.0000000002
+  [PASS] Suite 1 verified to 10+ digits: exact sign F_z = +(2 hbar/pi) int d(omega) [n(T')-n(T)] ImTr(p_z T T^dag).
+
+====================================================================================
+SUITE 2: Exact Mesh-Free Separation-of-Variables Non-Perturbative a^7 Theory (Theorem 1)
+====================================================================================
+  [2a] Weak-chi Born recovery (chi=1e-5): ratio QS/Born = 1.00000895
+       Channel shares in Born limit: E1E2(m=0)=20.00%, E1E2(m=+-1)=30.00%, E1M1(m=+-1)=50.00% (exact: 20%, 30%, 50%)
+  [2b] Harmonic truncation N= 60: C7_exact = +9.8316757e+22 N/m^7 (E1E2_m0=33.56%, E1E2_m1=47.90%, E1M1_m1=18.54%)
+  [2b] Harmonic truncation N=120: C7_exact = +9.8319149e+22 N/m^7 (E1E2_m0=33.56%, E1E2_m1=47.89%, E1M1_m1=18.55%)
+       SiO2 + Ideal lossless metal : C7 = +9.8644105e+22 N/m^7 (diff vs real Au: +0.33%)
+       Weak-chi Born (SiO2-Au)     : C7 = -3.4069061e+26 N/m^7 (Born/exact = -3.4652e+03 -> WRONG SIGN & 3465x OVERESTIMATE)
+       Milton Toy (chiA=1, Reid Au): C7_exact = -3.252336e+20, C7_Born = -7.853582e+25 (Born/exact = +2.4148e+05)
+       Milton Toy (chiA=1, 9eV Au) : C7_exact = -3.263556e+20, C7_Born = -7.819899e+25 (Born/exact = +2.3961e+05)
+       Milton 2024 Eq.(44a) exact 1 um Born force = -7.81990e-17 N (pref=4.282e-18 N, Fhat=-18.261)
+  [PASS] Suite 2 complete.
+
+====================================================================================
+SUITE 3: Exact Analytical Mie Bounds, Optical Depths, & Fresnel-Kirchhoff GO Asymptote
+====================================================================================
+  [3a] Exact analytical Mie thermal power & absolute |F_z| <= P/c bound (T'=300 K, T=0 K):
+       a= 1.0 um: P_SiO2=1.8860e-09 W (0.327 BB), P_Au=7.7276e-11 W | 0.5*P_SiO2/c=3.1455e-18 N, P_BB_hemi/c=9.6262e-18 N
+       a=10.0 um: P_SiO2=5.4201e-07 W (0.939 BB), P_Au=7.3959e-09 W | 0.5*P_SiO2/c=9.0397e-16 N, P_BB_hemi/c=9.6262e-16 N
+  [3b] Exact Fresnel-Kirchhoff Geometric-Optics Asymptote (T'=300 K, T=0 K):
+       Stefan-Boltzmann check: J_BB=4.589468e+02 vs sigma T^4=4.593003e+02 W/m^2 (ratio=0.999230)
+       SiO2: eps_bar=0.8054, p_n=8.50352e-07 N/m^2 (q_bar=0.8332)
+       Au  : eps_bar=0.00977, p_n=8.57416e-09 N/m^2 (q_bar=0.00840)
+       Exact GO asymptote: F_z^GO(a) = -2.64452e-16 * (a / 10 um)^2 N
+                           P^GO(a)   = 2.35061e-07 * (a / 10 um)^2 W
+                           Asymptotic directivity F_z^GO / (P^GO / c) = -0.3373
+  [3c] Characteristic optical absorption depths (intensity decay l_abs = c / (2 w Im(n))) & Au skin depth:
+       lam= 6.50 um (w=2.90e+14): eps_SiO2= +1.35 +0.05i, l_abs(SiO2)= 26.48 um | delta_Au=22.16 nm
+       lam= 8.50 um (w=2.22e+14): eps_SiO2= -1.06 +0.87i, l_abs(SiO2)=  0.61 um | delta_Au=22.35 nm
+       lam= 9.28 um (w=2.03e+14): eps_SiO2= +1.60+11.57i, l_abs(SiO2)=  0.33 um | delta_Au=22.44 nm
+       lam=12.50 um (w=1.51e+14): eps_SiO2= +3.05 +1.06i, l_abs(SiO2)=  3.33 um | delta_Au=22.86 nm
+       lam=15.00 um (w=1.26e+14): eps_SiO2= +2.38 +0.17i, l_abs(SiO2)= 21.07 um | delta_Au=23.27 nm
+       lam=22.06 um (w=8.54e+13): eps_SiO2= +2.98 +9.49i, l_abs(SiO2)=  0.94 um | delta_Au=24.71 nm
+       lam=30.00 um (w=6.28e+13): eps_SiO2= +4.76 +0.33i, l_abs(SiO2)= 31.74 um | delta_Au=26.68 nm
+  [PASS] Suite 3 complete.
+
+====================================================================================
+SUITE 4: Full-Wave Validation (Mie, DtN l_dtn, Born finite-ka, & Independent Solver B)
+====================================================================================
+  [4a] Homogeneous Mie validation & mirror-symmetry zero-force null test (w=2e14 rad/s):
+       Homog Au   50nm : rel_err(t_M1)=1.37e-02, rel_err(t_N1)=1.24e-06 | |Fz_hom|=3.35e-23
+       Homog Au   1.0um: rel_err(t_M1)=2.28e-04, rel_err(t_N1)=8.25e-05 | |Fz_hom|=1.06e-14
+       Homog SiO2 1.0um: rel_err(t_M1)=1.36e-02, rel_err(t_N1)=2.89e-04 | |Fz_hom|=1.59e-11
+       Homog Au  10.0um: rel_err(t_M1)=9.96e-05, rel_err(t_N1)=1.95e-04 | |Fz_hom|=1.27e-12
+  [4b] Exterior DtN l_dtn convergence at a=10 nm (vs exact analytical QS C7=+9.8320e+22 N/m^7):
+       l_dtn= 4: Fz/a^7=+1.01448e+23 N/m^7 (ratio to exact QS = 1.03182) | E1E2=82.33% E1M1=17.66%
+       l_dtn=12: Fz/a^7=+1.00682e+23 N/m^7 (ratio to exact QS = 1.02403) | E1E2=82.15% E1M1=17.85%
+       l_dtn=20: Fz/a^7=+1.00155e+23 N/m^7 (ratio to exact QS = 1.01866) | E1E2=81.89% E1M1=18.11%
+       l_dtn=30: Fz/a^7=+9.99799e+22 N/m^7 (ratio to exact QS = 1.01689) | E1E2=81.68% E1M1=18.32%
+  [4c] Finite-ka weak-chi Born verification (chi=1e-2) vs Milton 2024 (-2pi/27 u^8 -> -0.927 u^4):
+       ka=0.05: ratio_to_a7=1.1139 | I_AB_script=-1.0126e-11 | I_AB/u^4=-0.0000 (Milton large-u: -0.927)
+       ka=0.20: ratio_to_a7=1.0931 | I_AB_script=-6.5120e-07 | I_AB/u^4=-0.0004 (Milton large-u: -0.927)
+       ka=0.50: ratio_to_a7=0.9832 | I_AB_script=-8.9372e-04 | I_AB/u^4=-0.0143 (Milton large-u: -0.927)
+       ka=1.00: ratio_to_a7=0.6716 | I_AB_script=-1.5628e-01 | I_AB/u^4=-0.1563 (Milton large-u: -0.927)
+       ka=2.00: ratio_to_a7=0.1521 | I_AB_script=-9.0595e+00 | I_AB/u^4=-0.5662 (Milton large-u: -0.927)
+       ka=4.00: ratio_to_a7=0.0140 | I_AB_script=-2.1293e+02 | I_AB/u^4=-0.8317 (Milton large-u: -0.927)
+       ka=6.00: ratio_to_a7=0.0028 | I_AB_script=-1.1051e+03 | I_AB/u^4=-0.8527 (Milton large-u: -0.927)
+  [4d] Independent Cross-Solver Check: Solver A (C++ Spherical Riccati FEM) vs Solver B (Python 2D Cylindrical Triangle FEM):
+       SiO2-Au 10nm  @2.03e14: SolverA=+8.81002e-12  SolverB=+8.80534e-12 (rel=0.05%) | Pwr rel=0.00%
+       SiO2-Au 200nm @2.03e14: SolverA=+7.50552e-03  SolverB=+7.56788e-03 (rel=0.83%) | Pwr rel=0.16%
+       SiO2-Au 1.0um @2.03e14: SolverA=-3.67994e+03  SolverB=-3.66274e+03 (rel=0.47%) | Pwr rel=0.22%
+       SiO2-Au 1.0um @2.20e14: SolverA=+1.58418e+04  SolverB=+1.58157e+04 (rel=0.16%) | Pwr rel=0.14%
+       SiO2-Au 2.0um @2.03e14: SolverA=-3.73261e+04  SolverB=-3.76938e+04 (rel=0.98%) | Pwr rel=0.12%
+  [PASS] Suite 4 complete: all Mie, DtN, Born, and cross-solver benchmarks passed.
+
+====================================================================================
+SUITE 5: Master Full-Wave 300 K Radius Sweep for Realistic SiO2-Au (8 nm to 20 um)
+====================================================================================
+      a_um         Fz_N    E1E2_N    E1M1_N    M1M2_N      Pwr_W Fz/(P/c)  Fz/C7a7   Fz/GO  alpha
+    0.0080 +2.09812e-34 +1.71e-34 +3.85e-35 +1.54e-39 4.9699e-16  +0.0000  +1.0176  -0.000     --
+    0.0150 +1.70184e-32 +1.40e-32 +3.06e-33 +4.18e-37 3.3115e-15  +0.0000  +1.0131  -0.000  +6.99
+    0.0250 +6.02562e-31 +4.99e-31 +1.04e-31 +3.57e-35 1.5699e-14  +0.0000  +1.0041  -0.000  +6.98
+    0.0400 +1.59013e-29 +1.34e-29 +2.51e-30 +1.55e-33 6.7174e-14  +0.0000  +0.9871  -0.000  +6.96
+    0.0700 +7.76105e-28 +6.76e-28 +1.01e-28 -8.49e-32 3.8709e-13  +0.0000  +0.9585  -0.000  +6.95
+    0.1200 +3.30887e-26 +2.95e-26 +3.59e-27 -4.79e-29 2.0226e-12  +0.0000  +0.9392  -0.000  +6.96
+    0.2200 +2.28763e-24 +2.08e-24 +2.20e-25 -8.31e-27 1.2216e-11  +0.0001  +0.9328  -0.000  +6.99
+    0.3500 +5.80070e-23 +5.44e-23 +3.96e-24 -3.45e-25 4.8412e-11  +0.0004  +0.9170  -0.000  +6.96
+    0.5000 +6.71329e-22 +6.68e-22 +8.99e-24 -6.43e-24 1.4180e-10  +0.0014  +0.8740  -0.001  +6.87
+    0.7500 +9.39479e-21 +1.11e-20 -1.58e-21 -1.80e-22 4.8843e-10  +0.0058  +0.7158  -0.006  +6.51
+    1.0000 +4.13011e-20 +7.25e-20 -2.99e-20 -1.82e-21 1.1611e-09  +0.0107  +0.4201  -0.016  +5.15
+    1.1500 +4.99952e-20 +1.64e-19 -1.10e-19 -5.47e-21 1.7469e-09  +0.0086  +0.1912  -0.014  +1.37
+    1.2800 +6.64370e-21 +2.84e-19 -2.70e-19 -1.23e-20 2.3732e-09  +0.0008  +0.0120  -0.002 -18.84
+    1.3200 -1.98253e-20 +3.29e-19 -3.39e-19 -1.54e-20 2.5854e-09  -0.0023  -0.0289  +0.004   FLIP
+    1.3600 -5.13641e-20 +3.77e-19 -4.16e-19 -1.89e-20 2.8046e-09  -0.0055  -0.0607  +0.011 +31.89
+    1.5000 -1.85371e-19 +5.65e-19 -7.29e-19 -3.55e-20 3.6203e-09  -0.0154  -0.1103  +0.031 +13.10
+    2.0000 -1.12531e-18 +1.35e-18 -2.39e-18 -1.95e-19 7.6466e-09  -0.0441  -0.0894  +0.106  +6.27
+    3.0000 -5.95171e-18 +2.51e-18 -7.74e-18 -1.32e-18 2.1848e-08  -0.0817  -0.0277  +0.250  +4.11
+    5.0000 -3.12329e-17 +2.41e-18 -2.23e-17 -6.43e-18 6.8033e-08  -0.1376  -0.0041  +0.472  +3.25
+    7.5000 -8.43855e-17 -8.31e-18 -3.08e-17 -1.44e-17 1.6374e-07  -0.1545  -0.0006  +0.567  +2.45
+   10.0000 -1.64919e-16 -1.87e-17 -3.18e-17 -2.09e-17 2.8891e-07  -0.1711  -0.0002  +0.624  +2.33
+   15.0000 -4.29714e-16 -2.92e-17 -3.52e-17 -2.83e-17 6.5985e-07  -0.1952  -0.0000  +0.722  +2.36
+   20.0000 -8.20222e-16 -3.31e-17 -4.34e-17 -3.41e-17 1.1494e-06  -0.2139  -0.0000  +0.775  +2.25
+
+  [5b] Spectral-Band Decomposition of F_z(a) across the 4 physical mid-IR bands:
+       Bands: B0(<1.15e14: 22um phonon), B1(1.15-1.85e14: semi-transp. window),
+              B2(1.85-2.10e14: 9.3um TO peak), B3(>2.10e14: 7.5-8.9um Frohlich SPhP)
+       a= 0.0150 um: Fz=+1.7018e-32 | B0=+2.110e-34 B1=+4.889e-34 B2=+1.325e-33 B3=+1.499e-32
+       a= 0.2200 um: Fz=+2.2876e-24 | B0=+2.899e-26 B1=+5.500e-26 B2=+1.528e-25 B3=+2.051e-24
+       a= 1.0000 um: Fz=+4.1301e-20 | B0=+1.153e-21 B1=-7.483e-23 B2=-1.880e-20 B3=+5.902e-20
+       a= 1.3200 um: Fz=-1.9825e-20 | B0=+7.813e-21 B1=-2.994e-20 B2=-2.237e-19 B3=+2.260e-19
+       a= 2.0000 um: Fz=-1.1253e-18 | B0=+1.108e-19 B1=-1.310e-18 B2=-4.425e-19 B3=+5.162e-19
+       a= 5.0000 um: Fz=-3.1233e-17 | B0=-8.834e-18 B1=-1.705e-17 B2=-2.510e-18 B3=-2.844e-18
+       a=10.0000 um: Fz=-1.6492e-16 | B0=-4.986e-17 B1=-7.196e-17 B2=-1.947e-17 B3=-2.363e-17
+
+====================================================================================
+SUITE 6: Mesh & Quadrature Convergence Audit across All 4 Physical Regimes
+====================================================================================
+  15nm  std  30f : Fz=+1.70184e-32 N | Pwr=3.3115e-15 W | Fz/(P/c)=+0.0000 (2.0s)
+  15nm  fine 48f : Fz=+1.66728e-32 N | Pwr=3.0335e-15 W | Fz/(P/c)=+0.0000 (9.3s)
+  220nm std  30f : Fz=+2.28763e-24 N | Pwr=1.2216e-11 W | Fz/(P/c)=+0.0001 (5.6s)
+  220nm fine 48f : Fz=+2.23567e-24 N | Pwr=1.1342e-11 W | Fz/(P/c)=+0.0001 (32.1s)
+  1.0um std  30f : Fz=+4.13011e-20 N | Pwr=1.1611e-09 W | Fz/(P/c)=+0.0107 (8.9s)
+  1.0um fine 48f : Fz=+3.94486e-20 N | Pwr=1.0835e-09 W | Fz/(P/c)=+0.0109 (42.2s)
+  10um  std  20f : Fz=-1.64919e-16 N | Pwr=2.8892e-07 W | Fz/(P/c)=-0.1711 (21.9s)
+  10um  fine 30f : Fz=-1.67126e-16 N | Pwr=2.9492e-07 W | Fz/(P/c)=-0.1699 (61.8s)
+
+====================================================================================
+SUITE 7: Material Contrasts — SiO2+Ideal Metal & Milton Dispersionless-Au Toy Model
+====================================================================================
+  [7a] Realistic SiO2 + Lossless Ideal Metal (wp=3e16 rad/s, gamma=0, Reid et al. Fig. 1):
+       Ideal a= 0.0150 um: Fz=+1.71580e-32 N | Pwr=3.2587e-15 W | Fz/(P/c)=+0.0000
+       Ideal a= 1.0000 um: Fz=+4.43632e-20 N | Pwr=1.0892e-09 W | Fz/(P/c)=+0.0122
+       Ideal a=10.0000 um: Fz=-1.66038e-16 N | Pwr=2.8343e-07 W | Fz/(P/c)=-0.1756
+  [7b] Milton Toy Model (dispersionless eps1=2, Drude Au wp=9eV nu=0.035eV, 300K/0K):
+       Toy a= 0.0020 um: Fz=-4.20517e-41 N | E1E2=-3.89e-42 E1M1=-3.82e-41 | Pwr=1.640e-20 W | Fz/C7toy_a7= 1.007 | alpha=+0.00
+       Toy a= 0.0040 um: Fz=-5.85183e-39 N | E1E2=-4.99e-40 E1M1=-5.36e-39 | Pwr=1.832e-19 W | Fz/C7toy_a7= 1.094 | alpha=+7.12
+       Toy a= 0.0100 um: Fz=-5.50721e-36 N | E1E2=-3.05e-37 E1M1=-5.22e-36 | Pwr=8.449e-18 W | Fz/C7toy_a7= 1.687 | alpha=+7.47
+       Toy a= 0.0300 um: Fz=-4.62564e-32 N | E1E2=-6.71e-34 E1M1=-4.58e-32 | Pwr=1.449e-15 W | Fz/C7toy_a7= 6.481 | alpha=+8.22
+       Toy a= 0.0700 um: Fz=-4.73506e-29 N | E1E2=-2.78e-31 E1M1=-4.71e-29 | Pwr=5.484e-14 W | Fz/C7toy_a7=17.617 | alpha=+8.18
+       Toy a= 0.1200 um: Fz=-2.54354e-27 N | E1E2=-1.64e-29 E1M1=-2.49e-27 | Pwr=3.425e-13 W | Fz/C7toy_a7=21.751 | alpha=+7.39
+       Toy a= 0.4000 um: Fz=-8.82548e-24 N | E1E2=-2.73e-25 E1M1=-7.94e-24 | Pwr=6.985e-12 W | Fz/C7toy_a7=16.505 | alpha=+6.77
+       Toy a= 1.0000 um: Fz=-3.19662e-21 N | E1E2=-1.85e-22 E1M1=-2.57e-21 | Pwr=6.293e-11 W | Fz/C7toy_a7= 9.795 | alpha=+6.43
+       Toy a= 3.0000 um: Fz=-2.34745e-19 N | E1E2=-4.99e-21 E1M1=-1.26e-19 | Pwr=8.479e-10 W | Fz/C7toy_a7= 0.329 | alpha=+3.91
+       Toy a=10.0000 um: Fz=-2.75300e-18 N | E1E2=-3.76e-20 E1M1=-3.04e-19 | Pwr=8.296e-09 W | Fz/C7toy_a7= 0.001 | alpha=+2.04
+
+====================================================================================
+SUITE 8: Finite Environment Temperature (600 K / 300 K) & Thermal Equilibrium Check
+====================================================================================
+  [8a] Thermal equilibrium null test (T'=300 K, T=300 K, a=1.0 um): Fz=+0.000e+00 N, Pwr=+0.000e+00 W
+  [8b] Elevated body temperature in room-temp environment (T'=600 K, T=300 K, realistic SiO2-Au):
+       600K/300K a= 0.0100 um: Fz=+1.52942e-32 N | Pwr=1.2177e-14 W | Fz/(P/c)=+0.0000
+       600K/300K a= 0.2000 um: Fz=-1.02147e-23 N | Pwr=1.2021e-10 W | Fz/(P/c)=-0.0000
+       600K/300K a= 0.4500 um: Fz=-1.34187e-21 N | Pwr=1.3579e-09 W | Fz/(P/c)=-0.0003
+       600K/300K a= 1.0000 um: Fz=+5.43292e-19 N | Pwr=1.4834e-08 W | Fz/(P/c)=+0.0110
+       600K/300K a= 1.5000 um: Fz=-1.25198e-18 N | Pwr=4.0029e-08 W | Fz/(P/c)=-0.0094
+       600K/300K a= 3.0000 um: Fz=-6.37627e-17 N | Pwr=1.9119e-07 W | Fz/(P/c)=-0.1000
+
+====================================================================================
+ALL 8 VERIFICATION SUITES PASSED SUCCESSFULLY in 751.5 s.
+====================================================================================

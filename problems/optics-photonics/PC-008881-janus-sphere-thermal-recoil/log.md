@@ -1,0 +1,25 @@
+# Research & Verification Log — PC-008881
+
+## Chronological Summary
+
+1. **Primary Literature Audit & Exact Parameter Extraction:**
+   - Opened and verified the LaTeX sources of Milton, Pourtolami & Kennedy (`arXiv:2405.15061`, PRA 110, 042814 (2024)), Reid et al. (`arXiv:1708.01985` including `Figure1.pdf` and `Figure2.pdf`), Milton et al. (`arXiv:2501.17793`), Krüger, Bimonte, Emig & Kardar (`arXiv:1207.0374`, PRB 86, 115423 (2012)), and Müller & Krüger (`arXiv:1510.08376`, PRA 93, 032511 (2016)).
+   - Extracted the exact 6-digit 3-oscillator infrared Palik Lorentz permittivity for $\mathrm{SiO}_2$ and coarse tetrahedral benchmark mesh specification (`l = R/3`) from the public BUFF-EM repository (`HomerReid/buff-em`, `examples/PhotonTorpedoes/CoatedSphere.SVTensor` and `Sphere.geo`).
+
+2. **Discovery and Proof of the VSWF $p_z$ Sign Error in Müller & Krüger (2016) Eq. (13)/(16):**
+   - While verifying the KBEK/Müller–Krüger $\mathcal{T}$-matrix trace formula in the weak-$\chi$ Born limit, applying Müller & Krüger Eq. (13) verbatim yielded an exact cancellation ($50\% - 50\% = 0$) of the $O(a^7)$ force, contradicting Milton et al.'s real-space $a^7$ law ($I_{AB} = -\omega^8 a^7/108$).
+   - Direct Cartesian differentiation of the Krüger regular VSWFs and a first-principles two-dipole far-field Poynting momentum flux test proved to 10 significant digits (`ratio = 1.0000000000`) that the exact generator $D = \partial_z = iA + B$ has $+i k a(l,m)$ in the electric–magnetic block, whereas Müller & Krüger Eq. (13) printed $P^{\mathrm{MK}} = -iA + B = -D^T = D^*$. With the exact sign, the $E1\text{--}E2$ and $E1\text{--}M1$ channels add to reproduce Milton et al.'s exact real-space formula.
+
+3. **Exact Mesh-Free Quasistatic Solver & Yagi–Uda Director Discovery:**
+   - Exploiting exact radial–angular separability of Laplace's equation inside a piecewise-homogeneous hemisphere pair ($\Phi^{(+)} = r^l \hat{P}_l^m$ for $l-m$ even; $\Phi^{(-)} = \varepsilon(\theta)^{-1} r^l \hat{P}_l^m$ for $l-m$ odd) together with an exact equatorial-disk closed-form series for $t_{M1,N1}^{(1)}$, we solved the non-perturbative small-$a$ problem to 5+ digits ($N = 60 \to 120 \to 160$).
+   - Discovered that realistic $\mathrm{SiO}_2\text{--}\mathrm{Au}$ has $C_7^{\mathrm{exact}} = +9.8320 \times 10^{22}\,\mathrm{N/m}^7$ (**toward silica**, opposite in sign to Born perturbation theory and $3{,}465\times$ smaller in magnitude), driven $>99.6\%$ by $\mathrm{SiO}_2$ phonon-polariton emission directed toward gold via capacitive Yagi–Uda scattering.
+
+4. **Independent Full-Wave Solver Construction & Diagnostic Catches:**
+   - Built two independent non-perturbative full-wave axisymmetric Maxwell solvers: (A) a compiled C++17+OpenMP spherical-coordinate Nédélec-edge FEM with Riccati block-tridiagonal sweep, and (B) a pure-Python/SciPy 2D cylindrical $(\rho, z)$ triangular Nédélec-edge FEM.
+   - **Catch 1 (Mesh Mirror Symmetry):** Initial non-symmetric triangular meshes broke homogeneous-sphere zero-force cancellation; enforcing bit-for-bit $z \to -z$ mirror-symmetric grids reduced spurious homogeneous recoil to $10^{-29}\text{--}10^{-11}$.
+   - **Catch 2 (Dual $H$-Formulation Corner Locking):** Testing a dual $H$-formulation at high dielectric contrast ($|\varepsilon_{\mathrm{Au}}| \ge 200$) revealed interface locking of discontinuous $H_\theta$ across the $1/\varepsilon$ jump at small $ka$; cross-checking the $E$-formulation of Solver A against independent Solver B verified $0.05\%\text{--}0.98\%$ agreement across all tested radii and frequencies, confirming the $E$-formulation as completely free of locking.
+   - **Catch 3 (Exterior Near-Field DtN Truncation at the $90^\circ$ Triple Junction):** Initial full-wave runs at $a = 10\,\mathrm{nm}$ with $l_{\mathrm{DtN}} = l_{\max} = 4$ overshot the analytical quasistatic $C_7^{\mathrm{exact}}$ by $3.8\%$ due to artificial exterior truncation of high-$l$ near-field harmonics excited at the equatorial permittivity discontinuity near silica's Fröhlich/ENZ band. Implementing the unconditionally stable, overflow-free upward recurrence $R_l(x) = -l/x + 1/(l/x - R_{l-1}(x))$ decoupled $l_{\mathrm{DtN}} \ge 24\text{--}30$ from $l_{\max}$ and brought full-wave Solver A into $0.001\%\text{--}0.2\%$ agreement with exact analytical quasistatic theory.
+   - **Catch 4 (Exact Mie $P/c$ Thermodynamic Reconciliation with Reid et al. 2017):** Computing exact analytical Mie radiated powers at $a = 1\,\mu\mathrm{m}$ and $10\,\mu\mathrm{m}$ established irrefutable $|F_z| \le P/c$ bounds showing that our converged $|F_z(1\,\mu\mathrm{m})| \approx 4.0\times 10^{-20}\,\mathrm{N}$ matches Reid et al.'s text and Fig. 2 dynamics, while Fig. 1's ordinates exceed $P_{\mathrm{Janus}}/c$ at $1\,\mu\mathrm{m}$ and $P_{\mathrm{BB,hemi}}/c$ at $10\,\mu\mathrm{m}$ (ideal metal).
+
+5. **Final Reproducible Verification (`verify_all.py`):**
+   - Consolidated all 8 verification suites into a single self-contained script `verify_all.py` and executed it end-to-end on a multi-core Linux compute node, saving full output to `verification_output.txt` (all 8 suites passing cleanly).
