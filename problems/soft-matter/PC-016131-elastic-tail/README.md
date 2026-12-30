@@ -1,5 +1,7 @@
 # PC-16131 · When three-dimensional elastic kicks suppress the slow loss tail
 
+**Partial result.** The inverse-cube kernel alone does not decide sufficiency. At A = 15 and B = 21 in the first-shell model, reducing the source gap from 16 to 0.1 changes the no-reset spectral weight below 0.1 from zero to 0.5430. Suppression of the tail is conditional on fast sources. No source statistics or amplitude are inferred for a particular liquid.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-016131/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)

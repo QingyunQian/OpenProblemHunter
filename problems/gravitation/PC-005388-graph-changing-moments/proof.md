@@ -1,6 +1,8 @@
 # First and second moments of a graph-changing Master Constraint
 
-**Yes for a definite regularization.** I use the vacuum theory on an oriented three-torus, with arbitrary smooth nondegenerate $SU(2)$ gravitational data satisfying Gauss, modulo gauge and spatial diffeomorphisms. No homogeneity, graph symmetry of the data or vanishing of the Hamiltonian constraint is required. The Master Constraint tested is
+**Partial result.** The optional-loop construction gives moment concentration on the chosen graph sectors. It uses N = n⁸ from the global mesh and a graph-preserving operator on the orthogonal remainder. It does not supply a uniform graph-changing prescription. The fixed-operator product matches two moments of the Master Constraint while its total volume grows as mₙ⁴ times the classical scale. This does not solve fixed-operator semiclassical approximation of the labelled geometry.
+
+**Moment calculation for the following regularization.** I use the vacuum theory on an oriented three-torus, with arbitrary smooth nondegenerate $SU(2)$ gravitational data satisfying Gauss, modulo gauge and spatial diffeomorphisms. No homogeneity, graph symmetry of the data or vanishing of the Hamiltonian constraint is required. The Master Constraint tested is
 $$
      \mathcal M[A,E]=\int_{T^3}\frac{C(x)^2}{\sqrt{q(x)}}\,d^3x ,
 $$
@@ -23,6 +25,8 @@ Here are explicit bookkeeping details. They allow the finite-loop tensor calcula
 For an optional circuit take the subspace of functions depending on its three holonomies through their ordered product $U\in SU(2)$. It is isometric to a single Haar factor by Haar invariance and satisfies Gauss at the new vertex. The constant vector means the circuit is absent. Every nonzero Peter–Weyl spin in that factor involves all three edges and a genuine four-valent vertex. Subdivision or a bivalent rerouting cannot remove this vertex. Orthogonality of the orbit sectors and the absence of graph symmetry factors just proved identify the tensor description including the constant vector with the corresponding direct sum of minimal orbit sectors. Keep all skeleton and marker edges in nonzero spin, and impose vertex Gauss on the product, with $U$ transformed by conjugation at its base. Denote these closed blocks by $\mathcal B_{n,m}$. A single lifted component has the same representation regardless of the integer used to distinguish it. No Hilbert-space factor in this construction is an external matter label.
 
 ## 2. Operator
+
+The construction uses a global block label to decide how many optional loops to introduce. The other blocks carry a graph-preserving action. Descent on these marked blocks is weaker than a single local diffeomorphism-covariant graph-changing prescription on all graphs.
 
 I give the ordering, including an extension outside these blocks. Write $b>0$ for the parameter in the commutator in units with physical $\hbar=1$; **the fixed operator below uses $b=1$**. Auxiliary $b$ is convenient for proving a scaling identity. On a skeleton take fundamental holonomies $H_I$, outgoing flux angular momenta $E_I$ including $\kappa\gamma b$ with the opposite right action at the target, and
 $$
@@ -158,7 +162,7 @@ $$
           \ \longrightarrow\ 0 .
  \end{aligned}
 $$
-The use of the component mark changes no local matrix elements. This proves the fixed-operator assertion. It is a construction for this observable. In particular total volume in the replicated vector need not approach the classical volume in fixed Planck units. For geometric correspondence on one refining mesh it is the preceding small-area version that samples the original fluxes. Neither result says that all graph-changing quantizations have the property.
+The use of the component mark changes no local matrix elements. This proves only the two fixed-operator moment limits. In fact the same vector evaluated at $b=1$ has single-component volume multiplied by $b_n^{-3/2}=m_n^3$. Summing the $m_n$ components produces a factor $m_n^4$, preventing the claimed interpretation as approximants to a single geometry. It is a construction for this observable. In particular total volume in the replicated vector need not approach the classical volume in fixed Planck units. For geometric correspondence on one refining mesh it is the preceding small-area version that samples the original fluxes. Neither result says that all graph-changing quantizations have the property.
 
 ## Context and scope
 

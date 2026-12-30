@@ -1,5 +1,7 @@
 # When three-dimensional elastic kicks suppress the slow loss tail
 
+**Partial result.** The inverse-cube kernel alone does not decide sufficiency. At A = 15 and B = 21 in the first-shell model, reducing the source gap from 16 to 0.1 changes the no-reset spectral weight below 0.1 from zero to 0.5430. Suppression of the tail is conditional on fast sources. No source statistics or amplitude are inferred for a particular liquid.
+
 ## Observable and model
 
 Measure time in units of the independently determined $\tau_\alpha$, energy in $k_BT$, and angular frequency in $1/\tau_\alpha$. Look at the normalized stress autocorrelation of the high-barrier population and the associated linear-response loss. A concrete slow-tail test is the spectral weight at rates $\le a=0.1$ and the log-frequency area of loss below $a$. The estimates below also apply with a general cutoff.
@@ -65,3 +67,7 @@ As an independent check, diagonalize the symmetrized generator for the first cub
 | 15 | 0.00809 | 0.00538 |
 
 The all-range inequalities address finite-size dependence. They also pass to the infinite product model by square summability of the field, convergence of the bounded Lipschitz renewal rates and the same product gap. A material test needs the barrier-conditioned stress history and probe coupling. Estimate the exponential rate moment to rule out sufficient facilitation, or a favorable-event occupancy and decorrelation gap to certify it. In between, use the measured survival functional $\mathbb E\exp[-\int_0^t k(S_u)\,du]$ and the corresponding response. Neither the decay power nor the percolation time supplies these statistics.
+
+## Source-rate dependence
+
+The first-shell verifier scales the independent-flip generator by $\lambda/16$ without changing the stationary sign law, amplitude or intrinsic barrier. For $A=15,B=21$, the low fraction is 0.5430 at $\lambda=0.1$ and 0.5949 at 0.01. In the frozen limit the operator is just multiplication by $k(S)$. Symmetry gives probability at least one half to $S\le0$, where $k(S)\le e^{-9}<0.1$. This also bounds the limiting slow weight from below for every amplitude. Indeed a continuous spectral cutoff equal to one on $[0,e^{-9}]$ and zero at and above 0.1 has convergent expectation by finite-dimensional continuity. The fixed fast-flip assumption therefore matters even without changing the spatial law.

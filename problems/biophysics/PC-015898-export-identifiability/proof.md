@@ -74,6 +74,30 @@ $$
 $$
 Continuity proves the full interval. The accompanying program verifies the margins and reports representative fits. This statement concerns those two summaries only. It does not claim that every fit reproduces every bin in the original study.
 
+### Splitting incidence two from incidence three
+
+The equal-weight fit above fails a separate check. By inclusion-exclusion the probability of incidence three is $T=3F(p/3)-3F(2p/3)+F(p)$. The verifier gives only 47.50–47.52 triple detections in the five original examples. The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13404) points to several hundred in Fig. 2A of [de Greef et al.](https://elifesciences.org/articles/49900). I withdraw the equal-weight fit as a description of the incidence histogram.
+
+Here is a stronger compatibility statement without assigning an exact count to a plotted bar. For **every** target triple count $j$ from 200 to 1600, the corresponding double count $5744-j$, and every $\beta\in[0,1]$, a two-stratum model matches all three incidence bins in expectation at the displayed detection target. This requires freeing the fraction of fast identities and allowing near-critical rates. It is a sensitivity result for a range of hypothetical counts. It is not a parameter estimate for this donor.
+
+Use the same stratum means and batch fractions as above. Write $w$ for the fast weight, $y=d_{\rm fast}p$ and $d_{\rm slow}=1$. On the box
+$$
+ p\in[9.3,14]\times10^{-6},\quad w\in[0,.30],\quad y\in[.08,3]
+$$
+use the exact log generating functions in both strata. Define $M=3F(2p/3)-2F(p)$, $r=.0061$ and $s=j/5744$. Put $L_a=\log(1+ay)/y$, $A=3L_{2/3}-2L_1$ and $H=(3L_{1/3}-3L_{2/3}+L_1)/A$. Consider the three continuous residuals
+$$
+ F(p)-D,\qquad M-rD,\qquad T-HM+(H-s)rD.
+$$
+Their simultaneous zeros match the detected total, incidence two and incidence three separately.
+
+For $0\le a\le1$, approximate $F(ap)$ by $mp[(1-w)a+wL_a]$. The error is at most $.8m(ap)^2$. Indeed the fast integral differs from its log term by at most $m(ap)^2/4$, the slow integral from its linear term by at most $3m(ap)^2/4$, and exponentiation costs at most $(map)^2/2$. Thus the first residual changes from negative to positive on the two $p$ faces, using $F\le mp$ and retaining just the slow fraction for the lower bound.
+
+The leading terms of $M,T$ are $mpwA,mpwAH$, with errors at most $.8mp^2$ times $10/3,8/3$ respectively. On this interval $A>.024$. Indeed $(yA)'=2y/[3(1+2y/3)(1+y)]$ first increases and then decreases. Hence $y(yA)' - yA$ increases and then decreases starting at zero, and $A$ takes its minimum at an endpoint. The endpoint pairs $(A,H)$ are approximately $(.024464,.017244)$ and $(.174416,.324701)$. These bounds can also be checked by using $2\sum_{k=0}^{19} t^{2k+1}/(2k+1)$ for $\log v$ with $t=(v-1)/(v+1)$ and remainder at most $2t^{41}/(41(1-t^2))$. The second residual is negative at zero fast weight and positive at $.30$, since $.30m(9.3\times10^{-6})(.024)-(.8)(10/3)m(14\times10^{-6})^2>rD$.
+
+On each $y$ face the leading terms cancel in $T-HM$, so its magnitude is at most $3.1m(14\times10^{-6})^2$. This is strictly less than $|H-s|rD$ even with $j=200$ on the lower face and $j=1600$ on the upper face. Thus the last residual is negative and positive on the respective faces. The box intermediate value theorem gives a common zero. Equivalently subtract the residual vector from the coordinates and project back onto the box. Brouwer gives a fixed point, and the strict face signs force it into the interior.
+
+The verifier solves examples at four separate bin splits and five paired fractions each. The proof avoids any assumption of uniqueness of those numerical fits. Constraints on $w$, capture or proximity to criticality could shrink the identified set.
+
 ## 4. How to distinguish the mechanisms
 
 Additional cross-sectional depths cannot separate the identical full laws in Section 1. One sufficient source of information is temporal covariance in homogeneous strata. At lag $s$ the conditional mean is $m+(K_0-m)e^{-(\mu-r)s}$ by the linear drift. For stationary counts with finite nonzero variance, independent observation noise at each time and known capture fractions, the lagged covariance divided by both fractions is therefore $\operatorname{Var}(K)e^{-(\mu-r)s}$. Two positive lags determine the decay rate. With calibrated common loss, this determines $\theta$ and (2) then recovers all event fractions. Clone-specific repeated measurements or independently resolved rate strata are essential for this argument. Pooled covariance can contain between-stratum mean variance and mixtures of decays. This calculation assumes negligible sampling depletion and stationary mean-field regulation. Fluctuating common feedback requires its own temporal model.

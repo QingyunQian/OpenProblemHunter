@@ -63,3 +63,14 @@ for amplitude in (0.,Aweak,Astrong):
             if reset>0:
                 assert area <= atan(cut/reset)+1e-10
 print("All spectral checks passed.")
+# Slow sources at the same A, B. The generator is linear in lambda.
+rate = np.exp(12-np.maximum(21.-Astrong*field,0))
+for lam in (16.,1.,.1,.01,0.):
+    K = op*(lam/gap)+np.diag(rate)
+    vals,U = np.linalg.eigh(K)
+    weight = (root@U)**2
+    assert abs(sum(weight)-1)<1.e-10
+    low = weight[vals<=cut].sum()
+    print('lambda, no-reset slow fraction, nearest threshold distance',lam,low,min(abs(vals-cut)))
+    if lam<=.1:
+        assert low>.5

@@ -32,8 +32,8 @@ def details(m,u,s0=.65,alpha=.5):
     return a,s,D,y,xi
 
 lo,hi=log(1/7),log(1/3)
-def integrate(m,s0=.65,alpha=.5,v=1000.,L=1.,order=1.e-10):
-    # u = log a. If v=0 both coherence gates are open.
+def integrate(m,s0=.65,alpha=.5,v=1000.,L=0.,order=1.e-10):
+    # L=0 omits the unestablished spatial veto. Positive L is illustrative only.\n    # u = log a. If v=0 both coherence gates are open.
     def comp(u):
         a,s,D,y,xi=details(m,u,s0,alpha)
         length=L*AU*5*a/D**(1/3)
@@ -66,13 +66,13 @@ for z in (2,4,6):
     q=heat(m,1,a,1)
     print(z,round(m*1.e13,5),round(q,5),round(2.6*q**(-.7),5))
 print('m/(1e-13 eV), crossing mass, coherent mass, heat(eV), limit(1e-12),')
-print('limit with frozen lognormal, coherent mass and limit at 2.5 km/s, limit at 0.2 AU and 2.5 km/s')
+print('limit with frozen lognormal, temporal-only accepted mass and limit at 2.5 km/s, hypothetical limit at 1 AU and 2.5 km/s')
 for M in [.4,.6,.8,.9,1.,1.25,1.5,1.75,2.,2.5,3.,3.2,3.5,4.,5.,6.]:
     m=M*1.e-13
     a=integrate(m)
     b=integrate(m,alpha=0.)
     d=integrate(m,v=2500.)
-    f=integrate(m,v=2500.,L=.2)
+    f=integrate(m,v=2500.,L=1.)
     assert np.allclose(a,integrate(m,order=1.e-7),rtol=1.e-7)
     assert np.allclose(heat(m,1,.2,1),heat(m,1,.2,6))
     print(' '.join('%.5g'%v for v in (M,*a,b[3],d[1],d[3],f[3])))

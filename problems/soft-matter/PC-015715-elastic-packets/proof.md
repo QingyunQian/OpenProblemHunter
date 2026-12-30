@@ -1,5 +1,7 @@
 # A noise temperature derived from redistributed elastic work
 
+**Partial result.** Yields heat other blocks without updating their element strains or imposing elastic force balance. Rapid mixing and two-mode attempts give a capped activated rate with a bounded trap prior. Neither the uncapped SGR law nor its arrest transition follows. Damping κ, exchange D, fast mixing and the attempt rule are postulates, so the scales 1/κ and √(D/κ) are inputs to the closure.
+
 A scalar is possible in a specified fast-mixing solid. It is not implied by mechanical noise alone. Here is an explicit limit, including how to tell when it fails. It addresses the noise dynamics in [Fielding, Cates and Sollich](https://arxiv.org/abs/0812.3300) while allowing the obstruction raised by [direct stress-kick tests](https://arxiv.org/abs/1401.6340).
 
 ## A mesoscopic solid before assigning any escape law
@@ -17,6 +19,8 @@ $$
  p_N(B)=(1-B/(Nx_i))_+^{N-1}\longrightarrow e^{-B/x_i}.
 $$
 Use success at zero barrier even for empty modes. For $b=B/x_i$ bounded the log is $-b+(b-b^2/2)/N+O_b(N^{-2})$. Every local trap therefore sees the same energy scale in the stated limit. Finite reservoirs have an actual cutoff. The criterion for a single Arrhenius law with a common attempt frequency is that the conditional sampled-energy survival, at fixed block state, be $e^{-B/x}$ over the probed barriers, independent of trap identity. In particular a mixture of different inverse temperatures has strictly positive second derivative of log survival with respect to barrier, equal to the variance of inverse temperature under exponential tilting. It cannot give that scalar law on an interval unless degenerate. Mixing only at the level of the mean energy is inadequate.
+
+For $kl^2/2>E$ this law is exactly $\nu$. Continuing the exponential without clipping would instead exceed $\nu$. Bounded $E$ removes the unbounded trap tail used in the arrest argument. The closed energy equation below does not supply the missing stress transfer. In particular the signed kernel enters only through its square and cannot produce signed increments of the other strains.
 
 ## Closing the coupled dynamics
 

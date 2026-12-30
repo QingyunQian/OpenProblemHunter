@@ -1,5 +1,7 @@
 # PC-14270 · A wall-normal polymer torque that scalar stretching suppression misses
 
+**Partial result.** For spatially fluctuating wall anisotropy, the relative scalar-fit error in the normal vorticity budget tends to one for almost every fixed tangent orientation under the stated regularity assumptions. This concerns diagonal stresses in the wall frame. Shear can generate them. No separation of elongational from shear-generated torque, finite-distance failure region, or numerical Wi range is established.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-014270/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)

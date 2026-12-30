@@ -26,3 +26,8 @@ amplitude barrier extra_reset slow_weight integrated_low_loss
 15.00 24 0 0.000000 0.009600
 15.00 24 4 0.000000 0.006139
 All spectral checks passed.
+lambda, no-reset slow fraction, nearest threshold distance 16.0 0.0 7.644914941334623
+lambda, no-reset slow fraction, nearest threshold distance 1.0 0.0 0.4332644242949021
+lambda, no-reset slow fraction, nearest threshold distance 0.1 0.5429959337781852 0.04234941158744529
+lambda, no-reset slow fraction, nearest threshold distance 0.01 0.594912322152296 5.3505976187417925e-05
+lambda, no-reset slow fraction, nearest threshold distance 0.0 0.5894393920898438 0.038381711692939136

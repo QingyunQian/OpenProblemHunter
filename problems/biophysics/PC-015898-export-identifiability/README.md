@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 I give a sharp inversion for known division rate, an identified interval when it is unknown, and a mixture criterion for heterogeneous repertoires. Even a full stationary count law can confound singleton input and clustered input. In a calibrated three-subsample example every fraction from zero to one of paired events matches the two published aggregate TCRβ incidence summaries under a fixed common population target.
 
-The numerical application uses two rounded summaries of experiment 2 before memory filtering, with uncertain effective capture. It is a compatibility calculation under mean-field regulation. No point estimate of human export rates is inferred.
+The equal-weight fit misses incidence three. Section 3 now proves compatibility for every split into 200–1600 triple detections and the remaining double detections out of 5744 repeats, by allowing the fast-stratum weight to vary. These are sensitivity targets without an exact reading of the bar. It is a compatibility calculation under mean-field regulation. No point estimate of human export rates is inferred.
 
 See the [derivation](proof.md), [work record](log.md) and [verification output](checks.txt). Run `python3 -IB verify.py` in this directory to repeat the checks.
 

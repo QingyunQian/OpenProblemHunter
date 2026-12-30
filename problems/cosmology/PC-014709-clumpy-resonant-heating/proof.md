@@ -1,8 +1,10 @@
 # A local-drift heating curve for dark photons in a clumpy IGM
 
+**Partial result.** The mass-weighted crossing integral gives mixing limits of 5.75, 2.39 and 2.92 in units of 10⁻¹² at masses 0.9, 2 and 3.2 in units of 10⁻¹³ eV. No spatial coherence threshold has been derived. Without the hypothetical one-AU veto, 2.5 km/s no longer removes the bound at the higher masses. These numbers assume that the local sustained-heating prescription applies.
+
 ## Scope and heat per crossing
 
-This is a conditional calculation using Eqs. (14)–(16) of Li, Lin, Xing and Zhang. Adopt their one eV per baryon **mean** heat budget for $2\le z\le6$. We specify a Lagrangian density model, a cold comoving dark component and coherent driving domains. The result is an upper envelope for that model. It does not validate continued absorption after saturation or replace a flux-power likelihood for Lyman-$\alpha$ data.
+This is a conditional calculation using Eqs. (14)–(16) of Li, Lin, Xing and Zhang. Adopt their one eV per baryon **mean** heat budget for $2\le z\le6$. We specify a Lagrangian density model, a cold comoving dark component and a temporal driving gate. The result is an upper envelope for that model. It does not validate continued absorption after saturation or replace a flux-power likelihood for Lyman-$\alpha$ data.
 
 Write $a=(1+z)^{-1}$, $u=\log a$, $H=H_0\sqrt{\Omega_m/a^3+1-\Omega_m}$ with $H_0=67.4$ km s$^{-1}$ Mpc$^{-1}$ and $\Omega_m=.315$ as numerical inputs. Put $\omega=m/\hbar$ for mass energy $m$ in eV. Assume fully ionized hydrogen with constant $T_e=1$ eV, $n_b=n_e=\bar n_{b,2}(3a)^{-3}\Delta$, and $W_*=n_eT_e/2$. Let dark photons trace the same overdensity with $\rho_D/n_b=5\times10^9$ eV. Normalize the plasma frequency to the paper's rounded homogeneous resonance $m_2=9\times10^{-14}$ eV at $z=2$. Then $\hbar\omega_p=m_2(3a)^{-3/2}\Delta^{1/2}$.
 
@@ -39,13 +41,13 @@ For $4\times10^{-14}$ through $6\times10^{-13}$ eV, $\xi_r>0$ throughout the int
 
 ## Which patches count
 
-For the controlled example take the response to be local in internally homogeneous parcels of proper linear size $L=L_0(5a)\Delta^{-1/3}$ with $L_0=1$ AU. This is a fixed mass scale for the coherence test. It specifies the minimum region over which the uniform driver of the sustained model is required. Its internal plasma detuning across the region is assumed negligible compared with $1/t_r$, with boundary transport neglected, as in a local periodic calculation. The parcels can lie within larger smooth density structures. We treat the composition, drift and width as fixed over $t_r$, much shorter than the expansion time.
+No required spatial coherence length has been established. A simulation box size does not determine the correlation length for intergalactic heating. In particular the original one-AU patch was an assumed filter. I remove that veto from the reference calculation. The local-response hypothesis now explicitly assumes adequate spatial uniformity, and the resulting mixing limits are conditional on that hypothesis.
 
 In the gas frame prescribe a cold field with characteristic wave number $\omega v_D/c^2$ and angular frequency spread $\omega(v_D/c)^2$, taking $v_D=1$ km/s. Use the one-radian convention and retain a crossing if
 $$
- C=\mathbf1\{\omega v_D L/c^2\le1,\ \omega (v_D/c)^2 t_r\le1\}.
+ C=\mathbf1\{\omega (v_D/c)^2 t_r\le1\}.
 $$
-The first inequality limits spatial phase variation, the second limits loss of temporal coherence during the crossing. No coherent addition between patches is made. Unknown heating outside this domain is assigned zero, giving a conservative coherent-contribution test if extra heat is nonnegative. A smaller required coherent region or a prescription for incoherent heating can change the bound. The assumed cold width and patch size are scenario inputs, not measured IGM parameters.
+The gate tests only temporal phase loss during a crossing. Heating rejected by this gate is omitted. This convention assumes the remaining local law applies without coherent addition between parcels.
 
 ## Curve
 
@@ -70,6 +72,6 @@ This is the mass average obtained by changing variables from labels to crossing 
 |4|.2976|.4572|4.50|4.22|
 |5|.0898|.1559|9.55|7.41|
 
-At the reference width all crossing mass in this table passes both gates. For $v_D=2.5$ km/s with the same region, the sampled masses at and above $1.25\times10^{-13}$ eV have no accepted region. This sharp loss comes from the spatial cut since $L_r\propto m^{-2/3}$, independently of redshift. For $L_0=.2$ AU at that higher speed the spatial cut relaxes and temporal rejection alone weakens the limit at $5\times10^{-13}$ eV from 9.55 to 9.58 in the tabulated units. A finite heat upper limit outside the coherence domain cannot be inferred by extending the uniform drive law there.
+At the reference width all crossings in the table pass the temporal test. At $v_D=2.5$ km/s, the limits at masses 1.25 and 2 in table units remain 3.33 and 2.39. At 5 the limit changes from 9.55 to 9.58. The verifier also displays the former hypothetical one-AU veto, $\omega v_D L/c^2\le 1$ with $L=(1\,\mathrm{AU})(5a)\Delta^{-1/3}$, for sensitivity only. Its removal eliminates the apparent loss of all bounds above 1.25. There is no evidence here that the one-AU length is physically required.
 
 The homogeneous calculation at $z=2$ gives $2.455\times10^{-12}$ with these explicit thermodynamic ratios, close to the paper's approximate $2.6\times10^{-12}$. To enforce the paper's exact normalization at that point, multiply all limits by $2.6/2.455$. The verifier checks crossing fractions against a Gaussian CDF, repeats integration with changed tolerance, and independently integrates over labels with numerical root solving at three masses. Numerical precision exceeds physical accuracy. The results remain contingent on the sustained, sideband-dominated 3D law applying throughout each retained crossing, on the stated heat weighting, on smooth local detuning and on the specified coherence prescription.

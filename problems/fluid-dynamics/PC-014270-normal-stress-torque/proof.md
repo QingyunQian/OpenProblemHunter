@@ -1,6 +1,10 @@
 # A wall-normal polymer torque that scalar stretching suppression misses
 
+**Partial result.** For spatially fluctuating wall anisotropy, the relative scalar-fit error in the normal vorticity budget tends to one for almost every fixed tangent orientation under the stated regularity assumptions. This concerns diagonal stresses in the wall frame. Shear can generate them. No separation of elongational from shear-generated torque, finite-distance failure region, or numerical Wi range is established.
+
 ## Which approximation is tested
+
+For example, in steady Oldroyd-B simple shear at rate $s$ the diagonal strain rates vanish but $\tau_{xx}=2G(\lambda s)^2$. The velocity gradient at a smooth stationary no-slip wall is itself a shear, since tangential derivatives vanish there and incompressibility sets the normal derivative of normal velocity to zero. The decomposition below is by stress components, not by generation mechanism.
 
 For a pressure-driven three-dimensional plane channel, test the **vorticity** alternative in PC-14270. Write $y$ for inward wall distance and $x,z$ for orthogonal directions fixed in the wall. A constant angle $\theta$ from the pressure-gradient direction selects the first tangent. Split a symmetric stress into its diagonal $E$ and its off-diagonal remainder in this material frame. One can subtract the isotropic trace from $E$ throughout since its torque vanishes. This is the orthogonal work split
 \[
@@ -68,6 +72,6 @@ There are two useful sufficient tests.
 \]
 If $Q$ were spatially constant throughout the stationary history, every spatial difference of $b^2$ would solve a homogeneous stable equation. Boundedness back in time makes each difference zero. Continuity on the wall forces $b$ spatially constant, hence $s=\dot b+b/r$ spatially constant too. Thus **every** smooth stationary channel of this model with spatially fluctuating wall shear and finite moments has the obstruction. This implication is conditional on the existence of the bounded history. Hookean polymers can fail to reach bounded statistics at strong stretching, as the [finite-extension comparison](https://arxiv.org/pdf/1011.3766) motivates.
 
-## Scope of the refutation
+## Scope of the wall-limit obstruction
 
-The wall limit has no finite-Wi restoration of a scalar fit whenever the indicated wall anisotropy fluctuates spatially. The constants determining its thickness are flow dependent. A record with a spatially uniform tangential deviatoric wall stress or an exceptional orientation requires a different test. The result identifies an asymptotic failure region and gives computable finite-distance bounds. It does not claim an outer-layer error or a universal thickness. It also does not imply the same relative error for the contraction $\omega\cdot T$, which can hide normal vorticity forcing because $\omega_y$ vanishes at the wall. This is why the component budget is useful. A fit to a mean velocity profile can remain successful even when the vorticity-level replacement fails.
+The wall limit has no finite-Wi restoration of a scalar fit whenever the indicated wall anisotropy fluctuates spatially. The constants determining its thickness are flow dependent. A record with a spatially uniform tangential deviatoric wall stress or an exceptional orientation requires a different test. The bounds are conditional estimates. Their constants have not been evaluated in wall units, and neither a finite-distance interval nor an enstrophy error has been measured. It does not claim an outer-layer error or a universal thickness. It also does not imply the same relative error for the contraction $\omega\cdot T$, which can hide normal vorticity forcing because $\omega_y$ vanishes at the wall. This is why the component budget is useful. A fit to a mean velocity profile can remain successful even when the vorticity-level replacement fails.
