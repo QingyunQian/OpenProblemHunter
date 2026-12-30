@@ -1,5 +1,5 @@
 """Counting and finite-block sanity checks only. No QCD diagonalization."""
-from math import log2, pi, ceil, sqrt, comb, prod
+from math import log2, pi, ceil, sqrt, comb, prod, isqrt
 from fractions import Fraction
 import numpy as np
 
@@ -21,20 +21,26 @@ def bound(L,a,R):
     V=round(L/a)**3
     n=24*V+3*V*(D(R)-1).bit_length()
     b=ceil(log2(16*pi*n/.003))
+    assert 2**(b-1) < 16*Fraction(333,106)*n*1000/3
+    assert 2**b > 16*Fraction(355,113)*n*1000/3
     return n,b
 for L,a in [(40,.2),(80,.2),(80,.1),(80,.05)]:
     V=round(L/a)**3
     # dimensionless Hamiltonian aH.  g^2>=1, g^2<=2 and |am|<=1.
     B=258*V
-    # Witness design for an assumed lower bound 0.25 MeV on Ritz splitting.
-    # hbar c < 198 MeV fm.  g^2 >= 1.
-    gap=a*.25/198
-    R=ceil(sqrt(8*(2*B+10000*B*(1+B/gap))))
-    Dminus=R**2/8-2*B
-    e=sqrt(2)*B/Dminus*(1+B/gap)+.00004
-    assert e<.125 and e*17<.00309
-    print('L=%.0f fm a=%.2f fm: n(R=2)=%d, design R=%d n=%d bits=%d'%
-          (L,a,bound(L,a,2)[0],R,*bound(L,a,R)))
+    # Sensitivity only. No assumed lower bound for the actual reference.
+    gap=Fraction(str(a))/792
+    print('L=%.0f fm a=%.2f fm: n(R=2)=%d'%(L,a,bound(L,a,2)[0]))
+    for k in (8,64,512,4096):
+        beta=Fraction(1,2**k)
+        target=8*(2*B+3000*B*(1+B/gap)/beta)
+        R=1+isqrt((target.numerator-1)//target.denominator)
+        assert (R-1)**2 < target <= R**2
+        Dminus=Fraction(R**2,8)-2*B
+        err=Fraction(3,2)*B/Dminus*(1+B/gap)+beta/3000
+        assert err<beta and err*(1+2/beta)<Fraction(4,1000)
+        print('  sensitivity k=%d bits(R)=%d n=%d bits(angle)=%d'%
+              (k,R.bit_length(),*bound(L,a,R)))
 print('A Z flavor-register bits at V=64')
 for A,Z in [(2,1),(4,2),(16,8),(40,18)]:
     N=12*64

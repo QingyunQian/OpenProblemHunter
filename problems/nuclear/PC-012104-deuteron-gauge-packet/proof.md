@@ -76,8 +76,29 @@ At each depth the controls act on disjoint subspaces. Rounding each conditional 
 
 ## Scale of the bound
 
-For orientation use $1\le g^2\le2,\ |am|\le1$, giving $B\le258V$. A no-link-flux trial state made from the color-singlet interpolator on a local half-filled color-neutral spin-zero reference gives $\lambda\le B$ in these channels. In a different implementation check $\lambda\le B$ directly or use its computed upper bound. If the finite Ritz splitting is at least 0.25 MeV, put $\delta_*=0.25a/198$ for $a$ in fm, a conservative dimensionless conversion. For the design example require also $\beta\ge1/8$ in each channel and $\epsilon\le 0.00004$. A sufficient design cutoff is
+The revised calculation withdraws the previous numerical design cutoff, register size and angle precision for the untruncated target. A trivial-flux reference need not have an appreciable overlap. As the reviewer points out, writing $\mu=\langle w|H|w\rangle$ gives
 $$
- R=\left\lceil\sqrt{8[2B+10000B(1+B/\delta_*)]}\right\rceil .
+ |\langle w|\psi\rangle|^2|\mu-E|^2\le \|(H-\mu)w\|^2.
 $$
-Indeed $\sqrt2\rho\le\sqrt2/10000$, so $17(\sqrt2/10000+0.00004)<0.00309$. The overlap and splitting must both be verified at the proposed cutoff. They are illustrative input conditions, not measured deuteron data. **The splitting is a design parameter to verify**, distinct from the stopping rule. For $L=80$ fm, $a=0.10$ fm this conservative design gives $n=631296000000$ data qubits and $b=54$. The formula above gives the full logical gate bound. For the finite $R=2$ model the data bound is $24576000000$ with no accuracy assertion relative to untruncated links. At fixed $R$ the data cost scales as $(L/a)^3$, and $d_R$ grows as $R^8$ for increasing cutoff. The supplied counts vary both $a$ and $L$ and show the isotope dependence of the number registers. These are sufficiency bounds for the encoded initialization only. The small-block and rounded-tree checks do not perform a nuclear spectroscopy calculation.
+This follows by projecting $(H-\mu)w$ onto $\psi$. An extensive energy excess and variance of order $V$ would already force the amplitude down to $O(V^{-1/2})$ or smaller. An aligned approximation of error $e$ can increase this overlap by at most $e$. Neither a constant lower bound nor any particular decay rate is used here.
+
+For $1\le g^2\le2,\ |am|\le1$ take $B=258V$. Suppose the finite calculation certifies $\lambda\le B$ (a zero-electric-energy color-singlet trial vector suffices), $\delta\ge\delta_*>0$ and $|\langle w_j|x_j\rangle|\ge\beta>0$ in each sector. For a trial pair of lower bounds with $\beta\le1$, sufficient settings are
+$$
+ R=\left\lceil\sqrt{8\left[2B+\frac{3000}{\beta}B(1+B/\delta_*)\right]}\right\rceil,\qquad
+ \epsilon\le\beta/3000 .
+$$
+Indeed $d-\lambda\ge R^2/8-2B$, hence $\rho\le\beta/3000$. Then
+$e(1+2/\beta)\le(\sqrt2+1)(\beta+2)/3000<0.004$ and $e<\beta$. The trial values must pass the spectral and overlap tests at this very cutoff. If the bounds are unknown, use the adaptive test above. Equivalently one may halve both trial lower bounds while tightening all solver and certificate errors to $o(\beta)$ and reject inconclusive trials. Dovetail runs at increasing precision to avoid waiting for a proof of simplicity at a particular cutoff. Positive limiting gap and overlap imply eventual success since the finite overlaps converge in modulus. Zero limiting overlap defeats the phase prescription.
+
+At fixed volume, spacing and gap bound, the displayed sufficient cutoff thus grows as $\beta^{-1/2}$ for small $\beta$. Since $d_R=\Theta(R^8)$ by summing the dimension polynomial over the triangle, the data register grows by $12V\log_2(1/\beta)+O(V)$ bits relative to a fixed reference scale. Even an exponentially small overlap can matter for the volume scaling. The gate bound still uses the resulting $n$ and $b$ above.
+
+For a sensitivity calculation only, take $L=80$ fm, $a=0.10$ fm, $\delta_*=0.25a/198$ (a trial splitting of 0.25 MeV with conservative conversion), and vary $\beta=2^{-k}$. These are inputs to a cost function. None has been certified for the deuteron.
+
+| $k$ | Bits to write $R$ | Data qubits (uncompressed flavor registers) | Angle bits |
+|---:|---:|---:|---:|
+|8|55|669696000000|54|
+|64|83|1013760000000|54|
+|512|307|3766272000000|56|
+|4096|2099|25786368000000|59|
+
+The verifier uses exact integer square-root and dimension arithmetic, bounds the angle-bit rounding and checks the error budget. For the distinct finite $R=2$ target, the data bound is $24576000000$ with no assertion of accuracy relative to the full links. The small-block and rounded-tree checks do not perform nuclear spectroscopy.

@@ -11,3 +11,7 @@ The problem and the prior work used here are linked in [README.md](README.md). T
 ## Revision · 2026-12-30
 
 The reviewer identified phase freedom in the design example. Replaced the solver-dependent choice by a fixed reference, included the eigensolver error, recomputed all four design counts and exercised invariance and perturbation bounds on 256 complex vectors on a remote CPU. The branch gap and reference overlap remain conditional inputs.
+
+## Second revision · 2026-12-30
+
+The reviewer pointed out the energy-variance obstruction to the assumed overlap at the quoted volume. Withdrew the fixed-overlap design, retained the same physical packet, derived the cutoff as a function of the overlap and reran integer counts on a remote CPU. The four overlap exponents per geometry are sensitivity inputs. No overlap or gap for a physical deuteron was measured in this calculation.

@@ -1,8 +1,24 @@
 link dimensions for R=0,1,2,3,4: 1 19 155 805 3136
-L=40 fm a=0.20 fm: n(R=2)=384000000, design R=36736880825680 n=8616000000 bits=48
-L=80 fm a=0.20 fm: n(R=2)=3072000000, design R=293895046605419 n=73536000000 bits=51
-L=80 fm a=0.10 fm: n(R=2)=24576000000, design R=3325042886589226 n=631296000000 bits=54
-L=80 fm a=0.05 fm: n(R=2)=196608000000, design R=37618565965493328 n=5394432000000 bits=57
+L=40 fm a=0.20 fm: n(R=2)=384000000
+  sensitivity k=8 bits(R)=49 n=9216000000 bits(angle)=48
+  sensitivity k=64 bits(R)=77 n=14592000000 bits(angle)=48
+  sensitivity k=512 bits(R)=301 n=57600000000 bits(angle)=50
+  sensitivity k=4096 bits(R)=2093 n=401664000000 bits(angle)=53
+L=80 fm a=0.20 fm: n(R=2)=3072000000
+  sensitivity k=8 bits(R)=52 n=78336000000 bits(angle)=51
+  sensitivity k=64 bits(R)=80 n=121344000000 bits(angle)=51
+  sensitivity k=512 bits(R)=304 n=465408000000 bits(angle)=53
+  sensitivity k=4096 bits(R)=2096 n=3217920000000 bits(angle)=56
+L=80 fm a=0.10 fm: n(R=2)=24576000000
+  sensitivity k=8 bits(R)=55 n=669696000000 bits(angle)=54
+  sensitivity k=64 bits(R)=83 n=1013760000000 bits(angle)=54
+  sensitivity k=512 bits(R)=307 n=3766272000000 bits(angle)=56
+  sensitivity k=4096 bits(R)=2099 n=25786368000000 bits(angle)=59
+L=80 fm a=0.05 fm: n(R=2)=196608000000
+  sensitivity k=8 bits(R)=59 n=5701632000000 bits(angle)=57
+  sensitivity k=64 bits(R)=87 n=8454144000000 bits(angle)=57
+  sensitivity k=512 bits(R)=311 n=30474240000000 bits(angle)=59
+  sensitivity k=4096 bits(R)=2103 n=206635008000000 bits(angle)=62
 A Z flavor-register bits at V=64
 2 1 1526
 4 2 1526
