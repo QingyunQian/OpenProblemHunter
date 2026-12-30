@@ -75,6 +75,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;5326](problems/PC-005326-solution/) | **Hidden-zero splitting closes the SDPB gap.** The split amplitude has an entire reciprocal factor and the full positive moment hierarchy closes the isolated-pole upper boundary. | Grade&nbsp;A |
 | [PC&#8209;7467](problems/PC-007467-solution/) | **Traintrack cut geometries.** The two multiquadric hypersurfaces are isomorphic at three loops via a K3 construction and nonisomorphic for every loop order L ≥ 4. | Grade&nbsp;A |
 | [PC&#8209;3384](problems/PC-003384-daughter-regge-trajectories/) | **Daughter Regge trajectories.** No-go theorems for crossing-symmetric higher-spin amplitudes in every dimension d ≥ 3. | Grade&nbsp;B |
+| [PC&#8209;11342](problems/high-energy/PC-011342-lambdac-pbar-threshold-enhancement/) | **Origin of the Λ<sub>c</sub><sup>+</sup>p̄ threshold enhancement.** Full-Dalitz-plot relativistic spin-1/2×1/2 analysis (718 LHCb/BaBar/Belle bins) rules out smooth production dynamics and establishes a J<sup>P</sup> = 1<sup>−</sup> (<sup>3</sup>S<sub>1</sub>–<sup>3</sup>D<sub>1</sub> tensor OPE) Λ<sub>c</sub><sup>+</sup>p̄ ↔ Σ<sub>c</sub>(2455)N̄ coupled-channel molecular pole at W = 3.365 − 0.043i GeV. | Under&nbsp;review |
 
 ### Gravitation
 

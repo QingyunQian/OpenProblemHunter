@@ -1,0 +1,106 @@
+==============================================================================
+SUITE 1: COVARIANT SPIN-1/2 x 1/2 DIRAC & RARITA-SCHWINGER ALGEBRA
+==============================================================================
+  [PASS] 4-invariant block-diagonal spin-sum trace max rel err = 3.59e-15
+  [PASS] 0-_1S0   | I(ct=[-1,-.5,0,.5,1])=[1.0, 1.0, 1.0, 1.0, 1.0] | |M|^2 ~ q^0.00
+  [PASS] 0+_3P0   | I(ct=[-1,-.5,0,.5,1])=[1.0, 1.0, 1.0, 1.0, 1.0] | |M|^2 ~ q^2.00
+  [PASS] 1+_1P1   | I(ct=[-1,-.5,0,.5,1])=[1.0, 0.25, 0.0, 0.25, 1.0] | |M|^2 ~ q^2.00
+  [PASS] 1+_3P1   | I(ct=[-1,-.5,0,.5,1])=[-0.0, 0.75, 1.0, 0.75, -0.0] | |M|^2 ~ q^2.00
+  [PASS] 1-_3S1   | I(ct=[-1,-.5,0,.5,1])=[1.0, 1.0, 1.0, 1.0, 1.0] | |M|^2 ~ q^-0.00
+  [PASS] 1-_3D1   | I(ct=[-1,-.5,0,.5,1])=[1.0, 0.4375, 0.25, 0.4375, 1.0] | |M|^2 ~ q^4.00
+  [PASS] 2-_1D2   | I(ct=[-1,-.5,0,.5,1])=[1.0, 0.0156, 0.25, 0.0156, 1.0] | |M|^2 ~ q^4.00
+  [PASS] Exact 1-(^3S_1-^3D_1) Legendre c2/c0 interference theorem err = 3.00e-15
+  [PASS] Rarita-Schwinger 3/2+- algebraic reduction (Sigma_c & Delta_bar) max err = 1.26e-14
+
+==============================================================================
+SUITE 2: ANALYTICAL THEOREMS (COLEMAN-NORTON, LAMBDA_B POLE, 2-CH UNITARITY)
+==============================================================================
+  [PASS] Coleman-Norton Triangle Singularity No-Go Theorem:
+         Sigma_c**0 -> Lc+ pi- (+pbar)  requires M_Sc in [4.1982, 4.3400] GeV (>1.0 GeV above Sigma_c(3200))
+         Sigma_c**0 -> Sc2455 pi-(+nbar) requires M_Sc in [4.2260, 4.3400] GeV (>1.0 GeV above Sigma_c(3200))
+         Delta_bar**-- -> pbar pi-(+Lc+) requires M_D  in [2.4454, 2.9900] GeV (>0.73 GeV above Delta(1700), >Delta(2420))
+  [PASS] Lambda_b(5620) t-channel pole slope at s13=10 GeV^2: d ln|A|^2/ds13 = +0.0927 GeV^-2 (LHCb NR slope: +0.100 GeV^-2)
+  [PASS] Exact 2-channel unitarity Im(T^-1) = -diag(q1,q2) err = 1.11e-16
+  [PASS] Optimal K-matrix (a11=+2.00, a22=-2.00, a12=2.50 GeV^-1):
+         kappa_2(s_th1) = 0.4646 GeV, 1 + a22*kappa_2 = +0.0708, a_eff(Lc pbar) = -39.0 GeV^-1
+         Sheet (I,I) [+,+]   : W = 3.2243 -0.0000i GeV (dE_Lcp=-0.5 MeV, dE_ScN=-167.9 MeV, G=0.0 MeV)
+         Sheet (II,I) [-,+]  : W = 3.3647 -0.0427i GeV (dE_Lcp=+139.9 MeV, dE_ScN=-27.4 MeV, G=85.4 MeV)
+         Sheet (II,II) [-,-] : W = 3.1662 +0.0000i GeV (dE_Lcp=-58.5 MeV, dE_ScN=-225.9 MeV, G=-0.0 MeV)
+
+==============================================================================
+SUITE 3: EXPERIMENTAL DATASET INTEGRITY & MODEL-INDEPENDENT DIAGNOSTICS
+==============================================================================
+  [PASS] Exact bin counts: N_tot=718 (LHCb Fig1b=447 [193 thr + 254 box], Fig2=187, BaBar=40, Belle2c=36, Belle3=8)
+  [PASS] LHCb Fig2a/2b/2c integral conservation: 15985.0 / 15985.0 / 15985.0 candidates
+  [PASS] Belle Fig3 forward-backward asymmetry: A_FB = +0.320 +- 0.138 (published: +0.32 +- 0.14)
+  [PASS] Model-independent LHCb Fig1b threshold cliff (m=3.408 -> 3.477 GeV): 848 -> 489 (1.74x drop across Sigma_c(2455)Nbar = 3.392 GeV)
+  [PASS] Model-independent P2(cosTheta) sign flip across 3.265 -> 3.337 -> 3.408 -> 3.544 GeV:
+         c2/c0 = -0.32+-0.14 -> +0.29+-0.11 -> +0.32+-0.09 -> -0.01+-0.09
+
+==============================================================================
+SUITE 4: EXACT 718-BIN FULL-DALITZ-PLOT COVARIANT MODEL REPLAY (eff_dip=0.45)
+==============================================================================
+--- LHCb Group A ---
+  H0              | k=31 | TOT= 5260.2 | thr=3837.2 box=740.1 f2=500.8 | BaB=89.1 B2c=91.1 B3=2.0 | NLL2=3671.4 | AIC= 5322.2 BIC= 5464.1
+  H1c_1exp        | k=45 | TOT= 1261.3 | thr= 433.9 box=368.2 f2=335.4 | BaB=58.8 B2c=60.7 B3=4.3 | NLL2= 545.1 | AIC= 1351.3 BIC= 1557.3
+  H1c_2exp        | k=52 | TOT= 1195.2 | thr= 365.4 box=372.3 f2=332.8 | BaB=58.5 B2c=62.0 B3=4.2 | NLL2= 470.5 | AIC= 1299.2 BIC= 1537.2
+  H1c_2exp_allP   | k=58 | TOT= 1197.9 | thr= 369.8 box=340.5 f2=362.8 | BaB=58.7 B2c=62.2 B3=4.0 | NLL2= 465.7 | AIC= 1313.9 BIC= 1579.4
+  H2a_BW          | k=46 | TOT= 1278.8 | thr= 450.3 box=336.7 f2=367.1 | BaB=59.2 B2c=60.6 B3=5.0 | NLL2= 586.6 | AIC= 1370.8 BIC= 1581.3
+  H2b_FSI         | k=46 | TOT= 1280.3 | thr= 444.9 box=335.7 f2=374.6 | BaB=58.6 B2c=61.7 B3=4.7 | NLL2= 574.4 | AIC= 1372.3 BIC= 1582.8
+  H2c_1m          | k=47 | TOT= 1168.1 | thr= 329.0 box=335.5 f2=378.4 | BaB=59.4 B2c=61.0 B3=4.9 | NLL2= 434.9 | AIC= 1262.1 BIC= 1477.2
+  H2c_full        | k=55 | TOT= 1135.8 | thr= 301.7 box=335.1 f2=373.6 | BaB=59.7 B2c=61.6 B3=4.1 | NLL2= 401.6 | AIC= 1245.8 BIC= 1497.5
+--- LHCb Group B ---
+  H1c_2exp_allP   | k=58 | TOT= 1174.6 | thr= 370.0 box=350.5 f2=329.1 | BaB=58.4 B2c=62.6 B3=4.1 | NLL2= 477.0 | AIC= 1290.6 BIC= 1556.0
+  H2c_1m          | k=47 | TOT= 1142.5 | thr= 319.9 box=368.0 f2=330.0 | BaB=58.5 B2c=61.0 B3=5.1 | NLL2= 423.6 | AIC= 1236.5 BIC= 1451.6
+  H2c_full        | k=55 | TOT= 1102.4 | thr= 299.7 box=355.0 f2=323.1 | BaB=59.2 B2c=61.4 B3=4.1 | NLL2= 406.7 | AIC= 1212.4 BIC= 1464.1
+  [PASS] Decisive margins verified: Group A dChi2(H2c_full-H1c_allP)=-62.1, dBIC(H2c_1m-H1c_allP)=-102.1
+  [PASS] Decisive margins verified: Group B dChi2(H2c_full-H1c_allP)=-72.2, dBIC(H2c_1m-H1c_allP)=-104.4
+
+==============================================================================
+SUITE 5: EFFICIENCY-CORRECTED PARTIAL-WAVE FRACTIONS & LEGENDRE MOMENTS
+==============================================================================
+  -- H2c_1m (PURE 1- + Lb, Group A) --
+    Sigma_c**0 (2520-3200)       | Thr(s12<16):   2.1% | Full DP(s13>6.25):  26.3%
+    (Lc pi)_NR S-wave            | Thr(s12<16):  28.0% | Full DP(s13>6.25):  36.0%
+    Delta_bar**-- (1232-1700)    | Thr(s12<16):   7.8% | Full DP(s13>6.25):  19.0%
+    1- (^3S_1, 2ch)              | Thr(s12<16):   8.5% | Full DP(s13>6.25):   4.7%
+    1- (^3D_1, 2ch tensor)       | Thr(s12<16):  48.3% | Full DP(s13>6.25):  26.4%
+    1- TOTAL (^3S_1+^3D_1)       | Thr(s12<16):  56.9% | Full DP(s13>6.25):  31.0%
+    Lambda_b(5620) pole          | Thr(s12<16):   6.9% | Full DP(s13>6.25):  11.2%
+  -- H2c_full (1-SD + 0- + 1+ + Lb, Group A) --
+    Sigma_c**0 (2520-3200)       | Thr(s12<16):   2.1% | Full DP(s13>6.25):  27.0%
+    (Lc pi)_NR S-wave            | Thr(s12<16):  26.5% | Full DP(s13>6.25):  33.8%
+    Delta_bar**-- (1232-1700)    | Thr(s12<16):   7.6% | Full DP(s13>6.25):  18.8%
+    1- (^3S_1, 2ch)              | Thr(s12<16):  21.9% | Full DP(s13>6.25):  12.0%
+    1- (^3D_1, 2ch tensor)       | Thr(s12<16):  24.7% | Full DP(s13>6.25):  13.5%
+    1- TOTAL (^3S_1+^3D_1)       | Thr(s12<16):  46.6% | Full DP(s13>6.25):  25.5%
+    0- (^1S_0, 2ch)              | Thr(s12<16):   7.3% | Full DP(s13>6.25):   4.0%
+    Lambda_b(5620) pole          | Thr(s12<16):   6.6% | Full DP(s13>6.25):  11.0%
+    1+ (^1P_1 + ^3P_1)           | Thr(s12<16):  22.8% | Full DP(s13>6.25):  12.7%
+
+  Row-by-row Legendre Moments (m12 in GeV: obs vs H1c_allP vs H2c_1m vs H2c_full):
+    m12(GeV) | obs c1/c0  H1c   H2c1m H2cFl | obs c2/c0 (+-err)  H1c   H2c1m H2cFl
+     3.2654  |   +0.31  +0.30 +0.12 +0.36 |   -0.32 (+-0.14) -0.17 -0.49 -0.33
+     3.3372  |   +0.36  +0.23 +0.26 +0.33 |   +0.29 (+-0.11) +0.34 +0.46 +0.49
+     3.4076  |   +0.04  +0.24 +0.19 +0.14 |   +0.32 (+-0.09) +0.41 +0.52 +0.50
+     3.4766  |   +0.38  +0.31 +0.32 +0.30 |   +0.18 (+-0.10) +0.27 +0.11 +0.12
+     3.5443  |   +0.58  +0.38 +0.43 +0.41 |   -0.01 (+-0.09) +0.06 -0.01 -0.01
+     3.6107  |   +0.66  +0.53 +0.56 +0.55 |   -0.06 (+-0.10) +0.06 +0.05 +0.04
+     3.6759  |   +0.55  +0.62 +0.60 +0.62 |   +0.16 (+-0.13) +0.05 +0.08 +0.06
+     3.7401  |   +0.60  +0.64 +0.60 +0.63 |   +0.10 (+-0.12) +0.06 +0.06 +0.08
+
+==============================================================================
+SUITE 6: INDEPENDENT SCIPY L-BFGS-B RE-OPTIMIZATION & THRESHOLD IDENTITY TEST
+==============================================================================
+  [SciPy fresh] H0              | TOT= 5260.2 | thr=3837.2 | NLL2=3671.5 | BIC= 5464.1
+  [SciPy fresh] H1c_1exp        | TOT= 1279.9 | thr= 446.3 | NLL2= 564.9 | BIC= 1575.9
+  [SciPy fresh] H1c_2exp_allP   | TOT= 1197.7 | thr= 369.3 | NLL2= 465.2 | BIC= 1579.1
+  [SciPy fresh] H2c_1m          | TOT= 1175.2 | thr= 331.4 | NLL2= 439.3 | BIC= 1484.3
+  [SciPy fresh] H2c_full        | TOT= 1144.5 | thr= 311.8 | NLL2= 415.7 | BIC= 1506.2
+  [SciPy M_th2] Sigma_c(2455)Nbar (3.3921 GeV): TOT= 1175.2 (thr=331.4)
+  [SciPy M_th2] Sigma_c(2520)Nbar (3.4581 GeV): TOT= 1214.2 (thr=370.8, dChi2=+38.9)
+  [SciPy M_th2] Control threshold (3.5600 GeV): TOT= 1352.2 (thr=488.1, dChi2=+177.0)
+
+==============================================================================
+ALL 6 VERIFICATION SUITES PASSED CLEANLY (303.87s)
+==============================================================================
