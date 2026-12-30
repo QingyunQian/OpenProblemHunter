@@ -62,4 +62,27 @@ for W,Bi,Bn,vo,U,published in ((3570,4.8,1.,7.2,322,40),
     print("minutes, AU, duty for .2 AU, rounding window/min",
           *np.round([tau/60,d,d/.2,lo/60,hi/60],5))
     assert lo<60*published<hi
+    n={3570:14.,10100:25.,31700:25.5}[W]
+    travel=.2*au/U
+    # Pure proton plasma. Induction scales rounded in km, s, nT, cm^-3.
+    for den in ([n,30.] if W==31700 else [n]):
+        di=228./np.sqrt(den)
+        for field in (.1,1.):
+            V=21.8*field/np.sqrt(den)
+            T=V*di*travel/W**2
+            tH=cross*W**2/(V*di)
+            duty=.03
+            q=max(0.,1-duty*travel/tau)
+            bx=1-q+q*center(T)
+            bound=1-2*q/np.sqrt(2*np.pi*T)
+            print("n Bn V di T(erosion) T(travel) tH(min) q center bound",
+                  *np.round([den,field,V,di,V*di*tau/W**2,T,tH/60,q,bx,bound],6))
+            assert bound<=bx+1e-9
+            if W==3570: assert q==0.
+            if W!=3570: assert bx<0.
+            # Propagate the full rounding interval of the electric-field budget.
+            qlo=max(0.,1-duty*travel/lo)
+            qhi=max(0.,1-duty*travel/hi)
+            if W==3570: assert qhi==0.
+            else: assert 1-qlo+qlo*center(T)<0.
 print("PASS")

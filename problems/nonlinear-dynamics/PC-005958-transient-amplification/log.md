@@ -10,3 +10,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 18:13:25 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+Included the full loss ratio suggested in review. The original model failed. Tested a separate mutual increment, then used a coenergy derivative so that both couplings and the radial flux correction follow from one expression. Checked the power balance analytically and the Schur complement on sampled states. Reran the fit, controls and circuit integrations on a remote CPU. The measured curve does not independently establish the fitted mutual response.

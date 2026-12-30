@@ -8,3 +8,7 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 19:49 UTC. Rechecked the field-drop and normal estimates against the literature. Distinguished the undisturbed normal from the measured exhaust normal. Included display-rounding ranges because direct substitution does not reproduce all published central times.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Revision · 2026-12-30
+
+Read the event densities and normal-field discussion in Suen et al. Kept the unknown undisturbed normal separate from the observed exhaust. Derived the joint test for uncorrelated patch replacement, tested two normals per event and repeated Event 3 at the second density endpoint. Checked that rounding the erosion data over the stated windows preserves all the decisions at 3% duty. All computations ran on a remote CPU.

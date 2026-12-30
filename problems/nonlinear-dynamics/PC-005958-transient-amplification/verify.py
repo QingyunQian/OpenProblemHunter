@@ -40,15 +40,18 @@ def solve(p):
         h=(V/vstar)**power
         h=h/(1+h)
         dL=H*h*L0*.01
-        m=1+eta*.01*H*h
+        c=1+eta*.01*H*h
+        m=c*c
+        if eta==-1:m=1+.01*H*h  # control with original common-factor law
+        mm=m if eta==-1 else m+c*eta*.01*H*h*(1-h)
         for i in range(3):
             a,b,da,db=val(2*F-f)
-            a*=m;b*=m;da*=m;db*=m
+            a*=mm;b*=m;da*=mm;db*=m
             L=L0+a+dL
             f=f-(L*f*f-1/(C*4*pi*pi))/(2*L*f-da*f*f)
-        R=R0-2*pi*f*b
+        R=R0-2*pi*f*(b-loss*dL)
         B=2*L-f*da
-        D=b-f*db
+        D=b-f*db-loss*dL
         g=-R*B/(B*B+D*D)
         if n%2==0: out.append([V,F,-2*g*L,f+R*D/(B*B+D*D)/(2*pi),g,R,L,h])
         if n%2==0:
@@ -88,24 +91,48 @@ def transient(p,N=8,tol=1.e-7,amp=1.,brake=1.):
     a0,b0,da0,db0=val(2*F0-f0)
     R0=2*pi*f0*b0-g0*(2*L-f0*da0+(b0-f0*db0)**2/(2*L-f0*da0))
     L0=L-a0
-    Linf=L0-weights.sum()
     J=3*2*b0/(4*pi*25*tor)
     om=2*pi*f0
-    def rhs(t,Y):
+    def rhs(t,Y,test=False):
         I,q,F=Y[:3]
         F=F.real
         X=Y[3:]
         v=5*abs(I)
         h=H*.01*amp*v/(vstar+v)
-        m=1+h
-        phi=Linf*I+weights@X
-        dx=nu*(I-X)-1j*(om-4*pi*F)*X
-        di=((-R0*I-q/C)/m-1j*om*phi-weights@dx)/Linf
-        coeff=h*vstar/(vstar+v)*phi/(m*Linf*I)
-        di-=I*coeff*(di/I).real/(1+coeff.real)
-        return np.r_[di,I-1j*om*q,rate*(F0-F)-brake*3*2/(4*pi*J)*m*(phi*I.conjugate()).imag,dx]
+        c=1+eta*h
+        j=weights@X-K*c*I
+        jp=(j/I).real
+        dh=h*vstar/(vstar+v)
+        dc=eta*dh
+        ddc=dc*(vstar-v)/(vstar+v)
+        phi=L0*(1+h)*I+c*j+dc*jp*I
+        dx=nu*(c*I-X)-1j*(om-4*pi*F)*X
+        sx=weights@dx/I
+        def vol(g,w):
+            z=g+1j*w
+            jj=sx-K*(c*z+dc*g)
+            djp=(jj-j/I*z).real
+            phidot=L0*((1+h)*z+dh*g)+c*jj+dc*g*j/I+dc*jp*z+ddc*g*jp+dc*djp
+            return phidot+1j*om*phi/I+R0+loss*(om+w)*h*L0+q/(C*I)
+        a=vol(0,0)
+        b=vol(1,0)-a
+        d=vol(0,1)-a
+        det=(b.conjugate()*d).imag
+        assert det>0
+        g=(d.conjugate()*a).imag/det
+        w=(a.conjugate()*b).imag/det
+        di=I*(g+1j*w)
+        if test:
+            jt=(j/I).imag
+            schur=np.diag([L0*(1+h+dh)-K*(c+dc)**2,L0*(1+h)-K*c*c])
+            schur+=np.array([[(dc+ddc)*jp,dc*jt],[dc*jt,dc*jp]])
+            rloss=loss*(om+w)*h*L0
+            assert om+w>0
+            return [np.linalg.eigvalsh(schur)[0],rloss,h,c,(om+w)*(phi/I).imag,2*F-(om+w)/(2*pi)]
+        return np.r_[di,I-1j*om*q,rate*(F0-F)-brake*3*2/(4*pi*J)*(phi*I.conjugate()).imag,dx]
     I=np.exp(y)/5
-    init=np.r_[I,I/(1j*om+g0),F0,I*nu/(nu+g0+1j*(om-4*pi*F0))]
+    cinit=1+eta*.01*H*amp*5*I/(vstar+5*I)
+    init=np.r_[I,I/(1j*om+g0),F0,cinit*I*nu/(nu+g0+1j*(om-4*pi*F0))]
     def real_rhs(t,y): return rhs(t,y.copy().view(np.complex128)).view(np.float64)
     at=tol*np.repeat(np.r_[.01,1e-6,1.,.01*np.ones(N)],2)
     keep=T[T<=4.02]
@@ -116,24 +143,17 @@ def transient(p,N=8,tol=1.e-7,amp=1.,brake=1.):
     F=out.y[2].real
     delta=np.array([rhs(t,Y)[0]/Y[0] for t,Y in zip(keep,out.y.T)])
     freq=f0+delta.imag/(2*pi)
+    checks=np.array([rhs(t,Y,True) for t,Y in zip(keep,out.y.T)])
+    assert checks[:,0].min()>.01 and checks[:,1].min()>0.
+    print('min Schur, R0, L0, inertia',np.round([checks[:,0].min(),R0,L0,J],9))
+    print('at peak: min eig, core R, h, c, induced gain ohms, slip Hz',np.round(checks[abs(I).argmax()],6))
     rate=delta.real
     return np.column_stack([5*abs(I),F,-2*rate/(C*(2*pi*freq)**2),freq,rate])
 p=np.array([-3.83376375e+00,  2.42722702e+00,  1.18571554e+03,  6.42755122e+02,
         1.89365915e+01,  1.24337105e+00,  5.96203634e+00,  1.80758765e+00,
         1.00000000e+00,  1.00000000e+00])
 
-def refit(n,last=3.84):
-    z=np.array([-3.82,2.12,1185.8,643.4,17.,1.,6.8,2.5,1.,1.])
-    if n==6:z[6]=0
-    lo=[-4.3,1.,1182.,637.,4.,0.,.1,.01]
-    hi=[-3.4,5.,1190.,647.,40.,3.,35.,15.]
-    def fun(q):
-        z[:n]=q
-        return err(z,last=last)
-    r=opt.least_squares(fun,z[:n].copy(),bounds=(lo[:n],hi[:n]),max_nfev=65,x_scale='jac')
-    z[:n]=r.x
-    print('refit',n,r.cost,z)
-    return z
+
 def metrics(Y):
     time=T[:len(Y)]
     peak=Y[:,0].argmax()
@@ -145,36 +165,50 @@ def metrics(Y):
         e=np.log(pred/u[z]) if j==0 else pred-u[z]
         return np.mean(e*e)**.5
     print('RMS logV rise and late, F (0 and .135 delay), f, Rapp',np.round([rms(0,2.799,3.84),rms(0,3.84,3.97),rms(1,2.8,4.11),rms(1,2.8,4.11,.135),rms(3,2.82,3.936),rms(2,2.82,3.97)],4))
-print('parameters',p)
-_,g0,f0,F0,tor,rate,H,vstar,_,_=p
-u,r,a1,b1=val(2*F0-f0)
-L=1/(C*(2*pi*f0)**2)
-R0=2*pi*f0*r-g0*(2*L-f0*a1+(r-f0*b1)**2/(2*L-f0*a1))
-print('L0 R0 inertia',L-u,R0,6*r/(4*pi*25*tor))
-print('observed V peak time and value',obs[0][:,obs[0][1].argmax()])
-print('observed F, f (including late), Rapp minima',[q[1].min() for q in [obs[1],obs[3],obs[2]]])
-print('adiabatic');Y=solve(p);metrics(Y)
-print('V F Rapp f g R L h')
-print(np.round(Y[[50,150,200,230,244,250,270,300]],5))
-no=p.copy(); no[6]=0
-print('set magnetic response H=0'); metrics(solve(no))
-print('refitted H=0');metrics(solve(refit(6)))
-print('without electromagnetic torque, at measured peak')
-no=p.copy();no[4]=0.
-print(np.round(solve(no)[244],5))
-for N in (4,8):
-    print('circuit poles plus tail',N)
-    Z=transient(p,N)
+
+loss=4/(3*pi)
+lo=np.array([-4.3,1.,1182.,637.,4.,0.,.1,.01,.1])
+hi=np.array([-3.4,5.,1190.,647.,40.,3.,35.,15.,3.5])
+def fit(eta,n=9,last=3.97):
+    z=p.copy()
+    z[9]=eta
+    def fun(q):
+        z[:8]=q[:8]
+        if len(q)==9:z[9]=q[8]
+        return err(z,last=last)
+    x=np.r_[z[:8],eta][:n]
+    r=opt.least_squares(fun,x,bounds=(lo[:n],hi[:n]),max_nfev=75,x_scale='jac')
+    fun(r.x)
+    print('refit',eta,r.cost,r.nfev,z,flush=True)
+    metrics(solve(z))
+    return z
+
+z=np.array([-3.85020096,2.59450023,1185.60025,641.472477,15.667714,.988454967,8.38700570,1.56561730,1.,2.29103848])
+print('original common factor with Rayleigh resistance')
+old=p.copy();old[9]=-1.
+metrics(solve(old))
+print('refit common factor with Rayleigh resistance')
+fit(-1.,8)
+print('reciprocal model, Rayleigh resistance')
+print(z)
+metrics(solve(z))
+print('only bare response, suppressed mutual change')
+a0=z.copy()
+a0[9]=0.
+metrics(solve(a0))
+print('only suppress braking, at t=3.776')
+a0=z.copy()
+a0[4]=0.
+print(np.round(solve(a0)[244],5))
+for n,tol in [(4,1.e-7),(8,1.e-7),(8,1.e-8)]:
+    print('circuit',n,tol)
+    Z=transient(z,n,tol)
     metrics(Z)
-    if N==8:
-        print('t V F Rapp f g')
-        print(np.round(np.column_stack([T[:len(Z)],Z])[[50,150,200,230,244,250,270,300]],5))
-        assert abs(T[Z[:,0].argmax()]-3.776)<.03 and 3.5<Z[:,0].max()<4.5
-        assert 610<Z[:,1].min()<620 and 1145<Z[10:,3].min()<1160
-print('fit including late voltage')
-late=np.array([-3.84199785,2.51041722,1185.79308,641.952288,19.5115832,1.02353469,6.68124874,2.22481616,1.,1.])
-metrics(solve(late))
+    print('t V F Rapp f g')
+    print(np.round(np.column_stack([T[:len(Z)],Z])[[50,200,230,Z[:,0].argmax(),250]],5))
+    assert 3.75<T[Z[:,0].argmax()]<3.80 and 3.9<Z[:,0].max()<4.3
+    assert 610<Z[:,1].min()<620 and 1145<Z[10:,3].min()<1160
+    assert Z[50,4]<Z[200,4]<Z[230,4] and Z[250,4]<0
 if '--refit' in sys.argv:
-    metrics(solve(refit(8)))
-    metrics(solve(refit(8,3.97)))
+    fit(2.)
 print('PASS')

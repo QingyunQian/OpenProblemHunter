@@ -12,6 +12,14 @@ width, By center at Fresnel crossing 48 -0.088184
 width, By center at Fresnel crossing 96 -0.044288
 width, By center at Fresnel crossing 144 -0.02951
 minutes, AU, duty for .2 AU, rounding window/min 39.66667 0.00512 0.02561 37.12644 42.48436
+n Bn V di T(erosion) T(travel) tH(min) q center bound 14.0 0.1 0.58263 60.935563 0.00663 0.258837 2293.122908 0.0 1.0 1.0
+n Bn V di T(erosion) T(travel) tH(min) q center bound 14.0 1.0 5.826295 60.935563 0.066299 2.58837 229.312291 0.0 1.0 1.0
 minutes, AU, duty for .2 AU, rounding window/min 115.39458 0.02032 0.10159 104.17936 129.10521
+n Bn V di T(erosion) T(travel) tH(min) q center bound 25.0 0.1 0.436 45.6 0.001349 0.013283 32775.220425 0.704692 -0.603075 -3.878536
+n Bn V di T(erosion) T(travel) tH(min) q center bound 25.0 1.0 4.36 45.6 0.013494 0.132831 3277.522042 0.704692 -0.319293 -0.542729
 minutes, AU, duty for .2 AU, rounding window/min 2573.05195 0.45717 2.28585 1698.41784 5197.28556
+n Bn V di T(erosion) T(travel) tH(min) q center bound 25.5 0.1 0.431704 45.150728 0.002995 0.00131 329322.625995 0.986876 -1.015882 -20.755066
+n Bn V di T(erosion) T(travel) tH(min) q center bound 25.5 1.0 4.317043 45.150728 0.029946 0.0131 32932.262599 0.986876 -1.209783 -5.879556
+n Bn V di T(erosion) T(travel) tH(min) q center bound 30.0 0.1 0.398012 41.626914 0.002545 0.001114 387438.383523 0.986876 -0.86885 -22.596682
+n Bn V di T(erosion) T(travel) tH(min) q center bound 30.0 1.0 3.980117 41.626914 0.025454 0.011135 38743.838352 0.986876 -0.700532 -6.461926
 PASS

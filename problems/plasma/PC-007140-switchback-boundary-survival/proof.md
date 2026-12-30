@@ -2,7 +2,7 @@
 
 ## Three different lifetimes
 
-Follow a local fold with two transition layers of thickness scale $\ell$ separated by $W$. Distinguish (i) loss of a sharp boundary, (ii) disappearance of a reversed field projection and escape of energy from the fold, and (iii) replacement of plasma or loss of connected flux. These events need not coincide. I give a local two-fluid solution for (i) and (ii), then couple it by timescale and flux accounting to the multidimensional loss channels in (iii). Its coefficients are measurable. The model is for a short, locally planar part of a fold, with separate tests for its breakdown.
+Follow a local fold with two transition layers of thickness scale $\ell$ separated by $W$. Distinguish (i) loss of a sharp boundary, (ii) disappearance of a reversed field projection and escape of energy from the fold, and (iii) replacement of plasma or loss of connected flux. These events need not coincide. I give a local two-fluid solution for (i) and (ii), then couple the planar evolution by a specified patch replacement law to the multidimensional loss channels in (iii). Its coefficients are measurable. The model is for a short, locally planar part of a fold, with separate tests for its breakdown.
 
 ### Geometry and normal stress
 
@@ -74,6 +74,29 @@ For one active site with fixed geometry the Suen et al. Eq. 8 estimate is $\tau=
 |2|10100|9.7|0.5|28.3|439|115.4|0.102|
 |3|31700|7.5|0.1|15.4|443|2573.1|2.286|
 
-Their reported 40, 126 and 2005 minutes are compatible with rounding the fields and exhaust speeds to one decimal, as checked explicitly. Even at the resulting lower end for Event 3, 1698 minutes, full coverage is insufficient over this baseline. In Event 1 a few percent can suffice. These are fixed-rate projections, not measured future lifetimes. The exhaust normal field is **not** the undisturbed $B_n$ for dispersive propagation. These three observations calibrate the erosion calculation alone.
+Their reported 40, 126 and 2005 minutes are compatible with rounding the fields and exhaust speeds to one decimal, as checked explicitly. Even at the resulting lower end for Event 3, 1698 minutes, full coverage is insufficient over this baseline. In Event 1 a few percent can suffice. These are fixed-rate projections, not measured future lifetimes. The exhaust normal field is **not** the undisturbed $B_n$ for dispersive propagation. The measured exhaust rates enter the erosion term only.
+
+### A joint decision at a specified travel distance
+
+Use a fixed-width, statistically mixed strip as one explicit closure. Assume patches of the initial reversed strip are replaced by ambient field and velocity at a common hazard independent of position, without systematic phase shifts among surviving patches. Let $q=[1-F]_+$ be the surviving area fraction, with $F$ from the fixed-rate inventory above. The mean disturbance then solves the planar system with an extra sink $(\dot q/q)(u,b-b_0)$ while $q>0$. This follows by multiplying the unforced solution by $q$, since the disturbance generator is linear and spatially uniform loss commutes with it. Set the disturbance to zero upon exhaustion. Energy of the mean perturbation is reduced by $q^2$ relative to unforced evolution. An incoherent area average of the surviving patches' energies is reduced by $q$. The removed energy can leave in exhausts or heat particles. This closure represents external flux transfer in the strip average. The ideal Hall term alone cannot perform the replacement.
+
+Denote the normalized real projection in the Hall-only problem by $P(x,t)$ and its infimum over the strip of interest by $p(t)$. The **same decision** now applies to both channels, at the time being tested,
+\[
+ \text{a reversed mean projection exists}\quad\Longleftrightarrow\quad
+ q(t)[1-p(t)]>1 .
+\]
+Indeed the new projection is $1-q+qP$. A negative center suffices for survival, and the rectangular envelope excludes any reversal for $T>2q^2/\pi$. Between these bounds evaluate the spatial infimum. A reversal at a specified distance need not imply uninterrupted survival at all earlier times. Edge retreat, structured replacement and correlated changes in $W$ require a different closure.
+
+**Application.** Use the widths, speeds and exhaust rates above. In a proton plasma take $d_i\simeq228/\sqrt n$ km and $|V|\simeq21.8|B_n|/\sqrt n$ km/s for density in $\mathrm{cm}^{-3}$ and field in nT. [Suen et al., Sections 3.1–3.3](https://arxiv.org/pdf/2305.06035) describe about 14 near the first reversal, 25 in Region 2 of Event 2, and 25.5 rising to 30 in Region 2 of Event 3. Use 14, 25 and 25.5 as representative inputs. Test two background normals, 0.1 and 1 nT in **each** event. These are sensitivity choices. Exhaust fields in Table 4 cannot determine the undisturbed normal. For exactly tangential field the Hall clock stops.
+
+For $t=0.2\,{\rm au}/U$ use constant coefficients, an illustrative active fraction 0.03 and $q=[1-0.03t/\tau]_+$. This duty is selected to straddle the erosion thresholds in the first two events. Write $t_H=0.3832706W^2/(|V|d_i)$ for the envelope center crossing in the absence of erosion. Pairs of entries refer to the two normal-field choices in increasing order.
+
+|Event|$d_i$ km|$\lvert V\rvert$ km/s|$T(\tau)$|$t_H$ min|$T(t)$|$q$|Mean center projection|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|1|60.94|0.583, 5.83|.00663, .0663|2293, 229|.259, 2.59|0|1, 1|
+|2|45.60|0.436, 4.36|.00135, .0135|32775, 3278|.0133, .133|.705|−.603, −.319|
+|3|45.15|0.432, 4.32|.00300, .0299|329323, 32932|.00131, .0131|.987|−1.016, −1.210|
+
+At full activity the nominal erosion time is shorter than $t_H$ in all six comparisons. At the stated 3% activity and distance, Event 1 is exhausted and Events 2 and 3 retain a reversal. The decisions persist under the rounding intervals above, and also at density 30 for Event 3. For Event 1 with zero erosion the larger normal alone rules out survival by the envelope bound. Thus the observed rates and widths can be used together with propagation, without assigning a unique future to any crossing. The numerical decisions concern the planar, long-wave rectangular model with this replacement prescription. The actual edge profiles, normals, coverage and expansion history are needed for unconditional event predictions.
 
 The model predicts that thin edges can show waves and dips well before a broad fold loses its reversal, that an almost tangential stable fold can survive much longer, and that sustained active exhaust coverage can remove flux earlier than dispersion. Measure both edge widths, rotation, density, pressure and normal velocity, resolve connectivity and track wave energy outside the moving core. Loss of global perturbation energy in a closed patch at negligible dissipation would falsify the planar conservative description. Repeated flux loss far greater than the measured voltage integral calls for additional sites, changing geometry, or a different identification of the structure. No unique lifetime or prevalence of these channels follows from a single crossing.

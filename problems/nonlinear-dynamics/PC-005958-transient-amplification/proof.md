@@ -2,7 +2,7 @@
 
 ## A sufficient mechanism and its identifiability
 
-The effect can be produced by a **few-percent increase of the effective flux linkage with current**. It both increases the induced gain and lowers the mode frequency. While the rotor is nearly at constant speed the downshift increases the magnitude of the negative slip frequency, on the rising side of the eddy-current gain curve. Later the electromagnetic torque grows approximately as current squared and overwhelms that feedback. Net gain disappears while \(2F>f\) still holds. A fit below and a separate time-domain integration give a quantitative realization of this explanation. The transient alone does not identify which magnetic element supplies the nonlinear response.
+The rising rate can be produced if the mutual coupling grows more rapidly with amplitude than the bare inductance. The induced gain then rises through coupling and detuning even after allowing for a positive amplitude-dependent loss. The electromagnetic torque eventually slows the rotor enough to stop amplification. This explanation predicts a specific change of mutual coupling that requires a separate experimental test.
 
 ### What is measured
 
@@ -21,73 +21,96 @@ Take a balanced positive rotating mode, \(V=5|I|\) with complex peak phase curre
 \]
 Here \(\sigma=3.77\,10^7\) S/m, \(\mu_r=1.000022\), \(K=0.397(0.131)(20/21)^4\) H, from their Eqs. 10–19 and Figs. 3 and 12. The sign gives resistance \(-2\pi f b\) for positive \(d\).
 
-### The additional response
+### The additional response and its cost
 
-I allow a common magnetic amplitude factor
+**Correction.** The common flux multiplier in the first version fails when charged the loss in the review. I retain it as a control and replace it by a reciprocal coupling model. Write
 \[
- M(V)=1+\epsilon\frac{V}{V+V_s},\qquad
- L=M(L_b+a),\qquad R=R_b-2\pi f M b .
+ r=|I|,\quad V=5r,\quad h=H V/(V_s+V),\quad c=1+\eta h,\quad
+ R_c=\kappa\omega L_b h,\quad \kappa=4/(3\pi).
 \]
-This is a bounded first-harmonic constitutive law. It is motivated by the initial increase of amplitude permeability possible in magnetic cores. No such curve for this assembled stator was measured here. No negative-loss term is added independently. The same factor multiplies bare and reflected flux, so the model is constrained by both the chirp and the gain. Long-term heating and high-field saturation are outside this short-transient law.
+Here $h$ is the fractional increase in bare inductance and $c$ multiplies the mutual inductance to each rotor mode. The additional series resistance is charged on **all** the bare increase. For example a symmetric Rayleigh loop at drive amplitude $r$ with branch separation $\alpha(r^2-i^2)$ at instantaneous current $i$ has area $4\alpha r^3/3$. Equating that area to $\pi r^2R_c/\omega$ and using $\Delta L=\alpha r$ gives this coefficient. We apply that loss ratio even as the increment levels off. This is a first-harmonic loss model, without a measured hysteresis curve.
 
-At the local reactive root \(4\pi^2 C f^2 L=1\), differentiation at fixed \(F\) gives
+A change in where the field passes through the rotor can affect the mutual coupling more strongly than the total self-inductance, which includes leakage. The fitted ratio $\eta$ makes that hypothesis testable. To avoid assigning an independent negative resistance, construct a magnetic coenergy. Regard a rotating complex vector as two real components with dot product $\Re(A^*B)$. For secondary currents $J_n$, positive inductive weights $w_n$ and $S=\sum_n w_nJ_n$, take
 \[
- {df\over d\ln M}=-{f L\over 2L-f M a'},\qquad
- {d\ln(f M b)\over d\ln M}=1+
- \left(\frac1f-\frac{b'}b\right){df\over d\ln M}.
+ {\cal C}=\int_0^r L_b[1+h(5s)]s\,ds+c\,I\cdot S+\tfrac12\sum_n w_n|J_n|^2 .
 \]
-The primes differentiate with respect to \(d\). Here \(a'<0,\ b'>0,\ b'/b>1/f\) on the early trajectory. Thus both direct linkage and detuning enhance gain. With \(M\) fixed, slowing the rotor instead gives \(dd/dF=4L/(2L-f M a')>0\). Around the measured operating point the resulting loss of induction dominates the frequency factor. Mere slowing gives the wrong early trend.
-
-The envelope integration uses the first-order complex pole correction. With \(Z=R+i[2\pi f L-1/(2\pi f C)]\), the Laplace derivative at that root is
+With $c_1=dc/d\ln r$ the flux derivatives are
 \[
- Z_s=B+iD,\quad B=2L-f M a',\quad D=M(b-f b').
+ \Phi=L_b(1+h)I+cS+c_1 I\Re(S/I),\qquad
+ w_n X_n=w_n(J_n+cI).
 \]
-The perturbation \(-R/Z_s\) gives \(\dot{\ln V}=-RB/(B^2+D^2)\) and output frequency \(f+RD/[2\pi(B^2+D^2)]\). These expressions keep the large dispersion term even though the envelope varies slowly. The three-phase transfer power \(3(2\pi f)M b |I|^2/2\) divided by pattern angular speed \(2\pi f/2\) is the braking torque. For inertia \(J\) and a linearized drive torque,
+The radial term $c_1$ is essential for reciprocity. At fixed sinusoidal amplitude $S/I=c(a+ib)$ for the filter response below. Hence for $d=2F-f$
 \[
- \dot F=k(F_0-F)-\frac{6}{4\pi J}M b(V/5)^2.
+ L=L_b(1+h)+c(c+c_1)a,\quad G=c^2 b,\quad
+ R=R_b+2\pi f(\kappa L_bh-G).
 \]
-The response therefore predicts both speed and frequency. Neither measured curve is used as a time-dependent input.
+Thus induction increases through **two** mutual factors and through slip, in competition with the new loss. The in-phase correction to flux does not contribute directly to torque.
 
-### Numerical comparison
+### Fit and independent circuit test
 
-The fitted constants are \(F_0=642.76\) Hz, bare operating frequency including the cylinder at small signal \(f_0=1185.72\) Hz, \(L_b=0.13002\) H, \(R_b=100.52\) ohms, \(k=1.243\ {\rm s}^{-1}\), \(J=1.37\,10^{-5}\ {\rm kg\,m^2}\), \(\epsilon=0.05962,\ V_s=1.808\) V. \(F(2.80)=F_0,\ \ln[V(2.80)/{\rm V}]=-3.834\). The constants \(L_b,R_b\) are represented in the fit by \(f_0\) and the limiting growth rate 2.427/s. The fitted resistance differs by about 7.3 ohms from the P1 high-resistance fit offset to its low setting, \(129-21.2\) ohms. The phase combination, coil temperature and loss calibration are uncertain. Holding that offset literally at the initial state would even predict decay. The fitted baseline is an explicit additional calibration.
-
-A midpoint step of 4 ms with Newton solution of the reactive root gives the parameter fit. The objective sums squared residuals on log voltage through 3.84 s, frequency through 3.936 s and motor speed through 4.31 s, with scales .07, 2.5 Hz and 4 Hz. These are weighting choices. A 0.135 s relative delay on the sparse motor trace models an apparent offset between the measured speed drop and the circuit transient. It is an estimated alignment, not an independently known acquisition delay. Both delayed and unshifted errors are reported. No resistance values entered the objective. The late voltage points were inspected during model development and omitted from this fit, so the comparison there is a sensitivity check.
-
-| Quantity | Figure vertices | Envelope | Time-domain circuit |
-|---|---:|---:|---:|
-| Peak time, s | 3.776 | 3.776 | 3.776 |
-| Peak voltage, V | 4.43 | 4.00 | 3.95 |
-| Lowest recorded mode frequency, Hz | 1149.8 | 1152.5 | 1153.0 |
-| Minimum speed, Hz | 617.3 | 615.1 | 615.5 |
-| Minimum apparent resistance, ohms | −3.69 | −3.24 | −3.24 |
-| RMS residual of log voltage through 3.84 s | — | .043 | .046 |
-| RMS residual of frequency, Hz | — | 2.61 | 2.61 |
-
-The time-domain logarithmic growth rate rises from 2.99/s at 3.00 s to 9.19/s at 3.60 s and 12.58/s at 3.72 s, then reaches −10.12/s at 3.80 s. At the peak the calculated speed is 625.6 Hz and the mode is near 1158 Hz. Thus \(2F-f\) is still about 93 Hz. The small difference of opposing impedances has changed sign. At the peak \(M-1\) is only about 0.041.
-
-The speed RMS over the comparison through 4.11 s is 7.95 Hz with no shift and 5.17 Hz with the estimated delay. The time-domain log-voltage RMS after 3.84 through 3.97 s is .664. The model decays too slowly on this scale, giving 8.95 mV against about 3.0 mV at 4.00 s. This matters for predicting subsequent cycles. Including late voltage in the envelope fit changes the saturation parameters to about .067 and 2.22 V and keeps the same mechanism. The log-voltage RMS values then fall to .040 and .039 for the two intervals, at the cost of predicting a lower minimum speed of 613.4 Hz.
-
-Removing the additional magnetic response with all else fixed limits the rate to 2.43/s and voltage to 0.54 V through 4.3 s. Even refitting the six remaining parameters in the stated bounds gives log-voltage RMS .382 and frequency RMS 10.6 Hz. Conversely removing the braking term leaves growth near 25/s at the measured peak. These are controls within the model family. The latter extrapolates beyond the tested voltage range.
-
-### Independent integration with eddy-current memory
-
-To check the pole approximation I used a complex rotating frame at \(\omega_0=2\pi f_0\). Dropping \(\mu_r-1\) in the boundary ratio only, the Bessel product for \(J_1\) gives
+For fitting only, freeze amplitude and speed in the complex pole approximation. Solve $4\pi^2 C f^2 L=1$ by Newton steps. For $Z=R+i(2\pi f L-1/(2\pi f C))$ the frozen-frequency derivative divided by $2\pi i$ at the reactive root is $B+iD$ with
 \[
- \frac{4J_2(z)}{zJ_1(z)}-1=\sum_{n\ge1}\frac{8}{j_{1n}^2-z^2}-1 .
+ B=2L-f c(c+c_1)a',\qquad D=G-fc^2b'-\kappa L_b h
 \]
-Indeed \(J_1'/J_1=1/z-J_2/J_1\) and logarithmic differentiation of the product yields the sum. Put \(w_n=8K/j_{1n}^2,\ \nu_n=j_{1n}^2/\tau\). Then for complex charge \(Q\) and current \(I\) in that frame,
+where primes refer to $d$. Use $g=\dot{\ln V}=-RB/(B^2+D^2)$ and frequency $f+RD/[2\pi(B^2+D^2)]$. The torque from three-phase rotating power divided by pattern angular speed is $3G r^2$. For inertia $\mathcal J$ use
+\[
+ \dot F=k(F_0-F)-3G r^2/(2\pi\mathcal J).
+\]
+No measured time series drives this autonomous model after initialization.
+
+For the time-domain check, omit $\mu_r-1$ only in the cylinder boundary ratio. The logarithmic derivative of the product for $J_1$ gives $4J_2(z)/(zJ_1(z))-1=\sum_n8/(j_{1n}^2-z^2)-1$. Thus $w_n=8K/j_{1n}^2$ and $\nu_n=j_{1n}^2/\tau$. Replace the tail by one pole matching $\sum w_n=K$ and $\sum w_n/\nu_n=K\tau/24$. Work in the frame at $\omega_0=2\pi f_0$. The circuit equations are
 \[
  \dot Q=I-i\omega_0Q,\quad
- \dot X_n=\nu_n(I-X_n)-i(\omega_0-4\pi F)X_n,
+ \dot X_n=-\nu_n J_n-i(\omega_0-4\pi F)X_n,\quad
+ \dot\Phi+i\omega_0\Phi=-(R_b+R_c)I-Q/C ,
 \]
 \[
- \Phi=M\big[(L_b-\sum w_n)I+\sum w_n X_n\big],\quad
- \dot\Phi+i\omega_0\Phi=-R_b I-Q/C,\quad
- \dot F=k(F_0-F)-\frac{6}{4\pi J}\operatorname{Im}(\Phi I^*).
+ \omega=\omega_0+\Im(\dot I/I),\qquad
+ \dot F=k(F_0-F)-3\Im(\Phi I^*)/(2\pi\mathcal J).
 \]
-For monochromatic current these filters give exactly the above reflected response at \(\mu_r=1\). Solving for \(\dot I\) includes \(\dot M\) by a real rank-one inversion. The output angular frequency and logarithmic growth rate are \(\omega_0+\operatorname{Im}(\dot I/I)\) and \(\operatorname{Re}(\dot I/I)\). The initialization uses the growing small-signal phasor for charge and the filters. The check uses a stiff multistep integrator with the same fitted parameters. After four or eight explicit poles a final pole matches the remaining two moments \(\sum w_n=K,\ \sum w_n/\nu_n=K\tau/24\), obtained from the expansion at zero. Both truncations give a peak of 3.95 V, with times differing by one output sample.
+These yield the stated sinusoidal response by substitution. At each step differentiate the flux and solve the two real linear equations for $\dot I/I$, including the frequency dependence of $R_c$. Start with the small-signal growing phasor for the charge and filters, including $c$ in the filter drive. Use stiff BDF integration. All evaluated output frequencies are positive.
+
+There is an energy check independent of the fit. For the magnetic energy $I\cdot\Phi+\sum_n w_n J_n\cdot X_n-{\cal C}$ plus $|Q|^2/(2C)$ the derivative is
+\[
+ -(R_b+R_c)|I|^2-\sum_n w_n\nu_n|J_n|^2
+ +4\pi F\Im(\Phi I^*).
+\]
+The frame terms cancel by rotational invariance. The last term, multiplied by $3/2$ for the three phases, cancels the electromagnetic term in the rotor kinetic energy derivative. Power is supplied by rotation. Also check local positivity of the coenergy Hessian. Its secondary block is positive. In radial and tangential coordinates the Schur complement, writing $p+iq=S/I$ and using subscripts for log-radius derivatives, is
+\[
+ L_b\operatorname{diag}(1+h+h_1,1+h)
+ +\begin{pmatrix}(c_1+c_2)p&c_1 q\\c_1 q&c_1p\end{pmatrix}
+ -K\operatorname{diag}((c+c_1)^2,c^2).
+\]
+The smaller eigenvalue exceeds 0.080 H at all sampled circuit states. The model is local to the measured amplitude range.
+
+### Quantitative comparison
+
+Starting at 2.80 s, the 4 ms midpoint envelope fit uses log voltage through 3.97 s, frequency through 3.936 s and speed through 4.31 s, scaled by 0.07, 2.5 Hz and 4 Hz. Both branches of the voltage transient enter this fit. As in the original analysis a 0.135 s motor alignment offset is estimated from the traces and held fixed. The code also reports unshifted errors. The apparent resistance never enters the objective. The fitted parameters are
+\[
+ \ln(V_{\rm init}/{\rm V})=-3.8502,\quad g_0=2.5945/{\rm s},\quad
+ f_0=1185.60\ {\rm Hz},\quad F_0=641.47\ {\rm Hz},\quad
+ k=0.9885/{\rm s},\quad \mathcal J=1.6463\,10^{-5}\ {\rm kg\,m^2},
+\]
+\[
+ H=0.08387,\quad V_s=1.5656\ {\rm V},\qquad\eta=2.2910 .
+\]
+The small-signal reactive root and growth rate set $L_b=0.12975$ H and $R_b=99.60$ ohms. This is a fitted baseline, about 8.2 ohms below the P1 fit offset to its low setting ($129-21.2$ ohms). The calculation does not explain this calibration difference.
+
+|Quantity|Figure vertices|Envelope|Eight poles plus tail|
+|---|---:|---:|---:|
+|Peak time, s|3.776|3.776|3.772|
+|Peak voltage, V|4.43|4.11|4.06|
+|Minimum frequency, Hz|1149.8|1150.7|1151.3|
+|Minimum speed, Hz|617.3|613.3|613.6|
+|Minimum apparent resistance, ohms|−3.69|−3.42|−3.42|
+|RMS log voltage through 3.84 s|—|.040|.047|
+|RMS log voltage 3.84 to 3.97 s|—|.025|.117|
+|RMS frequency, Hz|—|2.74|2.71|
+
+The circuit log rate is 3.14, 8.97, 13.58 and −12.90 per second at 3.00, 3.60, 3.72 and 3.80 s respectively. At the sampled peak the additional loss is **24.26 ohms**, against induced gain of 124.02 ohms and baseline loss of 99.60 ohms. Braking removes the small net gain even though the slip magnitude still exceeds 90 Hz. The speed RMS through 4.11 s is 8.80 Hz unshifted and 5.51 Hz shifted. Four poles plus tail give 4.061 V versus 4.059 V with eight. Tightening the eight-pole relative tolerance from $10^{-7}$ to $10^{-8}$ keeps the indicated peak to 0.001 V. The falling log-voltage error is more sensitive to pole truncation.
+
+**Controls.** With $L=(1+h)(L_b+a)$ and $G=(1+h)b$ as originally proposed, adding $R_c$ gives a maximum of only 0.115 V through 4.30 s at the old parameters. A bounded local refit gives 0.818 V and a rising log-voltage RMS of 0.675. This is a failed control, without a global optimality claim. Keeping the new fit but removing mutual enhancement ($\eta=0$) gives 0.061 V. Suppressing braking instead leaves positive growth at 3.776 s, by then extrapolated beyond the fitted voltage range.
 
 ### Scope and discriminating test
 
-Only total flux and total loss on one transient are constrained. For example, the same envelope can be represented by an extra reactive shift and an adjusted series resistance at each observed amplitude. It cannot establish unique microscopic changes in cylinder conductivity, stator permeability or other losses. A discriminating check is a stable driven impedance sweep versus amplitude at controlled speed and winding temperature. This common-factor model predicts the same fractional increase in the reflected susceptibility and bare magnetic linkage, about 3% at 1.8 V across the sensing resistor. Independent amplitude-dependent loss without such a reactive shift would fail that prediction.
+This supplies a sufficient mechanism for the rising growth rate with explicit magnetic loss. It requires a sizeable mutual response. At the peak the bare increment is 6.05%, the mutual increment 13.87% and the rotor-induced imaginary response at fixed slip scales as $c^2$. A driven sweep at fixed frequency, speed and winding temperature, with and without the rotor contribution, can separately test the bare increase, extra series loss and coupling. A much smaller mutual increase would reject this explanation even if the bare inductance rose as predicted. The transient alone cannot determine the microscopic constitutive law.
