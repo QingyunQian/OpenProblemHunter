@@ -120,6 +120,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;9590](problems/PC-009590-patch-vacuum-obstruction/) | **Patch vs. global vacuum dictionary.** A cubic scalar contact vertex on the expanding patch exhibits a Fock-space obstruction already in the first vacuum column. | Grade&nbsp;B |
 | [PC&#8209;10920](problems/PC-010920-positive-regge-partial-waves/) | **Positive Regge partial waves.** An explicit crossing-symmetric bootstrap correlator built from linear daughter trajectories with a positive reflected-pair form. | Grade&nbsp;B |
 | [PC&#8209;13048](problems/PC-013048-light-scalar-state-obstruction/) | **Light scalars in de Sitter space.** A future-boundary subtraction and an obstruction to regular perturbative transitions on the free asymptotic particle space. | Grade&nbsp;B |
+| [PC&#8209;9575](problems/cosmology/PC-009575-szekeres-cosmic-dipole/) | **Quasi-spherical Szekeres models and the cosmic dipole.** Exact 4D null-geodesic and Jacobi optical-scalar ray tracing proves a no-homogeneous-dipole obstruction, a single-scale CMB-aberration sign obstruction, and a decaying-mode kSZ catastrophe, while demonstrating compensated pure-growing-mode multi-scale $\Lambda$-Szekeres fits ($\chi^2 = 56.39 \to 1.91$) with falsifiable tomographic and primordial-rarity bounds. | Under&nbsp;review |
 
 </details>
 
