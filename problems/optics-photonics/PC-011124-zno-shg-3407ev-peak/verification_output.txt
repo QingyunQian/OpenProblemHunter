@@ -1,0 +1,174 @@
+PC-011124 INDEPENDENT VERIFICATION & REPLAY SUITE
+Origin of the 3.407 eV Second-Harmonic Peak in Bulk ZnO
+
+==============================================================================
+SUITE 1: ALGEBRAIC IDENTITIES & LAFRENTZ EQ. (2.3) / SNELL DIAGNOSIS
+==============================================================================
+  Kurosawa <-> Lorentz max error: |dep|=1.78e-15, |dez|=3.55e-15
+  At 3.4075 eV (Fiebig): eps_perp=3.48937, eps_par=10.85373, eps_perp/eps_par=0.3215
+  True Fresnel limits: n_e^2(0)=3.48937==eps_perp, n_e^2(pi/2)=10.85373==eps_par
+  Transposed Eq.(2.3): n_e^2(0)=10.85373==eps_par (WRONG limit at k || c!)
+  Snell refraction at th_ext=49 deg: th_int=22.54 deg (Bond n_o=1.96885, n_e=1.98451)
+  E_PM(49 deg) WITH Snell:    3.40754 eV | dE(30->60 deg) = -2.42 meV
+  E_PM(49 deg) WITHOUT Snell: 3.39993 eV | dE(30->60 deg) = -8.72 meV (3.6x inflated!)
+  [PASS] Suite 1 verified.
+
+==============================================================================
+SUITE 2: MULTI-DATASET PHASE-MATCHING ATLAS & ANGULAR CURVE E_PM(th_ext)
+==============================================================================
+  Fiebig (1993) exact angular dispersion E_PM(th_ext) [eV]:
+  th_ext | th_int |   oo->e   |   ee->e   |   oe->o   | E_ee - E_oo [meV]
+     0   |  0.00  |   3.41028 |   3.41028 |   3.41028 |  +0.000
+    10   |  5.06  |   3.41013 |   3.41013 |   3.41028 |  +0.003
+    20   | 10.00  |   3.40970 |   3.40972 |   3.41028 |  +0.013
+    30   | 14.71  |   3.40905 |   3.40908 |   3.41029 |  +0.028
+    40   | 19.06  |   3.40826 |   3.40831 |   3.41030 |  +0.047
+    45   | 21.05  |   3.40784 |   3.40790 |   3.41030 |  +0.056
+    49   | 22.54  |   3.40750 |   3.40757 |   3.41031 |  +0.064
+    55   | 24.59  |   3.40702 |   3.40709 |   3.41031 |  +0.075
+    60   | 26.10  |   3.40664 |   3.40672 |   3.41032 |  +0.083
+    70   | 28.51  |   3.40600 |   3.40610 |   3.41033 |  +0.097
+    80   | 30.01  |   3.40559 |   3.40569 |   3.41033 |  +0.106
+    90   | 30.52  |   3.40545 |   3.40555 |   3.41033 |  +0.109
+
+  Cross-literature parameter sets at th_ext = 49 deg (oo->e):
+    Fiebig (1993) full 1s+2s   : E_PM(RT n)=3.40750 eV | E_PM(cryo n-0.02)=3.40695 eV | dE(30->60)=-2.42 meV
+    Wrzesinski (1997) 1s only  : E_PM(RT n)=3.40264 eV | E_PM(cryo n-0.02)=3.40223 eV | dE(30->60)=-1.83 meV
+    Wagner (2013) + Cobet eb   : E_PM(RT n)=3.40442 eV | E_PM(cryo n-0.02)=3.40382 eV | dE(30->60)=-2.90 meV
+    Cobet (2010) Crystec1      : E_PM(RT n)=3.40780 eV | E_PM(cryo n-0.02)=3.40716 eV | dE(30->60)=-3.24 meV
+    Cobet (2010) TokyoDenpa-O  : E_PM(RT n)=3.41564 eV | E_PM(cryo n-0.02)=3.41483 eV | dE(30->60)=-4.34 meV
+    Lagois eb + Fiebig T/L     : E_PM(RT n)=3.40515 eV | E_PM(cryo n-0.02)=3.40467 eV | dE(30->60)=-2.21 meV
+  [PASS] Suite 2 verified.
+
+==============================================================================
+SUITE 3: SPATIAL DISPERSION & TWO-WAVE PEKAR ABC BOUNDARY-VALUE AUDIT
+==============================================================================
+  E_PM without spatial dispersion: 3.407504 eV
+  E_PM with Lambrecht SD:          3.407524 eV (shift = +0.0205 meV)
+  Two-wave roots at 3.4075 eV: nz1=1.8186+0.0254i (photon-like), nz2=86.91+1.68i (exciton-like)
+  Pekar ABC boundary weight |chiB1/chiB2| = 2.16e-04 (< 0.05% correction!)
+  [PASS] Suite 3 verified.
+
+==============================================================================
+SUITE 4: 10,000-SAMPLE MONTE CARLO UNCERTAINTY PROPAGATION
+==============================================================================
+  E_PM(49 deg)   : mean=3.40750 eV, std=1.80 meV, 95% CI=[3.40411, 3.41112] eV
+  dE(30->60 deg) : mean=-2.40 meV, std=0.14 meV, 95% CI=[-2.65, -2.10] meV
+  Draws within +/-2 meV of 3.407 eV: 71.8% | Draws with |dE(30->60)| < 3.5 meV: 100.0%
+  [PASS] Suite 4 verified.
+
+==============================================================================
+SUITE 5: TRANSPARENCY WINDOW, LORENTZIAN LAW & CONSTANT-CHI M1 REFUTATION
+==============================================================================
+  Energy  |   nz_e (Re + Im*i)  | 1/alpha [um] | |F_ooe|^2 | Analytical 1/|dnz|^2
+  3.3610  |  3.0294 +  0.0188i |        1.561 |      0.68 |      0.68
+  3.3790  |  3.1648 +  0.8901i |        0.033 |      0.38 |      0.38
+  3.3920  |  0.2876 +  0.6915i |        0.042 |      0.35 |      0.35
+  3.4040  |  1.6722 +  0.0316i |        0.916 |     44.71 |     44.71
+  3.4075  |  1.8189 +  0.0254i |        1.141 |   1553.62 |   1553.62
+  3.4100  |  1.9125 +  0.0237i |        1.222 |    106.44 |    106.44
+  3.4250  |  2.5921 +  0.2502i |        0.115 |      1.51 |      1.51
+  3.4340  |  1.0111 +  0.5139i |        0.056 |      1.09 |      1.09
+
+  Analytical Lorentzian FWHM = 1.316 meV vs Exact Numerical FWHM = 1.310 meV
+
+  Exact TM source-coupling coefficients at 3.4075 eV, th_ext = 49 deg:
+    N_0  (oo->e) = (+0.0684-0.0007i) * chi_zxx
+    N_90 (ee->e) = (+0.0729-0.0007i) * chi_zxx + (+0.0121-0.0001i) * chi_zzz + (+0.4453) * chi_xxz
+    Amplification factor |c_90_xxz / c_0_zxx| = 6.51x (in intensity: 42.4x!)
+    M1 [Wang/Abe off-res (zzz=-3, zxx=1, xxz=1)]: R(3.4075) = 0.0203  (vs experiment ~2.0 -> fails by 98x!)
+    M1 [Large zzz (+10, 1, 1)]: R(3.4075) = 0.0115  (vs experiment ~2.0 -> fails by 173x!)
+    M1 [Large neg zzz (-10, 1, 1)]: R(3.4075) = 0.0300  (vs experiment ~2.0 -> fails by 67x!)
+  [PASS] Suite 5 verified.
+
+==============================================================================
+SUITE 6: COMPLETE FREE-EXCITON DISPERSIVE MODEL M2 (ALL 6 ANISOTROPY PANELS)
+==============================================================================
+  Calibrated M2 free-exciton parameters (NO DX^C state):
+    A_AB=+0.04350, A_C1=+0.09333, A_C3=-0.10632, d33_bg=-4.500, A_2pA=0.0140, A_2pB=0.0080
+
+  All 6 panels of Lafrentz Thesis Fig. 2.8 / PRB Fig. 4:
+  Panel           |  E [eV] | R=I_perp(0)/I_par(90) | perp_pk_ang | I_perp(45)/I_perp(0) | Pattern
+  (a) off-res     |  3.3610 |                 0.041 |    56.0 deg |                 3.35 | 4-LEAF butterfly (~55 deg)
+  (b) 1s(A,B)     |  3.3780 |                 0.023 |    56.0 deg |                 7.15 | 4-LEAF butterfly (~55 deg)
+  (c) 1s(B)       |  3.3920 |                 0.010 |    55.0 deg |                31.21 | 4-LEAF butterfly (~55 deg)
+  (d) X-line      |  3.4075 |                 2.260 |     0.0 deg |                 0.05 | VERTICAL fig-8 (0 deg)
+  (e) 2p(A)       |  3.4254 |                 0.083 |    59.0 deg |                 1.08 | 4-LEAF butterfly (~55 deg)
+  (f) 1sL(C)      |  3.4340 |                 0.755 |     0.0 deg |                 0.02 | VERTICAL fig-8 (0 deg)
+
+  Fano Lineshape Check (3.398-3.416 eV):
+    ee->e: antiresonance dip at 3.4032 eV (min/max=0.0009), peak at 3.4076 eV, +/-2 meV R/L ratio=6.25
+    oo->e: NO dip (monotonic rise), peak at 3.4075 eV, +/-2 meV R/L ratio=1.55 (nearly symmetric!)
+  Birefringent walk-off Delta_Phi(500 um): 45 deg = 5.88 pi, 49 deg = 6.76 pi (shift = +0.89 pi)
+  [PASS] Suite 6 verified.
+
+==============================================================================
+SUITE 7: SAMPLE THICKNESS & CRYSTAL-CUT SCALING (LAFRENTZ THESIS FIG. 2.5)
+==============================================================================
+  No15 (0.5 um MBE)       : E_peak=3.4089 eV, |F|_max^2=    49.0, FWHM=14.10 meV
+  PL199 (1.3 um MBE)      : E_peak=3.4082 eV, |F|_max^2=   208.2, FWHM= 6.40 meV
+  TD1a (500 um bulk)      : E_peak=3.4075 eV, |F|_max^2=  1553.6, FWHM= 1.25 meV
+  EN73.2 (3000 um bulk)   : E_peak=3.4078 eV, |F|_max^2=  1617.0, FWHM= 1.30 meV
+  Crys-m (4-1-3 2, beta=73.31 deg): E_peak=3.3944 eV, |F|_max^2=  13.7 (114x suppressed vs TD1a!)
+  [PASS] Suite 7 verified.
+
+==============================================================================
+SUITE 8: TEMPERATURE EVOLUTION 1.6 -> 128 K (COBET BE + LAFRENTZ FIGS. 13-14)
+==============================================================================
+  T=  1.6 K: E_PM=3.4075 eV | FWHM/FWHM0=1.00x | I_int/I0=1.000 | 1sL(C)=3.4327 eV
+  T= 10.0 K: E_PM=3.4075 eV | FWHM/FWHM0=1.17x | I_int/I0=0.749 | 1sL(C)=3.4327 eV
+  T= 20.0 K: E_PM=3.4075 eV | FWHM/FWHM0=1.44x | I_int/I0=0.575 | 1sL(C)=3.4327 eV
+  T= 30.0 K: E_PM=3.4070 eV | FWHM/FWHM0=1.69x | I_int/I0=0.468 | 1sL(C)=3.4326 eV
+  T= 48.0 K: E_PM=3.4052 eV | FWHM/FWHM0=2.18x | I_int/I0=0.351 | 1sL(C)=3.4317 eV
+  T= 60.0 K: E_PM=3.4036 eV | FWHM/FWHM0=2.50x | I_int/I0=0.301 | 1sL(C)=3.4303 eV
+  T=100.0 K: E_PM=3.3969 eV | FWHM/FWHM0=3.58x | I_int/I0=0.199 | 1sL(C)=3.4228 eV
+  T=128.0 K: E_PM=3.3917 eV | FWHM/FWHM0=4.37x | I_int/I0=0.156 | 1sL(C)=3.4158 eV
+  [PASS] Suite 8 verified.
+
+==============================================================================
+SUITE 9: RASHBA-GURGENISHVILI COHERENT SHG BOUND ON DX^C (3.4048 eV)
+==============================================================================
+  M_C=0.8 m0, N_D=1e+16 cm^-3: a_loc=1.699 nm, V_coh=1.23e-19 cm^3, F_DX/F_1sC=1.23e-03, max I_DX/I_1sC=2.43e-05
+  M_C=0.8 m0, N_D=1e+17 cm^-3: a_loc=1.699 nm, V_coh=1.23e-19 cm^3, F_DX/F_1sC=1.23e-02, max I_DX/I_1sC=2.43e-03
+  M_C=1.5 m0, N_D=1e+16 cm^-3: a_loc=1.241 nm, V_coh=4.80e-20 cm^3, F_DX/F_1sC=4.80e-04, max I_DX/I_1sC=3.69e-06
+  M_C=3.0 m0, N_D=1e+16 cm^-3: a_loc=0.877 nm, V_coh=1.70e-20 cm^3, F_DX/F_1sC=1.70e-04, max I_DX/I_1sC=4.61e-07
+  Arrhenius bound-exciton occupancy (E_loc=16.5 meV, C=30) at T= 20.0 K: 0.9979
+  Arrhenius bound-exciton occupancy (E_loc=16.5 meV, C=30) at T= 50.0 K: 0.6055
+  Arrhenius bound-exciton occupancy (E_loc=16.5 meV, C=30) at T= 80.0 K: 0.2674
+  Arrhenius bound-exciton occupancy (E_loc=16.5 meV, C=30) at T=128.0 K: 0.1295
+  Absolute upper bound on coherent SHG intensity I_DX^C / I_1s(C) = 2.43e-03 (<< 3.0 observed!)
+  [PASS] Suite 9 verified.
+
+==============================================================================
+SUITE 10: KRISTENSEN ET AL. (2021) (1000) 5-DEG WEDGE REFLECTION FT-SHG
+==============================================================================
+  Bloembergen-Pershan (nz_e - nz_s) exact cancellation check at nz_s -> nz_e:
+    |Hr_closed - Hr_num| / |Hr_closed| = 9.50e-08 (FINITE, NO phase-matching pole!)
+  (1000) wedge M2 at T=  1.6 K: peak=3.4233 eV, FWHM= 40.1 meV, I(3.407)/I_max=0.1395
+  (1000) wedge M2 at T= 60.0 K: peak=3.4222 eV, FWHM= 13.8 meV, I(3.407)/I_max=0.2538
+  (1000) wedge M2 at T=100.0 K: peak=3.4143 eV, FWHM= 15.7 meV, I(3.407)/I_max=0.5795
+  (1000) wedge M2 at T=105.0 K: peak=3.4131 eV, FWHM= 16.0 meV, I(3.407)/I_max=0.6649
+  (1000) wedge M2 at T=125.0 K: peak=3.4079 eV, FWHM= 17.3 meV, I(3.407)/I_max=0.9908
+  Verified: NO local peak in [3.400, 3.412] eV at T=1.6 K; at T_eff=105 K free 1s(C) reflection hits 3.4131 eV (FWHM=16.0 meV)!
+  [PASS] Suite 10 verified.
+
+==============================================================================
+SUITE 11: FALSIFIABLE EXPERIMENTAL DISCRIMINATORS (UNIAXIAL STRESS & B-FIELD)
+==============================================================================
+  Uniaxial stress dE_PM/dP_u (Wagner C_T=2.6): +21.47 meV/GPa
+  Uniaxial stress dE_PM/dP_u (rigid C_T=13.5): +22.77 meV/GPa
+  Wagner DX^C measured dE/dP_u:                +13.50 +/- 1.40 meV/GPa  (> 5 sigma separation!)
+  Magnetic field B=10 T: PM quadratic shift ~+0.35 meV (singlet) vs DX^C Zeeman doublet 1.16 meV
+  [PASS] Suite 11 verified.
+
+==============================================================================
+SUITE 12: INDEPENDENT 1D FINITE-DIFFERENCE MAXWELL BVP CROSS-VERIFICATION
+==============================================================================
+  Analytic 4x4 Hy_t = +3.6044732186+8.8378125644i
+  FD-BVP O(h^4) Hy_t = +3.6044732950+8.8378126817i
+  Relative error: reflection=1.14e-07, transmission=1.47e-08
+  [PASS] Suite 12 verified.
+
+==============================================================================
+ALL 12 SUITES PASSED SUCCESSFULLY (elapsed: 121.36 s)
+==============================================================================

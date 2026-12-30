@@ -167,6 +167,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;15528](problems/PC-015528-solution/) | **Skyrmion grating three-wave feedback.** Solves the paraxial three-envelope model with pump depletion, deriving the transverse-coherence drive, OAM balance, and signed Hall reversals. | Grade&nbsp;A |
 | [PC&#8209;90977](problems/PC-90977-near-field-heat-monotonicity/) | **Monotonicity of near-field heat conductance.** Proves that optimal near-field radiative heat conductance per unit static reflection strictly decreases on (0, 1). | Grade&nbsp;A |
 | [PC&#8209;91013](problems/PC-91013-two-tone-floquet-slab/) | **No half-frequency bound modes in a Floquet slab.** Proves nonexistence of exact half-frequency bound modes in a two-tone time-modulated dielectric slab for 3/2 < k < 5/2. | Grade&nbsp;A |
+| [PC&#8209;11124](problems/optics-photonics/PC-011124-zno-shg-3407ev-peak/) | **Origin of the 3.407 eV SHG peak in bulk ZnO.** Exact Snell-refracted uniaxial exciton-polariton phase matching ($E_{\mathrm{PM}} = 3.4075\,\mathrm{eV}$, $\Delta E(30^\circ\to 60^\circ) = -2.42\,\mathrm{meV}$) combined with free $1s(A,B,C)$ dispersive $\chi^{(2)}$ accounts for all spectral, 6-panel anisotropy, thickness, crystal-cut, temperature, and wedged-reflection observables, while a Rashba–Gurgenishvili bound ($\le 2.4\times 10^{-3}$) rules out a dominant $3.4048\,\mathrm{eV}$ $\mathrm{DX^C}$ resonance. | Under&nbsp;review |
 
 ### Atomic & molecular
 
