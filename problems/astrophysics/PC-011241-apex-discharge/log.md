@@ -18,3 +18,10 @@ Searched the opacity paper for self-similar fields, attenuation and resonant sca
 ## Scope
 
 A one-zone closure on one expanding flux tube, with explicit opacity, recycling and voltage assumptions. This is not a global twist ceiling for a real star.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15473#issuecomment-8232341446) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/80d9801b6c5cb4850784269fed01f084449abd9f/problems/astrophysics/PC-011241-apex-discharge). The two length scales are free inputs. Write $hR$ for the resonant length, replacing .03 by $h$ in $N$, and $\ell R$ for the ray horizon. The computed root solves $\eta\max_\gamma[N(h)Y(\ell)]+n_s/n_d=1$. At fixed geometry the optimum product scales linearly with $h$. Thus, wherever the maximum is positive, the critical $h$ is $.03(1-n_s/n_d)/[\eta\max N(.03)Y(\ell)]$ for $n_s<n_d$. See the revised solution and checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,4 +1,4 @@
-# PC-2149 · A loading bound and a wrong-way threshold for broadband canal induction
+# PC-2149 · A topology-dependent loading bound for rectified canal induction
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-For a passive endolymph loop feeding voltage-rectifying hair cells, the predicted disruption threshold is nonincreasing with frequency for every choice of the circuit parameters. A six-loop, one-hour Eurasian blackcap benchmark gives unit-signal thresholds of 104, 99 and 90 nT rms in three 10 MHz bands centered at 80, 145 and 240 MHz. Even the favorable single-cell readout misses the first band and predicts the wrong ordering for the other two.
+With the specified source impedance directly driving a parallel membrane G,C and a frequency-independent quadratic rectifier, the field threshold decreases with frequency (104, 99, 90 nT rms). A passive shunt and series access resistance reverse this ordering, giving 2.621, 4.526, 6.763 µT at the same bands.
 
-This rejects a specified tissue-scale induction model. The electrical parameters use avian proxies, and the RF spectra are idealized. The threshold is a decision criterion, not a behavioral measurement or a universal exclusion of active or frequency-selective transduction.
+The absolute comparison assumes a six-loop one-hour ideal readout and avian proxy parameters. The ordering theorem is confined to the direct-load circuit with a frequency-independent rectifier and a common decision rule.
 
 ## A paired test
 
@@ -29,7 +29,7 @@ $$
 $$
 This is generous. The readout can integrate a signal of known sign through an hour, it need not track the carrier and the current baseline is known. The voltage and its square in the signal formula refer to the RF drive alone, after subtraction of the no-field baseline. The threshold field is the applied rms field divided by $\sqrt D$. A different common criterion just rescales all three thresholds.
 
-**Ordering obstruction.** For $x=\omega^2$, the power transfer divided by $A^2$ is $x(1+d^2x)/(p+qx)$, where $p=(1+RG)^2$ and $q=(d+RC)^2$. Its derivative has positive numerator $p+2pd^2x+qd^2x^2$. Every equal-width translation of the band upward therefore increases response at the same amplitude. This holds even for zero displacement current, and for any mixture of the loops with nonnegative power weights. A gain calibrated to the low band cannot spare either higher band. Even if the absolute behavioral conversion is unknown, this discrepancy persists for a common monotone mapping from rectified power.
+**Ordering obstruction for the direct parallel membrane load only.** Assume frequency-independent rectification and the source impedance above. For $x=\omega^2$, the power transfer divided by $A^2$ is $x(1+d^2x)/(p+qx)$, where $p=(1+RG)^2$ and $q=(d+RC)^2$. Its derivative has positive numerator $p+2pd^2x+qd^2x^2$. Every equal-width translation of the band upward therefore increases response at the same amplitude. This holds even for zero displacement current, and for any mixture of these direct-load loops with nonnegative power weights. A gain calibrated to the low band cannot spare either higher band. Even if the absolute behavioral conversion is unknown, this discrepancy persists for a common monotone mapping from rectified power.
 
 ## Loading and size
 
@@ -49,8 +49,21 @@ $$
 $$
 It gives 0.00596 or less in the first band for every positive integer $N$. The simulated 100-cell threshold there is 3.29 µT. Even taking $a=3$ mm, $r=0.25$ mm, $c=3$ pF and $g=1$ µS gives $D<0.288$ for any $N$. Membrane loading reverses the apparent benefit of adding cells across the same source. A different detector with frequency-dependent pore response, a distributed antenna, or another field interaction needs a new transfer function. In particular, this calculation does not identify the competing sensor.
 
+## Additional checks and scope
+
+The reviewer supplied a passive counterexample. Let $Z=R/(1+i\omega d)$ and $Y=G+i\omega C$. Place a shunt $C_s$ at the gap and $r_s$ in series with the membrane. If $V$ is the membrane voltage, the gap voltage is $(1+r_sY)V$ and the source supplies current $[Y+i\omega C_s(1+r_sY)]V$. Hence
+$$
+V/B={i\omega A\over(1+Zi\omega C_s)(1+r_sY)+ZY}.
+$$
+This reduces to the original transfer function when both additions vanish. For $r_s=10$ kΩ and $C_s=5$ pF, integration of squared gain with 10,000 trapezoids per band gives the rising thresholds above. We retain exactly the same ideal baseband noise to isolate the transfer effect. A real access resistance could add noise. This control refutes the universal ordering claim without demonstrating successful behavioral transduction.
+
+
+
 ## Sources
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-002149/)
 
 [Blackcap upper bands](https://pmc.ncbi.nlm.nih.gov/articles/PMC10334787/), [75–85 MHz exposure summary](https://www.stralsakerhetsmyndigheten.se/contentassets/ae4a86baad6d4237a76194ac842520cb/202412-recent-research-on-emf-and-health-risk.pdf), [ring model and RF rectification discussion](https://arxiv.org/pdf/2602.23485), [avian vestibular cell measurements](https://pubmed.ncbi.nlm.nih.gov/9325360/), [model endolymph conductivity](https://www.nature.com/articles/s43856-024-00667-9.pdf).
+
+
+For the extra tests run python3 control.py at the root of this problem directory. Compare control.txt. Parameters and column order are explicit in the script.

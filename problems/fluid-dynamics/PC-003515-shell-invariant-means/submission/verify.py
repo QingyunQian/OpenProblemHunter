@@ -5,7 +5,7 @@ def means(lam,eps,k,N):
     target=(np.sqrt(c*c+4/a)-c)/2
     r=0.
     for n in range(N,0,-1):
-        r=1/(a*(r+c+k*a**(2*n)))
+        r=1/(a*(r+(eps**2/(2*a) if n==N else c)+k*a**(2*n)))
     return r,target
 from scipy.linalg import solve_banded
 for eps in [.1,.4,1.]:

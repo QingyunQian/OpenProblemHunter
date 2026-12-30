@@ -18,3 +18,10 @@ Read the ACTIVATE analysis for mass scales and the observational confounding. A 
 ## Scope
 
 This is a controlled model comparison for synthetic spectra with prescribed cloud properties. It excludes aerosol feedback and turbulent collision statistics and does not establish a field effect size.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15482#issuecomment-8232350030) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2d53e06aa7622a44bb42504d0a8c4e0d174dc0ec/problems/interdisciplinary/PC-010523-salt-spectrum-envelope). The 2400 s cutoff is an observation window. At H = 600 m, L = 0.8, B = 50, M = 1 µg m⁻³ and N = 8000 m⁻³, vary each input independently by factors 0.9 and 1.1. The 0.25 s integration gives the following log secants. See the revised solution and checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

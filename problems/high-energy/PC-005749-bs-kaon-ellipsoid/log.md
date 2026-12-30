@@ -18,3 +18,10 @@ Searches used Bs K LHCb correlations, two bins and low versus high Vub/Vcb. The 
 ## Scope
 
 The primary test uses the enlarged FLAG covariance and tree-level SM rates. I also give a sensitivity test for a combined sum-rule and lattice input. The fits do not establish which extrapolation is correct or reconstruct an unpublished experimental likelihood.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15459#issuecomment-8232317018) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/d8f08f13e87100fb4a14cc621ba7637243060b00/problems/high-energy/PC-005749-bs-kaon-ellipsoid). The exact central-value witness makes the experimental residual identically zero even for a singular bin covariance. Changing the input covariance or the shape family changes the allowed displacement. In particular the combined-input sensitivity numbers cannot be treated as a validation of the lattice-only result. A joint likelihood would require the correlated bin errors and the full combined posterior. See the revised solution and checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

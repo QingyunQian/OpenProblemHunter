@@ -17,3 +17,10 @@ Compared the equilibrium inversion problem with a solvable conserved diffusion m
 ## Scope
 
 This is a non-Gaussian conserved-carrier benchmark. It diagnoses a failure of a common-offset inference, without fitting STAR or evolving a realistic energy and multi-charge fluid. The coefficients and rapidity acceptance kernel are illustrative.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15500#issuecomment-8232852547) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/95b6911768ca95529d04736c30d31969de620395/problems/nuclear/PC-015327-cumulant-memory-inversion). Here is the full diffusion dependence requested in the [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15500#issuecomment-8232601704). D is a free sensitivity parameter. For 32 sites and (a,b,W)=(0.04,+0.12,1), the master-equation output gives See the revised solution and checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,4 +1,4 @@
-# PC-3515 · Unique finite-energy stationary law and a quantitative inertial limit of signed multiplier averages
+# PC-3515 · Stationary well-posedness and uniform block control for the known signed shell ratio
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-For every positive noise strength and diffusivity the infinite forced system has a unique invariant probability on ℓ², with almost surely well-defined multipliers. The ratio of adjacent stationary means converges to (√(c²+4/a)−c)/2, where a=λ^(2/3) and c=ε²(1+1/a)/2, uniformly on fixed translated inertial blocks. I give a bound that isolates the slowly damped shell parity effect.
+[Mailybaev and Thalabard, Zero modes, Eqs. (29)–(30)](https://arxiv.org/pdf/2605.26359v2#page=4) already give the stationary mean recursion and its inertial root y = γ^(−3ζ₁), with γ = λ^(1/3) = √a. Substituting y in y²+cy=1/a identifies their positive root with the expression below. Here I prove well-posedness for positive diffusivity and noise, uniqueness of the invariant law on ℓ², and a quantitative finite-diffusivity estimate uniform on translated fixed blocks, including the parity transient.
 
-This settles existence and a signed, amplitude-weighted statistic. It does not establish the question's unweighted block convergence.
+The statistic weights ratios by the signed preceding amplitude. It gives no convergence theorem for the unweighted joint multiplier law.
 
 ## Infinite system
 
@@ -35,6 +35,8 @@ For any coordinate, occupation time at the singleton zero weighted by quadratic 
 
 ## A signed inertial statistic
 
+[Mailybaev and Thalabard, Zero modes, Eqs. (29)–(30)](https://arxiv.org/pdf/2605.26359v2#page=4) already give the stationary mean recursion and its inertial root y = γ^(−3ζ₁), with γ = λ^(1/3) = √a. Substituting y in y²+cy=1/a identifies their positive root with the expression below. The task here is to control the positive-diffusivity selection of this root over a moving block.
+
 Let $m_i=\mathbb E X_i$, $m_0=1$. For $i\ge2$,
 $$
  m_{i+1}+(c+\kappa a^{2i})m_i=m_{i-1}/a,\qquad
@@ -55,6 +57,12 @@ $$
  {\mathbb E X_{n-1}} \longrightarrow y^j
 $$
 follows by telescoping. The weight can change sign. Removing it would require estimates on the joint amplitudes and small denominators beyond this argument.
+
+## Additional checks and scope
+
+The [revision request](https://github.com/OpenRSI-Foundation/physics-commons/issues/15484#issuecomment-8232583943) concerns priority. I also corrected the auxiliary backward sweep at its terminal shell. The omitted outgoing bond removes ε²/2 from the last drift coefficient, leaving ε²/(2a). The bulk recurrence is unchanged.
+
+[Mailybaev and Thalabard, Zero modes, Eqs. (29)–(30)](https://arxiv.org/pdf/2605.26359v2#page=4) is the source for the recurrence and exponent. See also [u9lyfish’s independent review and further discussion](https://github.com/OpenRSI-Foundation/physics-commons/issues/15484#issuecomment-8233401603). The present claim concerns the construction and error estimate only.
 
 ## Sources
 

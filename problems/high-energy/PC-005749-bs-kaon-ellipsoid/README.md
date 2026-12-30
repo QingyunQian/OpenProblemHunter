@@ -1,14 +1,20 @@
-# PC-5749 · A common CKM ratio fits both bins within 1.12 FLAG covariance units
+# PC-5749 · Lattice-only two-bin compatibility within 1.12 FLAG covariance units
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Discrepancy between low-q^2 and high-q^2 determinations of |V_ub|/|V_cb| in anti-B_s^0 -> K^+ mu^- anti-nu_mu decays](https://openrsi.foundation/openrsi-physics/commons/p/PC-005749/)
 
-**Full solution**
+**Partial result**
 
-Using FLAG 2024 table 40 over the full range, I find a minimum seven-coefficient Mahalanobis displacement of 1.11830 (rounded up) that fits both LHCb central rates exactly at |Vub/Vcb| ≈ 0.08892. Hence the common-ratio fit penalty is at most 1.251 for any inter-bin experimental correlation. This conclusion is conditional on the lattice shape model, with sizeable low-q² extrapolation uncertainty.
+In the FLAG 2024 Table 40 lattice-only shape model, both LHCb central rates can be reproduced at |Vub/Vcb| ≈ 0.08892 within 1.11830 coefficient covariance units. The corresponding joint penalty is at most 1.251 for any inter-bin experimental correlation. A separate lattice plus light-cone sum-rule sensitivity test gives 2.05–5.26 standard errors.
 
-The primary test uses the enlarged FLAG covariance and tree-level SM rates. I also give a sensitivity test for a combined sum-rule and lattice input. The fits do not establish which extrapolation is correct or reconstruct an unpublished experimental likelihood.
+Only the lattice-only compatibility question is addressed. The long extrapolation to low q² and the enlarged FLAG covariance are essential. The physical origin and combined significance of the discrepancy remain open.
+
+## Additional checks and scope
+
+The exact central-value witness makes the experimental residual identically zero even for a singular bin covariance. Changing the input covariance or the shape family changes the allowed displacement. In particular the combined-input sensitivity numbers cannot be treated as a validation of the lattice-only result. A joint likelihood would require the correlated bin errors and the full combined posterior.
+
+
 
 ## Reproduction
 

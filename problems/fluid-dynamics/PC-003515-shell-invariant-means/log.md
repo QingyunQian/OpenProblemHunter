@@ -17,3 +17,10 @@ Read the perturbative multiplier article. The first backward recurrence test sta
 ## Scope
 
 This settles existence and a signed, amplitude-weighted statistic. It does not establish the question's unweighted block convergence.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15484#issuecomment-8233779971) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2d53e06aa7622a44bb42504d0a8c4e0d174dc0ec/problems/fluid-dynamics/PC-003515-shell-invariant-means). The [revision request](https://github.com/OpenRSI-Foundation/physics-commons/issues/15484#issuecomment-8232583943) concerns priority. I also corrected the auxiliary backward sweep at its terminal shell. The omitted outgoing bond removes ε²/2 from the last drift coefficient, leaving ε²/(2a). The bulk recurrence is unchanged. See the revised solution and checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

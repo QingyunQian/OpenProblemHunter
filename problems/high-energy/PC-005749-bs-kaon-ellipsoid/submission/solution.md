@@ -1,14 +1,14 @@
-# PC-5749 · A common CKM ratio fits both bins within 1.12 FLAG covariance units
+# PC-5749 · Lattice-only two-bin compatibility within 1.12 FLAG covariance units
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Discrepancy between low-q^2 and high-q^2 determinations of |V_ub|/|V_cb| in anti-B_s^0 -> K^+ mu^- anti-nu_mu decays](https://openrsi.foundation/openrsi-physics/commons/p/PC-005749/)
 
-**Full solution**
+**Partial result**
 
-Using FLAG 2024 table 40 over the full range, I find a minimum seven-coefficient Mahalanobis displacement of 1.11830 (rounded up) that fits both LHCb central rates exactly at |Vub/Vcb| ≈ 0.08892. Hence the common-ratio fit penalty is at most 1.251 for any inter-bin experimental correlation. This conclusion is conditional on the lattice shape model, with sizeable low-q² extrapolation uncertainty.
+In the FLAG 2024 Table 40 lattice-only shape model, both LHCb central rates can be reproduced at |Vub/Vcb| ≈ 0.08892 within 1.11830 coefficient covariance units. The corresponding joint penalty is at most 1.251 for any inter-bin experimental correlation. A separate lattice plus light-cone sum-rule sensitivity test gives 2.05–5.26 standard errors.
 
-The primary test uses the enlarged FLAG covariance and tree-level SM rates. I also give a sensitivity test for a combined sum-rule and lattice input. The fits do not establish which extrapolation is correct or reconstruct an unpublished experimental likelihood.
+Only the lattice-only compatibility question is addressed. The long extrapolation to low q² and the enlarged FLAG covariance are essential. The physical origin and combined significance of the discrepancy remain open.
 
 ## A two-bin test that does not require guessing the bin correlation
 
@@ -61,9 +61,15 @@ As a separate numerical profile add to $\|x\|^2$ the squared standardized $D$ sh
 |0|.08672|.968|.07982–.09425|
 |1|.08849|1.239|.08189–.09565|
 
-These are local numerical profiles. The global compatibility argument above does not require that optimizer. The result explains why the mixed-input comparison in HFLAV Eqs. (119–120) need not imply nonuniversality. It is sensitive to the long lattice extrapolation and the enlarged covariance (FLAG reports $\chi^2/{\rm dof}=3.82$ before scaling).
+These are local numerical profiles. The lattice-only compatibility argument above does not require that optimizer. The result explains why the mixed-input comparison in HFLAV Eqs. (119–120) need not imply nonuniversality. It is sensitive to the long lattice extrapolation and the enlarged covariance (FLAG reports $\chi^2/{\rm dof}=3.82$ before scaling).
 
 For comparison only, interpreting the uncertainties .29, .32 and .57 of the joint LCSR and lattice rates 3.27, 4.63 and total 7.91 in Eq. (4.6) as standard deviations would imply covariance $(.57^2-.29^2-.32^2)/2=.0692$ by additivity. Linear propagation of $\log(b_H/b_L)-\log(K_H/K_L)$ then gives 2.05, 2.71 and 5.26 standard errors at the three correlations above. This is a sensitivity calculation. Rounded intervals from a non-Gaussian posterior need not be standard deviations. A definitive combined-input significance would require the joint posterior and experimental covariance. No additional uncertainty for orders beyond the specified BCL fit, radiative corrections or lattice model bias is inferred here.
+
+## Additional checks and scope
+
+The exact central-value witness makes the experimental residual identically zero even for a singular bin covariance. Changing the input covariance or the shape family changes the allowed displacement. In particular the combined-input sensitivity numbers cannot be treated as a validation of the lattice-only result. A joint likelihood would require the correlated bin errors and the full combined posterior.
+
+
 
 ## Sources
 

@@ -1,4 +1,4 @@
-# PC-10523 · Matched salt mass and number can hide an eightfold range of warm-rain yield
+# PC-10523 · Window dependence and fixed-moment ambiguity in a dilute warm-rain model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-In a saturated collector column, two spectra with the same giant-nucleus mass and number give 0.958 and 7.750 μm of cloud-base water in 40 minutes. At fixed mass even the sign of the number response changes with seed size. I derive the sensitivity crossover and the sharp two-size spectrum construction for any dilute independent-collector model.
+In a 2400 s dilute collector column two sparse spectra at matched mass and number yield 0.958 and 7.750 μm. At 8000 m⁻³ the number response changes sign with observation time. Denser single-size cases at 0.18, 0.22 and 0.56 cm⁻³ and 6 µg m⁻³ yield zero rain by 2400 s in the specified column.
 
-This is a controlled model comparison for synthetic spectra with prescribed cloud properties. It excludes aerosol feedback and turbulent collision statistics and does not establish a field effect size.
+The shape construction concerns independent collectors with a fixed background. The sparse grid spans 0.0005–0.032 cm⁻³. Its 40-minute ordering and magnitude cannot be extrapolated to observed GCCN populations.
 
 ## Separate the controls
 
@@ -47,8 +47,27 @@ Use log secants with mass factors .9 and 1.1 and reciprocal factors for the numb
 
 On a 513-point linear grid of mass per particle from .25 to 16 times the 8000-case mean, the two extrema for the same 600 m cloud are .958 and 7.750. The lower uses relative masses .52686 and 16, with 3.06% by count in the upper component. The upper uses .25 and 2.21875, with 38.10% in the upper component. The 129-point endpoints are .960 and 7.750. These are grid results, not certified continuum extrema. The eightfold spread is a constructive example. It does not imply that natural spectra reach the extrema.
 
+## Additional checks and scope
+
+The 2400 s cutoff is an observation window. At H = 600 m, L = 0.8, B = 50, M = 1 µg m⁻³ and N = 8000 m⁻³, vary each input independently by factors 0.9 and 1.1. The 0.25 s integration gives the following log secants.
+
+|end (s)|water (μm)|mass|number|
+|---:|---:|---:|---:|
+|1800|0.12221|5.19509|−4.06251|
+|2100|0.62139|3.64990|−2.61856|
+|2400|2.46884|3.36872|−2.34643|
+|3600|17.82531|0.19015|0.81051|
+|4800|17.82531|0.19015|0.81051|
+
+These finite differences use symmetric percentage changes in each control, unlike the reciprocal number perturbations in the earlier table. Their sum need not equal the differential identity. Earlier first arrival matters strongly near the cutoff. Once the available height has been traversed, extending the window stops changing the amount. At the two ACTIVATE mean concentrations highlighted in the review and the cited Dziekan concentration, holding mass at 6 µg m⁻³ for all three synthetic tests, the corresponding yields in order 0.18, 0.22, 0.56 cm⁻³ are zero through 2400 s (log responses undefined), then 14.75, 2.46, 0 μm at 3600 s. These are model controls, with no claim that the field spectra are monodisperse or have this common mass. See control.txt for both time steps and all cutoffs.
+
+
+
 ## Sources
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-010523/)
 
 [ACTIVATE study and motivating mass scale](https://acp.copernicus.org/articles/26/14881/2026/acp-26-14881-2026.html).
+
+
+For the extra tests run python3 control.py at the root of this problem directory. Compare control.txt. Parameters and column order are explicit in the script.
