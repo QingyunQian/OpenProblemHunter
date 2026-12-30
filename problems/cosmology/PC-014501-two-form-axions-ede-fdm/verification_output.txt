@@ -1,0 +1,131 @@
+PC-014501 INDEPENDENT VERIFICATION SUITE
+Cosmology baseline: H0=1.4369e-33 eV, rho_c0^(1/4)=2.4619e-03 eV, z_eq=3403.0
+
+==============================================================================
+MODULE 1: EXPLICIT SMOOTH h^{1,1}_- = 2 CY3 ORIENTIFOLD (MODEL E)
+==============================================================================
+Batyrev invariants: h11=9, h21=35, chi=-52, favorable=(sc11=0, s_dc3=0), xi=0.125997
+Symmetric unimodular FRST: 40 smooth 4D cones (all |det|=1).
+Exact triple intersection ring solved (rank=495, max_res=0.00e+00).
+Orientifold locus: 0 O3-planes, 2 smooth K3 O7-planes (chi=24 each), Q_D3^loc=-12.0.
+Lefschetz Hodge splitting: (h11_+, h11_-, h21_+, h21_-) = (7, 2, 9, 26).
+  LVS hole D_8    : D^3= 8, c2.D=-4, chi= 4, chiO=1, D.O.O=[[0, 0], [0, 0]]
+  Rigid bulk D_11 : D^3= 0, c2.D=12, chi=12, chiO=1, D.O.O=[[-2, 0], [0, -2]]
+  Rigid bulk D_10 : D^3= 0, c2.D=12, chi=12, chiO=1, D.O.O=[[-2, 0], [0, -2]]
+  Rigid bulk D_12 : D^3= 0, c2.D=12, chi=12, chiO=1, D.O.O=[[-2, 0], [0, -2]]
+Exact Swiss-cheese decoupling verified: V = V_bulk - (4/3) t_8^3 = V_bulk - (1/6) tau_8^{3/2}, Hodge sig (1,6), K^{T_a Tbar_b} > 0, K^{88} = 16 V sqrt(tau_8) + 4 tau_8^2.
+Exact integer even-flux cancellation on D_11 (D_11.F_+^2 + D_11.F_-^2 = 0):
+  odd=(1, 0): F_+ = -1*D0 -1*D1 -1*D2+D4       => F_+^2= +2, F_-^2=  -2, sum=0 (j=1,2,3 exact)
+  odd=(1, 1): F_+ = -1*D3 -2*D2+D4             => F_+^2= +4, F_-^2=  -4, sum=0 (j=1,2,3 exact)
+  odd=(3, 1): F_+ = -2*D1 -1*D3 -2*D2+D4       => F_+^2=+20, F_-^2= -20, sum=0 (j=1,2,3 exact)
+  odd=(3, 2): F_+ = -2*D1 -1*D3 -3*D2+D4       => F_+^2=+26, F_-^2= -26, sum=0 (j=1,2,3 exact)
+  odd=(0, 7): F_+ = +8*D1 +1*D3 +3*D2+D4       => F_+^2=+98, F_-^2= -98, sum=0 (j=1,2,3 exact)
+Smoothness check (31 even coeffs): min |P(0)|=0.4362, min ||(P, dP/dz)|| across 40 charts = 1.1164e-01 > 0 (16.01s).
+
+==============================================================================
+MODULE 2: FULL LVS MODULI STABILIZATION & MODEL E BENCHMARKS (A1, A2, B, C)
+==============================================================================
+
+[Benchmark A1 (KNP-Aligned Flagship)] (dual_D7)  g_s=0.075, x=[1.0, 12.5, 12.5, 12.5, 12.5], p=(3, 1), r=(1, 0)
+  LVS: V=8.109e+05, tau_8=6.97 (N_s=3, A_s=2.55), tau_11=7806.2, min_Mori=1.00
+  UV/Moduli: M_s=3.99e+14, M_KK=7.90e+13, m32=5.82e+11, m_V=4.39e+08 GeV
+  Spectator/B2 (N_b=420, S_b=116.8): m_theta11=5.15e-02 eV, m_b=(7.58e-03, 7.23e-03) eV, T_RH^max(H<m_b)=2.27e+03 GeV
+  EDE (M1=212, S1=231.4): f_EDE=0.1915 M_P, V0^(1/4)=0.499 eV, m_EDE=5.33e-28 eV, lam1=44.29
+  FDM (M2=232, S2=211.4): f_FDM=4.914e+16 GeV (2.0177e-02 M_P), m_FDM=1.036e-22 eV, lam2=4.266
+  ED1 check: S_ED1=(286.8, 286.8), eta_ED1=3.14e-17 << 1e-3
+
+[Benchmark A2 (Minimal-Rank Aligned)] (dual_D7)  g_s=0.06, x=[1.0, 11.0, 11.0, 11.0, 11.0], p=(3, 2), r=(1, 1)
+  LVS: V=5.567e+05, tau_8=8.71 (N_s=4, A_s=2.22), tau_11=6061.0, min_Mori=1.00
+  UV/Moduli: M_s=4.56e+14, M_KK=1.02e+14, m32=7.58e+11, m_V=7.13e+08 GeV
+  Spectator/B2 (N_b=325, S_b=117.2): m_theta11=5.55e-02 eV, m_b=(8.13e-03, 7.76e-03) eV, T_RH^max(H<m_b)=2.35e+03 GeV
+  EDE (M1=164, S1=232.2): f_EDE=0.1697 M_P, V0^(1/4)=0.460 eV, m_EDE=5.13e-28 eV, lam1=39.39
+  FDM (M2=179, S2=212.8): f_FDM=3.404e+16 GeV (1.3979e-02 M_P), m_FDM=1.002e-22 eV, lam2=2.974
+  ED1 check: S_ED1=(282.2, 282.2), eta_ED1=1.12e-14 << 1e-3
+
+[Benchmark B (Unaligned Dual-D7)] (dual_D7)  g_s=0.1, x=[1.0, 26.0, 26.0, 26.0, 26.0], p=(0, 7), r=(1, 0)
+  LVS: V=7.093e+06, tau_8=5.23 (N_s=2, A_s=1.04), tau_11=33436.0, min_Mori=1.00
+  UV/Moduli: M_s=1.45e+14, M_KK=1.86e+13, m32=7.68e+10, m_V=1.85e+07 GeV
+  Spectator/B2 (N_b=1800, S_b=116.7): m_theta11=6.99e-03 eV, m_b=(1.03e-03, 9.83e-04) eV, T_RH^max(H<m_b)=8.37e+02 GeV
+  EDE (M1=924, S1=227.4): f_EDE=0.1416 M_P, V0^(1/4)=0.490 eV, m_EDE=6.95e-28 eV, lam1=32.19
+  FDM (M2=1014, S2=207.2): f_FDM=5.667e+16 GeV (2.3268e-02 M_P), m_FDM=9.732e-23 eV, lam2=4.821
+  ED1 check: S_ED1=(516.6, 516.6), eta_ED1=6.78e-119 << 1e-3
+
+[Benchmark C (Hybrid D7-EDE + Pure-ED1 FDM)] (hybrid_ED1)  g_s=0.18, x=[1.0, 26.0, 26.0, 14.82, 26.0], p=(0, 1), r=(1, 0)
+  LVS: V=4.733e+06, tau_8=2.90 (N_s=1, A_s=3.62), tau_11=26664.9, min_Mori=0.85
+  UV/Moduli: M_s=2.06e+14, M_KK=2.44e+13, m32=1.54e+11, m_V=4.31e+07 GeV
+  Spectator/B2 (N_b=1400, S_b=119.7): m_theta11=3.24e-03 eV, m_b=(4.74e-04, 4.49e-04) eV, T_RH^max(H<m_b)=5.66e+02 GeV
+  EDE (M1=733, S1=228.6): f_EDE=0.1723 M_P, V0^(1/4)=0.514 eV, m_EDE=6.31e-28 eV, lam1=39.38
+  FDM (M2=None, S2=219.5): f_FDM=1.208e+15 GeV (4.9605e-04 M_P), m_FDM=9.720e-23 eV, lam2=0.109
+  ED1 check: S_ED1=(385.0, 219.5), eta_ED1=3.28e-62 << 1e-3
+
+==============================================================================
+MODULE 3: EXACT THEOREM 1 — CANONICAL NORMALIZATION, MIXING & O(beta^4)
+==============================================================================
+3A. Exact SL(2,Z) odd-basis invariance on Benchmark A1:
+  Identity (eps=+0.0000): f_EDE=0.191451 M_P, f_FDM=4.9138e+16 GeV, cot(a)=+3.143, |tan 2a_mix(z_c)|=1.29e-09
+  Shear T1 (eps=+0.6905): f_EDE=0.191451 M_P, f_FDM=4.9138e+16 GeV, cot(a)=+3.143, |tan 2a_mix(z_c)|=1.29e-09
+  Shear T2 (eps=+0.8858): f_EDE=0.191451 M_P, f_FDM=4.9138e+16 GeV, cot(a)=+3.143, |tan 2a_mix(z_c)|=1.29e-09
+  Unimod M (eps=+0.9473): f_EDE=0.191451 M_P, f_FDM=4.9138e+16 GeV, cot(a)=+3.143, |tan 2a_mix(z_c)|=1.29e-09
+  HighMix  (eps=+0.9893): f_EDE=0.191451 M_P, f_FDM=4.9138e+16 GeV, cot(a)=+3.143, |tan 2a_mix(z_c)|=1.29e-09
+
+3B. Kinetic-Mixing Cancellation Dichotomy across eps in [0, 0.85]:
+  eps=0.0000: Pure-ED1 (f_EDE/f10=1.0000, f_FDM/f20=1.0000=sqrt(1-eps^2)) | Same-D7 (f_EDE/f10=1.0000=1/sqrt(1-eps^2), f_FDM/f20=1.0000)
+  eps=0.3000: Pure-ED1 (f_EDE/f10=1.0000, f_FDM/f20=0.9539=sqrt(1-eps^2)) | Same-D7 (f_EDE/f10=1.0483=1/sqrt(1-eps^2), f_FDM/f20=1.0000)
+  eps=0.5000: Pure-ED1 (f_EDE/f10=1.0000, f_FDM/f20=0.8660=sqrt(1-eps^2)) | Same-D7 (f_EDE/f10=1.1547=1/sqrt(1-eps^2), f_FDM/f20=1.0000)
+  eps=0.7071: Pure-ED1 (f_EDE/f10=1.0000, f_FDM/f20=0.7071=sqrt(1-eps^2)) | Same-D7 (f_EDE/f10=1.4142=1/sqrt(1-eps^2), f_FDM/f20=1.0000)
+  eps=0.8500: Pure-ED1 (f_EDE/f10=1.0000, f_FDM/f20=0.5268=sqrt(1-eps^2)) | Same-D7 (f_EDE/f10=1.8983=1/sqrt(1-eps^2), f_FDM/f20=1.0000)
+
+3C. Exact O(beta^4) Jacobi-Anger Suppression of Fast-FDM-Induced EDE Mass:
+  beta=2.0e-01: exact eta_kin = 2.215229e-03, (45/32) beta^4 = 2.250000e-03 (rel_diff=1.55e-02)
+  beta=1.0e-01: exact eta_kin = 1.400790e-04, (45/32) beta^4 = 1.406250e-04 (rel_diff=3.88e-03)
+  beta=5.0e-02: exact eta_kin = 8.780521e-06, (45/32) beta^4 = 8.789063e-06 (rel_diff=9.72e-04)
+  beta=2.0e-02: exact eta_kin = 2.249650e-07, (45/32) beta^4 = 2.250000e-07 (rel_diff=1.56e-04)
+  beta=1.0e-02: exact eta_kin = 1.406195e-08, (45/32) beta^4 = 1.406250e-08 (rel_diff=3.88e-05)
+
+==============================================================================
+MODULE 4: NONLINEAR COUPLED 2-AXION FRIEDMANN + KLEIN-GORDON COSMOLOGY
+==============================================================================
+4A. Coupled 2-Axion Nonlinear FDM Onset (Benchmark A1, th_H0=pi/sqrt(3), th_L0=2.7):
+  eps=0.0000 (cot_a=-0.000): omega_FDM=0.07239 (f_DM=0.6032), z_osc=1.58e+06, A_H(3500)=1.39e-04, |dOm|/Om=0.00e+00, |dth_L_mix|=0.00e+00
+  eps=0.5000 (cot_a=-0.577): omega_FDM=0.07239 (f_DM=0.6032), z_osc=1.58e+06, A_H(3500)=1.39e-04, |dOm|/Om=5.71e-10, |dth_L_mix|=5.58e-12
+  eps=0.7071 (cot_a=-1.000): omega_FDM=0.07239 (f_DM=0.6032), z_osc=1.58e+06, A_H(3500)=1.39e-04, |dOm|/Om=9.54e-10, |dth_L_mix|=7.32e-11
+  eps=0.8500 (cot_a=-1.614): omega_FDM=0.07239 (f_DM=0.6032), z_osc=1.58e+06, A_H(3500)=1.39e-04, |dOm|/Om=1.49e-09, |dth_L_mix|=2.68e-10
+
+4B. Exact Nonlinear EDE n=3 Evolution & Kinetic-Mixing Invariance (Benchmark A1, th_i=2.7):
+  eps=0.0000: f_EDE(z_c)=0.1217 at z_c=3897.5, w_eff=0.521, dr_s/r_s=-2.32%, f_EDE(z=0)=4.45e-07, |df|/f=0.00e+00
+  eps=0.5000: f_EDE(z_c)=0.1217 at z_c=3897.5, w_eff=0.521, dr_s/r_s=-2.32%, f_EDE(z=0)=4.45e-07, |df|/f=1.46e-09
+  eps=0.7071: f_EDE(z_c)=0.1217 at z_c=3897.5, w_eff=0.521, dr_s/r_s=-2.32%, f_EDE(z=0)=4.45e-07, |df|/f=4.38e-09
+  eps=0.8500: f_EDE(z_c)=0.1217 at z_c=3897.5, w_eff=0.521, dr_s/r_s=-2.32%, f_EDE(z=0)=4.45e-07, |df|/f=1.14e-08
+
+4C. Direct Unaveraged 2-Field Oscillatory Scaling Check (eps=0.707, cot_a=-1):
+  m_H/m_L =  30.0: |Delta theta_L(t_osc)| = 1.797e-03
+  m_H/m_L =  60.0: |Delta theta_L(t_osc)| = 3.043e-04
+  m_H/m_L = 120.0: |Delta theta_L(t_osc)| = 3.272e-05
+
+4D. Harmonic Pollution Sweep (Theorem 3: V_EDE + eta*V0*[1 - cos(th)]):
+  eta=0.0e+00: f_EDE(z_c)=0.1217, w_eff=0.521, f_EDE(z=1090)=2.4685e-02, Omega_ULA_tail/Omega_DM=1.4935e-06
+  eta=1.0e-04: f_EDE(z_c)=0.1217, w_eff=0.505, f_EDE(z=1090)=2.4709e-02, Omega_ULA_tail/Omega_DM=2.8758e-03
+  eta=1.0e-03: f_EDE(z_c)=0.1217, w_eff=0.400, f_EDE(z=1090)=2.4929e-02, Omega_ULA_tail/Omega_DM=7.3040e-03
+  eta=1.0e-02: f_EDE(z_c)=0.1220, w_eff=0.179, f_EDE(z=1090)=2.7014e-02, Omega_ULA_tail/Omega_DM=2.1912e-02
+  eta=1.0e-01: f_EDE(z_c)=0.1254, w_eff=0.040, f_EDE(z=1090)=3.9829e-02, Omega_ULA_tail/Omega_DM=6.9130e-02
+
+4E. Exact Nonlinear Anharmonic FDM Relic Fraction f_DM = Omega_FDM / Omega_DM:
+  A1 (f_FDM=4.91e+16 GeV, m=1.04e-22 eV): th=1.00-> 14.75%, th=1.81-> 60.32%, th=2.20->106.15%, th=3.11->863.95%
+  A2 (f_FDM=3.40e+16 GeV, m=1.00e-22 eV): th=1.00->  6.97%, th=1.81-> 28.57%, th=2.20-> 50.41%, th=3.11->425.20%
+  B  (f_FDM=5.67e+16 GeV, m=9.73e-23 eV): th=1.00-> 19.00%, th=1.81-> 77.59%, th=2.20->136.33%, th=3.11->1087.13%
+  C  (f_FDM=1.21e+15 GeV, m=9.72e-23 eV): th=1.00->  0.01%, th=1.81->  0.04%, th=2.20->  0.06%, th=3.11->  0.55%
+  WGC ceiling (lam2=1, f=1.11e+16 GeV): th=pi/sqrt(3)->3.03%, th=0.99pi->46.78%
+
+==============================================================================
+MODULE 5: STABILITY, DECAYS, PARAMETRIC RESONANCE & WAVE-CLUSTERING SCALES
+==============================================================================
+5A. Radiative stability: Gamma(Phi_H -> gg) = 3.09e-126 eV, tau/t_0 = 4.90e+92 >> 1.
+5B. Vacuum multi-body decay: 1->2, 1->3, 1->4 IDENTICALLY ZERO; log10(Gamma(Phi_H -> 5 Phi_L)/eV) = -440.7, log10(tau/t_0) = 407.9 >> 1.
+5C. Parametric resonance check: physical modulation q_M = 2.65e-11 << 1, omega_H/omega_L ~ 1.9e+05 >> 1; worst-case 10^7x amplified ODE |dE|/E = 1.58e-06 (STABLE).
+5D. Inflation window (Benchmark A1): H_inf^iso < 4.15e+12 GeV, H_inf < m_b = 7.23e-12 GeV (T_RH^max = 2.27e+03 GeV >> T_BBN).
+5E. FDM wave-clustering scales (Benchmark A1, m = 1.04e-22 eV):
+    k_J,eq = 9.16 Mpc^-1, k_1/2 = 5.18 Mpc^-1, lambda_dB(50 km/s) = 2.33 kpc, r_1/2(10^9 M_sun) = 0.312 kpc, M_J = 1.42e+07 M_sun.
+
+==============================================================================
+ALL 5 VERIFICATION MODULES PASSED (total wall time: 66.24s)
+==============================================================================
