@@ -1,8 +1,8 @@
-# PC-12519 · A near-single-cycle circular readout and its duration limit
+# PC-12519 · Cancellation of the momentum-integrated harmonic in circular readout
 
 **Partial result.** Partial result for near-single-cycle circular driving. The roughly 70 fs linearly polarized regime of Ma et al. remains open.
 
-Circular photoelectron carrier-phase readout is established for coherent fields. Ma et al. identified only the amplitude signal in their displaced-BSV configuration. The increment is a same-mode joint inverse, an amplitude-only null and a quantitative angular-count test for the orthogonal noise. I add a three-grid pulse-duration comparison and a bound on the inverse error.
+I reproduce the radial-bin control suggested in review and identify its value with the optimal phase-aligned harmonic for a calibrated reference.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -91,7 +91,7 @@ Thus even an amplitude-noise control with strongly fluctuating yield does not pr
 
 The angular covariance is independent of the Volkov approximation. Contrast, count budget and yield calibration are model- and target-dependent. The illustration neglects depletion, continuum Coulomb effects and focal averaging. Real calibration must include these. The field treatment assumes a bright stochastic displacement per shot and negligible back-action. This is no simultaneous projective measurement of conjugate quantum observables and makes no claim of sub-vacuum resolution.
 
-## Duration control and failure of the extrapolation
+## Integrated and radially resolved duration tests
 
 For $x=\omega t$, $f=\mathrm{sinc}^4(0.95x/4)$ the carrier-envelope intensity $f^2$ has FWHM **0.958 optical cycles**, about 0.96. Differentiating the circular vector potential gives the electric intensity proportional to $f^2+(df/dx)^2$, with FWHM 0.997 cycles. To separate duration from the choice of side lobes I also used $f=\exp[-2\log(2)(x/(2\pi w))^2]$, with nominal intensity FWHM $w$ cycles. The derivative is retained. At the same peak amplitude and acceptance, zero phase and $R=1$, [direct quadrature](duration.txt) gives the modulus of the first harmonic after momentum integration.
 
@@ -104,6 +104,17 @@ For $x=\omega t$, $f=\mathrm{sinc}^4(0.95x/4)$ the carrier-envelope intensity $f
 
 Use a half-window $3.6w$ periods, with $(N_t/w,N_r,N_\theta,N_z^+)=(480,144,72,2),(1080,336,128,4),(1440,448,160,4)$. The coarse results greatly overestimate the faint harmonics. Agreement between the two finer grids is a numerical sensitivity test without a certified error bound. The loss in angular precision also follows directly from the inverse. If the first moment has magnitude $h$, additive complex error of magnitude at most $\epsilon<h$ permits an angular error up to $\arcsin(\epsilon/h)$ by tangency to the error disk. For $\epsilon\ge h$ the phase can be undefined. Covariance alone gives no protection as $h$ shrinks.
 
-The response is already strongly suppressed at two cycles and negligible on this scale by three to four. Ma et al. used approximately 70 fs, linearly polarized pulses. Neither the circular symmetry argument nor this integration gives their signal. Tracking of $Y$ in that measured regime is neither demonstrated nor refuted.
+### Phase cancellation across momentum bins
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012519/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14332#issuecomment-8211912124) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/57ab08e880af49c6c7093826e99170d670c646ab/problems/atomic-molecular/PC-012519-rotating-quadrature) · [Sources and checks](README.md)
+Following the reviewer’s diagnostic, integrate $p_\perp P e^{i\theta}$ over angle, $|p_z|<0.12$ and each of 80 adjacent radial intervals of width 0.02 a.u. in $[0.25,1.85)$, giving complex $z_b$. Let $Y_{\rm tot}$ be the accepted yield using the same integrand without the phase factor. Compare $|\sum z_b|/Y_{\rm tot}$ with $\sum|z_b|/Y_{\rm tot}$. The latter is also the largest harmonic attainable by freely rotating each bin before adding, by the triangle inequality and alignment of phases. For a calibrated rotation-covariant source the reference rotations can be taken at zero input phase. The common unknown phase then factors out. This is an idealized calibrated statistic. A noisy same-shot sum of moduli would discard the common phase and incur positive bias.
+
+| Gaussian cycles | integrated | sum of bin moduli |
+|---:|---:|---:|
+|1|0.470332|0.47730|
+|2|0.055949|0.16282|
+|3|0.00001963|0.19403|
+|4|0.00000101|0.23314|
+
+The [two grids](audit.txt) use respectively 240 and 400 radial points, 720 and 1080 time steps per unit of width, 96 and 128 angles and 3 and 4 positive axial nodes. These are numerical estimates. The cancellation concerns the momentum-integrated statistic only. It provides no pulse-duration cutoff for a resolved detector. Stability under calibration changes and the finite-count performance of that detector are open. Ma et al. used approximately 70 fs, linearly polarized pulses. Neither the circular symmetry argument nor this integration gives their signal. Tracking of $Y$ in that measured regime is neither demonstrated nor refuted.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012519/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14332#issuecomment-8228525375) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/atomic-molecular/PC-012519-rotating-quadrature) · [Sources and checks](README.md)

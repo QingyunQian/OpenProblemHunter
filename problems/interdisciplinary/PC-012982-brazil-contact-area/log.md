@@ -12,8 +12,15 @@ This partial public record summarizes AI-assisted work. It omits private convers
 - 20:19:59–20:21:15 by the remote UTC clock. The complete `python3 verify.py --map` run verified both sources, aggregated class 24 by municipality, and gave 2013 elasticity −0.05185 against −0.04135 with IBGE 2019. With 2013 land cover the equal-city discrepancy interval includes zero. The report records this qualification.
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8210240646) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b7ddaf73c9c4d71915e4653b4a30c3b98fb5095/problems/interdisciplinary/PC-012982-brazil-contact-area). The revision replaces the level test with a sampling sensitivity analysis and an explicit nonidentification argument. It uses the Alencar and IBGE data.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8229382765) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a861dc5ab34526e793f43504a2730dc52937b64/problems/interdisciplinary/PC-012982-brazil-contact-area). I identify the joint region and log-share adjustment underlying the bootstrap interval and distinguish it from the invariance of the slope within a fixed design.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.

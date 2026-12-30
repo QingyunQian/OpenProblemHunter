@@ -1,25 +1,24 @@
-column, include 360, sizes 1 False 30
-power log scale, slope, AIC 9.641602701394302 -2.6896993235900255 -14.66795196386483
-exp log scale, slope, AIC -0.4626515289106856 -0.02186885163097257 -13.941811510380187
-column, include 360, sizes 1 True 31
-power log scale, slope, AIC 7.809048797601034 -2.294221430503231 -12.955396661645885
-exp log scale, slope, AIC -1.4036867772277855 -0.013524580450014347 -5.336901983528049
-column, include 360, sizes 2 False 30
-power log scale, slope, AIC 9.657443010381105 -2.707872368741502 -6.396471863082542
-exp log scale, slope, AIC -0.5407798724626933 -0.021801735405692767 -5.199926443982298
-column, include 360, sizes 2 True 31
-power log scale, slope, AIC 7.722178429261225 -2.29022879628093 -4.899681145901869
-exp log scale, slope, AIC -1.4952818855747287 -0.013338052823748149 1.6149033136359634
-column, include 360, sizes 3 False 30
-power log scale, slope, AIC 13.346033621693417 -3.205194498290383 -0.3368690842540092
-random starts only P(0), P(1 at 360,0 elsewhere) 0.16302573505112186 0.06294083889002115
-exp log scale, slope, AIC 1.478769218607561 -0.027511001769879844 -4.368741857638822
-random starts only P(0), P(1 at 360,0 elsewhere) 0.8098046921522041 0.017050323345721916
-column, include 360, sizes 3 True 31
-power log scale, slope, AIC 12.268832591653183 -2.9727270151187146 -0.7486127920604213
-exp log scale, slope, AIC 0.5153369914373145 -0.01896813392049813 2.409021243437202
-random hits [(300, 0, 160), (360, 1, 96), (400, 0, 96)]
-basin hopping hits [(300, 1, 96), (360, 0, 96), (400, 0, 96)]
-P <= 1 under p=.01 for 352 random trials 0.13247375467976766
-P = 0 at sizes 300 and 400 only 0.0763149839065938
-P <= 1 for 288 hypothetical iid hopping trials 0.2162777358965894
+60 valid relaxation and direct 120 120 min combined / direct -410.5331627923997 -410.5331627923997
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-07 43 3 1 1 43
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-06 43 3 1 1 43
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-05 43 3 1 1 43
+100 valid relaxation and direct 120 120 min combined / direct -1083.37714053857 -1083.377140537562
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-07 53 16 2 2 53
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-06 53 16 2 2 53
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-05 53 16 2 2 53
+160 valid relaxation and direct 120 120 min combined / direct -2679.385135321234 -2679.385135321234
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-07 13 87 4 4 13
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-06 13 87 4 4 13
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-05 13 86 4 4 13
+300 valid relaxation and direct 160 160 min combined / direct -9127.19324443881 -9127.19324443881
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-07 0 160 0 0 0
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-06 0 160 0 0 0
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-05 0 160 0 0 0
+360 valid relaxation and direct 96 96 min combined / direct -13055.06752084585 -13055.06752084585
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-07 0 96 0 0 0
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-06 0 96 0 0 0
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-05 0 96 0 0 0
+400 valid relaxation and direct 96 96 min combined / direct -16061.36358495127 -16061.36297321418
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-07 1 96 1 1 1
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-06 1 96 1 1 1
+tol, hits, cells, any hit, all hit, direct floor survivors 1e-05 1 96 1 1 1

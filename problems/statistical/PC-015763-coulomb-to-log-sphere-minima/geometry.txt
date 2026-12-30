@@ -1,0 +1,9 @@
+300 reference direct157930059 best chain (-9127.184207584472, 'chain157930106') chain gap 0.009036854336955003
+reference normalized energy and tangent rms -9127.193244438806 9.922782590198219e-06
+all chains checked 160
+360 reference direct157990086 best chain (-13055.06419965139, 'chain157990078') chain gap 0.0033211944610229693
+reference normalized energy and tangent rms -13055.067520845854 9.476186148889128e-06
+all chains checked 96
+400 reference chain158030019 best chain (-16061.36358495127, 'chain158030019') chain gap 0.0
+reference normalized energy and tangent rms -16061.363584951268 9.189022079767944e-06
+all chains checked 96

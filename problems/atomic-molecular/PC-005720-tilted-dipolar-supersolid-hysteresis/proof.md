@@ -2,7 +2,7 @@
 
 **Partial result.** I withdraw the nonzero zero-rate plateau, persistent hold separation, Arrhenius barrier and linear-stability claims. The samples do not classify the transition order at zero rate.
 
-The new audit exposes sensitivity to the rate window and exponent and distinguishes the production hold durations from the shorter tests.
+I distinguish requested and observed comparison windows and give the recorded endpoints by noise level and angle.
 
 ## Rate dependence
 
@@ -18,8 +18,18 @@ At zero tilt a log fit through zero predicts 0.804, 1.193 and 1.770 with exponen
 
 ## Holds
 
-The [historical commands](trace/session_trajectory_redacted.jsonl) specify 160 ms for both zero-tilt production holds at 92.85 and 92.55, and 140 ms for the 50-degree hold at 95.8 and the 80-degree hold at 96.8. The separate verifier uses 100 ms (quick mode 60 ms) on its selected cases. At 92.85 the two groups of six have mean modulation 0.154 versus 0.414 at 20 ms, and only about 0.02 separation at 80 ms. The bimodality statistic drops from around 0.996 through 0.933, 0.80 and 0.79 to about 0.55 in the run record as flagged in review. The early contrast is not a plateau.
+The [production record](trace/session_trajectory_redacted.jsonl) distinguishes commanded durations from the endpoints actually available for comparison. The latter are common recorded windows or the reported analysis maxima. They need not equal the last time reached by each individual trajectory.
 
-At 92.55 the rounded lifetimes 33.3, 26.4, 15.0 ms correspond to 30, 60, 100 nK. Neighboring differences of log lifetime divided by differences of reciprocal temperature give the two slopes reported above. The pooled 30.3 nK corresponds to just 1.01, 0.505 and 0.303 in units of temperature. Both thermal seeding and noise are changed. At zero noise both are switched off, so four nominal repetitions have one deterministic history. Persistence for that preparation is not a linearized stability test. A single dominant activated process is not identified.
+|angle|scattering length in Bohr radii|noise in nK|command (ms)|reported endpoint (ms)|
+|---:|---:|---:|---:|---:|
+|0°|92.85|paired groups|160|100|
+|0°|92.55|0|160|160|
+|0°|92.55|30|160|98|
+|0°|92.55|60|160|42|
+|0°|92.55|100|160|130|
+|50°|95.8|paired groups|140|140|
+|80°|96.8|paired groups|140|102|
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005720/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14217#issuecomment-8210781245) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/96fe6bb09eef3e8fb6d1f6412d7e7aba522449c9/problems/atomic-molecular/PC-005720-tilted-dipolar-supersolid-hysteresis) · [Sources and checks](README.md)
+Search for the paired IN/OUT line at 100.0 ms, the Tnoise rows with Tmax, and the two t_max entries for 95.8 and 96.8 respectively. The distinct verifier settings 100 ms and 60 ms in quick mode do not supply any missing part of these runs. At 92.85 the six-versus-six modulation means differ by about 0.26 at 20 ms and 0.021 at 80 ms. At 100 ms the printed means 0.333 and 0.406 give a difference of about 0.073. The separation is time dependent. No extrapolation to 160 ms, equilibrium bimodality or common censoring time follows.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005720/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14217#issuecomment-8230729746) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/7b4735c2dc2566685e170e80701dafe1134d5867/problems/atomic-molecular/PC-005720-tilted-dipolar-supersolid-hysteresis) · [Sources and checks](README.md)

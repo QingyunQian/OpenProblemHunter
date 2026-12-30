@@ -1,20 +1,22 @@
-# PC-13600 · Temperature-corrected NaK box losses and a failed mixed-spin transfer test
+# PC-13600 · Joint sensitivity of p-wave and mixed-spin NaK loss to an extra hazard
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013600/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13901#issuecomment-8207962459) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/02387094ce9bcf2a473d72856cf8602402914d6e/problems/atomic-molecular/PC-013600-dark-window-return)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013600/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13901#issuecomment-8228141032) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/atomic-molecular/PC-013600-dark-window-return)
 
-**Partial result.** At 140 nK the modeled weak loss is 0.808 and Q is 11.28 on ten p-wave measurements with free normalization. The best extra hazard is about 1764/s but the scan does not establish its necessity. An 80% s-wave transfer predicts bright/dark enhancement of 3.26 at this rate, at odds with the mixture null.
+**Partial result.** At 140 nK the p-wave residual minimum near 1764/s corresponds to a mixed bright/dark loss ratio 3.26 in this model. Rates 50000 and 100000/s give ratios 1.234 and 1.099 with p-wave costs below flat loss. The data comparison alone cannot rule out weak contrast.
 
 The conditional return kinetics and first-exit model leave the absolute rate and mixed-spin observations unresolved.
 
-Bause et al. give the 140 nK scale and the mixed-spin control. I correct the temperature in both integrals, retain 500 nK only as a sensitivity check and add the separate s-wave calculation requested in review.
+The mixture discrepancy and 80% estimate are due to Bause et al. I extend both scans and quantify how near-unit loss can mask a mixed-spin contrast.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
 Run python3 -B verify.py with SciPy and NumPy. Compare the [output](check.txt). The output includes three resolutions, three temperature controls and the original digitized numbers. The cited figures are the measurement source.
+
+For the extended comparison run python3 -B audit.py and compare [audit.txt](audit.txt).
 
 ## Sources
 

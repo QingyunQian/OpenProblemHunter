@@ -1,14 +1,14 @@
-# PC-7125 · Ion heating anisotropy reversal and a consistency test for sub-ion extrapolations
+# PC-7125 · A scale constraint on sub-ion heating estimates in guide-field reconnection
 
-**Partial result.** The diagnostic is confined to the reported peak components and a scale consistency test. Neither convective starvation nor guide-field suppression of in-plane waves is inferred from Suite 6D.
+**Partial result.** A consistency condition on length scales only. No instability, anisotropy reversal or heating efficiency has been established.
 
-This revision separates the component peaks, removes the low-beta extrapolation of Corollary 4 and retracts the asserted corroboration in the old Section 6.
+I withdraw the Suite 6C guide-field comparison because ion gyromotion is missing and the perpendicular moment was misidentified. I retain the necessary scale condition only.
 
-## Component accounting
+## Withdrawal of the guide-field comparison
 
-For the parallel drive with the field along y, use x as the measured perpendicular component. In the archived Suite 6C, changing the electron gyrofrequency from 0 to 5 gives peak pairs (0.04112, 0.10939) and (0.04311, 0.03511). Write \(D=\max_t T_x-\max_t T_y\). Its change is \(0.00199+0.07428\). Thus the parallel decrease accounts for 97.39% of the reversal measured by this contrast. The ratio of peaks changes from 0.376 to 1.228. Peaks need not coincide in time. This does not determine simultaneous anisotropy, net deposited heat or a causal effect of oblique power. Initial electrostatic energies also differ. The small perpendicular increase has no demonstrated convergence. The previous interpretation of Theorem 2B is withdrawn.
+The archived 6C particle pusher in verify_all.py calls push_species on ions with a zero magnetic parameter. For the intended singly charged ions at mass ratio 25 and $\Omega_{ce}/\omega_{pe}=5$, one would have $\Omega_{ci}/\omega_{pe}=5/25=0.2=\omega_{pi}/\omega_{pe}$. Neglecting this rotation over several gyroperiods is uncontrolled. I withdraw the guide-field heating comparison entirely, including the proposed reversal and attribution of its magnitude. I have no converged magnetized-ion calculation.
 
-The old 6D run has neither an in-plane wave diagnostic nor a zero-guide control. It supplies no test of Theorem 3. Such a test would require matched drive and noise, a wavevector-resolved spectrum, and growth integrated over the measured residence time in each arm.
+There is also a diagnostic error independent of that omission. For a field along y, $T_\perp=(T_x+T_z)/2$ and $T_\parallel=T_y$. The old plot compared separate component maxima of x and y. Even a sign change of that difference would give no such inference about the two-component perpendicular temperature. A new test would need synchronous three-component moments, matched initial conditions, magnetized ions and a particle-number scan. The old 6D comparison supplies no zero-guide control or wavevector-resolved growth measurement.
 
 ## Scale filter
 
@@ -20,4 +20,4 @@ Hence a nonempty \(d_e<\lambda<\rho_i\) requires \(\beta_e>40/1836\). For \(\lam
 
 At electron beta 1 the moderate 1 AU row is inside the interval. The old Eq. (10) scaling \([(\delta B/B)\lambda/\rho_i]^2\) at amplitude 0.05 gives 0.0004902 there. This is a model estimate. At fixed amplitude the ordering alone keeps this expression below the squared amplitude, so the values 0.00490 and 0.0490 obtained by mechanically continuing it to the two excluded rows cannot be used as bounds. No threshold for actual instability follows from this scale test.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007125/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14387#issuecomment-8212575667) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/ce23f4a8b58471724b852bfd2475b8f8c561afff/problems/plasma/PC-007125-guide-field-ion-acoustic-reconnection) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007125/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14387#issuecomment-8230740419) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1892ea17a72e4441ca4ac27d50152e906a98b118/problems/plasma/PC-007125-guide-field-ion-acoustic-reconnection) · [Sources and checks](README.md)

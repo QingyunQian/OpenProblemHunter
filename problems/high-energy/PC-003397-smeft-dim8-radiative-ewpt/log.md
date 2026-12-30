@@ -26,8 +26,15 @@
 - Packaged all five independent verification suites into self-contained `verify_all.py` and verified that all suites pass cleanly (`ALL 5 VERIFICATION SUITES PASSED`).
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13935#issuecomment-8207969578) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/60004fb3f8f8efa5e37179b5c0b034946a9e6bd2/problems/high-energy/PC-003397-smeft-dim8-radiative-ewpt). The triplet counterexample is due to the reviewer and follows the matching dictionary cited below. This revision works out the field redefinition and audits specific failures of the proposed quantitative criteria.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13935#issuecomment-8230384200) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1892ea17a72e4441ca4ac27d50152e906a98b118/problems/high-energy/PC-003397-smeft-dim8-radiative-ewpt). I withdraw the unsupported benchmarks and give a new exact-reference comparison including the squared top interaction. The triplet sign argument is prior work.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.

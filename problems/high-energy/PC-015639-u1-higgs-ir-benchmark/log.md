@@ -41,3 +41,10 @@
 - Dropped the identification of $c_{\mathrm{eff}}(x)$ with an $x$-independent Linde magnetic constant $c_{\mathrm{mag}}$ in `proof.md` Sections 4 and 6.2 and in `verify_all.py` Suite 5d labels, presenting $c_{\mathrm{eff}}(x)$ transparently as an unseparated, strongly $x$-dependent ($-82.2$ at $0.01525$ to $+60.8$ at $0.06444$) $O(g_3^6)+$ free-energy residual.
 - Reclassified the submission claim honestly to `partial result` (exact continuum 3D $\mathrm{U}(1)+\mathrm{Higgs}$ lattice benchmark, exact strict NLO $\sigma_3^{\mathrm{U}(1),\mathrm{NLO}}$, and mapping-explicit differential comparison against 3D $\mathrm{SU}(2)+\mathrm{Higgs}$, with $O(g_3^6)$ separation of broken-phase four-loop vs Linde magnetic terms remaining open).
 - Re-executed `verify_all.py` remotely (`ALL 5 VERIFICATION SUITES PASSED!`) and updated `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13543#issuecomment-8231300325) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/fd37f524df522115d209e234282dce77ec093e3d/problems/high-energy/PC-015639-u1-higgs-ir-benchmark). The full historical calculation is retained at the previous link. This replacement includes the omitted βG=3 datum, quantifies extrapolation sensitivity and removes conclusions that used the two weak-transition percentages.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

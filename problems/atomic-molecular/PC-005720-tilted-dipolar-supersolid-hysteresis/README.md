@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005720/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14217#issuecomment-8210781245) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/96fe6bb09eef3e8fb6d1f6412d7e7aba522449c9/problems/atomic-molecular/PC-005720-tilted-dipolar-supersolid-hysteresis)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005720/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14217#issuecomment-8230729746) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/7b4735c2dc2566685e170e80701dafe1134d5867/problems/atomic-molecular/PC-005720-tilted-dipolar-supersolid-hysteresis)
 
-**Partial result.** At zero tilt the inferred hysteresis intercept changes from +0.202 to −0.101 Bohr radii by including one faster ramp and to −0.137 by changing the power. The measured early branch contrast is transient. Local inverse-temperature slopes are 13.93 and 84.80 nK.
+**Partial result.** The fitted rate trend depends on window choice. At 92.85 Bohr radii the paired contrast changes within the 100 ms comparison window. Neither the 160 ms command nor the shorter records establish persistent hysteresis.
 
 I withdraw the nonzero zero-rate plateau, persistent hold separation, Arrhenius barrier and linear-stability claims. The samples do not classify the transition order at zero rate.
 
-The new audit exposes sensitivity to the rate window and exponent and distinguishes the production hold durations from the shorter tests.
+I distinguish requested and observed comparison windows and give the recorded endpoints by noise level and angle.
 
 [Derivation](proof.md) · [Record](log.md)
 

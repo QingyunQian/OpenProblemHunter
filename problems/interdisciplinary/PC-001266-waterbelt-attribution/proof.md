@@ -2,7 +2,7 @@
 
 **Partial result.** No snow budget predicts the exposure. The heat capacities affect no entry of the steady W/H table, and the ice layers enter that table only via their series conductance.
 
-Hörner and Voigt provide the physical context. I add a static single-skin reduction with matching basal feedback, distinguishing the fixed-exposure factorial comparison from an interactive snow prediction.
+I add the amplitude threshold for failure of the no-melt bound. The continuation is a conditional annual comparison.
 
 ## Conditional model with prescribed exposure
 
@@ -20,7 +20,7 @@ Four switches are ordered \(J,O,M,C\). Each is zero or one.
   \[
   b(x)=\frac{1}{(1+\exp[(x-y_d)/0.052])(1+\exp[(0.075-x)/0.019])},\qquad y_d=0.388.
   \]
-  This is a prescribed equilibrium exposed fraction in the sublimating belt, declining both toward the rainy equator and poleward. For example it results from competing bare and snow-cover transitions with rates \(b/\tau\) and \((1-b)/\tau\) from covered to bare and vice versa. There is no surface melt term on the tested cold branches. Varying \(y_d\) tests narrower and wider dry zones. No snow mass history is inferred.
+  This is a prescribed equilibrium exposed fraction in the sublimating belt, declining both toward the rainy equator and poleward. For example it results from competing bare and snow-cover transitions with rates \(b/\tau\) and \((1-b)/\tau\) from covered to bare and vice versa. The equations omit surface melt even if a thermal excursion would require it. Varying \(y_d\) tests narrower and wider dry zones. No snow mass history is inferred.
 * \(M\) masks the contrast and \(C\) supplies a separate shortwave radiative feedback as ice expands. The effective planetary albedos are
   \[
   \alpha_o=0.26+0.032M+0.018C(0.5-y),\qquad
@@ -114,4 +114,10 @@ The diurnal transfer gain is 0.03620 K per W m\(^{-2}\), versus 0.14535 with sto
 
 Heat-capacity effects in a melting snowpack, ocean dynamics and cloud microphysics can change the inputs themselves. The numbers are for the displayed idealized model in the slow forcing limit. The portable attribution is to compute matched dark-versus-bright differences in *reachable* intervals with those other controls held or separately varied, check the thermal validity of the branches, and report interaction and hysteresis independently.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001266/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14333#issuecomment-8211913232) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/a33fae251c4eccd123f580b14531c284211ede6e/problems/interdisciplinary/PC-001266-waterbelt-attribution) · [Sources and checks](README.md)
+### How small must the imposed cycles be?
+
+The amplitudes $75(1-x^2)$ and $30x$ W m$^{-2}$ are illustrative. They are far below the variation scale of the 1285 W m$^{-2}$ incident solar cycle. They have no independent calibration to the resulting net forcing at the ice. Thus the test **does not show that the reported waterbelt branches remain unmelted**.
+
+At a given cold-branch ice node write $T$ for the mean, $D$ for the sum of absolute harmonic temperature amplitudes. On multiplying both imposed cycles by $b$, the linear upper envelope is $T+bD$. For $D>0$ and $T<0$ the sufficient condition for subfreezing temperatures is $b<-T/D$. Taking the minimum over ice nodes gives a branch-point diagnostic. In case 1111 with 144 quadrature nodes per interval the first ice node at the cold fold $y\simeq0.19767$ reaches the envelope threshold at $b\simeq1.529$, consistent with the review. Over 761 sampled margins from 0.10 through 0.86 the envelope ceases to certify a subfreezing surface at 244 margins for $b=2$ and at all 761 for $b=3.4$. The [scan](audit.txt) also gives the 96-node control. Loss of this bound alone does not establish actual melting, since phases need not align. Conversely, beyond first melt a linear temperature response with unchanged snow properties cannot establish that the branch survives.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-001266/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14333#issuecomment-8228167499) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/interdisciplinary/PC-001266-waterbelt-attribution) · [Sources and checks](README.md)

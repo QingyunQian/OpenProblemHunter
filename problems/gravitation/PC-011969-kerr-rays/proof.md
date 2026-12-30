@@ -1,12 +1,12 @@
-# Kerr spatial modes are minimal and incomplete in a two-ray topology
+# PC-11969 · Closed spatial span of Kerr modes in a spectrum-independent exterior topology
 
 Fix a subextremal Kerr exterior and $s,m$. I use the damped, discrete QNM family in the question. By discrete I mean locally finite in the complex frequency plane, counting independent separated modes with finite multiplicity. Take each independent ordinary mode once, even if a label is repeated. There is no simplicity assumption on a radial pole. The conclusions concern the spatial mode functions themselves.
 
-**Result.** For each such family there exists a single weighted spatial Hilbert norm in which the modes are minimal, their closed span misses every nonzero compact interior test function and convergent expansions have unique coefficients. If there are infinitely many modes, infinitely supported series really do converge in this norm. The measure, chosen using the family as a whole, is fixed before expanding any datum. It is not a claim about a prescribed energy norm. The all-weights topology below is only a lemma.
+**Result.** In a background-fixed two-ray growth topology the stipulated discrete damped Kerr family has closed algebraic span. This span misses all nonzero compact interior tests. The modes are minimal and coefficients are unique. Only finitely supported ordinary mode series converge here. The result resolves density and uniqueness in the stated locally convex spatial space. It does not decide the question in a prescribed Hilbert norm, a time-evolution energy space, or with real local convergence alone.
 
 ## 1. Spatial test data
 
-Choose $r_+<R_0<R_1$ and $0<\alpha<\pi/2$. Allow smooth spatial functions $u(r,\theta)$ of the prescribed spin and azimuthal type, with analytic radial extension in the exterior sector $|r|\ge R_1$, $|\arg r|\le\alpha$, of at most exponential growth there. A neighborhood of the indicated closed sector suffices. Require smoothness on the open real exterior, not boundedness at the horizon. Give this space the real $C^\infty_{\rm loc}$ seminorms and the seminorms
+Fix $R_0=3M,\ R_1=4M,\ \alpha=\pi/6$ once for the Kerr background, using geometric units. Since $r_+\le 2M$, this choice is valid for all subextremal spins. No spectral information enters these choices. Allow smooth spatial functions $u(r,\theta)$ of the prescribed spin and azimuthal type, with analytic radial extension in the exterior sector $|r|\ge R_1$, $|\arg r|\le\alpha$, of at most exponential growth there. A neighborhood of the indicated closed sector suffices. Require smoothness on the open real exterior, not boundedness at the horizon. Give this space the real $C^\infty_{\rm loc}$ seminorms and the seminorms
 $$
               p_w(u)=\sup_{z,\theta} w(|z|)|u(z,\theta)|,             \tag{1}
 $$
@@ -14,7 +14,9 @@ where $z$ runs over that sector and $w\ge0$ runs over locally bounded weights wi
 
 Restrict to radiation data, for instance to functions equal on $r<R_0$ and $r>R_1$ to finite sums of local separated ingoing and outgoing germs respectively. The frequencies may be **arbitrary damped frequencies** for which the respective local branches are defined. The two ends need not match through the radial equation. Branches are the usual analytically selected solutions, with the standard nonzero normalized leading wave at infinity. Allow all smooth interpolations in between, in particular all interior test functions compactly supported in $R_0<r<R_1$. Mixtures are necessary for a linear space with frequency-dependent conditions. Both ends may also be zero. Usual angular regularity at the poles is understood.
 
-With all weights at once there is a fatal limitation for series. By §3, for any coefficient sequence one may interpolate $1/c_j$ wherever $c_j\ne0$, zero elsewhere. Infinitely many nonzero terms would therefore fail to tend weakly to zero. In this topology uniqueness of convergent series reduces to finite linear independence. We pass to one fixed measure in §3a.
+Equation (1) specifies a single locally convex topology, independent even of which discrete family is to be tested. A dimensionless equivalent definition uses $t/M$ inside the weights. The seminorms enforce control at infinity while allowing every finite exponential type. In particular, for a sequence to be bounded in this topology it must obey some common exponential envelope in the sector. Otherwise, using boundedness on each compact annulus, choose successively escaping $t_j$ with a value exceeding $j\exp(j t_j/M)$. The weight supported at those radii with values $\exp(-j t_j/M)$ is allowed and contradicts boundedness. Conversely such a common envelope controls all sector seminorms. Boundedness of derivatives on real compact sets is a separate condition. This test describes the strength of the topology without reference to the modes.
+
+There is a limitation for ordinary series. By §3, for any coefficient sequence one may interpolate $1/c_j$ wherever $c_j\ne0$, zero elsewhere. Infinitely many nonzero terms would therefore fail to tend weakly to zero. In this topology uniqueness of convergent series reduces to finite linear independence. Section 3a proves a stronger closure assertion that cannot be inferred from a test of series alone.
 
 The auxiliary interpolation proofs use only (1), continuity of interior evaluation and inclusion of the modes and compact data. They apply even in the full ambient space above, and in any such subspace with additional seminorms. In particular they also apply with the bilinear tests in §4 included. These statements prevent the conclusion from being an artifact of allowing only finitely many frequencies in one particular choice of end conditions.
 
@@ -82,38 +84,25 @@ The series $L=\sum L_j$ is continuous. To see this, put mass $|a_l|$ at each cor
 
 For a nonzero compact interior test function choose a point $y$ where it is nonzero. Prescribe $d_j=u_j(y)$. Then $\mathrm{ev}_y-L$ annihilates the closed mode span but detects the test function. This proves incompleteness, even giving an infinite-dimensional quotient. Prescribing $d_j=\delta_{jk}$ yields a continuous coefficient extractor for each mode. No mode is in the closed span of the others, and any expansion converging in this topology has unique coefficients, also under reordering. Thus the family is **not overcomplete**. Minimality does not imply that it is a basis of its closed span.
 
-## 3a. A single spatial measure retaining only countably many tests
+## 3a. No additional points in the closure
 
-Keep the two rays and the real exterior. Use smooth compact interior tests $g_l$ forming a countable total set in $L^2$ of the annulus $R_0<r<R_1$, with $dr$ times the usual angular measure. The corresponding bounded real-region tests are $B_l(u)=\int \overline{g_l}u$. From §3 choose just the following countably many complex measures on the rays.
+Let $f$ be a datum outside the **algebraic** span. Fix a sector bound $|f(z,\theta)|\le C e^{B|z|}$ with $C\ge1$ and take an initial finite segment $1,\ldots,J$ containing every mode with $h_j\le2B$. Local finiteness is essential here. By finite-dimensional linear independence, a finite combination $F_0$ of real point evaluations satisfies
+$$
+ F_0(f)=1,\qquad F_0(u_i)=0\quad(1\le i\le J).
+$$
+Indeed, a codimension in the span of the evaluation vectors would give an identically vanishing real-exterior combination and, by continuation, a dependence as data. In the paired extension below take just the first entries for the present scalar statement.
 
-* For each $k$, a measure extracting $\delta_{jk}$ on mode $u_j$.
-* For each $l$, a measure taking value $B_l(u_j)$ on mode $u_j$.
+Inductively for $j>J$ apply the hull argument of §3 with target
+$$
+ L_j(u_j)=-F_0(u_j)-\sum_{J<i<j}L_i(u_j)
+$$
+and zero on earlier modes. Use a budget $2^{-j-2}/C$ in (4). The choice of target changes only the evaluation points and coefficients. The topology has been fixed throughout. Since $B<h_j/2$, we have $|L_j(f)|\le2^{-j-2}$. The exponential-moment argument of §3 shows that $F=F_0+\sum_{j>J} L_j$ is continuous, annihilates every mode and has $|F(f)|\ge3/4$. The finite-family case just takes $F_0$. This separates *every* outside point. It proves closedness, even for arbitrary nets of finite sums, and holds also on the larger exponential-type ambient space without the end-germ restriction. For pairs, use real evaluations of either entry for $F_0$, and of the first entry alone for all corrections. The same proof works.
 
-Enumerate them as $\nu_i$, $i\ge1$. They are atomic finite-variation measures and have every positive exponential moment in radius $t$, by (4). This is where the growth estimates enter the new norm. Set
-$$
- b_i=\frac{2^{-i}}{1+\int e^{i\,t}\,d|\nu_i|},\qquad
- d\mu_{\rm rays}=e^{-t^2}dt\,d\Omega+\sum_{i\ge1} b_i\,d|\nu_i|.
-$$
-Here the $i$ in the exponent is the **positive integer index**, so the weight is real. The first term runs on both rays. For any fixed $A>0$ the integral of $e^{At}$ against the sum is finite by bounding the tail $i\ge A$ by $\sum 2^{-i}$ and treating the finite prefix separately.
-
-On the real exterior add the positive density $\exp[-r^2-1/(r-r_+)^2]dr\,d\Omega$. It makes all ordinary modes square integrable, since each fixed ingoing horizon germ has at most power times logarithmic growth by regular singularity, and the infinity germs have at most exponential growth. All modes are square integrable on the rays as well. Work in the Hilbert closure of the smooth radiation data of finite norm in the direct sum of these three spatial $L^2$ spaces, with squared norm given by integrating the squared field against the combined positive measure. The rays include point masses, so values at their atoms are well defined. This completion does not require the limiting traces to remain analytic.
-
-For every selected measure,
-$$
- \left|\int u\,d\nu_i\right|
- \le \sqrt{|\nu_i|(\mathrm{rays})/b_i}\ \|u\| .
-$$
-The $B_l$ are bounded because the real density is bounded below on their supports. Thus the first group of functionals still extracts coefficients of **every convergent series**, by taking limits of finite sums. The differences of $B_l$ and their matching ray functionals annihilate the closed span. On interior test data the latter ray terms vanish, and totality of the $g_l$ separates every nonzero test datum. The quotient therefore contains a copy of the interior test space. Infinite families now admit the explicit absolutely converging series
-$$
- \sum_{j\ge1} \frac{2^{-j}}{1+\|u_j\|}u_j .
-$$
-All its coefficients are nonzero, even after taking the limit, by the bounded extractors. The reciprocal assignment for this sequence cannot be continuous. This is why the old obstruction does not apply.
-
-One can also retain smooth local convergence on the real exterior by adding its countable exhaustion seminorms $s_l$ and using the completion for that topology. Replace the denominator by $1+\|u_j\|+\sum_{l\le j}s_l(u_j)$. Each seminorm then has an absolutely summable tail. The argument gives neither a Schauder basis nor boundedness of the infinite family of extractor norms. The new topology depends on the chosen contour and spectral family. Completeness with real local convergence **alone** is unresolved.
+The statement has two distinct consequences. A compactly supported nonzero datum cannot be approximated even by unrelated finite sums. For a datum in the closure its representation is unique and finite. There is no ordinary infinite expansion theorem in this topology. A Hilbert measure selected using the modes, such as the one in the prior version, would change the question and is no longer used.
 
 ## 4. Compatibility with the two-frequency bilinear form
 
-Here are precise conventions for using $Q_{r\theta}$. The two-frequency weight needs a frequency tag or momentum in addition to a value on arbitrary data. Keep the spatial pair $(u,g)$, where $g=i\partial_t u$ and the mode pair is $(u_j,\omega_j u_j)$. Take both entries smooth in the interior, with paired germs $(u_\omega,\omega u_\omega)$ summed at each end as in §1. In the interior no equation is imposed. For the finite-germ pairing use the auxiliary test topology of §1. No continuous extension of this subtraction to the new Hilbert completion is claimed. The theorem already holds after forgetting $g$, and so applies to the pairs without relying on any frequency information in the extra entry.
+Here are precise conventions for using $Q_{r\theta}$. The two-frequency weight needs a frequency tag or momentum in addition to a value on arbitrary data. Keep the spatial pair $(u,g)$, where $g=i\partial_t u$ and the mode pair is $(u_j,\omega_j u_j)$. Take both entries smooth in the interior, with paired germs $(u_\omega,\omega u_\omega)$ summed at each end as in §1. In the interior no equation is imposed. Use the product topology of §1 for the pair. If continuity against each fixed test pair is desired, include all seminorms $|Q(\cdot,v)|$ for radiation test pairs $v$ using the prescription below. This enhancement also uses no QNM list. No joint boundedness assertion is required. The theorem already holds after forgetting $g$, and so applies to the pairs without relying on any frequency information in the extra entry.
 
 For transparency, in the conventions of §2 let $t=\cos\theta$ in the next formulas only and define
 $$
@@ -139,6 +128,9 @@ $$
 $$
 Indeed subtract the spatial equations, integrating the angular derivative by parts with the regular pole conditions. At an outer cutoff subtract $B$ evaluated there and at an inner cutoff add $B$ there. For equal frequencies use the continuous frequency limit of this primitive when the two branches continue analytically with removable quotient. For that rule vary the second frequency first and symmetrize. If the continuation or limit is unavailable, fix the finite-part constant by using the ordinary integral of the angularly integrated (5) from $R_1$ on the outer end and $R_0$ on the inner end to the cutoff as primitive. Use the same anchors for every such exceptional pair. These rules are applied bilinearly on fixed bases of ordinary separated germs, with regular branches normalized once. They give a cutoff-independent prescription since the derivatives are the truncated integrands. One may equivalently keep the end labels as part of the data for this subtraction.
 
-For different-frequency global modes the same primitive works throughout, giving orthogonality. Where the analytic contour definition gives decay at both ends, the unequal-frequency primitive has zero endpoint constants there. At a regular diagonal obtained by coalescing analytic end solutions with common contour decay, its limiting primitive has the same property by differentiation. The exceptional anchoring convention is a choice of finite part, without any claim that it resolves a pole norm or agrees with every contour at an exceptional point. The Hilbert-space argument in §3a uses no such pairing seminorms. A zero bilinear norm would obstruct dividing by that norm, a separate issue from a redundant family.
+For different-frequency global modes the same primitive works throughout, giving orthogonality. Where the analytic contour definition gives decay at both ends, the unequal-frequency primitive has zero endpoint constants there. At a regular diagonal obtained by coalescing analytic end solutions with common contour decay, its limiting primitive has the same property by differentiation. The exceptional anchoring convention is a choice of finite part, without any claim that it resolves a pole norm or agrees with every contour at an exceptional point. The separation argument in §3a does not require these additional pairing seminorms. A zero bilinear norm would obstruct dividing by that norm, a separate issue from a redundant family.
 
 The result is specific to the spatial topology. Other convergence questions include the [generator framework](https://arxiv.org/abs/2407.04098), [mode-shift expansions](https://arxiv.org/abs/2607.19492) and [enlarged decompositions](https://arxiv.org/abs/2510.18956). Damping is consistent with [mode stability](https://arxiv.org/abs/1910.02854). No time-domain completeness inference from these references enters the proof.
+
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13474#issuecomment-8228130795) · [Previous revision](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/gravitation/PC-011969-kerr-rays)

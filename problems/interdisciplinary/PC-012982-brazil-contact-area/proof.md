@@ -2,7 +2,7 @@
 
 **Partial result.** Conditional comparisons of sampled telephone degree only. The actual close-contact level per resident and its agreement with the predicted 3.389 remain undetermined.
 
-The revision replaces the level test with a sampling sensitivity analysis and an explicit nonidentification argument. It uses the Alencar and IBGE data.
+I identify the joint region and log-share adjustment underlying the bootstrap interval and distinguish it from the invariance of the slope within a fixed design.
 
 ## Paired data
 
@@ -49,8 +49,8 @@ For sensitivity only, posit a latent proxy $Kp^{-h}$. The two OLS coefficients a
 |0.5|15.246|0.05989|−0.07340|
 |1|37.673|−0.08501|−0.10544|
 
-The first slope vanishes at 0.70665, while the second requires −0.64524. Thus no common power removes both **point** slopes. This result is conditional even within the sensitivity family. The two fitted zeros are not estimates of a known sampling mechanism. Once log share is included as an independent regressor the fitted area coefficient is invariant to h, since the changed outcome differs by a multiple of that regressor. Its city interval includes zero.
+The first slope vanishes at 0.70665, while the second requires −0.64524. Thus no common power removes both **point** slopes. This result is conditional even within the sensitivity family. The two fitted zeros are not estimates of a known sampling mechanism. Once log share is included as an independent regressor the fitted area coefficient is invariant to h, since the changed outcome differs by a multiple of that regressor. In the specification with **both** region indicators and log share added to the base model, the area estimate is −0.02394 and the city bootstrap interval is [−0.05842, 0.01510] (row “regions and U/N” under municipality resampling). This interval applies only to that joint adjustment. Adding log share alone gives a different specification. Invariance under a change in the outcome by a multiple of a control holds separately within each design and implies no equality across designs.
 
 If instead true contacts are $cKp^{-h}$ with an unknown common positive conversion factor, any positive target mean, including 3.38915, can be matched by choosing $c$ equal to that target divided by the corresponding weighted proxy. More general municipality-dependent selection can absorb even the slopes. Hence these measurements do not establish agreement or disagreement with the resident prediction. A survey jointly recording close ties and their inclusion in this operator's sample could estimate both selection and conversion.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012982/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8210240646) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4b7ddaf73c9c4d71915e4653b4a30c3b98fb5095/problems/interdisciplinary/PC-012982-brazil-contact-area) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012982/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14180#issuecomment-8229382765) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a861dc5ab34526e793f43504a2730dc52937b64/problems/interdisciplinary/PC-012982-brazil-contact-area) · [Sources and checks](README.md)

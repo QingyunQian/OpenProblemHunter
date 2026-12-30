@@ -1,0 +1,17 @@
+turns [0.19767318 0.4977229  0.65993764]
+96 first threshold at poleward node over y 1.5272696784862196 0.21200000000000002 3.3838324265033504
+1 exceeding, sampled y values 0 761
+1.5 exceeding, sampled y values 0 761
+2 exceeding, sampled y values 244 761
+3.4 exceeding, sampled y values 761 761
+fold y, first-node threshold 0.19767317911147753 1.5307644672561627
+fold y, first-node threshold 0.4977228991922033 3.339807594308148
+fold y, first-node threshold 0.6599376420200417 3.108833666565616
+144 first threshold at poleward node over y 1.525438443265748 0.21200000000000002 3.383315719366921
+1 exceeding, sampled y values 0 761
+1.5 exceeding, sampled y values 0 761
+2 exceeding, sampled y values 244 761
+3.4 exceeding, sampled y values 761 761
+fold y, first-node threshold 0.19767317911147753 1.52893367373652
+fold y, first-node threshold 0.4977228991922033 3.3390821209063892
+fold y, first-node threshold 0.6599376420200417 3.108540109913183

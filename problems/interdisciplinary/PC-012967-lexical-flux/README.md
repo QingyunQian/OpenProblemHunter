@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012967/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13450#issuecomment-8203475832) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/c7f0351e9fb7f12ced7d46345c0372492a72389f/problems/interdisciplinary/PC-012967-lexical-flux)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012967/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13450#issuecomment-8228124770) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/interdisciplinary/PC-012967-lexical-flux)
 
-**Partial result.** Decelerating growth g/(1+age) in log demand and replacement hazard b/(1+age) give stationary typical rank exponent g/(b−1). At b=2, expected losses from a protected top K are at most t K(K+1)/(n+1). Bounded rank-block exchanges replace the half-vocabulary jumps.
+**Partial result.** Renewal yields exponent g/(b−1) and at b=2 at most t K(K+1)/(n+1) expected losses from a protected top K. Surviving bulk rank xn typically moves to xn/(1+tx) before block exchange. Large upward jumps remain, unlike centered rank-independent relative jumps. There is no context- or niche-dependent drift.
 
-A stochastic construction. The rate ratio, amount of mixing and time unit have no independent corpus calibration.
+A stochastic construction. The rate ratio, amount of mixing and time unit have no independent corpus calibration. The requested niche-specific dynamics remain unresolved.
 
-Pechenick et al. document a persistent head and Cocho et al. study rank-dependent steps. I replace the old imposed spectrum by the stationary law of a renewal model and compare the new bounded exchanges with those observations.
+The renewal step alone has a conditional binomial transition law. The large biased bulk jumps identified in review survive bounded exchanges.
 
 [Derivation](proof.md) · [Record](log.md)
 

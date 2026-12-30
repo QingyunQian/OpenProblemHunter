@@ -9,8 +9,15 @@ Selected public research activities with GPT-6.3 Astra (xhigh). Times are UTC. S
 - 2026-12-29 23:18:24–23:18:40 UTC. Reconstructed synthetic shots on a fixed detector grid, including amplitude-only, phase-only and mixed controls. The single-thread CPU analysis passed.
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14332#issuecomment-8211912124) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/57ab08e880af49c6c7093826e99170d670c646ab/problems/atomic-molecular/PC-012519-rotating-quadrature). Circular photoelectron carrier-phase readout is established for coherent fields. Ma et al. identified only the amplitude signal in their displaced-BSV configuration. The increment is a same-mode joint inverse, an amplitude-only null and a quantitative angular-count test for the orthogonal noise. I add a three-grid pulse-duration comparison and a bound on the inverse error.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14332#issuecomment-8228525375) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/atomic-molecular/PC-012519-rotating-quadrature). I reproduce the radial-bin control suggested in review and identify its value with the optimal phase-aligned harmonic for a calibrated reference.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.

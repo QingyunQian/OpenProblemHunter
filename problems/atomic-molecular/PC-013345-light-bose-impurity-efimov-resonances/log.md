@@ -36,3 +36,10 @@ This log records the complete research trajectory, intermediate dead ends, numer
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14286#issuecomment-8211464581) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1145367d8c6f3fe89f503334b007cc7c8862ae46/problems/atomic-molecular/PC-013345-light-bose-impurity-efimov-resonances). The revision separates the finite-range inputs from the assumed level spacings and the rotation-angle sensitivity from numerical convergence.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14286#issuecomment-8231019607) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/7b4735c2dc2566685e170e80701dafe1134d5867/problems/atomic-molecular/PC-013345-light-bose-impurity-efimov-resonances). I specify the softened Born–Oppenheimer surface and shifts, compare with Blume Table III and separate the Gaussian rotation test from the softened model.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

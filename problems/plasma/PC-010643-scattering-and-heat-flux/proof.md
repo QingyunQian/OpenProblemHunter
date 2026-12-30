@@ -1,8 +1,8 @@
 # PC-10643 · A boundary constraint on scattering sensitivity of solar electron heat flux
 
-**Partial result.** Partial kinetic result only. This model cannot test the proposed mechanism for an appreciable observed heat-flux difference.
+**Partial result.** Conditional kinetic model. Its amplitude and transport coefficients are uncalibrated for the observed wind.
 
-I replace the physical interpretation of the small sign changes by an exact flux decomposition and separate raw from boundary-normalized errors.
+I restrict the sub-percent bound to its reference cases and reproduce the reviewer’s counterexample without changing the boundary constraints.
 
 ## 1. A steady kinetic pair
 
@@ -67,7 +67,9 @@ This follows using $n_b U/J=f_b^{(n)}$ and $n_c U/J=1-f_b^{(n)}$. The core is is
 $$
  x^{-2}(E_b+W(x)/2)/(E_b+W_0/2)
 $$
-gives a fractional difference from unity between −0.00824 and −0.00321 at 7. The verifier checks the exact decomposition independently for each case. Consequently the sign tests below concern small residuals around a nearly prescribed profile. A sizable effect would require relaxing the constraints, for example by allowing energy transfer between shells or an independently current-carrying core.
+gives a fractional difference from unity between −0.00824 and −0.00321 at 7. The verifier checks the exact decomposition independently for each case. This small residual is specific to the eight cases with $W_0=250$ eV, $E_b=470$ eV, $p=1/2$. The decomposition imposes no uniform small bound on the shell-fraction term.
+
+For example, the stronger scattering case suggested by the reviewer keeps $W_0,p$ and the constraints, fixes $u=600$ km/s and takes $E_b=50$ eV. Then $H_{600,0.5}(7)=0.00570910$ and $H_{600,12}(7)=0.01049151$. Weaker scattering increases the normalized flux by a factor about 1.84, an appreciable effect of the opposite sign to the proposed suppression. Each case is normalized separately at the same inner heat flux. The [extended scan](audit.txt) gives both shell fractions and endpoint ratios. It is a sensitivity test, without an observational calibration of the injection energy or angular distribution.
 
 
 
@@ -116,4 +118,4 @@ Halekas et al. report decreasing heat flux in all speed bins and smaller heat fl
 
 Tang et al. varied scattering in a model including wave and collisional transport over 0.2–2.2 au and suggested the coronal comparison. The present test isolates elastic angular scattering. It neglects energy exchange with moving scatterers, a broadband halo, Parker-spiral effects and self-consistent wave and potential adjustment. It therefore does not rule out a larger effect in an inelastic or self-consistent model. Distinguishing a scattering explanation observationally requires inner-boundary pitch-angle and energy distributions, density and potential constraints, and the **fixed-speed scattering exchange** in addition to the fast/slow comparison. Equal coronal heat flux supplies only one scalar constraint.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010643/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14236#issuecomment-8210523144) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/fdaf5a193514f5826c7ebd8491c43f4df223c755/problems/plasma/PC-010643-scattering-and-heat-flux) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010643/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14236#issuecomment-8229386516) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a861dc5ab34526e793f43504a2730dc52937b64/problems/plasma/PC-010643-scattering-and-heat-flux) · [Sources and checks](README.md)

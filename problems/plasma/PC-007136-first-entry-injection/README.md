@@ -2,13 +2,13 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8209183317) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/plasma/PC-007136-first-entry-injection)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8228517300) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e782f33984e7d11b1109df1f6299751d593ff4a9/problems/plasma/PC-007136-first-entry-injection)
 
 **Partial result.** The source normalizes first entries by fresh processed particles and balances launch energy with the fluid. At beta 0.02, guide ratio 0.2 and mass ratio 25 the illustrative persistent-tail yields are about 0.20 per species under the stated interpretation.
 
 A bookkeeping framework and one literature-based point. The multidimensional kernel is missing outside that point.
 
-Tracer tagging and the electron shoulder are prior work. The incremental result concerns cohort normalization, species-resolved marks and conservative debiting.
+The cited MHD scheme already tags advected particles and removes mass, momentum and energy. I give a fresh two-species marked source with a flux-change condition and the maximal common energy-limited launch weight.
 
 [Derivation](proof.md) · [Record](log.md)
 

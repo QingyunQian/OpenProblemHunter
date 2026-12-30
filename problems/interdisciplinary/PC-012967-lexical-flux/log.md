@@ -8,8 +8,15 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 References and problem links appear in [README.md](README.md).
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13450#issuecomment-8203475832) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c7f0351e9fb7f12ced7d46345c0372492a72389f/problems/interdisciplinary/PC-012967-lexical-flux). Pechenick et al. document a persistent head and Cocho et al. study rank-dependent steps. I replace the old imposed spectrum by the stationary law of a renewal model and compare the new bounded exchanges with those observations.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13450#issuecomment-8228124770) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/interdisciplinary/PC-012967-lexical-flux). The renewal step alone has a conditional binomial transition law. The large biased bulk jumps identified in review survive bounded exchanges.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.

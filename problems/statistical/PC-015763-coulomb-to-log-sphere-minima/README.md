@@ -1,20 +1,30 @@
-# PC-15763 · Restored large-size trials and sampling sensitivity of logarithmic-relaxation fractions
+# PC-15763 · Reproducible one-sided tests for Coulomb-to-logarithmic relaxation on the sphere
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015763/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13888#issuecomment-8208934996) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/0dd467c8160178e0d0eb30846f6469105e3bfb7c/problems/statistical/PC-015763-coulomb-to-log-sphere-minima)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015763/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13888#issuecomment-8230382622) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1892ea17a72e4441ca4ac27d50152e906a98b118/problems/statistical/PC-015763-coulomb-to-log-sphere-minima)
 
-**Partial result.** The restored 360 random hit reverses the basin-weighted log-fit ranking in favor of a power law. The equal-weight proxy also favors power. At 300 one hopping trial succeeded. The 352 random trials across 300, 360 and 400 have one hit, giving a 0.13247 lower-tail probability at a one-percent floor.
+**Partial result.** Among 352 large-N numerical relaxations, direct feasible competitors beat all 160 endpoints at 300 and all 96 at 360. Only one endpoint at 400 matches the best sampled reference. The 712-chain table and independent energy checks replace the old fitted fractions.
 
-Partial empirical reanalysis. The equal-weight asymptotic law and the global defect phases remain undetermined. I withdraw the exponential theorem and the claimed rejection of a one-percent floor.
+Numerical comparison for a specified map. A match is not a global certificate. The equal-weight large-N problem is unresolved.
 
-The revision restores the missing random and hopping hits, separates the sampling measures, and includes a conditional counting inequality that states the missing hypotheses.
+The historical generator was truncated. I withdraw the old table and supply the source, seeds, trial-level data and large-size coordinate witnesses for an independently reproducible replacement.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run python3 -B verify_all.py with the Python standard library. See [output](verification_output.txt). The script reanalyzes the earlier table and archived step 162. It does not regenerate the landscapes. Previous theoretical and numerical suites are available in the linked prior version.
+The archived [rows](trials.txt) have N, seed, then (energy, residual, iteration) for Coulomb, its logarithmic relaxation, and a direct logarithmic control. The [extra file](extras.txt) has N, seed and one such triple. Run python3 verify_all.py for the table and python3 coordinates.py for the three reference checks. From a fresh copy of the sources in an empty directory, regenerate all rows and endpoint files as follows.
+
+~~~sh
+g++ -O3 -std=c++17 landmarks.cpp -o landmarks
+./landmarks > trials.txt
+./landmarks 0 1 extra 400 > extras.txt
+python3 verify_all.py
+python3 coordinates.py --all
+~~~
+
+The production runs used four independent shards with arguments i 4 in place of the empty argument list and i 4 extra 400 for controls, i=0,1,2,3. Sort concatenated rows numerically by N and seed. One shard per seed gives the same starts in serial. See [geometry output](geometry.txt). Floating-point choices can change marginal paths across toolchains.
 
 ## Sources
 

@@ -1,20 +1,20 @@
-# PC-7125 · Ion heating anisotropy reversal and a consistency test for sub-ion extrapolations
+# PC-7125 · A scale constraint on sub-ion heating estimates in guide-field reconnection
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007125/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14387#issuecomment-8212575667) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/ce23f4a8b58471724b852bfd2475b8f8c561afff/problems/plasma/PC-007125-guide-field-ion-acoustic-reconnection)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007125/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14387#issuecomment-8230740419) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1892ea17a72e4441ca4ac27d50152e906a98b118/problems/plasma/PC-007125-guide-field-ion-acoustic-reconnection)
 
-**Partial result.** In the two parallel-drive 6C runs, 97.4% of the change in the perpendicular-minus-parallel peak contrast comes from the drop in the parallel peak. At temperature ratio 20 the proposed scale 3 electron inertial lengths lies below the ion gyroradius only for electron beta above 360/1836 in the adopted convention.
+**Partial result.** For temperature ratio 20 and mass ratio 1836, a scale of three electron inertial lengths is sub-ion-gyroradius only above electron beta 360/1836 with the stated convention. This excludes the two low-beta numerical applications. The guide-field heating inference is withdrawn.
 
-The diagnostic is confined to the reported peak components and a scale consistency test. Neither convective starvation nor guide-field suppression of in-plane waves is inferred from Suite 6D.
+A consistency condition on length scales only. No instability, anisotropy reversal or heating efficiency has been established.
 
-This revision separates the component peaks, removes the low-beta extrapolation of Corollary 4 and retracts the asserted corroboration in the old Section 6.
+I withdraw the Suite 6C guide-field comparison because ion gyromotion is missing and the perpendicular moment was misidentified. I retain the necessary scale condition only.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3. Run python3 -B audit.py and compare [audit.txt](audit.txt). Peak inputs are in [Suite 6C](verification_output.txt). The earlier programs and their printed interpretations are historical. Only the revised conclusions in [proof.md](proof.md) apply.
+Run python3 -B audit.py with the standard library. See [audit.txt](audit.txt). The historical verify_all.py is used only to inspect the ion pusher. Its particle simulations cannot support the withdrawn conclusions.
 
 ## Sources
 

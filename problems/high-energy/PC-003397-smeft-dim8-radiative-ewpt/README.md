@@ -1,20 +1,20 @@
-# PC-3397 · A triplet matching counterexample and benchmark-dependent thermal EFT errors
+# PC-3397 · Uniform coexistence bounds for a static singlet plus top thermal potential
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003397/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13935#issuecomment-8207969578) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/60004fb3f8f8efa5e37179b5c0b034946a9e6bd2/problems/high-energy/PC-003397-smeft-dim8-radiative-ewpt)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-003397/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13935#issuecomment-8230384200) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1892ea17a72e4441ca4ac27d50152e906a98b118/problems/high-energy/PC-003397-smeft-dim8-radiative-ewpt)
 
-**Partial result.** The scalar triplet gives a positive Warsaw coefficient combination after equation-of-motion reduction. At the stated order-six benchmark the code gives positive x_c, v_n/T_n = 1.0658 and E_sph/T_n = 36.518. Order eight improves some observables but slightly worsens the 850 GeV wall-width estimate.
+**Partial result.** In a homogeneous singlet plus top thermal model I bound the order-eight error of the coexistence mass by 2Br² and the error of the broken minimum by 16Br²/b on 0 ≤ h/T ≤ 1. Three new positive-quartic examples compare orders six and eight to the exact static singlet denominator.
 
-I withdraw Theorem 1, the tree-level impossibility assertion, the universal washout bounds and the uniform improvement factor. A controlled range for the baryon asymmetry across UV completions remains unresolved.
+Partial result at specified leading thermal order. Full finite-temperature SMEFT matching, nucleation, wall dynamics and baryogenesis remain open.
 
-The triplet counterexample is due to the reviewer and follows the matching dictionary cited below. This revision works out the field redefinition and audits specific failures of the proposed quantitative criteria.
+I withdraw the unsupported benchmarks and give a new exact-reference comparison including the squared top interaction. The triplet sign argument is prior work.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run python3 -B audit.py with NumPy, SciPy and SymPy. Compare [audit.txt](audit.txt). The routine imports the earlier implementation for the counterexample, then directly evaluates the errors of the archived benchmark triples. Earlier pass messages are superseded.
+Run python3 -B audit.py with SciPy and compare [audit.txt](audit.txt). Order 0 denotes the static reference. The earlier verify_all.py concerns superseded benchmarks and is not used here.
 
 ## Sources
 

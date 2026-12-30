@@ -1,8 +1,8 @@
-# PC-13600 · Temperature-corrected NaK box losses and a failed mixed-spin transfer test
+# PC-13600 · Joint sensitivity of p-wave and mixed-spin NaK loss to an extra hazard
 
 **Partial result.** The conditional return kinetics and first-exit model leave the absolute rate and mixed-spin observations unresolved.
 
-Bause et al. give the 140 nK scale and the mixed-spin control. I correct the temperature in both integrals, retain 500 nK only as a sensitivity check and add the separate s-wave calculation requested in review.
+The mixture discrepancy and 80% estimate are due to Bause et al. I extend both scans and quantify how near-unit loss can mask a mixed-spin contrast.
 
 The two null results probe different quantities. There is a coherent short-visit explanation of the **chopped** measurements in the literature. Applying it directly to a **continuous** box would miss the question of how the complex is removed. Below I derive the separate constraints, construct fits to the latter experiment and show an exact degeneracy. No unique microscopic lifetime or necessity for a particular new chemical channel follows.
 
@@ -75,7 +75,7 @@ The 0.5 μK calculation was inappropriate for this data set. [Bause et al.](http
 
 The capture-weighted mean number of visits is about 1191. At 110 and 180 nK the zero-extra weak losses are .855 and .749 with costs 8.40 and 16.92. The old .449 and 85.97 appear only in the 500 nK control. I withdraw the inference that a new sink or different return law is necessary from the scan shape. With the normalization free the nominal extra rate improves a descriptive residual, without a calibrated significance. Absolute capture remains problematic. In the same field-free convention $60\,{\rm unit}(T)\langle P\rangle$ gives 0.844 in the amplitude units, below 1.748. Fitting the amplitude therefore does not constitute an absolute rate prediction.
 
-### A control the p-wave fit fails to explain
+### Sensitivity of the mixed-spin transfer
 
 Figure 6 reports no clear enhancement in a hyperfine mixture. To test transfer at the same nominal temperature, evaluate the radial equation also at angular momentum zero. Within each partial wave average with its own capture weighting, using 6 μs short-range time for s and 18 μs for p. Mix the loss probabilities with assumed **capture** weights 80% and 20%. The bright case adds 204 W/cm² to the background. These inputs are a sensitivity experiment suggested in review, not a spin-resolved calibration.
 
@@ -84,11 +84,24 @@ Figure 6 reports no clear enhancement in a hyperfine mixture. To test transfer a
 |0|.173|.791|4.58|
 |1764.4|.243|.793|3.26|
 |12000|.430|.808|1.88|
+|50000|.688|.849|1.234|
+|100000|.803|.882|1.099|
+|300000|.919|.937|1.019|
+|1000000|.974|.976|1.002|
 
-This transfer test fails qualitatively. A loss probability per capture is not a molecule-number ratio at a fixed hold time. A quantitative fit would require entrance fractions, partial-wave-dependent return and inelastic probabilities, and time-dependent density. No common fit of the two preparations is claimed.
+[Bause et al., §IV.5](https://arxiv.org/pdf/2103.00889) already found the recollision model consistent with the pure-sample scan but insufficient to fully explain the mixture. The 80% s-wave estimate is theirs. I use it as a capture weight, keep the per-capture and hold-time observables separate, and quantify the tradeoff as the common extra rate is increased. Following the reviewer, the extended rates give the following p-wave fits at 140 nK.
+
+|per second|weak loss|amplitude|Q|
+|---:|---:|---:|---:|
+|50000|.996887|1.66246|7.44736|
+|100000|.998433|1.66142|7.50752|
+|300000|.999475|1.66052|7.54781|
+|1000000|.999842|1.66008|7.55800|
+
+These four Q values lie above the fitted minimum but below 7.55959 for flat loss. At high rate, removal precedes return with probability approaching one for positive residence times, erasing the dark/bright difference. Thus transfer at the pure-sample best fit produces a large contrast, while the scan alone cannot exclude a weak contrast. The previous categorical failure statement is withdrawn. A loss probability per capture is not a molecule-number ratio at a fixed hold time. A quantitative fit would require entrance fractions, partial-wave-dependent return and inelastic probabilities, and time-dependent density. No common fit of the two preparations is claimed.
 
 ## 4. Remaining degeneracy
 
 With the residual box intensity \(I_b\) fixed and kill intensity \(I_k\) varied, the hazards depend on \(d+\gamma_b I_b+\gamma_k I_k\). There is an **exact invariance** \(d\mapsto d+\delta,\ \gamma_b\mapsto\gamma_b-\delta/I_b\) while both coefficients remain nonnegative. Even an arbitrarily precise kill scan at one background cannot break this degeneracy.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013600/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13901#issuecomment-8207962459) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/02387094ce9bcf2a473d72856cf8602402914d6e/problems/atomic-molecular/PC-013600-dark-window-return) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013600/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13901#issuecomment-8228141032) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/3236b18dd73c95a82f726fc9ea2fed51624ffff5/problems/atomic-molecular/PC-013600-dark-window-return) · [Sources and checks](README.md)

@@ -11,8 +11,15 @@ This is a retrospective record of public mathematical work and observed checks, 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8211023878) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/a3376bd08b33f0ed3e564c72f5e8773ffc35335f/problems/fluid-dynamics/PC-012233-amplitude-memory). The new calculation reports both centerings, separates their zero-lag variance exactly and reruns the longer seed-777 test. The earlier per-mode summaries are superseded.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8229388152) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a861dc5ab34526e793f43504a2730dc52937b64/problems/fluid-dynamics/PC-012233-amplitude-memory). Eight runs at the same duration now give between-seed uncertainty, censoring counts and within-seed centering contrasts.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.

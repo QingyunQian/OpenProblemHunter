@@ -1,8 +1,8 @@
-# PC-12233 · Direction-pooled Fourier amplitude decay in two forced finite-box runs
+# PC-12233 · Centering sensitivity of Fourier amplitude decay across eight fixed-duration runs
 
 **Partial result.** Finite-box description only. The high-Reynolds-number mechanism and a predictive slow-regime law remain open.
 
-The new calculation reports both centerings, separates their zero-lag variance exactly and reruns the longer seed-777 test. The earlier per-mode summaries are superseded.
+Eight runs at the same duration now give between-seed uncertainty, censoring counts and within-seed centering contrasts.
 
 ### 1. Radial projection in Fourier space
 
@@ -71,19 +71,21 @@ This decomposition also tests whether the slower signal persists in directional 
 
 ### 3. Reference-time and direction means
 
-Use the same $32^3$ periodic calculation in pooled.py, with $\nu=0.06$, step 0.01, sampling interval 0.02 and warmup 12. At each **exact** squared radius $s$ take a joint mean $\mu_s$ over times and one representative of each conjugate mode. The omitted conjugates have equal amplitude. Pool products of $A_i(t)-\mu_{s_i}$ and $A_i(t+\tau)-\mu_{s_i}$ over all available pairs and modes with $|\sqrt{s_i}-k|<0.5$. The fits are negative slopes of log normalized covariance versus time, equally weighted over lags in $6\le k\tau<8$. All these covariance ratios exceed the 0.025 reporting floor.
+Use the same $32^3$ periodic calculation in pooled.py, with $\nu=0.06$, step 0.01, sampling interval 0.02 and warmup 12. At each **exact** squared radius $s$ take a joint mean $\mu_s$ over times and one representative of each conjugate mode. The omitted conjugates have equal amplitude. Pool products of $A_i(t)-\mu_{s_i}$ and $A_i(t+\tau)-\mu_{s_i}$ over all available pairs and modes with $|\sqrt{s_i}-k|<0.5$. The fits are negative slopes of log normalized covariance versus time, equally weighted over lags in $6\le k\tau<8$. A rate is recorded only when every covariance ratio in its window reaches 0.025. For eight independent pseudorandom seeds (12233, 777, 31, 808, 121, 983, 704, 77), all at $T=40$, the following entries give the mean ± **between-run standard error** (sample standard deviation divided by the square root of the retained count). The paired difference subtracts the pooled rate from the individually centered rate on each eligible seed. No Fourier mode or time lag is treated as an independent replicate.
 
-| k | seed 12233, T=40, individual | pooled | seed 777, T=80, individual | pooled |
-|---|---:|---:|---:|---:|
-|4|1.144|0.659|1.750|1.237|
-|5|0.940|0.647|1.321|1.083|
-|6|1.017|0.783|1.676|1.442|
-|7|1.091|0.872|1.526|1.323|
-|8|1.058|0.859|1.552|1.351|
-|9|1.166|0.960|1.628|1.428|
+|k|pooled|retained|paired difference|pairs|
+|---:|---:|---:|---:|---:|
+|4|0.705 ± 0.214|7|0.484 ± 0.082|3|
+|5|1.212 ± 0.242|8|0.465 ± 0.094|6|
+|6|1.267 ± 0.111|8|0.506 ± 0.089|8|
+|7|1.345 ± 0.092|8|0.418 ± 0.054|8|
+|8|1.306 ± 0.088|8|0.335 ± 0.038|8|
+|9|1.312 ± 0.059|8|0.289 ± 0.024|8|
 
-Individual centering removes a variance term. Write $\bar A_i$ for a mode's sample mean and $d_i=\bar A_i-\mu_{s_i}$. At zero lag the variance difference is exactly the average $d_i^2$, since the within-mode residual sums to zero. The code checks this and finds fractions 4.7 to 5.2 percent of pooled variance in the short run and 1.8 to 2.8 percent to rounding in the long run. At nonzero lag the end-truncated within-mode residuals have nonvanishing cross terms with $d_i$ in general. Recomputing products avoids a constant-offset approximation.
+Rates at $k=4,5$ involving missing runs are conditional summaries. For example the reported pooled rates at 4 range from −0.089 to 1.696. I withdraw the interpretation of the previous two-seed comparison and the value 1.237 as a reproducible property of the box. The reviewer's longer rerun and the scatter here preclude that precision. No ordering by seed or by wave number is claimed.
 
-Neither run gives a monotonic late rate across all k. The pooled rates change substantially when seed and duration change together. Those two effects are confounded. The forced band carries about 76 percent of the energy in both runs. This cannot establish a scale-independent slow rate, a universal scaling law or dominance of that band at larger Reynolds number. The transfer identities above require correlation data as input and do not independently close the dynamics.
+For $k=6$ through 9 the paired differences are positive in every run. This observation uses the four shells from the same simulations, so they are dependent. For scale, an exact two-sided sign test for a single shell under independent equiprobable signs gives $2/2^8=0.0078125$ for eight concordant signs. A union bound over six possible shell tests gives 0.046875 for at least one such all-eight sign pattern under those nulls (an incomplete shell cannot produce an all-eight pattern). This calculation assumes independent seed draws, a fixed window, the stated censoring rule, and unbiased signs under the null for eligible pairs. It is exploratory and does not correct for other choices made in the history of the project. The conclusion retained is sensitivity to the centering convention in this finite box.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012233/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8211023878) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/a3376bd08b33f0ed3e564c72f5e8773ffc35335f/problems/fluid-dynamics/PC-012233-amplitude-memory) · [Sources and checks](README.md)
+At lag zero the variance excess from pooling is exactly the average squared displacement of the individual mode means from the pooled means. Within-mode residuals sum to zero there. At positive lag the truncated sums need not vanish, so the code recomputes the full covariance in each convention. These identities do not yield the transfer correlations without dynamic input.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012233/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14262#issuecomment-8229388152) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a861dc5ab34526e793f43504a2730dc52937b64/problems/fluid-dynamics/PC-012233-amplitude-memory) · [Sources and checks](README.md)

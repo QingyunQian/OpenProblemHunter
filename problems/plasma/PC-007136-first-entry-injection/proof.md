@@ -2,7 +2,7 @@
 
 **Partial result.** A bookkeeping framework and one literature-based point. The multidimensional kernel is missing outside that point.
 
-Tracer tagging and the electron shoulder are prior work. The incremental result concerns cohort normalization, species-resolved marks and conservative debiting.
+The cited MHD scheme already tags advected particles and removes mass, momentum and energy. I give a fresh two-species marked source with a flux-change condition and the maximal common energy-limited launch weight.
 
 ## Definition of the handoff
 
@@ -62,6 +62,8 @@ The executable tests use two disjoint faces processing 100 particles of each spe
 
 ## Comparison with an existing injection prescription
 
-The [above-the-looptop MHD study](https://arxiv.org/pdf/2611.06763) already tags tracers in strong-current regions and injects a prescribed share of thermal electrons at an energy motivated by the Zhang et al. shoulder $0.2m_p V_A^2$ (10 keV in that setup). Neither the electron energy scale nor tagging tracers is my contribution. Here the denominator is fresh processed particles, each cohort has a joint mark law for species, delay and launch energy, and the launch update debits the fluid budget. For example, if a fraction $p$ of the same unchanged cohort were counted at each of $k$ hot-cell visits with replacement, the nominal count would be $kpN$ instead of the first-entry yield $pN$. This illustrates a bookkeeping issue, without asserting that the cited simulation double counts. A measured yield conditional on a particular guide field cannot be used as a map of yields over guide field, beta or magnetization.
+[The above-the-looptop MHD study](https://arxiv.org/pdf/2611.06763), §II.3, tags advected seeds reaching high-current regions and already subtracts the injected electrons' mass, momentum and energy from the thermal fluid in Eqs. (10)–(12). It also uses the electron energy scale motivated by the Zhang et al. shoulder. Neither tracer tagging, conservation through debiting, nor the shoulder scale is claimed here.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8209183317) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/plasma/PC-007136-first-entry-injection) · [Sources and checks](README.md)
+The differences in the rule proposed here are the fresh inflow measure with face ownership and a flux-change test, the two-species marked source with delay and spatial deposition, and a **common pre-launch cap**. Debiting a prescribed accepted source determines the fluid update. Our cap instead first asks which subset of a requested source the available energy permits. For fixed nonnegative requested launch energies and a common retained fraction $c$, the feasible energy set is $0\le c\le1$ and $cW_{\rm requested}\le W$. Thus the stated minimum is the largest ratio-preserving common weight with unchanged launch energies subject to this budget alone. In the example, a request of 14 against 7 gives 10 launches per species in weighted counts, followed by a debit of 7. This does not imply momentum feasibility or positivity, which must be checked separately. It makes no assertion of double counting in the cited study. A measured yield in a single regime cannot specify the kernel at other guide fields, betas or magnetizations.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-007136/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8228517300) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e782f33984e7d11b1109df1f6299751d593ff4a9/problems/plasma/PC-007136-first-entry-injection) · [Sources and checks](README.md)

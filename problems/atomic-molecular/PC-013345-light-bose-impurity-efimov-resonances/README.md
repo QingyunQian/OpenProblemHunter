@@ -2,19 +2,19 @@
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013345/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14286#issuecomment-8211464581) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1145367d8c6f3fe89f503334b007cc7c8862ae46/problems/atomic-molecular/PC-013345-light-bose-impurity-efimov-resonances)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013345/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14286#issuecomment-8231019607) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/7b4735c2dc2566685e170e80701dafe1134d5867/problems/atomic-molecular/PC-013345-light-bose-impurity-efimov-resonances)
 
-**Partial result.** On the archived lithium–cesium scattering sweep, the excited trimer energy in dimer units drops from 3.55 at range ratio 20 to 1.72 at ratio 8. The reported dimensionless detuning-to-width ratio can be reconstructed, but the rotated widths vary by factors of 2.62 and 19.17.
+**Partial result.** Across the five finite positive scattering lengths the model shift falls from 0.02740 to 0.00732 and the half-width from 0.01133 to 0.00436 in first-excited-trimer units. The unitarity width differs by about 54% from the corresponding Blume benchmark, so the finite-range budget is qualitative.
 
 I withdraw the Suite 5B and 5C survival tables and all confirmed tetramer-width or complete-resolution claims. There is no mixture-specific survival verdict.
 
-The revision separates the finite-range inputs from the assumed level spacings and the rotation-angle sensitivity from numerical convergence.
+I specify the softened Born–Oppenheimer surface and shifts, compare with Blume Table III and separate the Gaussian rotation test from the softened model.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 -B audit.py using the standard library and compare [audit.txt](audit.txt). This reads the archived seven-channel output, checks each printed shift and quality factor and computes the offsets. It does not regenerate the original few-body simulation.
 
 ## Sources
 

@@ -10,8 +10,15 @@ This is a retrospective record of public mathematical work and observed checks, 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8209183317) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/2efd5e2ab7a7b1f824f7563fceed48143d6c7f59/problems/plasma/PC-007136-first-entry-injection). Tracer tagging and the electron shoulder are prior work. The incremental result concerns cohort normalization, species-resolved marks and conservative debiting.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14071#issuecomment-8228517300) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e782f33984e7d11b1109df1f6299751d593ff4a9/problems/plasma/PC-007136-first-entry-injection). The cited MHD scheme already tags advected particles and removes mass, momentum and energy. I give a fresh two-species marked source with a flux-change condition and the maximal common energy-limited launch weight.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.

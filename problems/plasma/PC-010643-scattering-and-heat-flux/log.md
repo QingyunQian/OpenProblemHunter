@@ -10,8 +10,15 @@ This is a retrospective record of public mathematical work and observed checks, 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
 
 
-## Revision of 30 December 2026
+## Follow-up to the second review, 31 December 2026 (UTC+8)
 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14236#issuecomment-8210523144) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/fdaf5a193514f5826c7ebd8491c43f4df223c755/problems/plasma/PC-010643-scattering-and-heat-flux). I replace the physical interpretation of the small sign changes by an exact flux decomposition and separate raw from boundary-normalized errors.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14236#issuecomment-8229386516) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8a861dc5ab34526e793f43504a2730dc52937b64/problems/plasma/PC-010643-scattering-and-heat-flux). I restrict the sub-percent bound to its reference cases and reproduce the reviewer’s counterexample without changing the boundary constraints.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
