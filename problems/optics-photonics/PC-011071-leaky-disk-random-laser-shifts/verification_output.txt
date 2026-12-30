@@ -1,0 +1,74 @@
+PC-011071 FULL REPRODUCIBLE VERIFICATION SUITE (CPU NumPy/SciPy)
+Question: Does |k_mu^(c)| typically exceed |Delta k_mu^(0)| at larger k_a R?
+Conclusion under verification: NO.
+
+==============================================================================
+CHECK 1: UNIFORM-DISK ANALYTIC CF BENCHMARK & BIORTHOGONALITY
+==============================================================================
+  Uniform disk (n=1.2, k_a R=10, 64x220): max rel CF pole error vs exact Bessel-Hankel = 2.898e-03
+  Disordered disk (k_a R=15) biorthogonality max|G_bio - I|: PolarFD=1.48e-12, BesselCF=3.59e-12 (1.5s)
+  [PASS] Check 1 passed.
+
+==============================================================================
+CHECK 2: EXACT THEOREM 1 IDENTITY & NON-SVEA vs SVEA CURVATURE SCALING
+==============================================================================
+  k_a R=10: FULL(N= 5, R=0.308, id_err=2.53e-14, curv=0.0225) | SVEA(N= 5, R=0.163, id_err=1.95e-13)
+  k_a R=20: FULL(N= 6, R=0.202, id_err=5.54e-13, curv=0.0126) | SVEA(N= 6, R=0.086, id_err=3.82e-14)
+  k_a R=30: FULL(N= 7, R=0.150, id_err=6.32e-14, curv=0.0069) | SVEA(N= 7, R=0.119, id_err=1.76e-13)
+  Max Theorem 1 identity error across all modes = 5.54e-13 (33.4s)
+  [PASS] Check 2 passed.
+
+==============================================================================
+CHECK 3: TWO-SOLVER CROSS-CHECK, 2D REAL-SPACE PDE RESIDUAL & EXACT k_mu CF AUDIT
+==============================================================================
+  PolarFD (72x288):  kap_med=1.295, P=2.0 N=6, medR=0.304, |kc|=0.0241, |dk0|=0.0896
+  BesselCF (40x124): kap_med=1.323, P=2.0 N=5, medR=0.303, |kc|=0.0186, |dk0|=0.1075
+  Exact 2D real-space PDE residual: med=4.65e-02 (max=4.81e-02)
+  Exact k_mu-dependent CF audit: max|kc(k_mu)-kc(k_a)|=8.466e-03, max CF-eq residual=4.13e-02 (23.6s)
+  [PASS] Check 3 passed.
+
+==============================================================================
+CHECK 4: THEOREM 3 MECHANISM AUDIT (PETERMANN SCALING & BIORTHOGONAL PARSEVAL)
+==============================================================================
+  Exact full-basis biorthogonal Parseval identity error = 1.23e-16
+  k_a R=10 (N_cf=16): K= 2.23 (K/kR=0.223), Pars_RHS=0.0203, B0_sig_d=0.0239, SHB6_sig_d=0.0677
+  k_a R=15 (N_cf=22): K= 4.37 (K/kR=0.291), Pars_RHS=0.0212, B0_sig_d=0.0295, SHB6_sig_d=0.1082
+  k_a R=20 (N_cf=28): K= 4.42 (K/kR=0.221), Pars_RHS=0.0196, B0_sig_d=0.0239, SHB6_sig_d=0.0585
+  k_a R=30 (N_cf=38): K= 7.44 (K/kR=0.248), Pars_RHS=0.0200, B0_sig_d=0.0335, SHB6_sig_d=0.0532
+  k_a R=45 (N_cf=50): K= 9.85 (K/kR=0.219), Pars_RHS=0.0192, B0_sig_d=0.0268, SHB6_sig_d=0.0565
+  Petermann linear law verified & Parseval RHS O(1) constant (1.2s)
+  [PASS] Check 4 passed.
+
+==============================================================================
+CHECK 5: OPTICAL-SIZE SCALING (QUASI-BALLISTIC + DIFFUSIVE) & COROLLARY 1
+==============================================================================
+  [5A] Open Quasi-Ballistic Random Disk Ensemble (n_s=1.15, f=0.15, gamma_perp R=0.60, 2 seeds):
+       k_a R=10: f=0.0767, kap_min=1.17>0.60 | P=2.0(M= 9, medR=0.379, f>1=0.11, |sig|=0.053, xi=0.67, IPR=1.83)
+       k_a R=15: f=0.0631, kap_min=1.31>0.60 | P=2.0(M= 7, medR=0.209, f>1=0.14, |sig|=0.042, xi=0.66, IPR=2.04)
+       k_a R=20: f=0.0321, kap_min=1.26>0.60 | P=2.0(M= 6, medR=0.240, f>1=0.00, |sig|=0.041, xi=0.71, IPR=1.93)
+       k_a R=30: f=0.0265, kap_min=1.21>0.60 | P=2.0(M=11, medR=0.276, f>1=0.00, |sig|=0.036, xi=0.61, IPR=2.03)
+       k_a R=45: f=0.0250, kap_min=1.17>0.60 | P=2.0(M=16, medR=0.148, f>1=0.12, |sig|=0.034, xi=0.56, IPR=2.07)
+  [5B] Exact Polar FD Strong-Scattering Diffusive Disks (n_s=1.6, f=0.25, n_out=n_avg):
+       k_a R=15 (72x288): l_t=0.84R, log10(xi/R)=8.5, kap=0.75[min=0.46]>g=0.30, K/kR=0.208 | P=3.0(N=4, medR=0.526, f>1=0.00, IPR=2.00, PDE_res=5.10e-02)
+       k_a R=25 (96x384): l_t=0.51R, log10(xi/R)=8.3, kap=0.73[min=0.32]>g=0.29, K/kR=0.247 | P=3.0(N=4, medR=0.467, f>1=0.00, IPR=2.19, PDE_res=2.22e-02)
+  [5C] Corollary 1 kappa/gamma_perp Scaling Test at k_a R = 20 (seed=11, n_s=1.2, f=0.20):
+       g=1.15 (kap/g= 1.2): N= 6, medR=0.174, f>1=0.00, |kc|/g=0.0237, |dk0|/g=0.1368
+       g=0.55 (kap/g= 2.5): N= 6, medR=0.199, f>1=0.00, |kc|/g=0.0318, |dk0|/g=0.1818
+       g=0.27 (kap/g= 5.0): N= 7, medR=0.324, f>1=0.00, |kc|/g=0.0359, |dk0|/g=0.1898
+       g=0.14 (kap/g= 9.7): N= 6, medR=0.323, f>1=0.00, |kc|/g=0.0388, |dk0|/g=0.2025
+  Check 5 completed (149.7s).
+  [PASS] Check 5 passed.
+
+==============================================================================
+CHECK 6: ASYMPTOTIC NON-HERMITIAN RMT BIORTHOGONAL SALT (N_CF = 20 TO 120)
+==============================================================================
+  N_CF= 20 (N_cell=  600): bio=1.4e-13, K= 1.55 (K/N=0.077) | P=2.0(N_act= 1, medR=0.046, f>1=0.00, |sig|=0.0238[d=0.0198,o=0.0040])
+  N_CF= 40 (N_cell= 1600): bio=5.0e-13, K= 1.97 (K/N=0.049) | P=2.0(N_act= 4, medR=0.034, f>1=0.00, |sig|=0.0101[d=0.0097,o=0.0021])
+  N_CF= 80 (N_cell= 6400): bio=4.5e-12, K= 2.47 (K/N=0.031) | P=2.0(N_act= 5, medR=0.008, f>1=0.00, |sig|=0.0074[d=0.0073,o=0.0035])
+  N_CF=120 (N_cell=14400): bio=3.4e-11, K= 4.23 (K/N=0.035) | P=2.0(N_act= 3, medR=0.013, f>1=0.00, |sig|=0.0076[d=0.0083,o=0.0007])
+  Check 6 completed (41.6s).
+  [PASS] Check 6 passed.
+
+==============================================================================
+ALL 6 VERIFICATION CHECKS PASSED (total wall time: 251.1s)
+==============================================================================
