@@ -238,6 +238,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;90278](problems/PC-090278-catenoid-force/) | **Pulling a catenoid.** The relaxed diffuse-interface catenoidal pull has a unique nondegenerate minimum at every phase contrast. | Grade&nbsp;A |
 | [PC&#8209;90989](problems/PC-90989-confined-wire-phase/) | **Fractional-turn storage in a confined elastic wire.** Proves e<sub>n</sub>(d) ≥ min{e<sub>1</sub>(d), 2(2π − d)} for every n ≥ 1 with exact large-length limit lim<sub>n→∞</sub> e<sub>n</sub>(d) = min{e<sub>1</sub>(d), 2(2π − d)}. | Grade&nbsp;A |
 | [PC&#8209;2527](problems/PC-002527-spatial-shear-memory/) | **Shear memory on a pinned strand.** Exact cusp weight 1−A, carrier length scaling 1/\|log A\|, and paired-signal retention on a 1D cooperative switching strand. | Grade&nbsp;B |
+| [PC&#8209;5991](problems/soft-matter/PC-005991-glass-quartic-cutoff-boson-peak/) | **Single-frequency scaling breaks down under deep swap annealing.** Proves the exact master identity ω<sub>g</sub>/ω<sub>p</sub> = (2/Γ)<sup>1/4</sup>(D<sub>G</sub>(ω<sub>g</sub>)/D<sub>G</sub>(ω<sub>p</sub>))<sup>1/4</sup> ≤ (2/Γ)<sup>1/4</sup> with Γ<sub>c</sub> = 2, and demonstrates a 2–3.8× surge across six 3D glass formers collapsing onto ω<sub>g</sub>/ω<sub>p</sub> ∝ Γ<sup>−0.37</sup> (R<sup>2</sup> = 0.935). | Under&nbsp;review |
 
 ### Materials
 

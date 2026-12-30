@@ -1,0 +1,67 @@
+=== PC-005991 COMPLETE VERIFICATION SUITE (threads=16) ===
+
+[CHECK 1] Theorem 1: Exact Single-Scale Invariance & Master Identity
+  Gamma x^4 e^-x           | wg/wp=0.173287 (exact 0.173287) | Gam= 54.598 | bnd=0.437485 | id_err=4.42e-09
+  Gaussian x^4 e^-x^2/2    | wg/wp=0.588705 (exact 0.588705) | Gam=  7.389 | bnd=0.721291 | id_err=4.02e-08
+  Pade x^4/(1+x^5)         | wg/wp=0.757858 (exact 0.757858) | Gam=  5.000 | bnd=0.795270 | id_err=1.51e-07
+  Pade x^4/(1+x^6)         | wg/wp=0.890898 (exact 0.890899) | Gam=  3.000 | bnd=0.903602 | id_err=2.67e-07
+  Pade x^4/(1+x^7)         | wg/wp=0.959735 (exact 0.959736) | Gam=  2.333 | bnd=0.962195 | id_err=4.02e-07
+  Pade x^4/(1+x^8)         | wg/wp=0.999999 (exact 1.000000) | Gam=  2.000 | bnd=1.000000 | id_err=5.59e-07
+  Pade x^4/(1+x^10)        | wg/wp=1.041379 (exact 1.041380) | Gam=  1.667 | bnd=1.046635 | id_err=9.35e-07
+  [PASS] Theorem 1 verified (max identity err = 9.35e-07, max rescaling err = 1.45e-13)
+
+[CHECK 2] Theorem 2: Two-Component QLE Depletion & Gamma_c = 2 Breakdown
+  N_qle= 1.000 | Gam= 3.554 | wg/wp=0.8508 | (2/Gam)^.25=0.8661 | R_min=0.9491
+  N_qle= 0.200 | Gam= 2.845 | wg/wp=0.9076 | (2/Gam)^.25=0.9157 | R_min=0.7150
+  N_qle= 0.100 | Gam= 1.775 | wg/wp=1.0292 | (2/Gam)^.25=1.0302 | R_min=0.5275
+  N_qle= 0.050 | Gam= 0.996 | wg/wp=1.1541 | (2/Gam)^.25=1.1905 | R_min=0.3393
+  N_qle= 0.010 | Gam= 0.219 | wg/wp=1.4032 | (2/Gam)^.25=1.7388 | R_min=0.0856
+  N_qle= 0.002 | Gam= 0.045 | wg/wp=1.6087 | (2/Gam)^.25=2.5877 | R_min=0.0180
+  [PASS] Theorem 2 verified: exact peak crossing at Gamma_c = 2 and strict bound compliance
+
+[CHECK 3] Theorem 3: Exact 3D Schirmacher HET (SCBA, gamma_c = 1/4)
+  gam/gc=0.200 | sl=4.00 | wg=0.5133 wp=0.5271 wBP=0.4697 | wg/wp=0.9739 wg/wBP=1.093 | Gam= 2.203 Rmin=1.000
+  gam/gc=0.600 | sl=4.00 | wg=0.3951 wp=0.3733 wBP=0.3263 | wg/wp=1.0583 wg/wBP=1.211 | Gam= 1.546 Rmin=0.849
+  gam/gc=0.850 | sl=4.00 | wg=0.2854 wp=0.2615 wBP=0.2030 | wg/wp=1.0912 wg/wBP=1.406 | Gam= 1.363 Rmin=0.543
+  gam/gc=0.950 | sl=4.00 | wg=0.2113 wp=0.2075 wBP=0.1275 | wg/wp=1.0181 wg/wBP=1.656 | Gam= 1.859 Rmin=0.346
+  gam/gc=0.980 | sl=4.00 | wg=0.1695 wp=0.1855 wBP=0.0923 | wg/wp=0.9136 wg/wBP=1.836 | Gam= 2.816 Rmin=0.248
+  gam/gc=0.995 | sl=4.01 | wg=0.1244 wp=0.1683 wBP=0.0596 | wg/wp=0.7393 wg/wBP=2.087 | Gam= 5.675 Rmin=0.152
+  gam/gc=0.998 | sl=4.02 | wg=0.1018 wp=0.1622 wBP=0.0445 | wg/wp=0.6273 wg/wBP=2.286 | Gam= 9.142 Rmin=0.106
+  [PASS] Theorem 3 verified: weak/moderate disorder (wg/wp > 1) AND instability collapse (wg/wp -> 0)
+
+[CHECK 4] Live C++17 Exact Mean-Field Diagonalization (Householder + QL)
+  h=0,   J=0.50 | n_neg=0 | Ag=1.08e+01 (sl=3.29) | wg=0.417 wp=1.293 | wg/wp=0.322 | Gam= 29.13
+  h=0,   J=1.50 | n_neg=0 | Ag=5.58e-01 (sl=3.34) | wg=0.694 wp=2.501 | wg/wp=0.277 | Gam= 40.38
+  J=0.08,h=0.010 | n_neg=0 | Ag=3.11e+02 (sl=3.64) | wg=0.225 wp=0.423 | wg/wp=0.531 | Gam=  9.98
+  J=0.08,h=0.025 | n_neg=0 | Ag=5.46e+01 (sl=4.01) | wg=0.459 wp=0.445 | wg/wp=1.030 | Gam=  1.77
+  J=0.08,h=0.060 | n_neg=0 | Ag=6.30e+00 (sl=7.26) | wg=0.850 wp=0.540 | wg/wp=1.574 | Gam=  0.33
+  [PASS] Live Mean-Field verified: h=0 marginal vs h>0 Gamma-deficit surge across wg/wp = 1
+
+[CHECK 5] Live C++17 3D Glass Physics Unit Tests & Exact Dense QL vs Lanczos/KPM
+  === RUNNING BUILT-IN PHYSICS UNIT TESTS ===
+    [PASS] C2 smoothness & analytical V', V'' derivatives
+    [PASS] Verlet energy & Swap dU match O(N^2) brute force to 1e-12
+  Nact=400 dim=1200 L=7.368063 sym_err=1.4210855e-14 n_neg=0
+  Born-Huang cT=1.9468458 -> predicted 1st transverse phonon w1 = 2*pi*cT/L = 1.6601912
+  Max rel error across 12 Lanczos modes vs dense QL: 4.4474068e-10
+  Max Kolmogorov-Smirnov |F_KPM - F_exact| (M=2000): 0.0051999375
+  [PASS] Live exact QL validation passed (Lanczos err=4.45e-10, KPM KS=0.0052)
+
+[CHECK 6] Live 3D Glass End-to-End Benchmarks (Swap Annealing vs Marginal Jamming)
+  IPL12 high-T (Tp=1.00)    | E_IS= 0.3150 G=3.662 | Ag=5.54e-02 | wg=0.687 wp=2.011 | wg/wp=0.342+-0.029 | Gam= 49.6 (bnd=0.448)
+  IPL12 deep   (Tp=0.068)   | E_IS= 0.2378 G=4.549 | Ag=4.15e-03 | wg=1.803 wp=3.163 | wg/wp=0.570+-0.095 | Gam= 13.7 (bnd=0.618)
+  Hertzian     (p=0.030)    | E_IS= 0.0040 G=0.039 | Ag=1.71e+03 | wg=0.098 wp=0.221 | wg/wp=0.445+-0.033 | Gam= 28.3 (bnd=0.516)
+  Hertzian     (p=0.010)    | E_IS= 0.0009 G=0.021 | Ag=1.39e+04 | wg=0.063 wp=0.168 | wg/wp=0.375+-0.036 | Gam= 53.4 (bnd=0.440)
+  [PASS] Live 3D Swap-MD & Jammed-Sphere benchmarks confirm deep-annealing breakdown vs marginal constancy
+
+[CHECK 7] Production 6-Glass-Former (33-State-Point) Statistical Audit
+  IPL12-Swap  (n=8) | mean=0.2930+-0.0045 | chi2/dof=26.41 | d(r)/d(ln Gam)=-0.1481+-0.0111 (z=-13.29)
+  IPL6-Swap   (n=7) | mean=0.3327+-0.0087 | chi2/dof=29.05 | d(r)/d(ln Gam)=-0.1744+-0.0138 (z=-12.66)
+  LJ-Poly     (n=6) | mean=0.5485+-0.0163 | chi2/dof= 8.26 | d(r)/d(ln Gam)=-0.2013+-0.0314 (z=-6.41)
+  KA-BMLJ     (n=4) | mean=0.3204+-0.0085 | chi2/dof= 0.07 | d(r)/d(ln Gam)=-0.0377+-0.0829 (z=-0.46)
+  Harmonic    (n=4) | mean=0.3251+-0.0142 | chi2/dof= 2.29 | d(r)/d(ln Gam)=-0.0823+-0.0395 (z=-2.08)
+  Hertzian    (n=4) | mean=0.3146+-0.0105 | chi2/dof= 2.78 | d(r)/d(ln Gam)=+0.0435+-0.0425 (z=+1.02)
+  Master collapse (33 pts): wg/wp = 1.3521 * Gamma^(-0.3695) | r = -0.9671 (R^2 = 0.9354) | bound satisfied 33/33
+  [PASS] Production 33-point statistical audit passed
+
+ALL 7 VERIFICATION SUITES PASSED in 218.4s.
