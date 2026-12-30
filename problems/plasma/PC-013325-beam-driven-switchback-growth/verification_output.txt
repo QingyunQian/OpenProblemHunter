@@ -1,0 +1,43 @@
+=== SECTION 1: ANALYTICAL SCALING & CONSERVATION THEOREMS ===
+  [PASS] Theorem 1 (Scale Gap & Flux-Tube Invariance): d_i(n=300 cm^-3) = 13.15 km; PSP mean W/d_i = 4260 (426x seed), L/d_i = 38032 (3803x seed); passive l_perp/d_i = (U_0/U)^(1/2) <= 1, l_R/d_i ~ a^-1, k_par*d_i ~ a.
+  [PASS] Theorem 2 (Beam Energetics & Timescale Separation): E_free/U_B0 = 25.0, beta_core_est = 15.25; eps(4 R_sun) = 2.10e-07, eps(35 R_sun) = 1.84e-06 => tau_damp/tau_exp ~ 50*eps ~ 1.0e-05 to 9.2e-05 << 1.
+  [PASS] Theorem 4 (Topological & Merger Bounds): Zero-helicity coarsening forces dB_R/B_0R ~ G^-1; even same-polarity flux-rope merging (w ~ N^(1/4), B_r ~ N^(-1/4)) requires N = 1.00e+08 (G_w=100) to N = 3.29e+10 (G_w=426) coherent mergers while attenuating B_r/B_0R by 2.35e-03.
+
+=== SECTION 2: COMPILING C++17 FIRST-PRINCIPLES SIMULATORS ===
+  [PASS] Compiled heb_pic_2d3v.cpp cleanly in 5.03s
+  [PASS] Compiled ebm_hall_mhd_2d3v.cpp cleanly in 13.19s
+
+=== SECTION 3: 2D3V HYBRID EXPANDING BOX (HEB) PIC UNIT TESTS ===
+  [PASS] HEB-PIC Adiabatic Test (a=1->3, 1.7s): mu=0.50000->0.50000, bp=1.00, bpar=2.30 (exact 2.25), div=0.0e+00
+  [PASS] HEB-PIC WKB Expanding Alfven Test (a=1->2, 10.7s): dBN/B0R ratio=1.429 (WKB sqrt(2)=1.414), lamR/di ratio=0.490 (exact 0.500), max div=4.5e-15
+
+=== SECTION 4: FIRST-PRINCIPLES 2D3V HEB-PIC & EBM HALL-MHD CAMPAIGNS ===
+
+--- HEB-PIC Campaign Summary (10 runs) ---
+  R1_fig19_static    (140.9s) | a: 1.00->1.00 | peak fRev=0.0891 (t=12.0, Dmax/di= 9.33, lamR/di=14.40) | end fRev=0.0007 Dmax/di= 3.05 lamR/di=17.79 lamT/di=13.18 | CB=0.28 sigC=+0.10 dr/VA=-0.01 bp=13.9 bpar=12.7
+  R2_fig19_exp       (163.2s) | a: 1.00->3.64 | peak fRev=0.1580 (t=24.0, Dmax/di= 9.17, lamR/di= 8.12) | end fRev=0.1040 Dmax/di= 9.19 lamR/di= 6.98 lamT/di=15.42 | CB=0.46 sigC=+0.05 dr/VA=-0.06 bp=37.8 bpar=55.0
+  R3_fig19_postexp   (171.0s) | a: 1.00->3.81 | peak fRev=0.0891 (t=12.0, Dmax/di= 9.33, lamR/di=14.40) | end fRev=0.0618 Dmax/di= 5.19 lamR/di= 6.90 lamT/di=17.40 | CB=0.43 sigC=-0.01 dr/VA=0.01 bp=19.2 bpar=40.1
+  R4_hom_static      ( 98.0s) | a: 1.00->1.00 | peak fRev=0.0833 (t=15.0, Dmax/di= 9.33, lamR/di=12.54) | end fRev=0.0000 Dmax/di= 0.00 lamR/di=17.56 lamT/di=15.68 | CB=0.18 sigC=-0.02 dr/VA=0.06 bp=16.5 bpar=16.4
+  R4b_hom_loweta     (113.3s) | a: 1.00->1.00 | peak fRev=0.0974 (t=15.0, Dmax/di= 9.49, lamR/di=11.77) | end fRev=0.0000 Dmax/di= 0.00 lamR/di=12.99 lamT/di= 8.62 | CB=0.23 sigC=+0.01 dr/VA=0.05 bp=17.9 bpar=17.6
+  H1_adot005         (135.0s) | a: 1.00->1.45 | peak fRev=0.0920 (t=15.0, Dmax/di= 9.00, lamR/di=11.71) | end fRev=0.0000 Dmax/di= 0.00 lamR/di=19.36 lamT/di=21.82 | CB=0.19 sigC=-0.06 dr/VA=0.10 bp=21.7 bpar=24.3
+  H2_adot010         (101.9s) | a: 1.00->1.90 | peak fRev=0.1064 (t=15.0, Dmax/di= 8.85, lamR/di=10.97) | end fRev=0.0000 Dmax/di= 0.00 lamR/di=18.62 lamT/di=23.02 | CB=0.21 sigC=+0.05 dr/VA=0.02 bp=27.6 bpar=31.1
+  R5_hom_exp         (121.5s) | a: 1.00->4.15 | peak fRev=0.1477 (t=15.0, Dmax/di= 9.47, lamR/di= 9.84) | end fRev=0.0500 Dmax/di= 5.87 lamR/di= 7.63 lamT/di=15.29 | CB=0.35 sigC=+0.00 dr/VA=0.07 bp=62.8 bpar=95.5
+  R6_sub_to_super    (138.6s) | a: 1.00->5.50 | peak fRev=0.0000 (t= 0.0, Dmax/di= 0.00, lamR/di=22.22) | end fRev=0.0000 Dmax/di= 0.00 lamR/di= 4.16 lamT/di=30.25 | CB=0.13 sigC=+0.15 dr/VA=6.31 bp= 0.7 bpar=27.0
+  R7_mild_exp        (134.1s) | a: 1.00->4.15 | peak fRev=0.0085 (t=30.0, Dmax/di= 2.75, lamR/di= 6.74) | end fRev=0.0002 Dmax/di= 0.87 lamR/di= 5.57 lamT/di=20.81 | CB=0.32 sigC=+0.08 dr/VA=0.46 bp=11.2 bpar=23.2
+  [PASS] All 10 HEB-PIC quantitative physics assertions passed.
+
+--- EBM Hall-MHD / MHD Multi-Scale Summary (11 runs) ---
+  F0a_pic_hall_exp   (173.4s) | a: 1.00->6.00 | fRev: 0.0718->0.0090 | Dmax/di: 10.72-> 2.69 | lamR/di:  14.17->  6.30 lamT/di: 17.47->18.03 | kpar*di=1.00 CB=0.34 sigC=+0.09
+  F0b_pic_mhd_exp    ( 67.0s) | a: 1.00->8.00 | fRev: 0.0718->0.0100 | Dmax/di: 10.72-> 2.25 | lamR/di:  14.17->  5.13 lamT/di: 17.47->16.98 | kpar*di=1.22 CB=0.34 sigC=+0.03
+  F1a_beam_hall_exp  (194.2s) | a: 1.00->5.00 | fRev: 0.0935->0.0063 | Dmax/di:  9.03-> 3.50 | lamR/di:  18.19-> 13.82 lamT/di: 17.16->16.35 | kpar*di=0.45 CB=0.28 sigC=-0.01
+  F1b_beam_mhd_exp   ( 85.5s) | a: 1.00->8.00 | fRev: 0.0935->0.0017 | Dmax/di:  9.03-> 1.60 | lamR/di:  18.19-> 12.59 lamT/di: 17.16->17.27 | kpar*di=0.50 CB=0.29 sigC=+0.02
+  F1c_beam_hall_stat (136.7s) | a: 1.00->1.00 | fRev: 0.0935->0.0000 | Dmax/di:  9.03-> 0.00 | lamR/di:  18.19-> 56.75 lamT/di: 17.16->19.99 | kpar*di=0.11 CB=0.17 sigC=+0.03
+  F2_fluxrope_exp    ( 35.0s) | a: 1.00->6.00 | fRev: 0.1719->0.2310 | Dmax/di: 59.88->28.34 | lamR/di: 2079.24->239.54 lamT/di: 65.58->85.98 | kpar*di=0.03 CB=0.11 sigC=-0.00
+  F3a_alf_fluid_exp  (156.7s) | a: 1.00->8.00 | fRev: 0.0078->0.0557 | Dmax/di: 16.89->12.05 | lamR/di: 247.95-> 18.53 lamT/di: 80.21->50.70 | kpar*di=0.34 CB=0.32 sigC=-0.21
+  K5_alf_kin_hall    (188.3s) | a: 1.00->6.00 | fRev: 0.0283->0.0000 | Dmax/di:  7.14-> 0.00 | lamR/di:  34.39->  9.17 lamT/di: 11.81->18.55 | kpar*di=0.69 CB=0.19 sigC=-0.32
+  K6_alf_kin_mhd     ( 35.4s) | a: 1.00->6.00 | fRev: 0.0283->0.0000 | Dmax/di:  7.14-> 0.00 | lamR/di:  34.39->  7.02 lamT/di: 11.81->18.18 | kpar*di=0.89 CB=0.17 sigC=-0.57
+  KH1_W40_noseed     ( 62.8s) | a: 1.00->2.40 | fRev: 0.0000->0.0022 | Dmax/di:  0.00-> 8.24 | lamR/di:   0.00-> 28.74 lamT/di:  0.00->20.29 | kpar*di=0.22 CB=0.19 sigC=-0.00
+  KH4_W96_bseed      ( 48.6s) | a: 1.00->2.40 | fRev: 0.0210->0.0022 | Dmax/di:  7.82-> 5.05 | lamR/di:  20.70-> 20.78 lamT/di: 19.99->25.46 | kpar*di=0.30 CB=0.26 sigC=+0.01
+  [PASS] All 11 EBM Hall-MHD / MHD quantitative physics assertions passed.
+
+ALL VERIFICATION CHECKS PASSED (236.4s total).

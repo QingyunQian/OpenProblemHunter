@@ -220,6 +220,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | Problem | Result | Status |
 | :--- | :--- | :--- |
 | [PC&#8209;4211](problems/PC-004211-local-frame-rmhd/) | **Local-field reduced MHD.** A moving-frame, compact-radial-filter RMHD formulation keeping the full high-pass field with an explicit RMS error budget. | Grade&nbsp;B |
+| [PC&#8209;13325](problems/plasma/PC-013325-beam-driven-switchback-growth/) | **Beam-driven reversals stay kinetic.** Six expanding-box no-go theorems and dual 2D3V Hybrid-PIC + Hall-MHD simulations show ~10 d<sub>i</sub> ion-beam reversals cannot grow or merge into fluid-scale PSP switchbacks. | Under&nbsp;review |
 
 ### Soft matter
 
