@@ -1,0 +1,200 @@
+====================================================================================
+PC-013870: SURVIVAL OF r-PROCESS PROGENITORS TO TRANSACTINIDES DURING BETA DECAY
+Complete Multi-Model Absorbing-Chain, Bateman ODE, Gillespie MC & Late-Neutron Suite
+====================================================================================
+
+--- SECTION 1: PUBLISHED DATA INTEGRITY & MICROSCOPIC CALIBRATION ---
+  [PASS] Verbatim barrier match vs Vassh et al. (2019) PRISM reference (n=73, max_abs_diff=0.0000 MeV)
+
+  NUBASE2020-calibrated WKB SF fits (log10 T_sf = c0 + c1*Bf + c2*Z^2/A + h_oddA + h_oo):
+    FRLDM2015 : n=61, c0= +63.36, c1(Bf)=+3.64, c2(Z2/A)= -2.03, h_oddA=+2.78, h_oo=+2.78, RMS=3.67 dex
+    HFB14     : n=38, c0=  +2.16, c1(Bf)=+3.64, c2(Z2/A)= -0.54, h_oddA=+4.05, h_oo=+4.05, RMS=5.32 dex
+    BSkG3     : n=61, c0= +34.24, c1(Bf)=+3.64, c2(Z2/A)= -1.28, h_oddA=+2.46, h_oo=+2.46, RMS=6.44 dex
+    ETFSI     : n=61, c0=  -6.05, c1(Bf)=+3.64, c2(Z2/A)= -0.22, h_oddA=+3.21, h_oo=+3.21, RMS=4.81 dex
+    WMM       : n=50, c0= +34.15, c1(Bf)=+3.64, c2(Z2/A)= -1.29, h_oddA=+3.08, h_oo=+3.08, RMS=3.88 dex
+  [PASS] All 5 barrier models have NUBASE2020 SF fits with positive barrier slope c1 > 1.5
+  [PASS] Multi-chance HF unitarity sum(P_jn + P_jf) = 1 across 486 corridor nuclei (max_err=2.22e-16)
+  [PASS] Multi-chance HF benchmark vs Mumpower BeoH 3.5.0 (n=486, r(Pf)=0.9220, MAE(Pf)=0.0829, MAE(<n>)=0.158)
+  [PASS] HF (n,f)/(n,f+n,g) branching benchmark vs Panov2010+REACLIB at T9=1 GK (n=494, r=0.654, MAE=0.188)
+
+--- SECTION 2: THEOREM 1 — EXACT ABSORBING CHAIN, RADAU ODE & 10^6 GILLESPIE MC ---
+  3-Way Check [BSkG3, 294Pu -> Z>=104]:
+    Sparse (I-Q)^-1 r : P_surv = 3.3202726351e-01, P_bdf = 6.6797271338e-01, P_sf = 2.3114e-08, unitarity_err = 2.22e-16
+    Stiff Radau ODE   : P_surv = 3.3202726351e-01, abs_diff = 1.67e-16
+    L-stable SDIRK2   : P_surv = 3.3202726351e-01, abs_diff = 3.89e-16
+    Gillespie MC (1e6): P_surv = 3.3241600000e-01 +/- 4.71e-04 (z = 0.83 sigma)
+  [PASS] Unitarity |P_surv + P_bdf + P_sf + P_low - 1| < 1e-12
+  [PASS] Exact absorbing chain vs Stiff Radau ODE (abs diff < 1e-9) (diff=1.67e-16)
+  [PASS] Exact absorbing chain vs L-stable SDIRK2 (abs diff < 1e-7) (diff=3.89e-16)
+  [PASS] Exact absorbing chain vs 10^6 Gillespie MC (|z| < 3.0 sigma) (z=0.83)
+  Exact 304Cm -> Z>=104 [FRDM12+FRLDM15 BeoH]: Sparse=1.920973e-10, Radau=1.920973e-10, rel_diff=1.21e-15, unit_err=0.00e+00
+  [PASS] 304Cm->Z>=104 BeoH sparse vs Radau ODE (rel_diff < 1e-4) (rel=1.21e-15)
+
+  Live surviving transactinide probability P_surv(Z>=104; t | i0) at macroscopic kilonova epochs:
+    Progenitor & Model                 |       1 s     1 min      1 hr    7.5 hr     1 day      1 wk      1 mo
+    304Cm | FRDM12+FRLDM15 (BeoH)      |  3.75e-11  9.40e-37  3.78e-91 1.11e-108 1.11e-108 1.10e-108 1.05e-108
+    304Cm | HFB27+HFB14 (HF)           |  2.33e-20  2.00e-44  3.35e-67  4.97e-76  2.04e-78  1.90e-94 1.71e-108
+    304Cm | BSkG3+BSkG3 (HF)           |  3.62e-14  2.28e-12  8.37e-14  7.34e-18  5.53e-27  5.03e-27  3.65e-27
+    304Cm | FRDM12+ETFSI (HF)          |  2.17e-18  2.13e-17  9.64e-20  9.22e-24  2.94e-32  2.61e-34  9.70e-36
+    294Pu | FRDM12+FRLDM15 (BeoH)      |  4.06e-15  5.81e-08  9.80e-08  5.29e-08  1.72e-08  1.31e-09  1.14e-10
+    294Pu | HFB27+HFB14 (HF)           |  3.95e-14  3.06e-07  7.48e-09  2.02e-12  1.87e-18  1.69e-34  1.52e-48
+    294Pu | BSkG3+BSkG3 (HF)           |  9.50e-07  2.32e-01  6.91e-03  6.32e-12  1.39e-24  9.42e-31  6.82e-31
+    294Pu | FRDM12+ETFSI (HF)          |  7.35e-08  5.09e-03  1.24e-10  7.22e-18  6.10e-29  6.27e-36  2.33e-37
+
+--- SECTION 3: THEOREM 2 — FORENSIC RESOLUTION OF HOLMBECK ET AL. (2023) FIG. 12 ---
+  Holmbeck et al. (2023) Fig. 12(a) 304Cm -> (110,290) exact deterministic path (14 steps):
+    Diagnostic double-counted prod lb/(lb+Pf*lb+lsf) = 1.213489e-03 (0.1213% vs 'about 0.1%')
+    Physical single-path prod (1-Pf)*lb/(lb+lsf)     = 0.000000e+00 (strictly 0 due to Pf=1.000 wall)
+    SF-only (zero bdf) single-path product           = 3.623941e-01
+    Exact 2D absorbing chain P_hit(Z>=104 | 304Cm)   = 1.920973e-10 (multi-neutron wing leakage!)
+    Barrier-free first-arrival distribution on Z=110 (sum=0.982016, P_hit(Z>=110)=0.982017):
+      Moller 2019 (QRPA): P_first(290Ds) = 0.3049 (with alpha->beta recycling: 0.3324)
+        A distribution: A=287:0.133, A=288:0.152, A=289:0.111, A=290:0.305, A=291:0.148, A=292:0.034, A=293:0.069, A=294:0.028
+      Marketin 2016 (D3C*): P_first(290Ds) = 1.2637e-04 (peak A: A=293:0.058, A=294:0.150, A=299:0.176, A=300:0.273, A=301:0.142, A=302:0.131)
+  [PASS] Deterministic path reproduces exact endpoint (110, 180) = 290Ds
+  [PASS] Diagnostic double-counted product reproduces Holmbeck et al. (2023) ~0.1% (P_dbl=0.1213%)
+  [PASS] Barrier-free first-arrival Z=110 distribution sums to P_hit(Z>=110) and strictly disperses 290Ds (< 0.35) (P_first(290Ds)=0.3049, sum=0.9820)
+
+--- SECTION 4: THEOREM 3 — EXACT MULTI-PARENT ADJOINT ELASTICITY & CRITICAL B_f ---
+  Exact multi-parent adjoint elasticity d(ln P_surv)/dBf(j) vs direct finite differences:
+    j=( 97,206, A=303): adjoint= +0.00253 MeV^-1, FD= +0.00253 MeV^-1, rel_err=9.07e-09, w_visit=0.4519
+    j=( 99,202, A=301): adjoint= +0.05808 MeV^-1, FD= +0.05808 MeV^-1, rel_err=2.28e-07, w_visit=0.4727
+    j=(101,200, A=301): adjoint= +0.62740 MeV^-1, FD= +0.62740 MeV^-1, rel_err=1.57e-06, w_visit=0.8169
+    j=(103,198, A=301): adjoint= +2.37680 MeV^-1, FD= +2.37680 MeV^-1, rel_err=5.82e-07, w_visit=0.8872
+  [PASS] Multi-parent Adjoint Green's-Function Elasticity Theorem (rel_err < 1e-4) (max_rel_err=1.57e-06)
+
+  Top-10 fission-bottleneck parent nuclides for 304Cm -> Z>=104 (by conditional passage weight w_j):
+    FRDM12+FRLDM15 (BeoH) : (103,299):w=0.70,Pf=0.982,Bf_d=2.70, (102,299):w=0.62,Pf=0.922,Bf_d=3.24, (97,304):w=0.63,Pf=0.682,Bf_d=4.48, (96,304):w=1.00,Pf=0.381,Bf_d=4.59, (101,299):w=0.33,Pf=0.887,Bf_d=3.54, (101,300):w=0.33,Pf=0.742,Bf_d=3.66
+    BSkG3+BSkG3 (HF)      : (98,294):w=0.94,Pf=0.971,Bf_d=3.02, (100,290):w=0.85,Pf=0.813,Bf_d=3.28, (99,291):w=0.70,Pf=0.977,Bf_d=2.90, (97,299):w=0.80,Pf=0.754,Bf_d=4.36, (99,292):w=0.27,Pf=0.999,Bf_d=2.37, (97,298):w=0.17,Pf=0.950,Bf_d=3.85
+    HFB27+HFB14 (HF)      : (101,303):w=0.99,Pf=0.982,Bf_d=3.79, (99,303):w=0.99,Pf=0.946,Bf_d=4.38, (102,303):w=0.96,Pf=0.974,Bf_d=2.96, (100,303):w=0.99,Pf=0.928,Bf_d=3.72, (103,302):w=0.84,Pf=0.999,Bf_d=2.51, (98,303):w=1.00,Pf=0.608,Bf_d=4.80
+
+  Global barrier-shift sweep P_hit(Z>=104 | 304Cm) vs Delta_Bf [MeV] (Karpov SF, M19 beta):
+    Model              |   -1.00   -0.50   +0.00   +0.50   +1.00   +1.50   +2.00   +2.50   +3.00 | dBf_crit(1e-2)
+    FRDM12+FRLDM15     | 6.2e-23 2.3e-16 2.1e-12 1.1e-09 2.1e-07 1.4e-05 1.1e-03 5.8e-02 3.5e-01 |  +2.28 MeV
+    HFB27+HFB14        | 2.8e-32 2.3e-24 2.0e-18 1.3e-14 1.1e-10 1.4e-07 5.2e-05 8.6e-03 9.5e-02 |  +2.53 MeV
+    BSkG3+BSkG3        | 1.4e-31 1.5e-21 3.1e-12 7.0e-07 2.7e-04 1.3e-02 2.0e-01 6.0e-01 8.8e-01 |  +1.46 MeV
+    HFB27+ETFSI        | 1.8e-22 1.3e-18 3.2e-16 5.8e-14 1.8e-10 3.2e-06 1.4e-03 5.4e-02 2.6e-01 |  +2.27 MeV
+    FRDM12+ETFSI       | 1.4e-22 7.1e-19 3.3e-16 2.0e-09 2.5e-06 8.8e-04 2.5e-02 2.0e-01 5.9e-01 |  +1.86 MeV
+
+--- SECTION 5: THEOREM 4 — LATE NEUTRON EXPOSURE, DYSON THEOREM & DUAL ROLE ---
+  Dyson First-Order Perturbation Verification (-d ln P / d tau_n|_0 vs residence-weighted integral):
+    BSkG3 294Pu->Z>=104 exp t=0.1s    : Dyson=  -0.0003 b, ODE_FD=  -0.0003 b, rel=3.10e-04, tau_n*=inf b^-1
+    BSkG3 294Pu->Z>=104 exp t=10s     : Dyson=   0.3527 b, ODE_FD=   0.3527 b, rel=3.18e-05, tau_n*=2.835e+00 b^-1
+    BSkG3 294Pu->Z>=104 pow3 t=1s     : Dyson=   0.0130 b, ODE_FD=   0.0130 b, rel=3.75e-04, tau_n*=7.701e+01 b^-1
+    FRDM(PR) 294Pu->Z>=104 exp t=1s   : Dyson=   8.5791 b, ODE_FD=   8.5804 b, rel=1.53e-04, tau_n*=1.166e-01 b^-1
+    BSkG3 294Pu->Z>=104 (n,f)-only    : Dyson=   0.0152 b, ODE_FD=   0.0152 b, rel=6.25e-04, tau_n*=6.586e+01 b^-1
+  [PASS] Exact Dyson First-Order Exposure Theorem (max rel err < 5e-3) (max_rel_err=6.25e-04)
+
+  Non-Commutative Time-Ordering Table: P_hit(Z>=104 | 304Cm) / P(0) vs (tau_n [b^-1], t_n [s])
+  [FRDM2012 + FRLDM2015 BeoH + Panov2010(n,f) + REACLIB(n,g), T9=0.5 GK, exponential profile]:
+     t_n [s] |    1e-03    1e-02    1e-01    1e+00    1e+01    1e+02 | sigma_eff [b] | tau_n*(1/e) [b^-1]
+        0.03 | 1.00e+00 9.97e-01 9.68e-01 7.49e-01 2.29e-01 2.34e-02 |        0.3150 |        3.976e+00
+        0.10 | 9.99e-01 9.91e-01 9.15e-01 4.48e-01 2.16e-02 5.27e-04 |        0.8779 |        1.162e+00
+        1.00 | 1.00e+00 9.96e-01 9.60e-01 6.85e-01 1.07e-01 3.50e-03 |        0.4124 |        2.164e+00
+       10.00 | 1.00e+00 9.99e-01 9.95e-01 9.51e-01 6.39e-01 9.19e-02 |        0.0510 |        1.927e+01
+      100.00 | 1.00e+00 1.00e+00 9.99e-01 9.95e-01 9.50e-01 6.35e-01 |        0.0052 |              nan
+
+  Dual-Role (n,f) vs (n,f)+(n,g) Comparison [FRDM12+ETFSI (+1 MeV) + Panov/REACLIB]:
+    Base (tau_n=0): P_hit(Z>=104 | 304Cm) = 2.5198e-06, P_live(290Ds; 1e5s | 290Rf) = 2.7473e-01
+    tau_n [b^-1] |  304Cm->104(nf) 304Cm->104(all) | 290Rf->290Ds(nf) 290Rf->290Ds(all) |  291-296Ds(all)
+        0.00e+00 |      2.5198e-06      2.5198e-06 |       2.7473e-01        2.7473e-01 |      0.0000e+00
+        1.00e-02 |      2.2533e-06      2.2533e-06 |       2.7321e-01        2.7319e-01 |      9.1462e-05
+        1.00e-01 |      1.6810e-06      1.6810e-06 |       2.6000e-01        2.5974e-01 |      8.5179e-04
+        1.00e+00 |      3.2303e-07      3.2303e-07 |       1.6202e-01        1.5847e-01 |      4.3399e-03
+        1.00e+01 |      2.2691e-09      2.2691e-09 |       6.7066e-03        4.3465e-03 |      7.5132e-04
+        1.00e+02 |      3.2959e-12      3.3103e-12 |       2.4397e-06        1.2268e-08 |      9.2282e-08
+
+  Quasi-Static Constant Neutron Density Sweep P_hit(Z>=104 | 304Cm) & P_hit(Z>=104 | 294Pu) [T9=0.5 GK]:
+     n_n [cm^-3] |  304Cm BeoH+PR    304Cm BSkG3 |  294Pu BeoH+PR    294Pu BSkG3      294Pu HFB
+         0.0e+00 |     1.9210e-10     3.0846e-12 |     1.1134e-07     3.3203e-01     5.4502e-07
+         1.0e+12 |     1.9206e-10     3.0813e-12 |     9.6568e-08     3.2700e-01     5.1119e-07
+         1.0e+14 |     1.8888e-10     2.8179e-12 |     3.4916e-10     1.5649e-01     3.2638e-08
+         1.0e+16 |     5.9238e-11     5.0537e-13 |     9.8910e-21     2.8476e-01     1.6947e-12
+         1.0e+18 |     9.9665e-14     2.0158e-15 |     5.3134e-36     4.1929e-02     5.6521e-19
+         1.0e+19 |     4.5318e-15     6.2997e-17 |     8.4994e-38     2.6798e-04     4.7856e-23
+         1.0e+20 |     8.6916e-16     1.3351e-14 |     1.5246e-34     5.9634e-08     3.3823e-27
+         1.0e+21 |     4.3069e-16     1.1991e-10 |     9.3623e-31     3.9767e-13     1.6858e-27
+
+  Astrophysical Kilonova Ejecta Scenarios (304Cm -> Z>=104 & 294Pu -> Z>=104):
+    Cold dynamical tidal (pow3, t=0.05s, tau=0.05 b^-1)  | 304Cm: BeoH=1.88e-10, BSkG3=3.05e-12 | 294Pu: BeoH=8.91e-08, BSkG3=3.32e-01, HFB=5.45e-07
+    Moderate dynamical   (pow3, t=0.20s, tau=0.50 b^-1)  | 304Cm: BeoH=1.31e-10, BSkG3=2.59e-12 | 294Pu: BeoH=6.37e-09, BSkG3=3.32e-01, HFB=5.42e-07
+    Hot accretion wind   (pow3, t=1.00s, tau=2.00 b^-1)  | 304Cm: BeoH=8.51e-11, BSkG3=1.73e-12 | 294Pu: BeoH=1.53e-10, BSkG3=3.24e-01, HFB=4.63e-07
+    Fission-recycled tail(exp,  t=10.0s, tau=0.10 b^-1)  | 304Cm: BeoH=1.91e-10, BSkG3=3.00e-12 | 294Pu: BeoH=5.52e-08, BSkG3=3.18e-01, HFB=4.53e-07
+    Heavy late-n tail    (exp,  t=10.0s, tau=5.00 b^-1)  | 304Cm: BeoH=1.46e-10, BSkG3=1.60e-12 | 294Pu: BeoH=5.33e-15, BSkG3=1.22e-01, HFB=1.10e-08
+
+--- SECTION 6: THEOREM 5 — FULL MULTI-MODEL MATRIX, PROGENITOR MAP & 10^4 SOBOL UQ ---
+  Cross-Model Conditional Survival Matrix (tau_n = 0, Karpov SF):
+    Model                  | 304Cm->Z>=104 304Cm->Z>=110  304Cm->290Ds | 294Pu->Z>=104 299Pu->Z>=104 288Cm->Z>=104
+    FRDM12+FRLDM15 (BeoH)  |    1.9210e-10   1.0989e-108    0.0000e+00 |    1.1134e-07    1.6957e-11   1.6428e-120
+    FRDM12+FRLDM15 (HF)    |    2.0652e-12    3.7652e-50    6.5895e-52 |    5.2375e-17    1.6446e-24    8.8798e-21
+    HFB27+HFB14    (HF)    |    1.9917e-18    1.9418e-54   1.0678e-134 |    5.4502e-07    6.5884e-11    7.4104e-07
+    BSkG3+BSkG3    (HF)    |    3.0846e-12    1.5754e-16    0.0000e+00 |    3.3203e-01    2.3937e-01    4.9627e-01
+    HFB27+ETFSI    (HF)    |    3.2266e-16    7.0701e-30    2.1493e-33 |    2.4628e-02    3.4716e-03    4.0287e-02
+    FRDM12+ETFSI   (HF)    |    3.3196e-16    6.6364e-21    1.4397e-23 |    8.6555e-03    9.9919e-03    1.5115e-02
+    WS4+FRLDM15    (HF)    |    1.2215e-14    1.8069e-46    5.7628e-53 |    4.8511e-12    3.5396e-19    2.4237e-18
+    FRDM12+FRLDM15 (Mkt-c) |    1.0076e-02    1.0361e-30    2.1295e-52 |    9.3684e-21    3.1937e-12    7.9048e-23
+    BSkG3+BSkG3    (Mkt-c) |    4.9496e-07    4.7333e-21    0.0000e+00 |    2.5629e-01    4.4818e-03    8.4664e-01
+    FRDM12+ETFSI   (Mkt-c) |    2.8241e-04    1.6789e-24    1.4809e-25 |    1.7684e-02    2.1686e-04    1.8928e-01
+    FRDM12+FRLDM15 (1c-HF) |    8.9361e-12    8.1810e-20    7.2029e-27 |    1.4500e-08    4.3583e-11    1.6028e-09
+    WMM (N<=192 domain) benchmark 290Cf (Z=98,N=192): WMM Z>=104=1.112e-06, Z>=110=1.633e-07, 290Ds=4.137e-21 (vs BSkG3=6.832e-02, FRDM+BeoH=0.000e+00)
+
+  A=290 Isobaric Beta-Stability Endpoint Q_beta(290Hs -> 290Mt) across Mass Models:
+    FRDM2012  : Q_beta(290Hs) = +0.890 MeV (beta- decays to 290Ds); Q_beta(290Ds) = -0.690 MeV
+    HFB27     : Q_beta(290Hs) = +0.754 MeV (beta- decays to 290Ds); Q_beta(290Ds) = +0.365 MeV
+    WS4       : Q_beta(290Hs) = +1.034 MeV (beta- decays to 290Ds); Q_beta(290Ds) = -0.802 MeV
+    BSkG3     : Q_beta(290Hs) = -0.890 MeV (BETA-STABLE (A=290 terminates at 290Hs!)); Q_beta(290Ds) = -0.940 MeV
+
+  Spontaneous Fission Prescription & Ravlic-Nazarewicz (2024/2025, Z>=101) Weak-Rate Sensitivity:
+  [Note: in BSkG3, A=290 terminates at 290Hs (Z=108); so 290Rf->Z>=108 is reported for BSkG3, 290Rf->290Ds for FRDM/HFB]:
+    BSkG3+BSkG3    (rf_target=Z>=108):
+      Karpov     : P(Z>=108|290Rf)=1.785e-01, P(Z>=110|294Pu)=6.117e-10, P_live(Z>=104; 7.5h|294Pu)=4.827e-12
+      Kh20       : P(Z>=108|290Rf)=1.607e-05, P(Z>=110|294Pu)=2.922e-28, P_live(Z>=104; 7.5h|294Pu)=0.000e+00
+      Kh20_odd   : P(Z>=108|290Rf)=1.187e-02, P(Z>=110|294Pu)=1.053e-22, P_live(Z>=104; 7.5h|294Pu)=3.496e-35
+      WKB_NUBASE : P(Z>=108|290Rf)=5.258e-02, P(Z>=110|294Pu)=4.917e-16, P_live(Z>=104; 7.5h|294Pu)=4.552e-23
+    FRDM12+ETFSI   (rf_target=290Ds):
+      Karpov     : P(290Ds|290Rf)=4.709e-01, P(Z>=110|294Pu)=5.217e-15, P_live(Z>=104; 7.5h|294Pu)=7.083e-18
+      Kh20       : P(290Ds|290Rf)=2.384e-11, P(Z>=110|294Pu)=6.501e-30, P_live(Z>=104; 7.5h|294Pu)=0.000e+00
+      Kh20_odd   : P(290Ds|290Rf)=2.943e-08, P(Z>=110|294Pu)=2.072e-25, P_live(Z>=104; 7.5h|294Pu)=7.974e-36
+      WKB_NUBASE : P(290Ds|290Rf)=4.430e-02, P(Z>=110|294Pu)=5.523e-14, P_live(Z>=104; 7.5h|294Pu)=5.503e-14
+    HFB27+HFB14    (rf_target=290Ds):
+      Karpov     : P(290Ds|290Rf)=7.141e-79, P(Z>=110|294Pu)=2.527e-76, P_live(Z>=104; 7.5h|294Pu)=2.010e-12
+      Kh20       : P(290Ds|290Rf)=1.533e-108, P(Z>=110|294Pu)=3.632e-111, P_live(Z>=104; 7.5h|294Pu)=1.170e-60
+      Kh20_odd   : P(290Ds|290Rf)=4.848e-101, P(Z>=110|294Pu)=1.122e-100, P_live(Z>=104; 7.5h|294Pu)=0.000e+00
+      WKB_NUBASE : P(290Ds|290Rf)=1.277e-120, P(Z>=110|294Pu)=4.730e-127, P_live(Z>=104; 7.5h|294Pu)=2.066e-83
+  Ravlic & Nazarewicz (2024/2025) Z>=101 beta-rate factor sweep [FRDM12+ETFSI, FRDM+BeoH -> 290Ds; BSkG3 -> 290Hs]:
+    lambda_beta(Z>=101) x  0.1: ETFSI(Karpov)=7.154e-02, ETFSI(WKB)=7.083e-04, FRDM+BeoH=3.297e-06, BSkG3->290Hs(WKB)=8.809e-04
+    lambda_beta(Z>=101) x  0.2: ETFSI(Karpov)=1.600e-01, ETFSI(WKB)=2.716e-03, FRDM+BeoH=1.282e-05, BSkG3->290Hs(WKB)=4.548e-03
+    lambda_beta(Z>=101) x  0.5: ETFSI(Karpov)=3.352e-01, ETFSI(WKB)=1.438e-02, FRDM+BeoH=4.877e-05, BSkG3->290Hs(WKB)=2.300e-02
+    lambda_beta(Z>=101) x  1.0: ETFSI(Karpov)=4.709e-01, ETFSI(WKB)=4.430e-02, FRDM+BeoH=9.606e-05, BSkG3->290Hs(WKB)=5.258e-02
+    lambda_beta(Z>=101) x  2.0: ETFSI(Karpov)=5.758e-01, ETFSI(WKB)=1.139e-01, FRDM+BeoH=1.491e-04, BSkG3->290Hs(WKB)=8.980e-02
+    lambda_beta(Z>=101) x  5.0: ETFSI(Karpov)=6.586e-01, ETFSI(WKB)=2.798e-01, FRDM+BeoH=2.055e-04, BSkG3->290Hs(WKB)=1.323e-01
+    lambda_beta(Z>=101) x 10.0: ETFSI(Karpov)=6.907e-01, ETFSI(WKB)=4.257e-01, FRDM+BeoH=2.319e-04, BSkG3->290Hs(WKB)=1.528e-01
+
+  Full Progenitor Survival Map P_hit(Z>=104 | Z0, N0) over Z0 in [92,102], N0 in [180,210] (341 progenitors):
+    FRDM12+FRLDM15 (BeoH) : #(P>=1%)=103/341, #(P>=10%)= 18/341 | med(N=182-192)=3.86e-03 vs med(N=200-210)=5.90e-06 | best(Z<=96): (96,280,N=184) P=0.070
+    HFB27+HFB14 (HF)      : #(P>=1%)=105/341, #(P>=10%)= 67/341 | med(N=182-192)=5.33e-03 vs med(N=200-210)=1.82e-09 | best(Z<=96): (96,278,N=182) P=0.560
+    BSkG3+BSkG3 (HF)      : #(P>=1%)=171/341, #(P>=10%)=139/341 | med(N=182-192)=2.61e-01 vs med(N=200-210)=5.03e-05 | best(Z<=96): (96,288,N=192) P=0.496
+    FRDM12+ETFSI (HF)     : #(P>=1%)= 65/341, #(P>=10%)= 28/341 | med(N=182-192)=1.18e-06 vs med(N=200-210)=3.81e-05 | best(Z<=96): (96,289,N=193) P=0.016
+    WS4+FRLDM15 (HF)      : #(P>=1%)= 79/341, #(P>=10%)= 21/341 | med(N=182-192)=5.18e-04 vs med(N=200-210)=3.96e-08 | best(Z<=96): (96,276,N=180) P=0.042
+
+  10^4-Sample Saltelli/Sobol Variance Decomposition (exact absorbing chain per sample!):
+  [PASS] Vectorized Sobol DP engine matches exact sparse BSkG3 chain (< 0.02 dex) (err_304Cm=0.0000 dex, err_294Pu=0.0000 dex)
+    MC Distribution of log10 P_surv(304Cm -> Z>=104) [14,000 exact Saltelli/Sobol solves]:
+      median = -8.69 (P=2.06e-09), 90% CI = [-24.01, -2.88] (21.1 dex), std = 6.88 dex
+      Fission barrier dBf_corr  : S1 = +0.909, ST = +1.009
+      SF inertia d(log10 T_sf)  : S1 = -0.000, ST = +0.000
+      Beta strength gamma_GT    : S1 = +0.045, ST = +0.096
+      Beta rate log10(scale)    : S1 = +0.000, ST = +0.000
+      Late neutron log10(tau_n) : S1 = -0.002, ST = +0.001
+    MC Distribution of log10 P_surv(294Pu -> Z>=104) [14,000 exact Saltelli/Sobol solves]:
+      median = -0.66 (P=2.19e-01), 90% CI = [-3.10, -0.05] (3.1 dex), std = 1.02 dex
+      Fission barrier dBf_corr  : S1 = +0.776, ST = +0.895
+      SF inertia d(log10 T_sf)  : S1 = -0.000, ST = +0.000
+      Beta strength gamma_GT    : S1 = +0.062, ST = +0.144
+      Beta rate log10(scale)    : S1 = -0.014, ST = +0.033
+      Late neutron log10(tau_n) : S1 = +0.000, ST = +0.076
+  [PASS] Sobol total-effect indices sum >= 0.95 (variance fully accounted for) (sum(ST_Cm)=1.105, sum(ST_Pu)=1.148)
+
+====================================================================================
+FINAL VERDICT: ALL VERIFICATION CHECKS PASSED (elapsed: 583.0 s)
+====================================================================================

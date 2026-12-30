@@ -109,6 +109,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | :--- | :--- | :--- |
 | [PC&#8209;2018](problems/PC-002018-dvcs/) | **Separating quark D-term coefficients.** Leading-log scale evolution alone leaves a model-independent shadow, while independent moments yield sharp uncertainty regions. | Grade&nbsp;B |
 | [PC&#8209;5329](problems/PC-005329/) | **Hadronic vs. partonic carriers.** Explicit integer and fractional local carriers produce identical pressure at every uniform baryon–charge–strangeness source. | Grade&nbsp;B |
+| [PC&#8209;13870](problems/nuclear/PC-013870-rprocess-transactinide-survival/) | **Survival of $r$-process progenitors to transactinides.** Exact absorbing-chain, adjoint elasticity, Dyson late-neutron resonance, and multi-model map across 16 published nuclear tables resolve the $^{304}\mathrm{Cm}\to{}^{290}\mathrm{Ds}$ benchmark, explain Holmbeck et al. (2023) Fig. 12 vs. Fig. 14, and quantify late-neutron $(n,f)/(n,\gamma)$ competition. | Under&nbsp;review |
 
 ### Cosmology
 
