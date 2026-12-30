@@ -1,24 +1,64 @@
 Combined SHA256 b9e134e8c1bfdaeb5fd812fc0e9e7c469a90f9fe5e6bf6d83903b827daa4a78c
 GMST windows [0.4106 0.8592 1.2558] OHC rates [0.4471 0.8429] endpoint scales [0.1324 0.1448]
 Feedback grid 0.050
-main history triples 430, central F2 1.1516 ... 2.2539, independent F2 1.0138 ... 2.5234
-pattern -0.30 at 3.93 1.3951 ... 2.2539
-pattern +0.00 at 3.93 1.2618 ... 1.9275
-pattern +0.30 at 3.93 1.1516 ... 1.6828
-endpoint z,d,lambda,g,C,D [ 1.    0.3   2.35  1.05  5.   75.  ] T [0.49   0.9011 1.1617] H [0.4398 0.7036]
-endpoint z,d,lambda,g,C,D [ -0.25  -0.3    1.25   0.73  10.   150.  ] T [0.3131 0.8686 1.3326] H [0.4763 0.9521]
-co-moving doubled forcing 1.2893 ... 2.1865
-tighter T history triples 225, central F2 1.1987 ... 2.1526, independent F2 1.0554 ... 2.4100
-wider T history triples 867, central F2 1.1065 ... 2.5414, independent F2 0.9742 ... 2.8453
-wider uptake history triples 600, central F2 1.1516 ... 2.3003, independent F2 1.0138 ... 2.5754
+T budget 0.100 H factor 1.0 histories 430 smallest damping 1.250
+b 0.00 central 1.2618 .. 1.9275 linked 1.4127 .. 1.8699 independent 1.1109 .. 2.1580
+b 0.10 central 1.2228 .. 2.0254 linked 1.3690 .. 1.9649 independent 1.0765 .. 2.2677
+b 0.20 central 1.1861 .. 2.1337 linked 1.3280 .. 2.0699 independent 1.0443 .. 2.3888
+b 0.30 central 1.1516 .. 2.2539 linked 1.2893 .. 2.1865 independent 1.0138 .. 2.5234
+b 0.40 central 1.1190 .. 2.3891 linked 1.2528 .. 2.3176 independent 0.9851 .. 2.6748
+b 0.50 central 1.0882 .. 2.5414 linked 1.2183 .. 2.4654 independent 0.9580 .. 2.8453
+T budget 0.150 H factor 1.0 histories 867 smallest damping 1.100
+b 0.00 central 1.2077 .. 2.1328 linked 1.3522 .. 2.0053 independent 1.0633 .. 2.3879
+b 0.10 central 1.1720 .. 2.2538 linked 1.3122 .. 2.1190 independent 1.0318 .. 2.5233
+b 0.20 central 1.1383 .. 2.3891 linked 1.2745 .. 2.2462 independent 1.0022 .. 2.6748
+b 0.30 central 1.1065 .. 2.5414 linked 1.2389 .. 2.3894 independent 0.9742 .. 2.8453
+b 0.40 central 1.0764 .. 2.7141 linked 1.2052 .. 2.5518 independent 0.9477 .. 3.0387
+b 0.50 central 1.0479 .. 2.9115 linked 1.1733 .. 2.7374 independent 0.9226 .. 3.2597
+T budget 0.225 H factor 1.0 histories 1506 smallest damping 0.850
+b 0.00 central 1.1383 .. 2.4432 linked 1.2744 .. 2.2241 independent 1.0021 .. 2.7354
+b 0.10 central 1.1064 .. 2.6019 linked 1.2387 .. 2.3685 independent 0.9741 .. 2.9131
+b 0.20 central 1.0762 .. 2.7821 linked 1.2049 .. 2.5326 independent 0.9475 .. 3.1148
+b 0.30 central 1.0477 .. 2.9883 linked 1.1730 .. 2.7203 independent 0.9224 .. 3.3457
+witness 1.0 0.3 [  2.5    1.05   7.3  150.  ] [0.4309 0.8015 1.037 ] [0.5181 0.8149]
+witness -0.75 -0.3 [  1.05   0.45  10.   106.  ] [0.1976 0.8609 1.47  ] [0.3591 0.8132]
+b 0.40 central 1.0206 .. 3.2264 linked 1.1426 .. 2.9370 independent 0.8985 .. 3.6122
+b 0.50 central 0.9948 .. 3.5038 linked 1.1138 .. 3.1895 independent 0.8759 .. 3.9229
+T budget 0.225 H factor 1.5 histories 2206 smallest damping 0.800
+b 0.00 central 1.1383 .. 2.4794 linked 1.2744 .. 2.2241 independent 1.0021 .. 2.7759
+b 0.10 central 1.1064 .. 2.6418 linked 1.2387 .. 2.3685 independent 0.9741 .. 2.9578
+b 0.20 central 1.0762 .. 2.8264 linked 1.2049 .. 2.5326 independent 0.9475 .. 3.1644
+b 0.30 central 1.0477 .. 3.0378 linked 1.1730 .. 2.7203 independent 0.9224 .. 3.4011
+b 0.40 central 1.0206 .. 3.2823 linked 1.1426 .. 2.9370 independent 0.8985 .. 3.6748
+b 0.50 central 0.9948 .. 3.5678 linked 1.1138 .. 3.1895 independent 0.8759 .. 3.9945
 Feedback grid 0.025
-main history triples 867, central F2 1.1466 ... 2.2860, independent F2 1.0094 ... 2.5594
-pattern -0.30 at 3.93 1.3871 ... 2.2860
-pattern +0.00 at 3.93 1.2555 ... 1.9511
-pattern +0.30 at 3.93 1.1466 ... 1.7008
-endpoint z,d,lambda,g,C,D [ 1.     0.3    2.325  1.05   7.3   75.   ] T [0.4846 0.8918 1.1574] H [0.4695 0.7368]
-endpoint z,d,lambda,g,C,D [ -0.25   -0.3     1.225   0.73   10.    150.   ] T [0.3171 0.8786 1.3487] H [0.4816 0.964 ]
-co-moving doubled forcing 1.2837 ... 2.2177
-tighter T history triples 461, central F2 1.1897 ... 2.1526, independent F2 1.0474 ... 2.4100
-wider T history triples 1735, central F2 1.1052 ... 2.5907, independent F2 0.9731 ... 2.9005
-wider uptake history triples 1200, central F2 1.1466 ... 2.3003, independent F2 1.0094 ... 2.5754
+T budget 0.100 H factor 1.0 histories 867 smallest damping 1.225
+b 0.00 central 1.2555 .. 1.9511 linked 1.4057 .. 1.8928 independent 1.1054 .. 2.1844
+b 0.10 central 1.2170 .. 2.0515 linked 1.3625 .. 1.9901 independent 1.0714 .. 2.2968
+b 0.20 central 1.1807 .. 2.1625 linked 1.3219 .. 2.0979 independent 1.0395 .. 2.4211
+b 0.30 central 1.1466 .. 2.2860 linked 1.2837 .. 2.2177 independent 1.0094 .. 2.5594
+b 0.40 central 1.1143 .. 2.4241 linked 1.2476 .. 2.3517 independent 0.9810 .. 2.7140
+b 0.50 central 1.0838 .. 2.5796 linked 1.2134 .. 2.5024 independent 0.9542 .. 2.8881
+T budget 0.150 H factor 1.0 histories 1735 smallest damping 1.075
+b 0.00 central 1.2061 .. 2.1695 linked 1.3503 .. 2.0397 independent 1.0618 .. 2.4289
+b 0.10 central 1.1705 .. 2.2941 linked 1.3105 .. 2.1569 independent 1.0305 .. 2.5684
+b 0.20 central 1.1369 .. 2.4336 linked 1.2729 .. 2.2881 independent 1.0010 .. 2.7246
+b 0.30 central 1.1052 .. 2.5907 linked 1.2374 .. 2.4358 independent 0.9731 .. 2.9005
+b 0.40 central 1.0752 .. 2.7689 linked 1.2038 .. 2.6033 independent 0.9466 .. 3.1001
+b 0.50 central 1.0468 .. 2.9726 linked 1.1720 .. 2.7949 independent 0.9216 .. 3.3281
+T budget 0.225 H factor 1.0 histories 3023 smallest damping 0.850
+b 0.00 central 1.1315 .. 2.4598 linked 1.2668 .. 2.2392 independent 0.9962 .. 2.7540
+b 0.10 central 1.1000 .. 2.6210 linked 1.2316 .. 2.3859 independent 0.9685 .. 2.9344
+b 0.20 central 1.0703 .. 2.8042 linked 1.1983 .. 2.5527 independent 0.9423 .. 3.1396
+b 0.30 central 1.0421 .. 3.0141 linked 1.1667 .. 2.7438 independent 0.9174 .. 3.3746
+witness 1.0 0.3 [  2.475   1.05   10.    150.   ] [0.4251 0.7916 1.0319] [0.5487 0.8487]
+witness -0.75 -0.3 [  1.025   0.45   10.    150.   ] [0.1934 0.8617 1.4763] [0.3711 0.8382]
+b 0.40 central 1.0153 .. 3.2569 linked 1.1367 .. 2.9647 independent 0.8939 .. 3.6464
+b 0.50 central 0.9899 .. 3.5403 linked 1.1082 .. 3.2228 independent 0.8715 .. 3.9637
+T budget 0.225 H factor 1.5 histories 4416 smallest damping 0.775
+b 0.00 central 1.1315 .. 2.5182 linked 1.2668 .. 2.2392 independent 0.9962 .. 2.8193
+b 0.10 central 1.1000 .. 2.6857 linked 1.2316 .. 2.3859 independent 0.9685 .. 3.0069
+b 0.20 central 1.0703 .. 2.8765 linked 1.1983 .. 2.5527 independent 0.9423 .. 3.2205
+b 0.30 central 1.0421 .. 3.0956 linked 1.1667 .. 2.7438 independent 0.9174 .. 3.4658
+b 0.40 central 1.0153 .. 3.3494 linked 1.1367 .. 2.9647 independent 0.8939 .. 3.7500
+b 0.50 central 0.9899 .. 3.6468 linked 1.1082 .. 3.2228 independent 0.8715 .. 4.0830

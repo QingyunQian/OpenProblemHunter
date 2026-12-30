@@ -49,5 +49,5 @@ Location of the Hessian spectral-edge transition inside the KHGPS glass phase
   Direct finite-N crossing of J^2*chi = kmin = 0.10 and double-well onset verified  OK
 
 ==============================================================================
-ALL 7 VERIFICATION SUITES PASSED (168.6s)
+ALL 7 VERIFICATION SUITES PASSED (117.5s)
 ==============================================================================

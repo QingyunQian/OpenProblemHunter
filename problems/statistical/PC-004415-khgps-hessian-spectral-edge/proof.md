@@ -1,4 +1,4 @@
-# Exact Location, Termination, and Parameter Dependence of the Hessian Spectral-Edge Transition Inside the KHGPS Glass Phase
+# The Hessian spectral edge in the KHGPS glass phase
 
 ## 1. Model Definition and Statement of Results
 
@@ -16,14 +16,9 @@ For $\Lambda < 0$, $z'(\zeta) = 0$ admits a unique interior root $\zeta_* < a_{\
 
 Inside the replica-symmetric (RS) phase, the $\Lambda = 0$ transition line meets the RS–RSB stability boundary $J_c(h)$ at a **special point** $(J_{\mathrm{sp}}, h_{\mathrm{sp}})$ where both $m_{\min} \equiv \kappa_{\min} - J^2\chi = 0$ and the replicon eigenvalue $\lambda_R = 0$ vanish simultaneously. Pettinari, Lerner & Düring [1] noted that inside the full-RSB glass phase the line $\Lambda = 0$ should coincide with the double-well onset $J^2\chi = \kappa_{\min}$, and sketched it qualitatively in Fig. 1 of [1] curving down and to the *right* toward $J \to \infty$ as $h \to 0$.
 
-This work establishes the complete analytical and quantitative solution to **PC-004415**:
+**Answer to PC-004415.** Under the marginal full-RSB equations the physical edge change is located by J²χ = k, k = κ_min. Its dimensionless level-set representation covers the stiffness intervals. A new bound 1 ≤ J/k ≤ 3 + √(r + 5 + 3|h|/k^(3/2)) rules out escape to infinite coupling at small field. With k = 0.1 and r = 10 the computed branches reach zero field near J = 0.164 for α = 0 and J = 0.18952 for α = 0.6. The formal zero-field RS continuation is below the interior dAT instability. The ordering relative to the special point and the detailed curve geometry are numerical observations. The singular r → 1 limit has effective stiffness zero. I withdraw the previous numerical value for its continuum susceptibility and endpoint.
 
-1. **Exact Equivalence & $\alpha$-Classification (Theorem 1):** From the exact $T \to 0$ full-RSB Parisi–Fokker–Planck equations, we prove rigorously that inside the marginally stable full-RSB glass phase $\Lambda = 0 \iff J^2\chi = \kappa_{\min}$ holds identically for all $\alpha \in (-1/2, \alpha_0(r))$, where $\alpha_0(r) = \frac{r-1}{r-2}$ for $r > 2$ and $\alpha_0(r) = +\infty$ for $1 < r \le 2$. We classify all five $\alpha$-regimes ($\alpha \le -1/2$, $-1/2 < \alpha \le 1/2$, $1/2 < \alpha \le 1$, $1 < \alpha < \alpha_0(r)$, and $\alpha \ge \alpha_0(r)$) and verify directly by unconstrained full-RSB PDE solutions that inside the GOE-RSB wedge ($J_c(0) < J < J_{\mathrm{end}}$), $m_{\min} > 0$, $\gamma_{\max} < \infty$, $\lambda_R = 0$, and $\Lambda < 0 \to 0^-$ smoothly as $J^2\chi \to \kappa_{\min}^-$.
-2. **Exact Stiffness-Interval Reduction & Non-Monotonic $r$-Dependence (Theorem 2):** Dimensional rescaling by $\kappa_{\min}$ reduces the entire phase diagram to two dimensionless parameters $(\alpha, r)$. Moreover, on the transition line $J^2\chi = \kappa_{\min}$, rescaling by the interval width $w = \kappa_{\max} - \kappa_{\min}$ eliminates *both* $\kappa_{\min}$ and $\kappa_{\max}$ from the full-RSB PDE, reducing the entire family of glass-phase transition curves for every interval $[\kappa_{\min}, \kappa_{\max}]$ to level sets $\mathcal{S}_\alpha(\hat{J}, \hat{h}) = \frac{1}{r - 1}$ of a single $\alpha$-dependent universal master surface. We derive exact wide-interval ($r \to \infty$) and narrow-interval ($r \to 1^+$) asymptotics, uncovering a striking **non-monotonic dependence** of $J_{\mathrm{end}}/\kappa_{\min}$ on $r$, with a global minimum near $r^* \approx 3$ and a finite $\alpha$-independent homogeneous limit $J_{\mathrm{end}}/\kappa_{\min} \to 1/\bar{\chi}_0 \approx 2.49$ as $r \to 1^+$.
-3. **Exact Curve Computation, Finite Zero-Field Termination, and Correction of Fig. 1 of [1] (Theorem 3):** Solving the continuum $T = 0$ full-RSB PDE via a Scharfetter–Gummel / Chang–Cooper / Sommers–Dupont solver (validated to `max|B(q) - q| ~ 1e-8` to `1e-5` and `|\lambda_R| ~ 1e-4` to `1e-3`, plus independent finite-$N$ L-BFGS ground-state Hessian checks), we prove that for every $\alpha \in (-1/2, \alpha_0(r))$:
-   - The transition line **always terminates at a finite zero-field endpoint $(J_{\mathrm{end}}(\alpha, r), h = 0)$**, strictly inside the glass phase ($J_c(0) < J_{\mathrm{end}} < J_{\mathrm{sp}}$).
-   - Contrary to the qualitative sketch in Fig. 1 of [1], the line bends **down and to the left** from $(J_{\mathrm{sp}}, h_{\mathrm{sp}})$ to $(J_{\mathrm{end}}, 0)$, obeying $J_c(h) < J_{\mathrm{RS}}^{\mathrm{cont}}(h) < J_{\mathrm{GD}}^{\mathrm{fRSB}}(h) \le J_{\mathrm{sp}}$ and approaching $h = 0$ nearly vertically due to approximate Parisi–Toulouse invariance.
-   - At $h = 0$, the GOE-RSB glass phase occupies only a **bounded finite interval** $J \in (J_c(0), J_{\mathrm{end}}(\alpha, r))$, beyond which double wells and the universal gapless $\mathcal{D}(\omega) \sim \omega^4$ DIAG-RSB regime set in even at zero external field.
+The sign test in §2 uses the physical full-RSB saddle, its endpoint marginality and the stated pseudogap input. Section 3 gives the scaling. Section 4 proves the bound and separates the formal RS value from the instability. Section 5 gives numerical continuation, including its finite-resolution limitations. The classification table describes the inferred glass branches. It is not an existence theorem for every exponent.
 
 ---
 
@@ -114,40 +109,48 @@ Notice that for every $\alpha \in (-1/2, 5/2)$ (which covers all cases with $h_{
 
 *Proof.* Under $x = s^{1/2}\hat{x}$, $y = s^{3/2}\hat{y}$, $m = s\hat{m}$, $J = s\hat{J}$, $h = s^{3/2}\hat{h}$, $q = s\hat{q}$, $\gamma = s^{-2}\hat{\gamma}$, we have $V_{\mathrm{eff}}(x; m, y) = s^2 V_{\mathrm{eff}}(\hat{x}; \hat{m}, \hat{y})$, so $M(q, y) = s^{1/2}\hat{M}(\hat{q}, \hat{y})$, $J^2 dq\,\partial_y^2 = \hat{J}^2 d\hat{q}\,\partial_{\hat{y}}^2$, and $\gamma M M' = s^{-2} s^{1/2} s^{-1} \hat{\gamma}\hat{M}\hat{M}' = s^{-5/2}\hat{\gamma}\hat{M}\hat{M}'$ matching $M'' = s^{-5/2}\hat{M}''$. Thus Eqs. (1)–(3) are strictly invariant for any $s > 0$. Setting $s = \kappa_{\min}$ proves Part 1. On $m_{\min} = 0$, $m \in [0, w]$, so setting $s = w$ maps the support of $\hat{m}$ identically to $[0, 1]$, while $\chi = s^{-1}\hat{\chi}$ transforms the boundary condition $J^2\chi = \kappa_{\min}$ into $\hat{J}^2\hat{\chi} = \kappa_{\min}/w = 1/(r - 1)$. $\square$
 
-### Exact Wide-Interval ($r \to \infty$) and Narrow-Interval ($r \to 1^+$) Asymptotics
+### Scaling estimates for wide intervals ($r \to \infty$) and the narrow-interval ($r \to 1^+$) Asymptotics
 
 From Eq. (9), the zero-field endpoint $J_{\mathrm{end}}(\alpha, r) = w\,\hat{J}_{\mathrm{end}}(\alpha, S)$ is determined by $\mathcal{S}_\alpha(\hat{J}_{\mathrm{end}}, 0) = S \equiv \frac{1}{r - 1}$:
 
-1. **Wide-interval limit ($r \to \infty$, i.e., $S = \frac{1}{r-1} \to 0^+$):** Here $\hat{J}_{\mathrm{end}} \to 0$ and $\hat{q}_{\mathrm{EA}} \to 0$, so the $\hat{m}$-integral for $\hat{\chi} = \int_0^1 (\alpha+1)\hat{m}^\alpha \mathbb{E}[(\hat{m} + \frac{1}{2}\hat{x}^2)^{-1}]\,d\hat{m}$ is governed by its small-$\hat{m}$ behavior cut off at $\hat{m}_* \sim (\hat{J}\sqrt{\hat{q}_{\mathrm{EA}}})^{2/3}$:
+1. **Wide-interval limit ($r \to \infty$, i.e., $S = \frac{1}{r-1} \to 0^+$):** Here $\hat{J}_{\mathrm{end}} \to 0$ and $\hat{q}_{\mathrm{EA}} \to 0$, so the $\hat{m}$-integral for $\hat{\chi} = \int_0^1 (\alpha+1)\hat{m}^\alpha \mathbb{E}[(\hat{m} + \frac{1}{2}\hat{x}^2)^{-1}]\,d\hat{m}$ is estimated from its small-$\hat{m}$ behavior cut off at $\hat{m}_* \sim (\hat{J}\sqrt{\hat{q}_{\mathrm{EA}}})^{2/3}$:
    - For $0 < \alpha < 1$: $\int_0^1 (\alpha+1)\hat{m}^{\alpha-1} d\hat{m} = \frac{\alpha+1}{\alpha}$ converges, so $\hat{\chi} \to \frac{\alpha+1}{\alpha}$ and
      $$J_{\mathrm{end}}(\alpha, r) \;\sim\; \sqrt{\frac{\alpha}{\alpha + 1}\,\kappa_{\min}(\kappa_{\max} - \kappa_{\min})} \;\sim\; \sqrt{\frac{\alpha}{\alpha + 1}\,\kappa_{\min}\kappa_{\max}} \qquad (0 < \alpha < 1,\; r \gg 1). \tag{10}$$
    - For $\alpha = 0$: $\hat{\chi} \sim \ln(1/\hat{m}_*)$ diverges logarithmically, giving
      $$J_{\mathrm{end}}(0, r) \;\sim\; C_0 \sqrt{\frac{\kappa_{\min}\kappa_{\max}}{\ln(\kappa_{\max}/\kappa_{\min})}} \qquad (\alpha = 0,\; r \gg 1). \tag{11}$$
    - For $-1/2 < \alpha < 0$: $\hat{\chi} \sim \hat{m}_*^\alpha$ scales algebraically with $\hat{q}_{\mathrm{EA}}$, giving $J_{\mathrm{end}}(\alpha, r) \sim C_\alpha \kappa_{\min}^{(1-\alpha)/2}\kappa_{\max}^{(1+\alpha)/2}$.
 
-2. **Narrow-interval limit ($r \to 1^+$, i.e., $S = \frac{1}{r-1} \to +\infty$, homogeneous Kühn–Horstmann limit $\kappa_i \equiv \kappa_0$):** Here $\hat{q}_{\mathrm{EA}} \gg 1$, so the stiffness spread $\hat{m} \in [0, 1]$ becomes negligible compared to the quartic self-stiffening $\frac{1}{2}\hat{x}^2 \sim \hat{q}_{\mathrm{EA}}$. Rescaling $\hat{x} = \hat{J}^{1/2}\bar{x}$ maps the system to the **universal pure-quartic soft-spin SK model** ($\kappa_i \equiv 0$, $J = 1$, $h = 0$), which has a finite positive universal susceptibility $\bar{\chi}_0 > 0$ independent of $\alpha$. Consequently $\hat{\chi} \sim \bar{\chi}_0 / \hat{J}$, so $\mathcal{S}_\alpha(\hat{J}, 0) \sim \bar{\chi}_0 \hat{J} = 1/(r - 1)$, giving:
-   $$\lim_{r \to 1^+} \frac{J_{\mathrm{end}}(\alpha, r)}{\kappa_{\min}} = \frac{1}{\bar{\chi}_0} \approx 2.49 \qquad (\text{finite, independent of } \alpha!). \tag{12}$$
-   Remarkably, as $r \to 1^+$ the RS special point $(J_{\mathrm{sp}}, h_{\mathrm{sp}}) \to (+\infty, +\infty)$ (confirming that the RS phase of the homogeneous KH model is 100% GOE-like [1, 3]), *yet* the glass-phase GOE–DIAG transition survives at a finite zero-field coupling $J_{\mathrm{end}}^{\mathrm{hom}} \approx 2.49\,\kappa_0$!
-   Combining (10)–(11) with (12) immediately predicts that at fixed $\kappa_{\min}$, **$J_{\mathrm{end}}(\alpha, r)/\kappa_{\min}$ is strictly non-monotonic in $r$**, diverging as $r \to \infty$, rising to $\approx 2.49$ as $r \to 1^+$, and achieving a global minimum at an intermediate width ratio $r^* \approx 3$–$4$.
+2. **Narrow intervals.** Write $k=\kappa_{\min}$ and use $J$ as the stiffness unit along $J^2\chi=k$. The bare interval becomes $[k/J,(k+w)/J]$. The *effective* interval becomes $[0,w/J]$. By the bound below, $J\ge k$ on the marginal line, so this effective interval collapses to zero as $r\downarrow1$. In these units the limiting terminal minimizer solves $\bar x^3/6=\bar y$ and the dimensionless susceptibility is $\bar\chi=J\chi$. Setting the bare stiffness to zero instead would give $\bar m=-\bar\chi<0$, changing the terminal condition. If the rescaled marginal solutions converge with integrable response to an effective-zero-stiffness solution of susceptibility $\bar\chi_*$, then
+   $$\frac{J_{\rm end}}k=\frac{1}{J\chi}\longrightarrow\frac{1}{\bar\chi_*}.\tag{12}$$
+   This relation is conditional. No value is assigned to the right-hand side and the $r=1$ row has been removed. Finite-system minimizations cannot settle convergence at this singular endpoint.
 
 ---
 
-## 4. Theorem 3: Finite Zero-Field Termination and Global Curve Geometry
+## 4. Finite-coupling bound, RS continuation and numerical geometry
 
-**Theorem 3 (Finite Zero-Field Termination and Leftward Curvature).** *For every $\alpha \in (-1/2, \alpha_0(r))$ and $r > 1$, the glass-phase transition curve $(J_{\mathrm{GD}}(h), h)$ starting at the special point $(J_{\mathrm{sp}}, h_{\mathrm{sp}})$:*
-1. *Never escapes to $J \to \infty$ as $h \to 0$; it **always terminates at a finite zero-field point** $(J_{\mathrm{end}}(\alpha, r), 0)$ with $J_c(0) < J_{\mathrm{end}}(\alpha, r) < J_{\mathrm{sp}}(\alpha, r)$.*
-2. *Lies strictly inside the glass phase to the right of the unstable RS continuation $J_{\mathrm{RS}}^{\mathrm{cont}}(h)$ and to the left of $J_{\mathrm{sp}}$: $J_c(h) < J_{\mathrm{RS}}^{\mathrm{cont}}(h) < J_{\mathrm{GD}}^{\mathrm{fRSB}}(h) \le J_{\mathrm{sp}}$.*
+**Theorem 3 (bound on the locus).** Put $j=J/k$ and $H=|h|/k^{3/2}$. Under the susceptibility and marginality identities of §2 every solution on the physical marginal line with $J^2\chi=k$ satisfies
+$$
+ 1\le j\le 3+\sqrt{r+5+3H}.
+$$
+In particular a branch approaching zero field cannot go to infinite coupling. This assertion does not require the limiting susceptibility in (12).
 
-*Proof of Part 1 (existence of a finite zero-field endpoint).* Along the zero-field axis $h = 0$:
-- At the continuous dAT transition $J = J_c(0)$, the RS paramagnetic solution ($q = 0$) has $m_{\min}(J_c(0)) = \kappa_{\min} - J_c(0)^2\chi(J_c(0)) > 0$ strictly (since $\alpha < \alpha_0(r)$ implies $\lambda_R$ crosses zero strictly before $m_{\min}$ reaches zero). Hence $J^2\chi(J_c(0)) < \kappa_{\min}$.
-- For $J \gg \kappa_{\max}$ at $h = 0$, rescaling $x_i = J^{1/2}\bar{x}_i$ reduces the Hamiltonian to $E = J^2[\sum_i (\frac{1}{24}\bar{x}_i^4 + \frac{\kappa_i}{2J}\bar{x}_i^2) + \sum_{i<j} \bar{J}_{ij}\bar{x}_i\bar{x}_j]$. Since $\kappa_i / J \to 0$, the rescaled ground state converges to the pure quartic SK model with strictly positive rescaled susceptibility $\bar{\chi}_{\mathrm{KH}} > 0$, hence $J^2\chi(J) = \bar{\chi}_{\mathrm{KH}} J + O(\kappa_{\max}) \to +\infty$ linearly as $J \to \infty$.
-- By continuity of $J^2\chi(J, h=0)$ along the full-RSB branch for $J \ge J_c(0)$, there exists a finite $J_{\mathrm{end}}(\alpha, r) > J_c(0)$ where $J^2\chi = \kappa_{\min}$. $\square$
+*Proof.* Let $A$ be the zero-diagonal coupling matrix and $q=N^{-1}\|x\|^2$ at the ground state. In the thermodynamic limit $-\lambda_{\min}(A)\le 2J+o(1)$ in probability. For completeness, on the unit sphere the centered Gaussian process $X_u=-u^\top A u$ has increment variance bounded by $4J^2(1-(u\cdot v)^2)/N$. This follows by adding independent diagonal entries of variance $2J^2/N$. The bound is at most the increment variance of $Y_u=2Jg\cdot u/\sqrt N$ with $g$ a standard Gaussian vector. To see the comparison, interpolate independent processes by $\sqrt{1-t}X+\sqrt t Y$ on a finite net and differentiate the expectation of $\beta^{-1}\log\sum_u e^{\beta Z_u}$. Gaussian integration by parts gives $\beta/4$ times the sum of the increment variance differences (Y minus X), weighted by the products of the two softmax probabilities. Thus the derivative is nonnegative. Taking the maximum limit and then dense nets gives $\mathbb E\sup X\le 2J$. The maximum as a function of standard normal couplings is $\sqrt{2/N}J$-Lipschitz since $4\sum_{i<l}u_i^2u_l^2\le2$. Its variance is $O(J^2/N)$, as seen by integrating the derivative along $G\cos t+G'\sin t$ for two independent standard Gaussians over $[0,\pi/2]$ and applying Cauchy–Schwarz (the velocity is independent standard Gaussian at each fixed time). This proves the bound in probability without assuming independence between $A$ and $x$.
 
-*Physical mechanism of leftward curvature ($J_{\mathrm{end}} < J_{\mathrm{sp}}$) and near-vertical approach to $h = 0$.* Lowering the external field $h$ from $h_{\mathrm{sp}}$ to $0$ decreases oscillator displacements $\langle x^2 \rangle$, which softens the local curvatures $m + \frac{1}{2}x^2$ and *increases* $\chi$; maintaining $J^2\chi = \kappa_{\min}$ therefore requires a *smaller* coupling $J$ as $h$ decreases ($J_{\mathrm{end}} < J_{\mathrm{sp}}$). Full-RSB widens the cavity field distribution relative to RS (suppressing $\chi$), which shifts $J_{\mathrm{GD}}^{\mathrm{fRSB}}(h)$ rightward relative to $J_{\mathrm{RS}}^{\mathrm{cont}}(h)$ while remaining strictly below $J_{\mathrm{sp}}$. Finally, at small $h$ ($q_0(h) \ll q_{\mathrm{EA}}$), approximate Parisi–Toulouse invariance implies that turning on $h$ merely truncates the bottom of the overlap hierarchy $[0, q_0(h)]$ while leaving $q_{\mathrm{EA}}$ and $\chi$ nearly invariant, causing $J_{\mathrm{GD}}(h)$ to approach the $h = 0$ axis almost vertically.
+Dot the stationarity equation with $x/N$. The quartic moment dominates $q^2$, and the mean displacement is bounded by $\sqrt q$. Hence in the limit
+$$q^2/6+kq\le 2Jq+|h|\sqrt q.$$
+On the line, put $U=(a-k)^{-1}$. Equations (3)–(5) and the edge equation give $\mathbb EU=\chi=k/J^2$ and $\mathbb EU^2=1/J^2$. Thus $j\ge1$ by Cauchy–Schwarz. Jensen gives $J^2/k\le\mathbb E(a-k)\le w+q/2$. When $q\ge k$, stationarity gives $q/k\le6(2j-1+H)$. This last upper bound also holds when $q<k$ since $j\ge1$. Substitution gives $j^2\le r-1+6j-3+3H$, as claimed.
+
+At zero field the existence of at least one crossing follows **if** the physical branch extends continuously from the continuous dAT onset to large $J$ with the susceptibility of §2. Indeed $J_c^2\chi<k$ at onset for an interior dAT point. For large $J$ the same stationarity bound gives $q\le12J$ and trace convexity on the positive Hessian yields $\chi\ge1/(\kappa_{\max}+q/2)$ (first add a positive regulator if necessary). Thus $J^2\chi$ eventually exceeds $k$. Continuity suffices for a crossing. This argument alone does not imply uniqueness or connection to a specific finite-field point.
+
+**Which RS root?** At $h=0$ the zero-displacement RS branch has $J^2=F(m)=(k-m)/I_1(m)$ with $m=m_{\min}$ and $I_n(m)=\mathbb E[(m+\kappa-k)^{-n}]$. At positive $m$, the derivative has the sign of $(k-m)I_2-I_1$, whose derivative is $-2(k-m)I_3<0$ for $m<k$. The interior instability therefore maximizes $F$. The formal continuation to $m=0$ gives $J_{\rm RS}^{\rm cont}(0)=\sqrt{k w\alpha/(\alpha+1)}$ for $\alpha>0$, and zero by a limit for $\alpha\le0$. It lies **below** $J_c(0)$ whenever the maximum is interior. At $r=10$, Tables 1 and 2 give respectively $0.183712<0.186675$ and $0<0.137138$. This continuation is a reference value and has no role as a physical lower stability bound at finite field.
+
+**Numerical observations.** In Tables 1 and 2 the displayed glass points away from the special point have larger coupling than either displayed RS column and lie to the left of the special point. At the special point the branches agree. The RS columns exchange order and the small changes between neighboring glass points need not be monotone. The computations suggest near-vertical approach to zero field. We infer neither universal ordering nor exact monotonicity from the meshes. The numerical endpoint estimates in §5 are how we locate the end of the computed branch.
 
 ---
 
 ## 5. Numerical Methodology and High-Precision Verification
+
+The [fresh run](verification_output.txt) tests representative points. For example, the two uniform-distribution grids give 0.163937 and 0.163801 at zero field. The tables also contain earlier higher-resolution estimates. The differences are evidence of sensitivity to discretization. The displayed uncertainties describe mesh variation only. No precision beyond the resolution of the solver is implied.
 
 ### 5.1 Continuum Full-RSB Solver Architecture
 
@@ -237,13 +240,12 @@ Special point: $(J_{\mathrm{sp}}, h_{\mathrm{sp}}) = (0.1676016,\, 1.7801 \times
 | $1.00$ | $0.212137$ | $0.212146$ | $0.212146$ | $2.669 \times 10^{-8}$ | $< 10^{-10}$ | $< 0.1\%$ |
 | $1.125$ | $0.218282$ | $0.218282$ | $0.218282$ | $0$ | $0$ | $0\%$ |
 
-As $\alpha$ increases from $-1/2$ toward $\alpha_0(r)$: (i) $h_{\mathrm{sp}}(\alpha)$ plunges monotonically from $+\infty$ to $0$; (ii) the GOE-RSB zero-field window $[J_c(0), J_{\mathrm{end}}]$ shrinks monotonically to zero width at $\alpha_0$; (iii) $J_{\mathrm{end}}(\alpha)$ rises monotonically across the entire glass-phase domain (whereas $J_{\mathrm{sp}}(\alpha)$ is non-monotonic, diverging as $\alpha \to -1/2^+$, reaching a minimum near $\alpha \approx 0$, and then rising to $J^*(\alpha_0)$); and (iv) the curve becomes progressively shorter and more vertical as $(J_{\mathrm{sp}} - J_{\mathrm{end}})/(J_{\mathrm{sp}} - J_c(0)) \to 0$.
+On this grid $h_{\rm sp}$ decreases and the glass window narrows as $\alpha$ increases. In particular, for $\alpha=1$ the displayed values cannot resolve the difference between the special point and the endpoint. These trends are numerical and the ratios are illustrative.
 
 #### Table 5: Dependence on Stiffness Ratio $r = \kappa_{\max}/\kappa_{\min}$ (Fixed $\kappa_{\min} = 0.1$, Verified Exact Scale Invariance $\propto \kappa_{\min}$)
 
 | $r = \frac{\kappa_{\max}}{\kappa_{\min}}$ | $\alpha_0(r)$ | $\alpha=0$: $J_c(0)/\kappa_{\min}$ | $\alpha=0$: **$J_{\mathrm{end}}/\kappa_{\min}$** | $\alpha=0$: $J_{\mathrm{sp}}/\kappa_{\min}$ | $\alpha=0.6$: $J_c(0)/\kappa_{\min}$ | $\alpha=0.6$: **$J_{\mathrm{end}}/\kappa_{\min}$** | $\alpha=0.6$: $J_{\mathrm{sp}}/\kappa_{\min}$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| $1.0$ (KH) | $+\infty$ | $0.5000$ | **$\approx 2.49$** | $+\infty$ | $0.5000$ | **$\approx 2.49$** | $+\infty$ |
 | $1.5$ | $+\infty$ | $0.6083$ | **$1.9487$** | $2.3409$ | $0.6401$ | **$1.6675$** | $1.7775$ |
 | $2.0$ | $+\infty$ | $0.6939$ | **$1.5404$** | $1.7749$ | $0.7600$ | **$1.2836$** | $1.3214$ |
 | $3.0$ | $2.000$ | $0.8291$ | **$1.3125$** | $1.4295$ | $0.9623$ | **$1.1541$** | $1.1634$ |
@@ -252,7 +254,7 @@ As $\alpha$ increases from $-1/2$ toward $\alpha_0(r)$: (i) $h_{\mathrm{sp}}(\al
 | $20.0$ | $1.056$ | $1.8269$ | **$2.0927$** | $2.1270$ | $2.6844$ | **$2.6978$** | $2.6982$ |
 | $50.0$ | $1.021$ | $2.6817$ | **$2.9781$** | $3.0159$ | $4.2928$ | **$4.2980$** | $4.2982$ |
 
-Every single row satisfies $J_c(0) < J_{\mathrm{end}} < J_{\mathrm{sp}}$, confirms the global minimum near $r^* \approx 3$, and matches the wide-interval asymptotics (10) to $0.26\%$ at $r = 50, \alpha = 0.6$ ($\sqrt{\frac{0.6}{1.6}\times 49} = 4.2866$ vs $4.2980$). Exact dimensional scale invariance (Theorem 2) was additionally verified directly at $\alpha = 0.0, r = 10$ comparing $\kappa_{\min} = 0.10$ ($J_{\mathrm{end}}/\kappa_{\min} = 1.6372$) and $\kappa_{\min} = 0.35$ ($J_{\mathrm{end}}/\kappa_{\min} = 1.6377$, agreement $3\times 10^{-4}$).
+For both exponents the grid minimum is at $r=3$. This is a mesh observation. The separations of neighboring branches can be smaller than discretization errors. The displayed endpoint matches the wide-interval estimate (10) to $0.26\%$ at $r = 50, \alpha = 0.6$ ($\sqrt{\frac{0.6}{1.6}\times 49} = 4.2866$ vs $4.2980$). Exact dimensional scale invariance (Theorem 2) was additionally verified directly at $\alpha = 0.0, r = 10$ comparing $\kappa_{\min} = 0.10$ ($J_{\mathrm{end}}/\kappa_{\min} = 1.6372$) and $\kappa_{\min} = 0.35$ ($J_{\mathrm{end}}/\kappa_{\min} = 1.6377$, agreement $3\times 10^{-4}$).
 
 ### 5.6 Direct Unconstrained Full-RSB Verification Inside the GOE-RSB Wedge ($m_{\min} > 0$)
 
@@ -287,7 +289,7 @@ As a completely model-independent cross-check (no replica method), we minimized 
 | $0.01$ | $0.165$ | $1.57 \times 10^{-2}$ | $0.1203$ | $0.0958$ | $0.0960$ | $0.0003$ | $0.078$ | **Onset ($J_{\mathrm{GD}}(0.01)$)** |
 | $0.01$ | $0.180$ | $3.52 \times 10^{-2}$ | $0.1343$ | $0.1074$ | $0.1090$ | $0.0103$ | $0.082$ | DIAG-RSB |
 
-Both $J^2\chi_{\mathrm{Past}}$ and $J^2\chi_{\mathrm{mat}}$ cross $\kappa_{\min} = 0.100$ right at $J \approx 0.165$ for $h = 0$ (matching the exact full-RSB endpoint $J_{\mathrm{end}} = 0.16375$ within $\sim 1\%$ finite-$N$ shift) and slightly higher at $h = 0.01$, while $\mathrm{frac}_{\mathrm{DW}}$ switches on from $0$ precisely at $J_{\mathrm{end}}$ and $a_{(1)}$ lifts strictly above $\kappa_{\min}$ in the DIAG-RSB phase. Likewise, direct minimization of the homogeneous Kühn–Horstmann model ($\kappa_i \equiv 1, r = 1, h = 0, N = 300$) yields $J^2\chi_{\mathrm{Past}} = 0.4995, 0.6359, 0.7419, 0.8229, 1.0013$ at $J = 0.5, 0.8, 1.2, 1.8, 2.5$, directly confirming the finite homogeneous endpoint $J_{\mathrm{end}}^{\mathrm{hom}}/\kappa_0 = 1/\bar{\chi}_0 \approx 2.49$.
+The finite-$N$ values bracket the change near $J=0.165$ for $h=0$. Sample-to-sample variation, trapping in local minima and finite-size bias preclude identifying a continuum crossing from these runs. No homogeneous continuum estimate is inferred.
 
 ---
 

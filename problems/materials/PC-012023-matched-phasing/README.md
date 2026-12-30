@@ -1,12 +1,12 @@
-# PC-12023 · Paired missing-cone and distributed-mask trials in grid MicroED
+# PC-12023 · Paired missing-cone and distributed-mask trials in synthetic MicroED
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Official question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012023/) · Full solution
+[Official question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012023/) · Partial result
 
-For the specified four-atom synthetic crystal and exhaustive phasing algorithm, at 1.56 Å with 51 of 257 reflections and RMS intensity SNR 2, the cone recovers 111/240 structures versus 230/240 for shell-matched distributed omissions. At 129 of 257 reflections both recover 240/240. All 36 matched conditions and a projection ambiguity are supplied.
+On an off-grid four-scatterer target with 1,820 candidate occupancies, at 1.56 Å, 51/257 reflections and RMS intensity SNR 2, the missing-cone change in recovery relative to shell-matched dispersal is −13.33, −9.38, +1.67 and −2.08 percentage points for [001], [100], [110] and [111] respectively. Each estimate uses 480 paired trials. The two small changes are below one paired standard error in magnitude.
 
-Synthetic kinematic data, an exact grid prior, and Gaussian noise on form-factor-corrected intensities. The results concern that specified crystal and solver. The 240 paired trials per condition measure sampling uncertainty, without a claim of universal thresholds.
+These 144 settings measure one structure under a strong candidate-site prior. The old coarse-grid comparison is superseded. Transfer to general crystals, continuous refinement and experimental MicroED remains open.
 
 See the [derivation](proof.md), [work record](log.md) and [verification output](checks.txt). Run `python3 -IB verify.py` in this directory to repeat the checks.
 

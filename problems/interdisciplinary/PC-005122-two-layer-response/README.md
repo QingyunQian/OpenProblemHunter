@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-005122/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-A two-layer ensemble consistent with three historical warming windows and two ocean heat uptake rates gives 1.15–2.29 K at central doubled forcing with a pattern perturbation. The range becomes 1.28–2.22 K with a co-moving forcing sensitivity, or 1.01–2.56 K when the two forcing uncertainties vary independently.
+A ±0.225 K historical temperature budget covering the IGCC 2016–2025 range plus an internal-variability allowance retains 3,023 two-layer histories against three temperature and two heat-uptake constraints. At central doubled forcing, TCR spans 1.13–2.46 K with fixed damping, 1.04–3.01 K for |d| ≤ 0.30 and 0.99–3.54 K for |d| ≤ 0.50 W m⁻² K⁻¹. A comparison principle gives the envelope for any intermediate pattern budget. With |d| ≤ 0.30, co-moving forcing ranks give 1.17–2.74 K and independent forcing uncertainty gives 0.92–3.37 K.
 
 Run `python3 -B verify.py` using Python 3 with NumPy and SciPy, and network access or a read-only local data cache. The calculation checks selected identities and examples. The general argument is in the proof.
 

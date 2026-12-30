@@ -91,32 +91,33 @@ def analyze(step):
     T,H=hist(P)
     errT=abs(T-Tobs).max(axis=2)
     errH=(abs(H-Hobs)/sig).max(axis=2)
-    for change in (-.30,0.,.30):
-        R=ramp(P+[change,0.,0.,0.])
-        for i,iz in zip(*np.where((errT<=.15)&(errH<=1.5))):
-            out.append([errT[i,iz],errH[i,iz],zgrid[iz],change,*P[i],R[i]])
-    out=np.array(out)
     print('Feedback grid %.3f'%step)
-    for t,h,tag in [(.10,1.,'main'),(.075,1.,'tighter T'),(.15,1.,'wider T'),(.10,1.5,'wider uptake')]:
-        a=out[(out[:,0]<=t)&(out[:,1]<=h)]
-        if not len(a):
-            print(tag,'empty')
-            continue
-        print('%s history triples %d, central F2 %.4f ... %.4f, independent F2 %.4f ... %.4f'%
-            (tag,len(a)//3,a[:,8].min()*3.93,a[:,8].max()*3.93,
-             a[:,8].min()*3.46,a[:,8].max()*4.40))
-        if tag=='main':
-            for d in (-.3,0.,.3):
-                q=a[a[:,3]==d]
-                print('pattern %+.2f at 3.93 %.4f ... %.4f'%(d,q[:,8].min()*3.93,q[:,8].max()*3.93))
-            for idx in [a[:,8].argmin(),a[:,8].argmax()]:
-                _,_,z,d,lam,g,C,D,s=a[idx]
-                T,H=hist(np.array([[lam,g,C,D]]))
-                assert abs(s-ramp_check(lam+d,g,C,D))<1e-10
-                iz=list(zgrid).index(z)
-                print('endpoint z,d,lambda,g,C,D',np.round(a[idx,2:8],4),
-                      'T',np.round(T[0,iz],4),'H',np.round(H[0,iz],4))
-            linked=a[:,8]*(3.93+.47*a[:,2])
-            print('co-moving doubled forcing %.4f ... %.4f'%(linked.min(),linked.max()))
+    for t,h in [(.10,1.),(.15,1.),(.225,1.),(.225,1.5)]:
+        ii,iz=np.where((errT<=t)&(errH<=h))
+        assert len(ii)>0 and P[ii,0].min()>.5
+        print('T budget %.3f H factor %.1f histories %d smallest damping %.3f'%(t,h,len(ii),P[ii,0].min()))
+        if t==.225:
+            assert Tobs[2]-t<=1.13-.075 and Tobs[2]+t>=1.36+.075
+        factors=np.array([np.full(len(ii),3.93),3.93+.47*zgrid[iz]])
+        # Monotonicity proves a continuous-interval envelope from just the endpoints.
+        for b in (0.,.1,.2,.3,.4,.5):
+            def endpoints(d,F2):
+                pp=P[ii].copy()
+                pp[:,0]+=d
+                R=ramp(pp)
+                vals=np.vstack((factors*R,F2*R))
+                return vals,pp,R
+            low,pl,rl=endpoints(b,3.46)
+            high,ph,rh=endpoints(-b,4.40)
+            assert (rl<=rh+1e-12).all()
+            print('b %.2f'%b,*['%s %.4f .. %.4f'%(k,v.min(),w.max())
+                               for k,v,w in zip(('central','linked','independent'),low,high)])
+            for values,pp,R,d,ext in [(low,pl,rl,b,np.argmin),(high,ph,rh,-b,np.argmax)]:
+                for j,row in enumerate(values):
+                    l=ext(row)
+                    assert abs(R[l]-ramp_check(*pp[l]))<1.e-9
+                    if t==.225 and h==1 and b==.3 and j==0:
+                        i,z=ii[l],iz[l]
+                        print('witness',zgrid[z],d,np.round(P[i],4),np.round(T[i,z],4),np.round(H[i,z],4))
 for step in (.05,.025):
     analyze(step)
