@@ -15,3 +15,7 @@ References and problem links appear in [README.md](README.md).
 ## Revision · 2026-12-30
 
 The winding reconstruction gives a positive longitudinal component for the sampled ensembles. Full density-weighted fields give negative longitudinal excess in all five ensembles. The observed plateau and second moments are not reproduced. For the paired estimate H = 0.262 the 95% bootstrap interval is [−0.016, 0.590]. In the cutoff ensemble H = 0.065 and the longitudinal excess falls from 0.47 to 0.33. These data do not establish a robust winding contrast.
+
+## Second revision · 2026-12-30
+
+The [reviewer](https://github.com/OpenRSI-Foundation/physics-commons/issues/13796#issuecomment-8211012907) reported two new seed blocks with negative contrasts. Withdrew the mechanistic interpretation across the title, main text, summary and issue. Recomputed all 924 six-pair subsets of the archived ensemble and paired the bootstrap draws for the measured and independent-endpoint contrasts. The remote CPU run gave an interval containing zero for the difference. This revision does not claim a new simulation ensemble.

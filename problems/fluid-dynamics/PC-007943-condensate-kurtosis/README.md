@@ -1,14 +1,12 @@
-# PC-7943 · How common vortex circulation separates longitudinal and transverse tracer kurtoses
+# PC-7943 · A seed sensitivity test of longitudinal and transverse tracer kurtoses
 
-**Partial result.** The winding reconstruction gives a positive longitudinal component for the sampled ensembles. Full density-weighted fields give negative longitudinal excess in all five ensembles. The observed plateau and second moments are not reproduced. For the paired estimate H = 0.262 the 95% bootstrap interval is [−0.016, 0.590]. In the cutoff ensemble H = 0.065 and the longitudinal excess falls from 0.47 to 0.33. These data do not establish a robust winding contrast.
+**Partial result.** The original 12 paired seed blocks give a winding contrast H of 0.262 with a 95% paired bootstrap interval of [−0.016, 0.590]. The corresponding interval for H minus its independent-endpoint control is [−0.034, 0.508]. Independent seed blocks reported in review reverse the sign of H. The full simulated fields have negative longitudinal excess. These results do not establish a vortex explanation for the observed plateau or directional contrast.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007943/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-A tracer pair can sample opposite sides of the same circulating flow. The transverse increments then add coherently. The longitudinal projections tend to cancel, leaving mostly the non-Gaussian one-point contribution. In a reconstruction from the phase singularities of independently evolved condensates, the mean longitudinal excess is 0.376. The transverse excess falls from 0.532 to 0.167 across the six separations. Disconnecting the endpoints reduces the short-versus-long component contrast from 0.262 to 0.037.
-
-This is a **sufficient mechanism for the observed shapes**, with a measurable condition on the compressible contribution. The new simulations also give a counterexample to universality. Their full fields contain too much compressive motion to reproduce the positive longitudinal excess or the measured ratio of second moments. These simulations do not identify the unique cause in the experimental shots or determine the absolute magnitude.
+The exact fourth-cumulant decomposition separates marginal and joint terms. The control removes every dependence between endpoints. Results from the [additional seed sets reported in review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13796#issuecomment-8211012907) are attributed separately in Section 4. Only the original trajectories are archived here.
 
 ## Reproduction
 

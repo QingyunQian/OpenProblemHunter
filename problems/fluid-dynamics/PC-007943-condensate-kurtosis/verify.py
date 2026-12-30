@@ -120,6 +120,18 @@ def run(path):
         _,K=stats(m[ids].mean(1),ind=(nm=='ind'))
         ci=np.quantile(effect(K),[.025,.975],axis=0)
         print('bootstrap %-7s dL dT H 2.5%% '%nm+short(ci[0])+' 97.5% '+short(ci[1]))
+    # Keep ramp and smooth paired. The overlapping subsets are diagnostics.
+    from itertools import combinations
+    subsets=np.array(list(combinations(range(12),6)))
+    m=paired[:,:,index('vortex')]
+    assert len(subsets)==924
+    for name,ix in [('six-seed subsets',subsets),('bootstrap',ids)]:
+        averaged=m[ix].mean(1)
+        h=effect(stats(averaged)[1])[...,2]
+        hi=effect(stats(averaged,ind=True)[1])[...,2]
+        for label,z in [('H',h),('H minus independent',h-hi)]:
+            print(name,label,'nonpositive',np.count_nonzero(z<=0),'of',len(z),
+                  'min p025 median p975 max',short(np.quantile(z,[0,.025,.5,.975,1.])))
     direct=independent(path)
     base=paired.mean(0)
     V,K=stats(base[:,index('vortex')])
