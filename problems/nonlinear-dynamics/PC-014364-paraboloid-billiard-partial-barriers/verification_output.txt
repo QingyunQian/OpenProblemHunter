@@ -1,0 +1,78 @@
+================================================================================
+PC-014364: 3D PARABOLOID BILLIARD (a=1.04, b=1.12) 4D PARTIAL-BARRIER SUITE
+================================================================================
+
+[SECTION 1] EXACT MULTI-BOUNCE MAP, SYMPLECTICITY & GENERATING FUNCTION
+  Tested random states       : 2000 (multi-bounce m>=2: 547 = 27.35%, max m = 5)
+  max ||DP^T J DP - J||_inf  : 2.842e-14
+  max |det(DP) - 1|          : 2.731e-14
+  max |dL - (p'dq' - pdq)|   : 9.606e-11
+  max ||DP_ana - DP_fd||_inf : 7.941e-11
+  max ||R0 o P o R0 o P - I||: 9.992e-15
+  Total 4D phase volume Vol4 : 22.9922304128 (= 2*pi^2*a*b)
+  Central FP (0,0,0,0)       : L0=2.000000000000, tr_x=-1.698224852071 (err=0.0e+00), tr_y=-1.188775510204 (err=0.0e+00)
+  Central linear frequencies : nu_x=0.411431285524, nu_y=0.351302774574
+
+[SECTION 2] CLASS I UNCOUPLED 2D PERIODIC NHIMs & 1D WHISKERED TORI (NHITs)
+  3:0:1 HE (sym=0): tr_x=+2.316376, nu_y0=0.30196738, L0=5.900594771191, cont to Ay=0.34171 (26 tori, max_res=2.4e-14, exp(chi)=1.74191->1.47732)
+  3:0:1 EE (sym=1): tr_x=+1.678686, nu_y0=0.29869980, L0=5.896224123189, cont to Ay=0.32599 (30 tori, max_res=5.3e-12, exp(chi)=1.00599)
+  3:0:1 Routhian identity: dW_Routh/dA_y = -0.9050751377 vs -3*nu_y = -0.9050766708 (err=1.53e-06)
+  3:0:1 Ay=0 action diff : Delta_W(0) = 4.3706480019e-03 (2x full 6:2 ring = 8.7412960038e-03)
+  22:0:7 HE (sticky backbone): tr_x=+2.798444, nu_y0=0.28583783, L0=42.7807963914, cont to ry=0.20 (Ay=0.19633, 20 tori, res=1.2e-10, exp(chi)=1.8432)
+
+[SECTION 3] EXACT 4D ROUTHIAN FLUX THEOREM VS DIRECT 1-STEP 4D MONTE CARLO (3:0:1 / 6:2)
+  Hypothesis (H2) check: U0(delta=-0.24) extra_crossings=0, V0(delta=0.00) extra_crossings=0
+  Ay_star=0.10 | Exact Routhian = 7.82659355e-04 | Naive int dL dAy = 8.67931179e-04 (bias +10.90%)
+              | Direct 4D MC (12M): I->II = 7.87332323e-04 +- 2.02e-06 (+0.597%), II->I = 7.79393250e-04 +- 2.27e-06 (-0.417%), Avg = 7.83362787e-04 (+0.090%)
+  Ay_star=0.20 | Exact Routhian = 1.40587217e-03 | Naive int dL dAy = 1.70375775e-03 (bias +21.19%)
+              | Direct 4D MC (12M): I->II = 1.41499658e-03 +- 2.68e-06 (+0.649%), II->I = 1.39942190e-03 +- 3.00e-06 (-0.459%), Avg = 1.40720924e-03 (+0.095%)
+
+[SECTION 4] EXACT PRIMARY HOMOCLINIC TURNSTILE OF W^s(10:0:3_HE) U W^u (Ay = 0)
+  10:0:3_HE anchor: x0=0.5499073126, lam=10.48190093, Lpo=19.090133507954
+  10:0:3_HE OUTER separatrix (sgn=+1, K=10, 8 crossings): Primary Homoclinic Lobe Area = 1.8278518935e-02
+  10:0:3_HE INNER separatrix (sgn=-1, K=13, 2 crossings): Primary Homoclinic Lobe Area = 9.2813061073e-05
+
+[SECTION 5] CLASS II 4D CANTORUS-NHIM PARTIAL BARRIERS (CONVERGENCE INTO 4D)
+  3:10  (Seq A/B) (nu=0.300000): tr_x=(-1.784, +10.577) tr_y=(-0.9974, -0.8074) Delta_W(0)=9.53493427e-03 | 4D Ay<=0.001: dW(0.001)=9.517990e-03, Phi_4D=9.526461e-06 (2x=1.905292e-05, Amax=0.0586)
+  7:23  (Seq A/B) (nu=0.304348): tr_x=(-1.404, +5.467) tr_y=(-0.1229, -0.1284) Delta_W(0)=6.01899855e-05 | 4D Amax=0.00032
+  11:36 (Seq A)   (nu=0.305556): tr_x=(-1.595, +9.469) tr_y=(+1.0604, +1.0699) Delta_W(0)=1.48570251e-04 [2D sym=0/sym=3 Birkhoff pair]
+  18:59 (Seq A)   (nu=0.305085): tr_x=(-5.707, +10.508) tr_y=(+1.6253, +1.6243) Delta_W(0)=8.51467570e-06 | 4D Ay<=0.001: dW(0.001)=8.466899e-06, Phi_4D=8.476060e-09 (2x=1.695212e-08, Amax=0.0011)
+  29:95 (Seq A)   (nu=0.305263): tr_x=(-42.568, +52.365) tr_y=(+1.8538, +1.8549) Delta_W(0)=5.82353761e-06 | 4D Ay<=0.001: dW(0.001)=5.697452e-06, Phi_4D=5.744774e-09 (2x=1.148955e-08, Amax=0.0016)
+  10:33 (Seq B)   (nu=0.303030): tr_x=(-28.487, +33.101) tr_y=(+1.8741, +1.8758) Delta_W(0)=5.45152220e-05 | 4D Ay<=0.001: dW(0.001)=5.421990e-05, Phi_4D=5.435194e-08 (2x=1.087039e-07, Amax=0.0045)
+  47:154 (Seq A, nu=0.305195): HE minimizing anchor x0=0.5398401442, L=295.6846607289, tr_x=+441.04, tr_y=+1.946128
+
+[SECTION 6] CLASS III DIAGONAL COUPLED-RESONANCE 2D NHIM (2:1:1: 2*nu_x + nu_y = 1)
+  2:1:1 HE (Fix R0): 46 tori, A_par in [-1.694250, +0.867869], peak exp(chi)=1.09844, Routhian |dW/dA + nu_x|=9.57e-09
+  2:1:1 EE (Fix Ry): 46 tori, A_par in [-1.719608, +0.883176], peak exp(chi)=1.00217, Routhian |dW/dA + nu_x|=2.49e-07
+  2:1:1 Channel Flux [A_par in -1.69425..+0.86787]: peak Delta_W_3D = 3.25590652e-04 (at A_par=-0.24281)
+  2:1:1 Global 4D Flux: single-branch = 5.91753888e-04, full S_y-paired = 1.18350778e-03 (norm frac = 5.147425e-05)
+
+[SECTION 7] DYNAMICAL ESCAPE CONTRAST ACROSS CANTORUS-NHIM A (x_cant ~ 0.5398)
+  2D INSIDE  Cantorus-A [0.5315,0.5393]: 554/1600 escaped (34.62%) | median=11191, p90=120982, mean=58962.3
+  2D OUTSIDE Cantorus-A [0.5410,0.5488]: 1600/1600 escaped (100.00%) | median=253, p90=1447, mean=755.3
+  4D INSIDE  Cantorus-A (y<=0.04)      : 1222/1600 escaped (76.38%) | median=6817, p90=30927, mean=15172.1
+  4D OUTSIDE Cantorus-A (y<=0.04)      : 1600/1600 escaped (100.00%) | median=213, p90=1263, mean=838.2
+  Escape contrast: 2D mean jump = 78.1x | 4D median jump = 32.0x | 4D mean jump = 18.1x
+
+================================================================================
+SUITE COMPLETED SUCCESSFULLY
+================================================================================
+
+--- AUTOMATED ASSERTION SUMMARY ---
+  [PASS] Symplecticity DP^T J DP = J: 2.842e-14 < 1e-12
+  [PASS] Volume preservation det(DP) = 1: 2.731e-14 < 1e-12
+  [PASS] Optical-path-length generating 1-form: 9.606e-11 < 1e-10
+  [PASS] Time-reversal involution: 9.992e-15 < 1e-12
+  [PASS] Central linear frequencies: nu_x=0.411431285524, nu_y=0.351302774574
+  [PASS] 3:0:1 Routhian identity dW/dAy = -3 nu_y: err=1.53e-06
+  [PASS] 22:0:7 HE sticky backbone continuation: ry=0.20, exp(chi)=1.8432
+  [PASS] Strictly H2-clean dividing surface: U0_extra=0, V0_extra=0
+  [PASS] Both Ay_star MC cross-checks present: found 2
+  [PASS] 4D MC vs Exact Routhian (Ay*=0.10): avg=0.090%, out=0.597%, in=0.417%, naive_bias=10.90%
+  [PASS] 4D MC vs Exact Routhian (Ay*=0.20): avg=0.095%, out=0.649%, in=0.459%, naive_bias=21.19%
+  [PASS] 10:0:3_HE inner primary homoclinic lobe: 9.281306e-05
+  [PASS] 4D Cantorus-NHIM monotone convergence: Phi(3:10)=9.526e-06 >> Phi(18:59)=8.476e-09 > Phi(29:95)=5.745e-09
+  [PASS] 2:1:1 HE diagonal NHIM hyperbolicity & Routhian identity: exp(chi)=1.09844, Routhian err=9.57e-09
+  [PASS] 2:1:1 global 4D flux: Phi_full=1.183508e-03
+  [PASS] Empirical sticky-layer jump across Cantorus-NHIM A: 2D mean jump=78.1x, 4D median jump=32.0x, 4D mean jump=18.1x
+ALL 16/16 VERIFICATION CHECKS PASSED.

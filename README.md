@@ -297,6 +297,7 @@ Results are grouped by the areas and fields of [Physics Commons](https://openrsi
 | [PC&#8209;8127](problems/PC-008127-solution/) | **Periodic wire-billiard trajectories.** At least two periodic wire-billiard trajectories per winding number. | Grade&nbsp;A |
 | [PC&#8209;1586](problems/PC-001586-solution/) | **Unique equilibrium states on bounded orbits.** Proves uniqueness of equilibrium states on the bounded-orbit set for every complex Hénon map whenever potential oscillation stays below log d. | Grade&nbsp;A |
 | [PC&#8209;12478](problems/PC-012478-solution/) | **Unattained dimension supremum in a mixing horseshoe.** Constructs a smooth mixing horseshoe whose invariant dimension supremum is not attained ergodically. | Grade&nbsp;A |
+| [PC&#8209;14364](problems/nonlinear-dynamics/PC-014364-paraboloid-billiard-partial-barriers/) | **Partial transport barriers in the 3D paraboloid billiard.** Classifies the 2D NHIM / Cantorus-NHIM / diagonal coupled-resonance backbones (including `22:0:7`, `29:95`, and `2:1:1`), proves the exact 4D Symplectic Routhian Turnstile Flux Theorem (matching 12M-point direct 4D Monte Carlo to `< 0.1%`, exposing a `+21.2%` non-Routhian error), and verifies a `78.1×` 2D / `32.0×` 4D sticky-layer escape jump across Cantorus-NHIM A. | Under&nbsp;review |
 
 </details>
 
