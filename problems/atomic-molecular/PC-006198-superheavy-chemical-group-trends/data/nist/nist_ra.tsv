@@ -1,0 +1,10 @@
+At. num	Sp. Name	Ion Charge	El. Name	Isoel. Seq.	Ground Shells (a)	Ground Level	Ionized Level	Prefix	Ionization Energy (eV)	Suffix	Uncertainty (eV)	References	
+"88"	"Ra I"	"0"	"Radium"	"Ra"	"[Rn].7s2"	"1S0"	"6p6.7s 2S<1/2>"	""	"5.2784239"	""	"0.0000025"	"L4979"	
+"88"	"Ra II"	"+1"	"Radium"	"Fr"	"[Rn].7s"	"2S<1/2>"	"6p6 1S<0>"	""	"10.14718"	""	"0.00006"	"L19486"	
+"88"	"Ra III"	"+2"	"Radium"	"Rn"	"[Hg].6p6"	"1S0"	"6p5 2P*<3/2>"	"("	"31.0"	")"	"1.6"	"L8672c99"	
+"88"	"Ra IV"	"+3"	"Radium"	"At"	"[Hg].6p5"	"2P*<3/2>"	"6p4 3P<2>"	"("	"41.0"	")"	"1.7"	"L8672c99"	
+Notes:
+(a) Designations used in the ground shell lists:
+     [Hg] = 1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2.5p6.4f14.5d10.6s2
+     [Rn] = 1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2.5p6.4f14.5d10.6s2.6p6
+

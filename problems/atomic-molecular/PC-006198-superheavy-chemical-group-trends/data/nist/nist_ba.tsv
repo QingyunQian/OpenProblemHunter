@@ -1,0 +1,10 @@
+At. num	Sp. Name	Ion Charge	El. Name	Isoel. Seq.	Ground Shells (a)	Ground Level	Ionized Level	Prefix	Ionization Energy (eV)	Suffix	Uncertainty (eV)	References	
+"56"	"Ba I"	"0"	"Barium"	"Ba"	"[Xe].6s2"	"1S0"	"5s2.5p6.6s 2S<1/2>"	""	"5.2116646"	""	"0.0000012"	"L6347,L9224"	
+"56"	"Ba II"	"+1"	"Barium"	"Cs"	"[Xe].6s"	"2S<1/2>"	"5s2.5p6 1S<0>"	""	"10.003826"	""	"0.000012"	"L9224"	
+"56"	"Ba III"	"+2"	"Barium"	"Xe"	"[Cd].5p6"	"1S0"	"5s2.5p5 2P*<3/2>"	""	"35.8438"	""	"0.0025"	"L3667"	
+"56"	"Ba IV"	"+3"	"Barium"	"I"	"[Cd].5p5"	"2P*<3/2>"	"5s2.5p4 3P<2>"	"["	"47.0"	"]"	"0.3"	"L11023"	
+Notes:
+(a) Designations used in the ground shell lists:
+     [Cd] = 1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2
+     [Xe] = 1s2.2s2.2p6.3s2.3p6.3d10.4s2.4p6.4d10.5s2.5p6
+
