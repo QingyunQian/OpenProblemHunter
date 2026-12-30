@@ -1,0 +1,210 @@
+====================================================================================
+PC-015570 COMPLETE VERIFICATION & POSTERIOR EXCLUSION SUITE
+====================================================================================
+
+[BLOCK 1] Analytical Identities, Baseline Fits & High-Order Convergence
+  m_u/m_d = 0.8, xi = 0.9876543210 (80/81), sqrt(1-xi) = 0.1111111111 (1/9)
+  Exact inflection angle: u_* = 0.900000 (9/10), theta_* = 2.498092 rad = 0.795167 pi (sym: 1.204833 pi)
+  Verify S''(theta_*) = -3.747e-16 (machine zero)
+  Best-fit f=0.22 M_Pl: analytical dG_peak = 3.404126e-02, exact numeric max = 3.406830e-02 (rel diff 7.93e-04)
+  Planckian f=1.00 M_Pl: analytical dG_peak = 1.647597e-03, exact numeric max = 1.648905e-03 (rel diff 7.93e-04)
+  Baseline LCDM  chi2 = 24.403 (Om_m=0.3032, H0=68.37)
+  Baseline w0wa  chi2 = 10.731 (dchi2=-13.67, w0=-0.781, wa=-0.795)
+  RK4/Quadrature convergence f=0.22: dG0 rel=5.71e-04, l_A rel=2.53e-05, |dchi2|=1.6081
+  RK4/Quadrature convergence f=1.00: dG0 rel=1.63e-07, l_A rel=6.89e-07, |dchi2|=0.0545
+
+[BLOCK 2] Benchmark Cosmologies & Exact Nonlinear Spherical Halo-Screening BVP
+  KLT Best-Fit (f=0.22)   : th0/pi=1.2550, dG0=3.3041e-02, dG_pk=3.4041e-02, lamC=+2591.9 Mpc, dlnA/dN=+1.2075e-01, alp_v=-1.6119e-01, dG_bul=1.3612e-02
+  Node Shoulder (f=0.30)  : th0/pi=1.0785, dG0=1.2616e-02, dG_pk=1.8307e-02, lamC=-1092.6 Mpc, dlnA/dN=+3.0951e-02, alp_v=-4.1310e-02, dG_bul=1.7880e-03
+  Mode 2 Peak (f=0.65)    : th0/pi=0.7334, dG0=3.7410e-03, dG_pk=3.8996e-03, lamC=+6425.4 Mpc, dlnA/dN=+2.3984e-02, alp_v=-3.1983e-02, dG_bul=3.8954e-03
+  Mode 2 Edge (f=1.00)    : th0/pi=0.6495, dG0=1.3945e-03, dG_pk=1.6476e-03, lamC=+6536.7 Mpc, dlnA/dN=+1.1789e-02, alp_v=-1.5709e-02, dG_bul=1.4700e-03
+
+  Best-fit (f=0.22 M_Pl, th0=1.2550*pi > th_*) Halo Screening Table (NFW, Einasto, Burkert):
+    Dwarf (1e9 Msun)     NFW     | |Phi0|=1.99e-08 dth0=-2.330e-08 S_tot(rs)-1=-2.251e-08 S_tot(r200)-1=-2.183e-10
+    Dwarf (1e9 Msun)     Einasto | |Phi0|=2.10e-08 dth0=-2.457e-08 S_tot(rs)-1=+4.492e-10 S_tot(r200)-1=+2.875e-09
+    Dwarf (1e9 Msun)     Burkert | |Phi0|=1.44e-08 dth0=-1.681e-08 S_tot(rs)-1=-2.706e-09 S_tot(r200)-1=+2.480e-09
+    Fornax (1e10 Msun)   NFW     | |Phi0|=8.36e-08 dth0=-9.767e-08 S_tot(rs)-1=-1.009e-08 S_tot(r200)-1=+4.929e-09
+    Fornax (1e10 Msun)   Einasto | |Phi0|=8.72e-08 dth0=-1.019e-07 S_tot(rs)-1=+1.431e-08 S_tot(r200)-1=+7.735e-09
+    Fornax (1e10 Msun)   Burkert | |Phi0|=6.01e-08 dth0=-7.022e-08 S_tot(rs)-1=+2.147e-08 S_tot(r200)-1=+7.660e-09
+    MW/SDSS (1e12 Msun)  NFW     | |Phi0|=1.46e-06 dth0=-1.707e-06 S_tot(rs)-1=+3.118e-07 S_tot(r200)-1=+1.396e-07
+    MW/SDSS (1e12 Msun)  Einasto | |Phi0|=1.51e-06 dth0=-1.760e-06 S_tot(rs)-1=+3.311e-07 S_tot(r200)-1=+1.387e-07
+    MW/SDSS (1e12 Msun)  Burkert | |Phi0|=1.04e-06 dth0=-1.219e-06 S_tot(rs)-1=+2.924e-07 S_tot(r200)-1=+1.360e-07
+    Group (3e13 Msun)    NFW     | |Phi0|=1.16e-05 dth0=-1.360e-05 S_tot(rs)-1=+2.649e-06 S_tot(r200)-1=+1.321e-06
+    Group (3e13 Msun)    Einasto | |Phi0|=1.20e-05 dth0=-1.407e-05 S_tot(rs)-1=+2.658e-06 S_tot(r200)-1=+1.307e-06
+    Group (3e13 Msun)    Burkert | |Phi0|=8.30e-06 dth0=-9.703e-06 S_tot(rs)-1=+2.361e-06 S_tot(r200)-1=+1.257e-06
+    Cluster (1e15 Msun)  NFW     | |Phi0|=1.02e-04 dth0=-1.187e-04 S_tot(rs)-1=+2.295e-05 S_tot(r200)-1=+1.364e-05
+    Cluster (1e15 Msun)  Einasto | |Phi0|=1.07e-04 dth0=-1.245e-04 S_tot(rs)-1=+2.318e-05 S_tot(r200)-1=+1.374e-05
+    Cluster (1e15 Msun)  Burkert | |Phi0|=7.34e-05 dth0=-8.579e-05 S_tot(rs)-1=+2.074e-05 S_tot(r200)-1=+1.318e-05
+  Sign-flip check (Node Shoulder f=0.30, th0=1.0785pi < 1.2048pi, Cluster 1e15):
+    |Phi0|=1.02e-04, dth0=-5.378e-05, S_tot(rs)-1=-1.350e-04, S_tot(r200)-1=-8.172e-05
+
+  Exact Nonlinear Symmetron Screening Boundary Scan (c_sig=0.033, th0=1.2550*pi, NFW):
+    --- MW 1e12 ---
+      f= 0.2200 M_Pl: ok=True, dth0=-0.0000, th(0)/pi=1.2550, S_src(r200)=1.00000, S_tot(r200)=1.00000
+      f= 0.0300 M_Pl: ok=True, dth0=-0.0001, th(0)/pi=1.2550, S_src(r200)=1.00000, S_tot(r200)=1.00001
+      f= 0.0100 M_Pl: ok=True, dth0=-0.0008, th(0)/pi=1.2548, S_src(r200)=1.00004, S_tot(r200)=1.00007
+      f= 0.0050 M_Pl: ok=True, dth0=-0.0033, th(0)/pi=1.2540, S_src(r200)=1.00017, S_tot(r200)=1.00027
+      f= 0.0020 M_Pl: ok=True, dth0=-0.0207, th(0)/pi=1.2485, S_src(r200)=1.00104, S_tot(r200)=1.00168
+      f= 0.0010 M_Pl: ok=True, dth0=-0.0828, th(0)/pi=1.2287, S_src(r200)=1.00379, S_tot(r200)=1.00628
+      f= 0.0005 M_Pl: ok=True, dth0=-0.3293, th(0)/pi=1.1502, S_src(r200)=1.00794, S_tot(r200)=1.01666
+      f= 0.0002 M_Pl: ok=True, dth0=-0.7956, th(0)/pi=1.0018, S_src(r200)=0.71844, S_tot(r200)=0.72122
+    --- Cluster 1e15 ---
+      f= 0.2200 M_Pl: ok=True, dth0=-0.0001, th(0)/pi=1.2550, S_src(r200)=1.00001, S_tot(r200)=1.00001
+      f= 0.0300 M_Pl: ok=True, dth0=-0.0064, th(0)/pi=1.2530, S_src(r200)=1.00040, S_tot(r200)=1.00073
+      f= 0.0100 M_Pl: ok=True, dth0=-0.0573, th(0)/pi=1.2368, S_src(r200)=1.00331, S_tot(r200)=1.00612
+      f= 0.0050 M_Pl: ok=True, dth0=-0.2287, th(0)/pi=1.1823, S_src(r200)=1.00876, S_tot(r200)=1.01845
+      f= 0.0020 M_Pl: ok=True, dth0=-0.7779, th(0)/pi=1.0074, S_src(r200)=0.76005, S_tot(r200)=0.74891
+      f= 0.0010 M_Pl: ok=True, dth0=-0.8013, th(0)/pi=1.0000, S_src(r200)=0.16722, S_tot(r200)=0.07424
+
+[BLOCK 3] Velocity-Dependent Forces, Warp Projection & Linear Growth
+  k_max=0.2 Mpc^-1 | 8 Mpc: rho=0.6375, R_proj=2.6173 | 20 Mpc: rho=0.7802, R_proj=1.5984 | inf: rho=1.0000, R_proj=1.0000
+  k_max=0.5 Mpc^-1 | 8 Mpc: rho=0.6304, R_proj=1.8914 | 20 Mpc: rho=0.7888, R_proj=1.4531 | inf: rho=1.0000, R_proj=1.0000
+  k_max=1.0 Mpc^-1 | 8 Mpc: rho=0.6309, R_proj=1.7549 | 20 Mpc: rho=0.7915, R_proj=1.4214 | inf: rho=1.0000, R_proj=1.0000
+
+  Dynamical Systems, Bullet Cluster, Linear Growth & Sapone-Arratia Signatures:
+  KLT Best-Fit (f=0.22):
+    Static dG0=3.3041e-02 | vel alpha_v=-1.6119e-01 | dG_eff_lin=-1.2815e-01 | dG_eff_8Mpc=-2.7184e-01
+    a_drag(400 km/s)=1.06e-13 m/s^2 | Sgr orb drag/g=8.14e-04 | sig_T/m(1GeV)=1.69e-69 cm^2/g
+    Bullet(z=0.296): dG=1.3612e-02, 1PN=2.25e-04, P_dip*t/E=3.78e-11, DF_boost=2.7409e-02
+    Sapone-Arratia: max Delta_min=1.85% at z=1.31 -> beta_min_est=0.0278 (model |beta0|=0.1285)
+    Growth z=0.0: D/D_LCDM=0.9547, fs8/fs8_LCDM=0.9341, Gamma_5=3.3041e-02, Theta=+1.2075e-01, delta_L(eq)=-0.19%
+    Growth z=0.5: D/D_LCDM=0.9658, fs8/fs8_LCDM=0.9272, Gamma_5=2.6230e-03, Theta=+2.8935e-03, delta_L(eq)=+1.37%
+    Growth z=0.8: D/D_LCDM=0.9707, fs8/fs8_LCDM=0.9423, Gamma_5=3.5243e-04, Theta=+2.9089e-04, delta_L(eq)=+1.39%
+  Mode 2 Peak (f=0.65):
+    Static dG0=3.7410e-03 | vel alpha_v=-3.1983e-02 | dG_eff_lin=-2.8242e-02 | dG_eff_8Mpc=-5.6752e-02
+    a_drag(400 km/s)=2.10e-14 m/s^2 | Sgr orb drag/g=1.62e-04 | sig_T/m(1GeV)=2.16e-71 cm^2/g
+    Bullet(z=0.296): dG=3.8954e-03, 1PN=2.25e-04, P_dip*t/E=1.08e-11, DF_boost=7.8059e-03
+    Sapone-Arratia: max Delta_min=1.96% at z=1.77 -> beta_min_est=0.0295 (model |beta0|=0.0432)
+    Growth z=0.0: D/D_LCDM=0.9702, fs8/fs8_LCDM=0.9604, Gamma_5=3.7410e-03, Theta=+2.3984e-02, delta_L(eq)=+0.69%
+    Growth z=0.5: D/D_LCDM=0.9770, fs8/fs8_LCDM=0.9476, Gamma_5=3.8999e-03, Theta=+1.0901e-02, delta_L(eq)=+1.27%
+    Growth z=0.8: D/D_LCDM=0.9809, fs8/fs8_LCDM=0.9572, Gamma_5=3.8725e-03, Theta=+6.3144e-03, delta_L(eq)=+1.40%
+  Mode 2 Edge (f=1.00):
+    Static dG0=1.3945e-03 | vel alpha_v=-1.5709e-02 | dG_eff_lin=-1.4314e-02 | dG_eff_8Mpc=-2.8317e-02
+    a_drag(400 km/s)=1.03e-14 m/s^2 | Sgr orb drag/g=7.95e-05 | sig_T/m(1GeV)=3.00e-72 cm^2/g
+    Bullet(z=0.296): dG=1.4700e-03, 1PN=2.25e-04, P_dip*t/E=4.08e-12, DF_boost=2.9422e-03
+    Sapone-Arratia: max Delta_min=0.88% at z=1.94 -> beta_min_est=0.0199 (model |beta0|=0.0264)
+    Growth z=0.0: D/D_LCDM=0.9707, fs8/fs8_LCDM=0.9647, Gamma_5=1.3945e-03, Theta=+1.1789e-02, delta_L(eq)=+0.15%
+    Growth z=0.5: D/D_LCDM=0.9752, fs8/fs8_LCDM=0.9548, Gamma_5=1.4967e-03, Theta=+5.7601e-03, delta_L(eq)=+0.45%
+    Growth z=0.8: D/D_LCDM=0.9780, fs8/fs8_LCDM=0.9608, Gamma_5=1.5181e-03, Theta=+3.5258e-03, delta_L(eq)=+0.52%
+
+[BLOCK 4] Full 6D Bimodal Posterior via Zero-IPC 6-Core Symmetric DE-MCMC
+  Global scout (6000 pts) in 11.5s | ok=4329 | min_chi2=11.67
+  Launching 6 independent 160-walker DE-MCMC chains in parallel (4 CMB+DESI+SN + 2 CMB+DESI-only)...
+    [Chain 0] step  6/24 | acc=0.109 | hops=3 | min_chi2=10.79 | mode1=49.4%
+    [Chain 0] step 12/24 | acc=0.089 | hops=3 | min_chi2=10.79 | mode1=49.4%
+    [Chain 0] step 18/24 | acc=0.080 | hops=4 | min_chi2=10.39 | mode1=50.0%
+    [Chain 0] step 24/24 | acc=0.077 | hops=6 | min_chi2=10.39 | mode1=50.0%
+  All 6 parallel chains finished in 104.0 s!
+
+  Convergence Diagnostics (4 independent 160-walker CMB+DESI+SN chains, N=7680 equal-weight samples):
+    Acceptance rates (all): [0.077, 0.078, 0.067, 0.075] | inter-mode hops: [6, 5, 9, 8]
+    Acceptance rates (CD) : [0.082, 0.087] | inter-mode hops: [10, 9]
+    Gelman-Rubin R-hat: sigma_N/m_N=1.0053, log10(f/MPl)=1.0001, theta_i=1.0015, H0=1.0012, omega_N=1.0046, omega_b=1.0042
+
+[BLOCK 5] Posterior Quantiles, Profile Ridge & Comparison with arXiv:2607.16191
+  Global Best-Fit DADB: chi2=10.390 (dchi2 vs LCDM = -14.01; CMB=0.80, DESI=8.88, SN=0.71)
+    sigma_N/m_N=0.0385, f/M_Pl=0.6118, theta_i=1.780, H0=67.29, Omega_DM h^2=0.1193
+    dG0=5.7048e-03, dG_pk=5.9468e-03, lamC=+6155.4 Mpc, dlnA/dN=+3.0856e-02, alpha_v=-4.1212e-02
+  Mode 1 Best-Fit (f<0.42): chi2=10.848 (dchi2=-13.56) | cs=0.0200, f=0.3340, th_i=1.671, dG0=5.2360e-03, |dGeff|=3.4482e-02
+  Mode 2 Best-Fit (f>=0.42): chi2=10.390 (dchi2=-14.01) | cs=0.0385, f=0.6118, th_i=1.780, dG0=5.7048e-03, |dGeff|=3.5507e-02
+
+  Bimodal Posterior Weights across 4 independent chains:
+    Mode 1 (f < 0.42 M_Pl): Combined = 51.4% (per chain: [50.1, 50.6, 53.8, 52.8])
+    Mode 2 (f >= 0.42 M_Pl): Combined = 48.6%
+
+  Profile-Likelihood & Observable Ridge across f/M_Pl:
+       f_bin [M_Pl]   frac min_dchi2  med_cs    med_dG0 med_|lamC|  med_dlnA med_|dGeff|
+    [ 0.08,  0.16)  11.1%    -12.91  0.0919  4.962e-01     1482.0 +3.832e-01   7.337e-02
+    [ 0.16,  0.21)  17.9%    -11.20  0.0768  1.383e-01      892.1 +1.481e-01   4.439e-02
+    [ 0.21,  0.26)   8.9%    -12.48  0.0514  1.058e-02      550.7 +1.766e-02   5.960e-03
+    [ 0.26,  0.34)   8.8%    -13.56  0.0363  3.149e-03      656.3 +4.664e-03   4.555e-03
+    [ 0.34,  0.46)   6.5%    -13.34  0.0336  9.369e-04      903.4 +2.112e-03   2.194e-03
+    [ 0.46,  0.62)   9.9%    -14.01  0.0362  7.989e-04     1455.8 +5.084e-03   5.797e-03
+    [ 0.62,  0.78)  23.7%    -13.72  0.0418  3.586e-03     5639.7 +1.558e-02   1.786e-02
+    [ 0.78,  0.90)   8.1%    -13.00  0.0361  2.097e-03     6449.1 +1.277e-02   1.504e-02
+    [ 0.90,  1.00)   5.3%    -10.59  0.0328  9.054e-04     7316.5 +6.504e-03   8.201e-03
+
+  Marginalized Posterior Credible Intervals (N = 7610 equal-weighted samples):
+    sigma_N/m_N   : med=0.04298 | 68%=[0.02305, 0.09079] | 95%=[0.01432, 0.1318]
+    f/M_Pl        : med=0.3892 | 68%=[0.1728, 0.7491] | 95%=[0.1382, 0.9625]  (32nd pct = 0.224 vs 2607.16191 >0.30)
+    theta_i       : med=2.219 | 68%=[1.727, 2.641] | 95%=[1.371, 2.937]
+    H0 [km/s/Mpc] : med=67.91 | 68%=[67.24, 68.59] | 95%=[66.04, 69.16]
+    Omega_DM h^2  : med=0.1199 | 68%=[0.1188, 0.1214] | 95%=[0.118, 0.1255]
+    f_EDE^peak    : med=0.00881 | 68%=[0.002693, 0.01904] | 95%=[0.0004419, 0.02907]
+    DeltaG_0/G_N  : med=0.00497 | 68%=[0.0004233, 0.2161] | 95%=[2.495e-07, 0.5826]
+    DeltaG_pk/G_N : med=0.01113 | 68%=[0.002241, 0.345] | 95%=[0.000431, 0.8866]
+    |lambda_C|    : med=1881 | 68%=[613.3, 8128] | 95%=[375.1, 1.501e+04] Mpc (1st pct = 343.2 Mpc, min = 252.9 Mpc)
+    Tachyonic frac: 73.6%
+    dlnA/dN|_0    : med=0.01727 | 68%=[0.001085, 0.1789] | 95%=[4.322e-07, 0.4585]
+    alpha_vel     : med=-0.02278 | 68%=[-0.2409, -0.001471] | 95%=[-0.5948, -5.839e-07]
+    |dG_eff_lin|  : med=0.01676 | 68%=[0.0005668, 0.06016] | 95%=[1.782e-07, 0.1933]
+    |dG_eff_8Mpc| : med=0.03642 | 68%=[0.0009943, 0.232] | 95%=[7.105e-07, 0.5727]
+    Phi_scr^sym   : med=0.1686 | 68%=[0.01349, 0.6836] | 95%=[0.006922, 1.88] (min = 2.9461e-03)
+    Max |Phi_MW|/Phi_scr^sym across ALL 7610 samples: 4.956e-04
+    Max |Phi_cl|/Phi_scr^sym across ALL 7610 samples: 3.462e-02
+
+[BLOCK 6] Definitive Posterior Exclusion & Stage-IV Discoverability Verdict
+  --- FULL POSTERIOR (CMB+DESI+DES-Dovekie) (N=7610, posterior weight = 100.0%) ---
+    Static warps conservative (dG0 > 1.7e-3)         :  67.83% excluded
+    Static warps fiducial     (dG0 > 7.7e-4)         :  81.18% excluded
+    Static+Vel linear (|dG_eff_lin| > 1.7e-3)        :  80.45% excluded
+    Static+Vel 8Mpc   (|dG_eff_8|   > 1.7e-3)        :  82.46% excluded
+    Static+Vel fiduc  (|dG_eff_lin| > 7.7e-4)        :  82.81% excluded
+    Rubin/Euclid Stage-IV static (dG0 > 3.0e-4)      :  85.40% testable
+    Rubin/Euclid Stage-IV vel   (|dlnA/dN| > 1.0e-3) :  84.35% testable
+    Euler-eq Stage-IV Rubin+DESI (|dlnA/dN| > 0.02)  :  47.57% testable
+  --- MODE 1 (f < 0.42 M_Pl) (N=3909, posterior weight = 51.4%) ---
+    Static warps conservative (dG0 > 1.7e-3)         :  84.09% excluded
+    Static warps fiducial     (dG0 > 7.7e-4)         :  89.18% excluded
+    Static+Vel linear (|dG_eff_lin| > 1.7e-3)        :  80.15% excluded
+    Static+Vel 8Mpc   (|dG_eff_8|   > 1.7e-3)        :  83.45% excluded
+    Static+Vel fiduc  (|dG_eff_lin| > 7.7e-4)        :  84.14% excluded
+    Rubin/Euclid Stage-IV static (dG0 > 3.0e-4)      :  92.45% testable
+    Rubin/Euclid Stage-IV vel   (|dlnA/dN| > 1.0e-3) :  87.39% testable
+    Euler-eq Stage-IV Rubin+DESI (|dlnA/dN| > 0.02)  :  68.41% testable
+  --- MODE 2 (f >= 0.42 M_Pl) (N=3701, posterior weight = 48.6%) ---
+    Static warps conservative (dG0 > 1.7e-3)         :  50.66% excluded
+    Static warps fiducial     (dG0 > 7.7e-4)         :  72.74% excluded
+    Static+Vel linear (|dG_eff_lin| > 1.7e-3)        :  80.76% excluded
+    Static+Vel 8Mpc   (|dG_eff_8|   > 1.7e-3)        :  81.41% excluded
+    Static+Vel fiduc  (|dG_eff_lin| > 7.7e-4)        :  81.41% excluded
+    Rubin/Euclid Stage-IV static (dG0 > 3.0e-4)      :  77.95% testable
+    Rubin/Euclid Stage-IV vel   (|dlnA/dN| > 1.0e-3) :  81.14% testable
+    Euler-eq Stage-IV Rubin+DESI (|dlnA/dN| > 0.02)  :  25.56% testable
+  --- CMB+DESI ONLY (zero SN) (N=3177, posterior weight = 100.0%) ---
+    Static warps conservative (dG0 > 1.7e-3)         :  54.89% excluded
+    Static warps fiducial     (dG0 > 7.7e-4)         :  66.82% excluded
+    Static+Vel linear (|dG_eff_lin| > 1.7e-3)        :  62.57% excluded
+    Static+Vel 8Mpc   (|dG_eff_8|   > 1.7e-3)        :  65.16% excluded
+    Static+Vel fiduc  (|dG_eff_lin| > 7.7e-4)        :  64.87% excluded
+    Rubin/Euclid Stage-IV static (dG0 > 3.0e-4)      :  72.40% testable
+    Rubin/Euclid Stage-IV vel   (|dlnA/dN| > 1.0e-3) :  66.98% testable
+    Euler-eq Stage-IV Rubin+DESI (|dlnA/dN| > 0.02)  :  34.34% testable
+
+  Per-Chain Stability Check across 4 Independent Ensembles:
+    Chain 0: static>1.7e-3 = 67.26%, static>7.7e-4 = 80.18%, stat+vel>1.7e-3 = 78.60%
+    Chain 1: static>1.7e-3 = 68.82%, static>7.7e-4 = 80.66%, stat+vel>1.7e-3 = 81.76%
+    Chain 2: static>1.7e-3 = 65.35%, static>7.7e-4 = 80.12%, stat+vel>1.7e-3 = 79.85%
+    Chain 3: static>1.7e-3 = 69.88%, static>7.7e-4 = 83.76%, stat+vel>1.7e-3 = 81.56%
+
+  Static-Only Surviving Island (dG0 <= 1.7e-3): 32.17% of posterior (N=2448)
+    f/M_Pl in island       : med=0.6042 | 68%=[0.3236, 0.8209] | 95%=[0.2017, 0.9652]
+    sigma_N/m_N in island  : med=0.03025 | 68%=[0.01749, 0.08997] | 95%=[0.007906, 0.1391]
+    dG0 in island          : med=0.0004274 | 68%=[3.551e-06, 0.001264] | 95%=[4.161e-08, 0.001578]
+    |dG_eff_lin| in island : med=0.0009273 | 68%=[1.06e-06, 0.01224] | 95%=[1.986e-08, 0.01794]
+    dlnA/dN|_0 in island   : med=0.001189 | 68%=[3.466e-06, 0.009955] | 95%=[4.798e-08, 0.01458]
+    Best dchi2 vs LCDM in static-surviving island: -10.98
+    Fraction of static survivors excluded by vel-drag (>1.7e-3): 48.04%
+    Fraction of static survivors excluded by fiducial (>7.7e-4): 41.50%
+
+  Joint Static+Vel Surviving Region (dG0<=1.7e-3 AND |dG_eff_lin|<=1.7e-3):
+    Surviving fraction = 16.71% (Excluded = 83.29%, N_surv=1272)
+    Best dchi2 vs LCDM in joint surviving region = -5.54 (Delta AIC = +0.46, vs unconstrained -8.01)
+
+  Strong Phantom-Crossing Subset (dchi2 <= -8.0, Delta AIC <= -2.0; N=1558, 20.5% of posterior):
+    Static warps conservative (dG0 > 1.7e-3)           :  95.70% excluded
+    Static warps fiducial     (dG0 > 7.7e-4)           : 100.00% excluded
+    Joint Static+Vel conserv  (either > 1.7e-3)        : 100.00% excluded
+    Rubin/Euclid Stage-IV static (dG0 > 3.0e-4)        : 100.00% testable
+
+ALL ASSERTIONS PASSED. Total runtime: 207.9 s
