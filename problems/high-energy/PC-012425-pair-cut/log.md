@@ -16,3 +16,7 @@ This record documents both the initial submission work (retrospective summary wi
 * Extended `verify.py` with a symbolic $4\times 4$ Dirac propagator time-ordered decomposition check in metric $(+---)$ and a toy nonzero-$(U_{33}, U_{34}, U_{44})$ finite-parameter check on the 6+55 collinear scalar section confirming $\det(E - D - U_L) = \det(E - D)\det(1 - U_L G_{0,L})$, exact recovery of $c_3 = 0.150000000000$ from a below-threshold level, and the coupled $T = U + U G_0 T$ resolvent identity. Re-ran `verify.py` remotely and saved fresh output to [check.txt](check.txt).
 
 The problem and prior work are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Second revision · 2026-12-30
+
+Removed the unmatched four-body mass shift from the low-order ansatz. Kept the shifted matrix only as a separate stress test. Checked the moving bare isobar denominator directly by eliminating the auxiliary state for five momenta.

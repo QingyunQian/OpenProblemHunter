@@ -29,9 +29,10 @@ for L,a in [(40,.2),(80,.2),(80,.1),(80,.05)]:
     # Witness design for an assumed lower bound 0.25 MeV on Ritz splitting.
     # hbar c < 198 MeV fm.  g^2 >= 1.
     gap=a*.25/198
-    R=ceil(sqrt(8*(2*B+500*B*(1+B/gap))))
+    R=ceil(sqrt(8*(2*B+10000*B*(1+B/gap))))
     Dminus=R**2/8-2*B
-    assert sqrt(2)*B/Dminus*(1+B/gap)<.004
+    e=sqrt(2)*B/Dminus*(1+B/gap)+.00004
+    assert e<.125 and e*17<.00309
     print('L=%.0f fm a=%.2f fm: n(R=2)=%d, design R=%d n=%d bits=%d'%
           (L,a,bound(L,a,2)[0],R,*bound(L,a,R)))
 print('A Z flavor-register bits at V=64')
@@ -68,3 +69,19 @@ for n in (4,8,10):
     y=y*np.exp(1j*rnd(np.angle(z)))
     print('rounded state n=%d norm error %.3g'%(n,np.linalg.norm(y-z)))
     assert np.linalg.norm(y-z)<.003
+# Independent arbitrary eigensolver phases must disappear before synthesis.
+def ref(w,x):
+    a=np.vdot(w,x)
+    return x*(a.conjugate()/abs(a))
+for i in range(256):
+    x=rng.normal(size=8)+1j*rng.normal(size=8)
+    x/=np.linalg.norm(x)
+    w=np.eye(8)[0]
+    y=x*np.exp(1j*rng.uniform(-pi,pi))
+    assert np.linalg.norm(ref(w,x)-ref(w,y))<1.e-13
+    v=x+1.e-5*(rng.normal(size=8)+1j*rng.normal(size=8))
+    v/=np.linalg.norm(v)
+    e=np.linalg.norm(x-v)
+    assert e < abs(x[0])
+    assert np.linalg.norm(ref(w,y)-ref(w,v))<=e*(1+2/abs(x[0]))
+print("Fixed reference invariance and perturbation estimates: 256")

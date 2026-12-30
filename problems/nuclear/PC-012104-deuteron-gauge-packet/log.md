@@ -7,3 +7,7 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 08:08 UTC. Separated the finite-link target and the auxiliary-cutoff stopping rule. Specified the phase convention and the extra error term for a prescribed interpolator.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Revision · 2026-12-30
+
+The reviewer identified phase freedom in the design example. Replaced the solver-dependent choice by a fixed reference, included the eigensolver error, recomputed all four design counts and exercised invariance and perturbation bounds on 256 complex vectors on a remote CPU. The branch gap and reference overlap remain conditional inputs.

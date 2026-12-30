@@ -6,6 +6,8 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Claim status: Partial result (formal Hamiltonian construction).** Keep the real relative pair momentum on both sides and eliminate the retained four-body block ($N\pi\pi\pi$ and $NN\bar N\pi$) only after box discretization. This yields a formal finite-volume quantization condition $\det_C[E - D - U_L(E)] = 0$ (equivalently $\det_C[1 - U_L(E)G_{0,L}(E)] = 0$ away from free poles) and a continuum scattering map via $T = U + U G_0 T$ and Haag–Ruelle wave-packet reduction, recovering the exact $N\pi$ upper branch point $s_2 = M^2 + 2m^2$. For the maximal-isospin $N\pi\pi$ ($I = 5/2$) test, `proof.md` specifies a minimal low-order finite-parameter ansatz for the $3\to 3$, $3\to 4$, and $4\to 4$ blocks of $U_L$ (couplings, UV counterterms, and a four-stage finite-volume-to-continuum workflow). Carrying out a numerical lattice-QCD $N\pi\pi$ fit and solving the coupled spin-$1/2$ continuum Faddeev/AGS integral equation numerically have **not** been performed here and remain open.
 
+In the minimal truncation the four-body block uses physical masses and $U_{44,L}=0$. The bare $\Delta$ in $P_{33}$ carries the pair momentum. The additional shifted-block test exercises the algebra only and is separate from this truncation.
+
 Run `python3 -B verify.py` using Python 3 with NumPy and SymPy. The script verifies the symbolic branch points, scalar and Dirac time-ordered propagator decompositions, the 6+55-state collinear scalar box section inside the left-hand cut ($s_2 = 17.25$), and a toy nonzero-$(U_{33}, U_{34}, U_{44})$ finite-parameter coupling-recovery and $T = U + U G_0 T$ check.
 
 ## Sources and scope

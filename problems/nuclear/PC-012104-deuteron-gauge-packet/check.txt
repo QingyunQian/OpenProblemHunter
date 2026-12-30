@@ -1,8 +1,8 @@
 link dimensions for R=0,1,2,3,4: 1 19 155 805 3136
-L=40 fm a=0.20 fm: n(R=2)=384000000, design R=8214616280753 n=8208000000 bits=47
-L=80 fm a=0.20 fm: n(R=2)=3072000000, design R=65716930246019 n=70272000000 bits=51
-L=80 fm a=0.10 fm: n(R=2)=24576000000, design R=743502192251564 n=605184000000 bits=54
-L=80 fm a=0.05 fm: n(R=2)=196608000000, design R=8411767071490308 n=5185536000000 bits=57
+L=40 fm a=0.20 fm: n(R=2)=384000000, design R=36736880825680 n=8616000000 bits=48
+L=80 fm a=0.20 fm: n(R=2)=3072000000, design R=293895046605419 n=73536000000 bits=51
+L=80 fm a=0.10 fm: n(R=2)=24576000000, design R=3325042886589226 n=631296000000 bits=54
+L=80 fm a=0.05 fm: n(R=2)=196608000000, design R=37618565965493328 n=5394432000000 bits=57
 A Z flavor-register bits at V=64
 2 1 1526
 4 2 1526
@@ -12,3 +12,4 @@ Largest ratio of actual sine to bound 0.5257749
 rounded state n=4 norm error 2.35e-05
 rounded state n=8 norm error 1.17e-05
 rounded state n=10 norm error 1.25e-05
+Fixed reference invariance and perturbation estimates: 256

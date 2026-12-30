@@ -134,3 +134,15 @@ assert np.max(abs(G_full-(G0_z+G0_z @ T_full @ G0_z)))<1e-12
 U_eff_z=U33_fit+(W/(z-E4-delta4)) @ W.T
 assert np.max(abs(G_full[:n,:n]-np.linalg.inv(np.diag(z-E3)-U_eff_z)))<1e-12
 print(f"toy finite-parameter fit c3={c3_fit:.12f} (true {c3_true:.2f}), det(1-U_L G0_L) and coupled T=U+U G0 T passed")
+# Minimal pole test and explicitly moving bare isobar.
+for P0,k0 in [(0.,0.),(1.,1.),(1.,-2.),(2.,0.),(-2.,3.)]:
+    m0=5.
+    mov=sqrt(m0**2+(P0-k0)**2)
+    spectator=sqrt(1.+k0**2)
+    zz=3.+.23j
+    block=np.array([[zz-2.,-.4],[-.4,zz-spectator-mov]])
+    assert abs(1/np.linalg.inv(block)[0,0]-(zz-2.-.16/(zz-spectator-mov)))<1e-12
+    assert (mov==m0)==(P0==k0)
+    if mov!=m0:
+        assert abs(1/(zz-spectator-mov)-1/(zz-spectator-m0))>1e-7
+print('Moving Delta Schur denominators: 5 passed')

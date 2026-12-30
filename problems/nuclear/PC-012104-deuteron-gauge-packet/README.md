@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-012104/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-A symmetry-sector encoding, variational spectral certificate and binary preparation circuit give a constructive if very expensive resource bound. The success probability is one. The certificate can be checked adaptively without inserting an empirical binding energy for the finite-lattice gap.
+A symmetry-sector encoding, variational spectral certificate and binary preparation circuit give a constructive if very expensive resource bound. The success probability is one. Each momentum branch is phased against a fixed microscopic reference with a certified nonzero overlap. The design count conditions on both the finite gap and overlap. The certificate can be checked adaptively without inserting an empirical binding energy for the finite-lattice gap.
 
 Run `python3 -B verify.py` using Python 3 with NumPy. The calculation checks selected identities and examples. The general argument is in the proof.
 
