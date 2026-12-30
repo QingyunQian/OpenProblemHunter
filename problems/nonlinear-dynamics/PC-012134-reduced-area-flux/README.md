@@ -1,10 +1,12 @@
-# PC-12134 · A reduced-area and flux classification with hyperbolic orbits
+# PC-12134 · A reduced-area and flux reduction with hyperbolic orbits
+
+**Partial result.** The quotient data still contain the family of reduced heights h. A comparison requires finding the quotient diffeomorphism b and the reparametrization g simultaneously. The area and phase obstructions test reconstruction once those data are supplied. I do not extract invariants deciding this remaining equivalence or give realization conditions for an independent family of glued Reeb graphs.
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-012134/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-Complete smooth data and a realization test for the class in PC-12134. The inputs are three-dimensional quotient data, circle transition phases, reduced areas, one scalar height and an abelian class of one-forms. The differential realization obstruction is a scalar integral on each slice, including punctured critical slices. The height comparison uses the same base change on all sheets.
+A quotient reduction and a conditional reconstruction test for the class in PC-12134. The inputs are three-dimensional quotient data, circle transition phases, reduced areas, one scalar height and an abelian class of one-forms. The differential realization obstruction is a scalar integral on each slice, including punctured critical slices. The height comparison uses the same base change on all sheets.
 
 The invariants can be infinite-dimensional. A proposed comparison can be tested using fixed linear and normal-bundle models, maps in three dimensions and abelian equations. Run `python3 -B verify.py` with SymPy for independent local checks.
 

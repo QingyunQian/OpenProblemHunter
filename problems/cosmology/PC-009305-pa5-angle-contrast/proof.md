@@ -1,5 +1,7 @@
 # A PA5 differential rotation survives covariance bounds but the cut shift is small
 
+**Partial result.** The PA5 data quantify a differential band angle and constrain its response to changing the multipole range. They do not distinguish a particular hardware cause. Identifying that cause remains open.
+
 ## Separate the two null tests
 
 Use the four-angle statistical fits in [ACT DR6, Sec. 4.4, Eq. (9), Fig. 9](https://arxiv.org/pdf/2503.14452). Table 1 changes the polarization minima of PA5 f090 and f150 from 1000 and 800 to 500. Let \(D=\psi_{150}-\psi_{090}\). Test separately \(D=0\) and stability of \(D\) across cuts. The latter is not a comparison of two independent sky realizations.

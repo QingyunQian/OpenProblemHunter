@@ -1,5 +1,7 @@
 # A unitarity test and a joint density fit for resonant YO loss
 
+**Partial result.** The fitted common density scale is free. This gives a conditional unitarity and calibration test. Burau et al. already showed that p resonances can fit the ratio. Whether a resonance explains the absolute excess is unresolved.
+
 At the central temperature there are three distinct questions. Can a common change in the density scale explain the apparent absolute excess? Yes, within the quoted errors if the scale is free. Can extra p loss alone give the central contrast with the other waves fixed at perfect absorption? No in the radial model below. Can a partially reflecting potential with a p resonance fit both central values? Yes, with a change of scale and **suppression of even loss**. The two numbers do not establish which dynamics occurred.
 
 ## Invert the experiment first
@@ -9,9 +11,9 @@ Use the assumptions of Burau et al., Eqs. (4)–(6), in particular spin-independ
 \[
  K_m=(4e+2o)/3,\quad K_p=2e,\quad R=K_m/K_p=2/3+o/(3e)
 \]
-where the subscript \(p\) here denotes polarization. The per-particle two-body decay is \(K n_{\rm true}\). Hence the reported coefficient is \(C K\) with \(C=n_{\rm true}/n_{\rm used}\). This also holds for a constant scale in the effective trap density. With one common \(C\), the Fig. 3 values \(5.4\pm1.5,3.2\pm1.0\) imply centrally
+where the subscript \(p\) here denotes polarization. The per-particle two-body decay is \(K n_{\rm true}\). Burau et al. Eq. (7) write the quadratic loss as \(2k_2 n^2\). Substituting \(n_{\rm true}=C n_{\rm used}\) and dividing the density equation by \(C\) gives the reported coefficient \(k_2=C K/2\) with \(C=n_{\rm true}/n_{\rm used}\). This also holds for a constant scale in the effective trap density. With one common \(C\), the Fig. 3 values \(5.4\pm1.5,3.2\pm1.0\) imply centrally
 \[
- Ce=1.6,\qquad Co=3(5.4)/2-3.2=4.9,\qquad o/e=3.0625.
+ Ce=3.2,\qquad Co=3(5.4)-2(3.2)=9.8,\qquad o/e=3.0625.
 \]
 Changing a common calibration cannot change this last number. A differential calibration \(C_m/C_p\) would multiply the predicted \(R\), requiring 1.6875 for a model with equal true rates to give the central data. For imperfect mixing replace \(1/q\) by the population purity \(\sum f_i^2\) in the pair counts at that instant. Increasing it reduces the contrast when \(o>e\).
 
@@ -22,7 +24,7 @@ Use the entrance-channel coefficient \(\pi\hbar(2\ell+1)P_\ell/(\mu k)\), before
  K_\ell=(2\ell+1)U\int_0^\infty e^{-a}P_\ell(a k_BT)\,da,\qquad
  U=\frac{\sqrt{2\pi}\hbar^2}{\mu^{3/2}\sqrt{k_BT}}.
 \]
-At 5.8 μK, \(U=1.21198\) in our units. If only p carries odd loss, the central pair requires \(C\ge 4.9/(3U)=1.348\). More generally, for known higher odd contribution \(H\), one needs \(4.9/C\le3U+H\). This bound requires no line shape.
+At 5.8 μK, \(U=1.21198\) in our units. If only p carries odd loss, the central pair requires \(C\ge 9.8/(3U)=2.6953\). More generally, for known higher odd contribution \(H\), one needs \(9.8/C\le3U+H\). This bound requires no line shape.
 
 For a concrete test take the isotropic potential in Eq. (1) of the experiment. With \(x=r/\beta_6,\ \beta_6=(2\mu C_6/\hbar^2)^{1/4}\), the energy unit \(E_6=\hbar^2/(2\mu\beta_6^2)\) is fixed by the reported barrier. Maximizing \(2/x^2-1/x^6\) gives \(E_6/k_B=4.2/[2(2/3)^{3/2}]\) μK. Solve
 \[
@@ -38,26 +40,26 @@ This tends to \(x^{3/2}e^{i/(2x^2)}\), carrying unit inward flux. At large radiu
 \]
 The phase refers to this inward basis. It should not be substituted directly for the phase in Fig. 4.
 
-| short range | s | p | d | f | g | mixed | polarized |
+| short range | s | p | d | f | g | mixed K | polarized K |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | absorbing | .94562 | 1.39159 | .33109 | .01691 | .00031 | 2.64171 | 2.55405 |
 | \(y=.20,\ \phi=-2.72556\) | .64384 | 2.45136 | .15761 | .00350 | .00014 | 2.70537 | 1.60318 |
 
 Holding all but p in the first row fixed gives \(e=1.27703,\ H\simeq.01692\). One needs \(o=3.911\), above \(3U+H\simeq3.653\). The largest possible ratio is **1.6202** rounded up. This excludes a p-only change for the exact central values under the specified assumptions. It is a small discrepancy relative to the experimental errors.
 
-For the second row fix \(y\) and solve the single contrast equation for the common phase. The p round-trip phase \(\arg(e^{i\phi}D^*/A)\) crosses \(\pi\) between collision energies 5.18 and 5.50 μK to the accuracy of the grid. Destructive interference in the denominator raises the two bracketing probabilities from .445 and .469 to .976 and .985. This is a broad p-wave resonant enhancement near the barrier. Thermal p loss rises by a factor 1.762. Even loss falls enough for **both** observations to be reproduced with \(C=1.9960\). The actual increase in mixed loss over absorption here is only 2.41%. Attributing the entire absolute excess to resonant p loss would give a misleading interpretation.
+For the second row fix \(y\) and solve the single contrast equation for the common phase. The p round-trip phase \(\arg(e^{i\phi}D^*/A)\) crosses \(\pi\) between collision energies 5.18 and 5.50 μK to the accuracy of the grid. Destructive interference in the denominator raises the two bracketing probabilities from .445 and .469 to .976 and .985. This is a broad p-wave resonant enhancement near the barrier. Thermal p loss rises by a factor 1.762. Even loss falls enough for **both** observations to be reproduced with \(C=3.9921\). The actual increase in mixed loss over absorption here is only 2.41%. Attributing the entire absolute excess to resonant p loss would give a misleading interpretation.
 
 ## Calibration and uncertainty
 
-For a prediction vector \(v\) and measured pair \(d\) use \(C_*=(v^TWd)/(v^TWv)\). The table uses the inverse marginal variances as diagonal weights \(W\), with a free common positive scale. Costs are \((d-C_*v)^TW(d-C_*v)\).
+Convert radial predictions to $K/2$ for the following fit. The published universal values are already in that convention. For a prediction vector \(v\) and measured pair \(d\) use \(C_*=(v^TWd)/(v^TWv)\). The table uses the inverse marginal variances as diagonal weights \(W\), with a free common positive scale. Costs are \((d-C_*v)^TW(d-C_*v)\).
 
 | prediction at 5.8 μK | \(C_*\) | cost |
 |---|---:|---:|
 | paper's quoted (1.3,1.3) | 2.982 | 1.489 |
-| radial absorption above | 1.508 | 1.316 |
-| fitted reflecting example | 1.996 | 0 |
+| radial absorption above | 3.016 | 1.316 |
+| fitted reflecting example | 3.992 | 0 |
 
-There is a significant **absolute normalization difference** between the quoted universal values and this independent entrance-channel model. For comparison the same radial calculation with \(q=12\) at 3.7 and 14.5 μK gives 2.51 and 3.11 versus the paper's universal 1.3 and 1.5. This is a numerical scale check only, using the same barrier. Its origin is not inferred. If one anchors the entire radial model to the paper's polarized universal 1.3 by a common multiplier \(1.3/2.55405\), the reflecting example needs \(C=3.922\) with unchanged contrast. The scale estimates are conditional requirements, **not measurements of calibration error**. In particular a tight independent density calibration could reject these fits.
+At 5.8 μK the absorbing radial prediction is $(1.321,1.277)$ in reported units, consistent with the rounded universal values. With twelve spin states at 3.7 and 14.5 μK the corresponding numbers are 1.256 and 1.555 versus the published 1.3 and 1.5. The apparent factor of two was a convention error. Rescaling to the polarized anchor by $1.3/1.27703$ gives a reflecting fit with $C=3.922$. None of these fitted scale factors measures the density calibration independently.
 
 Even without a likelihood, the two marginal one-error intervals overlap on [3.9,4.2]. With jointly Gaussian residual errors of correlation \(\rho_c\) after allowing the common scale, the equal-rate test uses \(2.2/\sqrt{3.25-3\rho_c}\), only 1.22 at zero correlation. It exceeds 1.96 for \(\rho_c>0.6634\). A common multiplicative nuisance must not also be counted as independent scatter. There is no basis here to assign a particular residual covariance or calibration prior. The reflecting example fits the only independent contrast, so zero cost is not a detection. An odd-channel Feshbach feature or a change in even-channel rates can also affect the contrast.
 
@@ -65,7 +67,7 @@ Even without a likelihood, the two marginal one-error intervals overlap on [3.9,
 
 Keep the same short-range parameters and alternate the two preparations at each temperature. These are predictions, distinct from the experimental temperature series for the other rotational state.
 
-| μK | absorption ratio | reflecting ratio | reflecting mixed coefficient before calibration |
+| μK | absorption ratio | reflecting ratio | reflecting mixed K before calibration (divide by two for k₂ at C = 1) |
 |---:|---:|---:|---:|
 | 1.5 | .851 | 1.449 | 2.753 |
 | 3.7 | .997 | 1.739 | 2.826 |

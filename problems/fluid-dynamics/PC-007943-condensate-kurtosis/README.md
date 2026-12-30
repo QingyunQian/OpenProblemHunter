@@ -1,5 +1,7 @@
 # PC-7943 · How common vortex circulation separates longitudinal and transverse tracer kurtoses
 
+**Partial result.** The winding reconstruction gives a positive longitudinal component for the sampled ensembles. Full density-weighted fields give negative longitudinal excess in all five ensembles. The observed plateau and second moments are not reproduced. For the paired estimate H = 0.262 the 95% bootstrap interval is [−0.016, 0.590]. In the cutoff ensemble H = 0.065 and the longitudinal excess falls from 0.47 to 0.33. These data do not establish a robust winding contrast.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007943/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)

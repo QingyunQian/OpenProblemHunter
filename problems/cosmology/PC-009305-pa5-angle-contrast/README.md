@@ -1,5 +1,7 @@
 # PC-9305 · A PA5 differential rotation survives covariance bounds but the cut shift is small
 
+**Partial result.** The PA5 data quantify a differential band angle and constrain its response to changing the multipole range. They do not distinguish a particular hardware cause. Identifying that cause remains open.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-009305/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)

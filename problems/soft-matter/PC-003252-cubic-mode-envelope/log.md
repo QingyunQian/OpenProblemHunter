@@ -9,3 +9,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 16:01:54 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+The definitions permit different edges at the same low-frequency power. The model cores decouple from the host through third order. The illustrative search law assumes a competitor count, score range and sample size. No fit to a measured mode search or explanation for an observed edge near 0.4 in a specific glass is claimed.

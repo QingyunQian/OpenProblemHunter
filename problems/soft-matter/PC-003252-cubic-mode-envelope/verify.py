@@ -133,3 +133,5 @@ if __name__=='__main__':
     else:
         verify()
         report(Path(__file__).with_name('survey.csv'))
+    for competitors in (2,4,8):
+        print("assumed competitors",competitors,"median at 35",2*(1-2**(-1/35))**(2/(competitors+1)))

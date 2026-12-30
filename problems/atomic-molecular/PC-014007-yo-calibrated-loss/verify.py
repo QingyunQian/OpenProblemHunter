@@ -46,6 +46,9 @@ def pair(K):
     E=K[::2].sum()
     O=K[1::2].sum()
     return np.array([(4*E+2*O)/3,2*E])
+def reported(K):
+    # Eq. (7): a density decay coefficient K corresponds to k2=K/2.
+    return pair(K)/2
 def profile(y):
     obs=np.array([5.4,3.2]);err=np.array([1.5,1.])
     a=sum(y*obs/err**2)/sum((y/err)**2)
@@ -57,14 +60,17 @@ def ratios(k):
 def branch(M,y):
     return brentq(lambda x: ratios(rate(M,y,x))-5.4/3.2,-3.1,-2.59)
 def main():
-    print('unit',unit(5.8),'density floor for p',4.9/(3*unit(5.8)))
+    Ce,Co=3.2,3*5.4-2*3.2
+    assert np.allclose(reported(np.array([Ce,Co])),[5.4,3.2])
+    print('Ce, Co, o/e',Ce,Co,Co/Ce)
+    print('unit',unit(5.8),'density floor for p',Co/(3*unit(5.8)))
     print('density using reported universal rates',profile(np.array([1.3,1.3])))
     for n,lo,hi,j in [(80,.11,18,7),(144,.085,24,8),(200,.075,30,9)]:
         M=amplitudes(n=n,L=j,x0=lo,xf=hi)
         phi=branch(M,.2)
         for y,angle in [(1,0),(.20,phi)]:
             K=rate(M,y,angle)
-            print(n,y,angle,'l rates',K[:5],pair(K),profile(pair(K)))
+            print(n,y,angle,'l rates',K[:5],"K",pair(K),"k2",reported(K),profile(reported(K)))
         print('p response with reflection vs absorbing',K[1]/rate(M,1,0)[1])
         print('relative phase at p threshold',np.angle(M[1][1,0]*np.exp(1j*phi)))
         print('L tail',K[5:].sum())
@@ -79,12 +85,12 @@ def main():
     V=rate(M,1,0)
     H=V[3::2].sum()
     print('p only max ratio, E max, odd required',2/3+(3*unit(5.8)+H)/(3*V[::2].sum()),(3*unit(5.8)+H)/3.0625,V[::2].sum()*3.0625)
-    print('scale on reported pol anchor',profile(pair(K))[0]*pair(V)[1]/1.3)
+    print('scale on reported pol anchor',profile(reported(K))[0]*reported(V)[1]/1.3)
     print('95 percent rho threshold',(3.25-(2.2/1.96)**2)/3)
     assert 5.4/3.2>2/3+(3*unit(5.8)+H)/(3*V[::2].sum())
     for T in (1.5,3.7,5.3,5.8,6.3,8.3,14.5):
         M=amplitudes(temp=T,n=128,L=8,x0=.095,xf=22)
         A=rate(M,1,0)
         U=rate(M,.2,phi)
-        print('T',T,'absorb',pair(A),ratios(A),'resonant',pair(U),ratios(U),'q12',13/12*A[::2].sum()+11/12*A[1::2].sum())
+        print('T',T,'absorb',reported(A),ratios(A),'resonant k2',reported(U),ratios(U),'q12 k2',(13/12*A[::2].sum()+11/12*A[1::2].sum())/2)
 main()

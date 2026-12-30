@@ -1,8 +1,10 @@
 # Turbulent transport weakens flux-frozen amplification in a dynamo-free collapse
 
+**Partial result.** In the planar collapse model, mixing increases the loss of the mean-zero axial fluctuation relative to direct diffusion of the initial mode. A uniform axial field undergoes exactly flux-frozen compression. The normal field is a passive scalar in the rescaled variables. The fixed-time deficit disappears in the ideal limit, so high magnetic Reynolds number amplification remains open.
+
 ## Existence result
 
-Yes, at finite magnetic diffusivity. I exhibit a self-gravitating planar contraction in which the compensated field cannot grow at all. Mixing by the nonlinear velocity field nevertheless produces an additional, strictly positive deficit in compressional amplification, beyond direct diffusion of the initial length scale. This separates transport from dynamo saturation.
+Restrict the slowdown statement to the compensated fluctuation at positive diffusivity. I exhibit a self-gravitating planar contraction in which the compensated field cannot grow at all. Mixing by the nonlinear velocity field nevertheless produces an additional, strictly positive deficit in compressional amplification, beyond direct diffusion of the initial length scale. This separates transport from dynamo saturation.
 
 The field is **normal to the collapsing plane**. Consequently its ideal compression exponent is one, since flux threads a contracting area and the uncontracted length stays fixed. The conclusion concerns rms field, not a change of the global signed flux. It does not require a resistivity-independent reconnection rate.
 
@@ -27,6 +29,13 @@ $$
 where all derivatives are comoving. In the first equation, differentiating $a^{-1}\mathbf u$ along a trajectory cancels its $H$ term against advection of the background, leaving $a^{-3}$ times the peculiar acceleration. In the second, the ideal compression term $-B_z\nabla\cdot\mathbf v=-2HB_z$ cancels the derivative of $a^{-2}$. There is no stretching source and no seed in any other field component. These reductions work at finite magnetic amplitude with the pressure constraint. They require neither a prescribed turbulent diffusivity nor an imposed dynamo law.
 
 ## Strict excess loss and where the flux goes
+
+For nonzero net flux write $b=\bar b+b'$ with $\bar b$ the spatial mean. Incompressibility and periodic boundaries give $\partial_\tau\bar b=0$. The advection and diffusion operators annihilate constants, so the same scalar equation holds for $b'$. Consequently
+$$
+ \langle B_z^2\rangle=a^{-4}\left(\bar b^2+\langle (b')^2\rangle\right),
+ \qquad \langle B_z\rangle=a^{-2}\bar b .
+$$
+The uniform term has no extra transport loss, for every velocity. If $b'$ is initially zero it remains zero. For initial data $b_0+\sin\xi_1$, the mean-square deficit relative to the corresponding unmixed solution comes entirely from the sine component. A deficit of rms amplification therefore cannot be interpreted as a loss of the global signed flux.
 
 Start with $b(\xi,0)=\sqrt2\sin\xi_1$. Write $\langle\cdot\rangle$ for the comoving area average and $M=\langle b^2\rangle$. Its mean remains zero. Integration by parts gives
 $$

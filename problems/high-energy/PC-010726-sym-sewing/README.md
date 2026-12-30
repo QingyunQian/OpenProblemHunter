@@ -1,10 +1,12 @@
 # PC-10726 · Exceptional transvections from marked SYM vertices
 
+**Partial result.** The marked products give the split exceptional Lie brackets. KLT reproduces the known single-soft zero and antisymmetric double-soft identity. The finite nonlinear action uses the standard supergravity coset construction as additional input. Deriving the scalar representative from the two Yang–Mills factors and simultaneous limits of three or more scalars remain open here.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-010726/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-An operation on the two branches of the three-point SYM amplitudes determines the 70 noncompact maps on the electric and magnetic vector slots. Their bracket and real form give the split exceptional algebra. Exponential factorization yields the nonlinear shifts and compact compensator. A separate computation of KLT soft residues recovers the bracket on every hard state, with higher soft insertions determined recursively.
+An operation on the two branches of the three-point SYM amplitudes determines the 70 noncompact maps on the electric and magnetic vector slots. Their bracket and real form give the split exceptional algebra. Assuming the standard scalar coset, exponential factorization gives the nonlinear shifts and compact compensator. A separate computation of KLT soft residues recovers the bracket on every hard state.
 
 Run `python3 -B verify.py` using Python 3.12 with SymPy. The calculation checks selected identities and examples. The general argument is in the proof.
 

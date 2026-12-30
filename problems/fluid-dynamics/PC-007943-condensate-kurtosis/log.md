@@ -11,3 +11,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - 14:17 UTC. Varied the potential increment at fixed mixed moments and computed all six longitudinal sign changes from the fourth cumulant polynomials. This additional test used GPT-6 and remote CPU numerical algebra.
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+The winding reconstruction gives a positive longitudinal component for the sampled ensembles. Full density-weighted fields give negative longitudinal excess in all five ensembles. The observed plateau and second moments are not reproduced. For the paired estimate H = 0.262 the 95% bootstrap interval is [−0.016, 0.590]. In the cutoff ensemble H = 0.065 and the longitudinal excess falls from 0.47 to 0.33. These data do not establish a robust winding contrast.

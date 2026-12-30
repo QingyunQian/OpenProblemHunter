@@ -1,5 +1,7 @@
 # Cubic-mode selection and the apparent 0.4 edge
 
+**Partial result.** The definitions permit different edges at the same low-frequency power. The model cores decouple from the host through third order. The illustrative search law assumes a competitor count, score range and sample size. No fit to a measured mode search or explanation for an observed edge near 0.4 in a specific glass is claimed.
+
 ## Result
 
 The value $2/5$ cannot be assigned to the stated class of glasses. There are two distinct selection effects. A weakly cubic core must compete with other directions to be a local minimum at all. Even when it is a strict minimum it can have a small basin of attraction in a search. Neither effect implies a fixed positive edge. Below I derive the angular test, construct thermodynamic distributions with and without a gap at the same low-frequency power law, and test for below-envelope modes in the interacting model in the question's second reference. The latter test concerns finite systems. No particular thermodynamic disorder law, quench, sampling algorithm or order of frequency and volume limits was specified.
@@ -65,7 +67,9 @@ For comparison, in the harmonic metric write $v=H^{1/2}z$. The normalized iterat
  F_{\rm rec}(x)=(x/2)^{5/2},\qquad
  {\rm median}(\eta_{\min})=2(1-2^{-1/M})^{2/5}.
 \]
-For 35 recovered targets this gives 0.415 and a 0.532 probability of a minimum above 0.4. The edge still tends to zero. This is a solvable competition mechanism with specified seed statistics. It gives a discriminant, a minimum decreasing as $M^{-2/5}$ and a tail sensitive to the probe, unlike a hard support gap. The four competitors and the 35 targets are illustrative. There is no assumption that the reference searches have that exact law.
+With $K$ independent uniform competitors on that assumed range the winning weight is $(\eta/2)^{K/2}$. Multiplying the unrestricted density proportional to $\eta^{-1/2}$ by this weight and normalizing gives $F_{\rm rec}(x)=(x/2)^{(K+1)/2}$ and median minimum $2(1-2^{-1/M})^{2/(K+1)}$. At $M=35$ it changes from about 0.15 to 0.84 as $K$ ranges from two to eight. Neither the common score range nor these counts have been inferred from a mode search.
+
+For the illustrative choice $K=4$ and 35 recovered targets this gives 0.415 and a 0.532 probability of a minimum above 0.4. The edge still tends to zero. This is a solvable competition mechanism with specified seed statistics. It gives a discriminant, a minimum decreasing as $M^{-2/5}$ and a tail sensitive to the probe, unlike a hard support gap. The four competitors and the 35 targets are illustrative. There is no assumption that the reference searches have that exact law.
 
 ## 4. Direct tests in the interacting oscillator model
 
@@ -104,4 +108,4 @@ As a separate check, [the survey](survey.csv) uses eight disorders per size and 
 
 The same interaction model yields both apparent floors near 0.4 and exceptions depending on preparation and sample. The Gaussian widths describe initializations, not calibrated melt temperatures. Searches can miss minima, counts are correlated and there is no monotone finite-size inference here. In particular the survey does not reproduce the single $N=8192$ sample of Fig. 1 in the second reference. Neither its strict thermodynamic edge nor that of any particular atomistic liquid is inferred from the table.
 
-**Conclusion.** Angular competition is an exact filter. Search competition can turn a continuous tail into an apparent envelope of the quoted size. An actual positive edge needs further statistical or structural information, such as the conditional support restriction above. The general thermodynamic question has no unique positive answer and the observations do not identify a unique microscopic source for the measured envelope.
+**Conclusion.** Angular competition is an exact filter. The competition calculation illustrates parameter sensitivity and does not predict the measured envelope. An actual positive edge needs further statistical or structural information, such as the conditional support restriction above. The general thermodynamic question has no unique positive answer and the observations do not identify a unique microscopic source for the measured envelope.

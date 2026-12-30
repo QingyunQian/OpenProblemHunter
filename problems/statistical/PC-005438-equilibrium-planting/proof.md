@@ -4,7 +4,7 @@
 
 The answer about preparation is exact at finite \(N\). **Changing the ROM from joint annealing to conditional planting cannot change either scatter plot in equilibrium.** This holds for the entire post-preparation trajectory law, even after selection on \(q>q_{\rm EA}\). Thus the stated contrast survives if both systems are planted. The difference between the two sampling algorithms cannot generate it.
 
-A second, quantitative point is that the fixed-overlap and temperature branches can be much closer for the ROM than in the spherical model. One must hold the overlap, rather than its unconstrained saddle source, fixed in the spin trace. This distinction matters for the interpretation of the supposed branch selection. The finite-\(N\) argument comes first and is independent of replica calculations.
+The replica-symmetric calculation below compares two continuations at the same overlap. The size of the split depends on how displacement and response are normalized. The equilibrium equivalence does not rely on a ranking of the two models.
 
 ### 1. Plant the ROM instead of changing the spherical model
 
@@ -96,7 +96,7 @@ For the spherical three-spin model with the leading thermodynamic covariance \(f
 
 The nonzero saddle satisfies \(T^2=3q(1-q)/2\). This section uses the same thermodynamic spherical reference as the comparison curves. It does not assume an exactly rotation-invariant finite diluted sample.
 
-### 3. Magnitude of the intrinsic difference
+### 3. Sensitivity to the overlap step
 
 To compare the two probes at the same \(q\), start on the high-overlap branch, move up by 20% of the remaining distance to one, then evaluate the two responses at the original temperature and at the temperature making that \(q\) a saddle. The displacement is a diagnostic, independent of any digitized scatter. The [verifier](verify.py) also prints a 10% displacement and the effect of substituting the unconstrained source away from the saddle.
 
@@ -107,6 +107,19 @@ To compare the two probes at the same \(q\), start on the high-overlap branch, m
 | ROM 0.23 | .94689 | .95751 | .08539, .12405 | .09312, .13554 |
 | Spherical 0.59 | .63392 | .70713 | .28699, .39428 | .33760, .46816 |
 
-The ROM fixed-overlap response is close to the temperature curve, differing by about 3–8.5%, compared with 15–16% in the spherical example. At 0.21, inserting the unconstrained source in the ROM trace instead gives .04949, .07185, even reversing the side of the temperature curve. In the Ising trace the local field distribution must itself adjust to the atypical overlap. In the spherical entropy the overlap fixes the Gram determinant directly. Thus an apparent preference for the temperature curve is especially sensitive to the continuation used to represent the ROM landscape. One need not posit a preparation-dependent sampling of different saddles to obtain it.
+The raw relative differences use unequal overlap displacements. To compare each split to the motion of the temperature curve over the same step, define
+\[
+ D=(\chi_{\rm fixed}-\chi_T)/(\chi_T-\chi(q_{\rm EA})).
+\]
+The starting value is shared by both continuations. The diagnostic at the 20% choice is
 
-The exact conclusion is narrower and stronger than any particular RS prediction. Taking the observed scatter as stated in the question, the contrast persists under a matched equilibrium planting of both models. Its remaining sources are the model-dependent statistics of the sampled states and their finite-size and observation effects. The scatter alone does not establish a distinct thermodynamic large-deviation phase or exact equality with a temperature branch. The calculation identifies a specific intrinsic curvature difference while excluding the proposed algorithmic explanation in equilibrium.
+| System | Overlap step | D, FP | D, M |
+|---|---:|---:|---:|
+| ROM .19 | .003898 | .09182 | .09398 |
+| ROM .21 | .006464 | .12621 | .12880 |
+| ROM .23 | .010623 | .14298 | .14495 |
+| Spherical .59 | .073217 | .09836 | .10042 |
+
+The spherical comparison lies within the range of ROM values. The verifier also reports the ten-percent steps. I withdraw the model ranking. There is no weighting here by the empirical spread of the simulated overlaps. At ROM temperature .21 the unconstrained source would give .04949 and .07185 at the displaced point, showing why the spin-trace constraint matters even within a single model.
+
+The exact conclusion is narrower and stronger than any particular RS prediction. Taking the observed scatter as stated in the question, the contrast persists under a matched equilibrium planting of both models. Its remaining sources are the model-dependent statistics of the sampled states and their finite-size and observation effects. The scatter alone does not establish a distinct thermodynamic large-deviation phase or exact equality with a temperature branch. The exact protocol identity excludes the proposed change of equilibrium sampling as the source of the contrast.

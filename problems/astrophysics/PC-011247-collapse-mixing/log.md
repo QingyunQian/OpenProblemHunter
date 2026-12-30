@@ -7,3 +7,7 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 12:03–12:04 UTC. Ran the three resolutions on a single remote CPU thread. Positive-diffusivity exponents changed by at most 0.000013511 on the last refinement. The ideal variance control and integrated dissipation tests passed.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Revision · 2026-12-30
+
+In the planar collapse model, mixing increases the loss of the mean-zero axial fluctuation relative to direct diffusion of the initial mode. A uniform axial field undergoes exactly flux-frozen compression. The normal field is a passive scalar in the rescaled variables. The fixed-time deficit disappears in the ideal limit, so high magnetic Reynolds number amplification remains open.

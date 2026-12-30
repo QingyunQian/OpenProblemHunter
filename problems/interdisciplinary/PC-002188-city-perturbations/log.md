@@ -7,3 +7,7 @@ This is a retrospective record of public mathematical work and observed checks, 
 * 2026-12-29 07:54 UTC. Ran the single-thread remote city simulation. All sixteen calibrations and mechanisms reproduced held-out paths over twelve steps. Restriction to the larger half of each sample shifted the apparent slopes and the residual correction removed those shifts.
 
 The problem and the prior work used here are linked in [README.md](README.md). The verifier and its [captured output](check.txt) are included for independent review.
+
+## Revision · 2026-12-30
+
+The retentions 0.70 and 0.55 and the couplings g and h are assumptions. The four country exponent pairs locate the fixed points and influence the size of a composition shift. They do not change the predicted impulse responses. All four causal hypotheses remain open for the actual countries.

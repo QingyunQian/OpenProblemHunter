@@ -1,6 +1,8 @@
-# A reduced-area and flux classification with hyperbolic orbits
+# A reduced-area and flux reduction with hyperbolic orbits
 
-Use $S^1=\mathbb R/2\pi\mathbb Z$ and $\iota_{\xi}\omega=-dJ$ for the generator. We give a classification by smooth objects in dimension at most three and standard fixed-set models. It retains the reduced surfaces. It works with arbitrary multiplicities of critical orbits on a level and need not produce a finite list of numbers.
+**Partial result.** The quotient data still contain the family of reduced heights h. A comparison requires finding the quotient diffeomorphism b and the reparametrization g simultaneously. The area and phase obstructions test reconstruction once those data are supplied. I do not extract invariants deciding this remaining equivalence or give realization conditions for an independent family of glued Reeb graphs.
+
+Use $S^1=\mathbb R/2\pi\mathbb Z$ and $\iota_{\xi}\omega=-dJ$ for the generator. We reduce the problem to comparison of smooth objects in dimension at most three and standard fixed-set models. It retains the reduced surfaces. It works with arbitrary multiplicities of critical orbits on a level and need not produce a finite list of numbers.
 
 ## 1. The reduced objects
 
@@ -90,6 +92,6 @@ For an actual system take its circle quotient. The equivariant symplectic neighb
 
 Conversely construct the circle space over $B$ from the given transition phases and attach the standard fixed neighborhoods using the specified deleted identifications. Locally over $X$ the result is one of the indicated smooth models, so it is Hausdorff by separation over $X$ or within one such model, and second countable by a countable cover. Its orbit projection is proper by compactness of the group, and the space is connected by connectedness of $X$ and the circle orbits. The dense free part gives effectiveness. Forms glue by (2) and the deleted identifications. The two pulled-back functions commute since $h$ is invariant. The jet tests give precisely the rank and singularity requirements, and $J$ is proper. Every choice of the last class works.
 
-Any equivalence preserving $J$ intertwines the circle flows and therefore induces the listed quotient and bundle comparisons. Its restrictions supply model changes by Section 3, and (4) vanishes for its own bundle map. Conversely a successful comparison gives the global symplectomorphism by the phase correction, extending by the matched model germs. This proves the classification and realization statements.
+Any equivalence preserving $J$ intertwines the circle flows and therefore induces the listed quotient and bundle comparisons. Its restrictions supply model changes by Section 3, and (4) vanishes for its own bundle map. Conversely a successful comparison gives the global symplectomorphism by the phase correction, extending by the matched model germs. This lifts a supplied quotient comparison. The remaining search for the comparison is not solved.
 
 As a check over a fixed quotient marking, take $X=\mathbb R\times T^2$, trivial bundle, $h=\cos x+2\cos y$, $\sigma=dx\wedge dy$, and $\lambda=a\,dx$. The reduced saddles are nondegenerate. The phase criterion between two parameters is exactly $a-a'\in\mathbb Z$, by integration along the $x$-circle and the phase $(a-a')x$. This illustrates the role of the last class before taking the quotient by changes of marking.

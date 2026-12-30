@@ -1,8 +1,10 @@
 # How common vortex circulation separates longitudinal and transverse tracer kurtoses
 
-## What produces a plateau?
+**Partial result.** The winding reconstruction gives a positive longitudinal component for the sampled ensembles. Full density-weighted fields give negative longitudinal excess in all five ensembles. The observed plateau and second moments are not reproduced. For the paired estimate H = 0.262 the 95% bootstrap interval is [−0.016, 0.590]. In the cutoff ensemble H = 0.065 and the longitudinal excess falls from 0.47 to 0.33. These data do not establish a robust winding contrast.
 
-The mechanism is the **directional correlation of a pair of finite tracers with the same circulating flow**. A vortex between the tracers can drive them in opposite transverse directions, producing a large difference. The same vortex produces longitudinal velocities of the same sign. Its longitudinal influence largely subtracts out. In the resolved window the longitudinal fourth cumulant is then dominated by the two marginal heavy tails divided by a nearly constant variance squared. The transverse fourth cumulant has a large extra contribution from sampling the circulation jointly, which decreases as the separation increases. A positive one-point excess matters even when the two points are independent.
+## A mechanism in the vortex-only field
+
+The mechanism tested in this reconstruction is the **directional correlation of a pair of finite tracers with the same circulating flow**. A vortex between the tracers can drive them in opposite transverse directions, producing a large difference. The same vortex produces longitudinal velocities of the same sign. Its longitudinal influence largely subtracts out. In the resolved window the longitudinal fourth cumulant is then dominated by the two marginal heavy tails divided by a nearly constant variance squared. The transverse fourth cumulant has a large extra contribution from sampling the circulation jointly, which decreases as the separation increases. A positive one-point excess matters even when the two points are independent.
 
 This answer is a finite-window mechanism with a quantitative test. We first derive it and then switch the correlations off using independently simulated phase maps. The test refers to the vortex-dominated part of the velocity. The measured second moments constrain whether this description of the full velocity is appropriate. Below we also show how a compressive flow can mask the mechanism.
 
@@ -80,6 +82,8 @@ For each snapshot let \(\rho=|\psi|^2\), \(j=A\,\mathrm{Im}(\psi^*\nabla\psi)\),
 We sample uniformly oriented chords, with uniform midpoints conditional on both ends lying within radius 19. For each distance and each state we start with 20,000 trials from the enclosing square and keep the allowed chords. The six lengths are the three experimental side lengths and their diagonals. This samples the available interior with a range of chord centers and orientations. We weight each trajectory equally, using raw moments through degree four before centering. A second implementation in [verify.py](verify.py) evaluates each vortex directly at new random endpoints, without grid interpolation. Both use \(1\,\mu\mathrm m/\mathrm{ms}=1\,\mathrm{mm}/\mathrm s\).
 
 ### 4. The mechanism in the six-point window
+
+The bootstrap interval includes zero. The cutoff control also shows substantial longitudinal drift, so the winding contrast is a descriptive sample statistic. The preparation and full-field checks needed for the experimental inference remain outstanding.
 
 For a balanced comparison take the 12 shared seeds in each of the two softer drives, average the raw moments within each seed pair, then across seeds. Results by individual drive, including all the extra trajectories, are in [check.txt](check.txt). We use the two softer drives because a violently switched high barrier also produces a strong coherent potential flow. This comparison is exploratory. All five variants are reported.
 

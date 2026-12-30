@@ -4,7 +4,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-005438/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)
 
-At fixed eigenvalue statistics a single planted Ising reference, followed by an explicit tilted-Haar draw, has exactly the same law as the jointly annealed reference and frame. Both reported overlap-conditioned susceptibility branches are invariant under this change at every finite system size. A separate constrained-overlap calculation quantifies the intrinsic difference in branch spacing.
+At fixed eigenvalue statistics a single planted Ising reference, followed by an explicit tilted-Haar draw, has exactly the same law as the jointly annealed reference and frame. Both reported overlap-conditioned susceptibility branches are invariant under this change at every finite system size. A separate constrained-overlap calculation compares branch splits to the temperature response over the same overlap step. This normalization gives overlapping values for the two models.
 
 Run `python3 -B verify.py` with NumPy and SciPy. This enumerates a finite gauge orbit, checks a full-Haar energy integral against an independent special-function expression, verifies the derivative of the overlap-source map, and compares fixed-overlap and temperature responses. No external files are needed.
 

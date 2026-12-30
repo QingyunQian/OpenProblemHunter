@@ -8,3 +8,7 @@ A retrospective account of work with GPT-6.3 Astra (xhigh), including public der
 - Tue Dec 29 05:43:08 UTC 2026. Ran [the verifier](verify.py) on a remote CPU. See [captured output](check.txt).
 
 References and problem links appear in [README.md](README.md).
+
+## Revision · 2026-12-30
+
+The quotient data still contain the family of reduced heights h. A comparison requires finding the quotient diffeomorphism b and the reparametrization g simultaneously. The area and phase obstructions test reconstruction once those data are supplied. I do not extract invariants deciding this remaining equivalence or give realization conditions for an independent family of glued Reeb graphs.

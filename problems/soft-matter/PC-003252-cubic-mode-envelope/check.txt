@@ -38,3 +38,6 @@ N J initial_sd 256 0.5 0.01 strict, below 0.4 225 2 min median max of minima [ 0
   b2 < J^2  count below min 38 2 0.2204
 N J initial_sd 256 0.5 1.0 strict, below 0.4 190 0 min median max of minima [0.4333 0.5783 0.9577]
   b2 < J^2  count below min 35 0 0.43335
+assumed competitors 2 median at 35 0.1454362671756238
+assumed competitors 4 median at 35 0.41496897667492183
+assumed competitors 8 median at 35 0.8347906385609526

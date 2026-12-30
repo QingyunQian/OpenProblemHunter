@@ -63,7 +63,9 @@ def rom(q,b,fix):
 def sphere(q,b):
     m=(1-q)**-2
     return chi(1/(m-3*b*b*q),1/(2*m-1/(1-q)-3*b*b*q))
-def emit(qea,q,c,t):
+def emit(qea,q,c,t,base):
+    assert np.all(np.abs(t-base)>1e-10)
+    print("step %.7f"% (q-qea),"split / change",np.round((c-t)/(t-base),5))
     print('  qEA %.6f q %.6f fixed'% (qea,q),np.round(c,6),'typical',np.round(t,6),
           'relative split',np.round(c/t-1,4))
 def compare():
@@ -75,7 +77,7 @@ def compare():
         for d in [.10,.20]:
             q=q0+d*(1-q0)
             b2=brentq(lambda bb:target(q,bb),3,8)
-            emit(q0,q,rom(q,b,True),rom(q,b2,False))
+            emit(q0,q,rom(q,b,True),rom(q,b2,False),rom(q0,b,False))
             print('  substituting saddle source away from saddle',np.round(rom(q,b,False),6))
     T=.59
     q0=(1+np.sqrt(1-8*T*T/3))/2
@@ -83,7 +85,7 @@ def compare():
     for d in [.10,.20]:
         q=q0+d*(1-q0)
         b2=1/np.sqrt(1.5*q*(1-q))
-        emit(q0,q,sphere(q,1/T),sphere(q,b2))
+        emit(q0,q,sphere(q,1/T),sphere(q,b2),sphere(q0,1/T))
 if __name__=='__main__':
     protocol()
     compare()

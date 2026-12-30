@@ -1,5 +1,7 @@
 # PC-2188 · Two perturbations identify migration and agglomeration feedback in rank-resolved cities
 
+**Partial result.** The retentions 0.70 and 0.55 and the couplings g and h are assumptions. The four country exponent pairs locate the fixed points and influence the size of a composition shift. They do not change the predicted impulse responses. All four causal hypotheses remain open for the actual countries.
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-002188/) · [Solution](proof.md) · [Verification](verify.py) · [Output](check.txt) · [Partial research record](log.md)

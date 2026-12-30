@@ -1,5 +1,7 @@
 # Two perturbations identify migration and agglomeration feedback in rank-resolved cities
 
+**Partial result.** The retentions 0.70 and 0.55 and the couplings g and h are assumptions. The four country exponent pairs locate the fixed points and influence the size of a composition shift. They do not change the predicted impulse responses. All four causal hypotheses remain open for the actual countries.
+
 ## What can be concluded
 
 I use the **dynamical-model option** of the question. The specified systems are 128-city model economies anchored in four national cross-sections. The observational inputs are the displayed population and GDP exponent estimates for Brazil, Canada, Switzerland and Chile in H. V. Ribeiro et al., PDF p. 54. I use their central values as calibration targets, with no uncertainty or representativeness claim. The four near-adjacent country panels permit a reproducible small test.
@@ -14,6 +16,8 @@ I use the **dynamical-model option** of the question. The specified systems are 
 Even the exact unperturbed city populations and outputs constructed below support **all four** causal mechanisms equally. The positive descriptive correlation of 0.883 for the four central pairs has no power to orient the arrows in this family. The model experiments below distinguish the mechanisms and reject a pure sample-change explanation when corrected cross-responses persist. All shocks, annual dynamics and city-level numbers below are predictions or simulations. No interventions are imputed to those countries.
 
 ## A city-level process
+
+Write the slope vector as a fixed point plus a deviation. Subtracting that fixed point from the update leaves only the assumed two-by-two matrix with diagonal entries 0.70 and 0.55 and off-diagonal entries g and h. Thus every impulse response is a power of that matrix times the intervention. None of those entries was estimated from the four national cross-sections.
 
 Hold boundaries, rank labels $i=1,\ldots,m$ and the GDP price basis fixed. Let $z_i$ be $-\log(i/m)$ centered across the $m=128$ cities. Write $x=1/\alpha>0$ and $b=\beta-1$. Set
 $$
