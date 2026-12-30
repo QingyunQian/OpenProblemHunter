@@ -1,0 +1,25 @@
+complex prediction 1.0108758974275724 pessimistic Re from -3% on each net amplitude and -2% on variance step; +/-0.08 rad 0.9291293062127404
+per state 500
+paired [[ 1.15166316  0.48013435  1.88063383]
+ [ 0.056308   -0.64253749  0.75796198]]
+ordinary control [[-0.10849745 -0.80104429  0.57863784]
+ [-0.19737729 -0.89214068  0.48754145]]
+per state 2000
+paired [[ 1.01445164  0.67738178  1.36405002]
+ [-0.00380657 -0.34716419  0.33950404]]
+ordinary control [[-0.04243577 -0.38204367  0.29664804]
+ [ 0.0492318  -0.28981005  0.38888167]]
+per state 8000
+paired [[ 0.99335652  0.82392461  1.16584809]
+ [ 0.00561887 -0.16533421  0.17658926]]
+ordinary control [[ 0.0399283  -0.13236985  0.21234944]
+ [ 0.04794553 -0.12434028  0.22037901]]
+per state 32000
+paired [[ 1.00732090e+00  9.21745519e-01  1.09367149e+00]
+ [ 4.28312064e-04 -8.55345064e-02  8.63914601e-02]]
+ordinary control [[ 0.0007745  -0.08481724  0.08636684]
+ [ 0.00279882 -0.08279215  0.08839193]]
+fixed-seed design check using 100 replicates at each size
+1000 lower above .05 100 within .35 on both coordinates 0
+4000 lower above .05 100 within .35 on both coordinates 99
+16000 lower above .05 100 within .35 on both coordinates 100
