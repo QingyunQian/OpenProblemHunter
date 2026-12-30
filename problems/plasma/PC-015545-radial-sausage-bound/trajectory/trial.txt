@@ -1,0 +1,20 @@
+[home]/oph35dec31/work/15545/verify.py:44: RuntimeWarning: invalid value encountered in sqrt
+  v=np.sqrt(-m2(w,40.,48.))
+j,a,phase speed 2.4048255576957724 83484000000.0 257666666.66666666
+T,cs,max period,minimum a/L,minimum L/solar for .06 10000000.0 47884119.01442527 4555.206163157835 0.14225481279880925 47.418270932936416
+T,cs,max period,minimum a/L,minimum L/solar for .06 50000000.0 107072145.15894514 2037.1501264693836 0.3180914315446446 106.03047718154822
+T,cs,max period,minimum a/L,minimum L/solar for .06 142000000.0 180441186.32891035 1208.8262025405766 0.53605720875185 178.6857362506167
+T allowed at most 1778969.7521322982
+structured tests 0 pass
+structured tests 0.4 pass
+structured tests 0.9 pass
+Traceback (most recent call last):
+  File "[home]/oph35dec31/work/15545/verify.py", line 48, in <module>
+    root=brentq(matching,start+1e-6,end)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/oph-1225-r20new/runtime/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 798, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/oph-1225-r20new/runtime/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 102, in f_raise
+    raise err
+ValueError: The function value at x=5.990803105512191 is NaN; solver cannot continue.
