@@ -1,0 +1,87 @@
+==============================================================================
+[SUITE 1] Theorem 1: Exact Relativistic Upstream Thermodynamics & Collapse
+==============================================================================
+  Turan monotonicity verified over [1e-4, 1e3]: min d(beta_i)=5.124e-10 > 0, beta_i(1e3)=0.250000 < 0.250000
+  Exact beta_i=0.160000 (mu=1836):
+    theta_i=0.174719, theta_e=320.784, beta_i=0.160000, sigma_i=2.18399, vA/c=0.70711, B0_tilde=1964.40
+    m_eff_ratio=2.49999 (alg=2.50000, err=5.67e-06), d_i/d_e=1.58114
+    rL_th/d_e=0.48990 (alg=0.48990), r_ehot/d_e=2.04124 (alg=2.04124)
+  Ball+18 Run C7 theta_i=0.20 (mu=1836):
+    theta_i=0.200000, theta_e=367.200, beta_i=0.169359, sigma_i=2.36185, vA/c=0.70711, B0_tilde=2185.62
+    m_eff_ratio=2.26975 (alg=2.26975, err=4.04e-06), d_i/d_e=1.50657
+    rL_th/d_e=0.50402 (alg=0.50402), r_ehot/d_e=1.98404 (alg=1.98404)
+  Quasi-pair mass-ratio collapse at sigma=1, theta_i=0.20:
+    mu=  25.0: theta_e=   5.00, beta_i=0.169083, d_i/d_e=1.50175 (rel diff vs 1836: 0.320%)
+    mu= 100.0: theta_e=  20.00, beta_i=0.169341, d_i/d_e=1.50626 (rel diff vs 1836: 0.021%)
+    mu= 400.0: theta_e=  80.00, beta_i=0.169358, d_i/d_e=1.50655 (rel diff vs 1836: 0.001%)
+    mu=1836.0: theta_e= 367.20, beta_i=0.169359, d_i/d_e=1.50657 (rel diff vs 1836: 0.000%)
+  Bulk-heating boost (f_e=0.5): C7=1.984x -> theta_e,post~728.6 (k_pk~2186); exact beta=0.16: 2.042x
+  Single-pass X-point gain (L_z=5 d_i, R=0.055): Delta_gamma_X=640 <= <gamma_e,post>~2186 << gamma_bump~2e4
+  [PASS] Theorem 1 verified.
+
+==============================================================================
+[SUITE 2] Theorem 2: Exact Relativistic Fermi-Reflection Gain & Log-Gain
+==============================================================================
+  beta_rel=0.05: <G>= 1.0718, <ln G>=0.0691374933 (quad err=5.41e-16)
+  beta_rel=0.15: <G>= 1.2506, <ln G>=0.2219384516 (quad err=2.55e-15)
+  beta_rel=0.30: <G>= 1.6374, <ln G>=0.4883663075 (quad err=1.28e-15)
+  beta_rel=0.50: <G>= 2.5556, <ln G>=0.9301956248 (quad err=4.44e-16)
+  beta_rel=0.70: <G>= 4.7516, <ln G>=1.5484925368 (quad err=6.66e-16)
+  beta_rel=0.85: <G>=10.2913, <ln G>=2.3206515293 (quad err=3.55e-15)
+  beta_rel=0.95: <G>=32.5043, <ln G>=3.4705639604 (quad err=1.33e-15)
+  Exhaust beta_out = 0.72 vA = 0.5091 (periodic v_pl=0: <ln G>=0.9535):
+    v_pl=0.00 vA -> beta_rel=0.5091, <ln G>=0.9535 (ratio=1.000, N_b(20x)=3.14)
+    v_pl=0.18 vA -> beta_rel=0.4083, <ln G>=0.7128 (ratio=0.748, N_b(20x)=4.20)
+    v_pl=0.25 vA -> beta_rel=0.3652, <ln G>=0.6198 (ratio=0.650, N_b(20x)=4.83)
+    v_pl=0.40 vA -> beta_rel=0.2643, <ln G>=0.4207 (ratio=0.441, N_b(20x)=7.12)
+    v_pl=0.55 vA -> beta_rel=0.1499, <ln G>=0.2218 (ratio=0.233, N_b(20x)=13.51)
+  [PASS] Theorem 2 verified (max quadrature error = 3.55e-15 < 1e-12).
+
+==============================================================================
+[SUITE 3] Theorems 3 & 4: SGP16 Invariant, Hillas Calibration & Open Scaling
+==============================================================================
+  [3a] Coupled SGP16 growth-acceleration ODE invariant (u_ex * w_ex / L <= beta_acc*(1-x0/L)):
+    SGP16 low-beta (sig=10, x0=0.02L)       : w_ex/Lx=0.0797, v_ex/vA=0.615, u*w/L=0.1155 vs 0.1176 (diff=1.77%), t_ex=1.05 tA
+    High-beta C7 (sig=1, R=0.055, x0=0.02L) : w_ex/Lx=0.1483, v_ex/vA=0.229, u*w/L=0.0486 vs 0.0490 (diff=0.90%), t_ex=2.68 tA
+    High-beta C7 (sig=1, R=0.055, x0=0.25L) : w_ex/Lx=0.1201, v_ex/vA=0.216, u*w/L=0.0372 vs 0.0375 (diff=0.80%), t_ex=2.16 tA
+    High-beta C7 (sig=1, R=0.055, x0=0.50L) : w_ex/Lx=0.0874, v_ex/vA=0.199, u*w/L=0.0248 vs 0.0250 (diff=0.68%), t_ex=1.56 tA
+
+  [3b] Periodic calibration vs Ball, Sironi & Ozel (2018) Fig. 14:
+    Per Lx=  680 d_e: k_1e4=  11220 (Ball+18:   16000, ratio=0.70) | f_N=3.19e-06, d2=-11.0, p_min=99.00, <Nb(>15k)>=0.00
+    Per Lx= 1360 d_e: k_1e4=  17783 (Ball+18:   23000, ratio=0.77) | f_N=7.63e-04, d2=+3.6, p_min= 6.11, <Nb(>15k)>=2.05
+    Per Lx= 2720 d_e: k_1e4=  30432 (Ball+18:   40000, ratio=0.76) | f_N=5.00e-03, d2=+5.1, p_min= 2.44, <Nb(>15k)>=2.25
+    Per Lx= 5440 d_e: k_1e4=  65564 (Ball+18:   60000, ratio=1.09) | f_N=1.02e-02, d2=+7.1, p_min= 1.48, <Nb(>15k)>=2.47
+    Per Lx=10880 d_e: k_1e4= 121153 (Ball+18:  100000, ratio=1.21) | f_N=1.24e-02, d2=+9.3, p_min= 1.07, <Nb(>15k)>=2.75
+
+  [3c] Open-outflow scaling (High-beta R-scaled monster (w=0.060 Lx, v=0.25 vA, duty=20%)):
+    Open Lx=  680 (0.12 L0): w_mon=   41 | MONSTER[NO ]: k4= 11220 fN=4.29e-07 p=99.00 <Nb>=0.00 | AVG[NO ]: k4= 11220 fN=6.64e-08 p=99.00
+    Open Lx= 1360 (0.25 L0): w_mon=   82 | MONSTER[NO ]: k4= 11220 fN=0.00e+00 p=99.00 <Nb>=0.00 | AVG[NO ]: k4= 11220 fN=4.33e-07 p=99.00
+    Open Lx= 2720 (0.50 L0): w_mon=  163 | MONSTER[NO ]: k4= 11220 fN=0.00e+00 p=99.00 <Nb>=0.00 | AVG[NO ]: k4= 11220 fN=3.60e-07 p=99.00
+    Open Lx= 5440 (1.00 L0): w_mon=  326 | MONSTER[NO ]: k4= 15252 fN=2.81e-04 p= 7.09 <Nb>=2.90 | AVG[NO ]: k4= 13082 fN=5.61e-05 p=99.00
+    Open Lx=10880 (2.00 L0): w_mon=  653 | MONSTER[YES]: k4= 28184 fN=1.64e-03 p= 3.16 <Nb>=3.19 | AVG[NO ]: k4= 20733 fN=3.28e-04 p= 3.35
+    Open Lx=21760 (4.00 L0): w_mon= 1306 | MONSTER[YES]: k4= 48232 fN=2.71e-03 p= 1.69 <Nb>=3.52 | AVG[YES]: k4= 35481 fN=5.44e-04 p= 1.96
+    Open Lx=43520 (8.00 L0): w_mon= 2611 | MONSTER[YES]: k4= 82540 fN=3.22e-03 p= 1.36 <Nb>=3.83 | AVG[YES]: k4= 56234 fN=6.49e-04 p= 1.38
+
+  [3c] Open-outflow scaling (PIC-observed central monster (w=0.095 Lx, v=0.18 vA, duty=22%)):
+    Open Lx=  680 (0.12 L0): w_mon=   65 | MONSTER[NO ]: k4= 11220 fN=1.96e-06 p=99.00 <Nb>=0.00 | AVG[NO ]: k4= 11220 fN=9.10e-07 p=99.00
+    Open Lx= 1360 (0.25 L0): w_mon=  129 | MONSTER[NO ]: k4= 11220 fN=1.14e-06 p=99.00 <Nb>=0.00 | AVG[NO ]: k4= 11220 fN=1.33e-07 p=99.00
+    Open Lx= 2720 (0.50 L0): w_mon=  258 | MONSTER[NO ]: k4= 15252 fN=3.36e-04 p= 8.23 <Nb>=2.50 | AVG[NO ]: k4= 13082 fN=7.40e-05 p=99.00
+    Open Lx= 5440 (1.00 L0): w_mon=  517 | MONSTER[YES]: k4= 28184 fN=2.35e-03 p= 3.25 <Nb>=2.80 | AVG[NO ]: k4= 22387 fN=5.17e-04 p= 3.54
+    Open Lx=10880 (2.00 L0): w_mon= 1034 | MONSTER[YES]: k4= 52079 fN=4.71e-03 p= 1.51 <Nb>=3.12 | AVG[YES]: k4= 38312 fN=1.04e-03 p= 1.87
+    Open Lx=21760 (4.00 L0): w_mon= 2067 | MONSTER[YES]: k4= 89125 fN=5.84e-03 p= 1.31 <Nb>=3.46 | AVG[YES]: k4= 70795 fN=1.29e-03 p= 1.31
+    Open Lx=43520 (8.00 L0): w_mon= 4134 | MONSTER[YES]: k4=141254 fN=5.94e-03 p= 1.13 <Nb>=3.73 | AVG[YES]: k4= 96235 fN=1.32e-03 p= 1.13
+  [PASS] Theorems 3 & 4 verified (episodic YES at 2*L0, persistent time-averaged YES at 4*L0).
+
+==============================================================================
+[SUITE 4] Live Compiled C++17 2D3V Relativistic Electromagnetic PIC Replay
+==============================================================================
+  Compiled pic2d_reconn.cpp cleanly in 15.87s.
+  R1_P_280_mu1836  (28.8s): dU/U0=+0.0366, up=1101->1154 (+4.8%), <R_rec>=0.0392, k_pk=1778, k_1e4=11220, max_werr=0.006, ideal=86.1%, Nb_top=2.90, exit=0%, Npl=0 (wmax=0.0 d_e)
+  R2_O_280_mu1836  (59.2s): dU/U0=-0.5698, up=1104->916 (-17.1%), <R_rec>=0.0687, k_pk=1413, k_1e4=10391, max_werr=0.004, ideal=79.0%, Nb_top=2.02, exit=100%, Npl=9 (wmax=16.0 d_e)
+  R3_P_280_mu100   (52.3s): dU/U0=+0.0351, up=59->62 (+4.2%), <R_rec>=0.0413, k_pk=112, k_1e4=521, max_werr=0.000, ideal=92.7%, Nb_top=2.45, exit=0%, Npl=0 (wmax=0.0 d_e)
+  Quasi-pair live PIC collapse (mu=100 scaled by 18.36x vs mu=1836): k_pk ratio=1.158, k_1e4 ratio=0.852, R_rec ratio=1.052
+  [PASS] Live 2D3V PIC replays verified (conservation, work split, clean open outflow, mass-ratio collapse).
+
+==============================================================================
+ALL VERIFICATION SUITES PASSED in 77.8 s.
+==============================================================================
