@@ -1,0 +1,4 @@
+prefixes 55986 nonzero (degree,distance) coefficients f,g,W,H,K 12 12 15 15 13
+both first-hit equations, both insertion identities and race split OK
+D upper 72/13 squared CDF constant below 243/10
+incompatible inequalities 423/512 > 195/256 margin 33/512
