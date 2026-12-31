@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The t-channel top term contributes binom(2p,p) times the leading residue divided by M_p^(2p−2). With a=M−h the pole is R_p/(2Mh)+O(1). Multiplication by √(2πa)/2 gives the stated leading A_p. The positive inverse-argument Bessel term must be subtracted in solving for Z_p, hence the minus sign. At fourth order the Legendre expansion gives L(L−2)/2−3L+6 before subtracting 6 by crossing. Its only negative entry for even spin is −6.

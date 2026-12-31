@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+In the core formulas, E−j₁−j₂ reduces to C times [2/(1+a)+2/(1+b)−1]. The charge constraint gives a′≥−2b(1−a)/(1−b²)≥−1 and the positive term 1/b is strictly larger than 1/(1+a). For the ring, (J₁ᵣ/B)²−9x²=2x/(1+x). The upper comparison follows from 2x/(1+x)<9x+9/4. The entropy comparison uses (8√3)²=192<200. These are exact inequalities within the stated approximation.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The transfer denominator obeys c L_w = w[(q+c)^2−(1+c)^2]+c. The direct propagator obeys c(x−d)=(q−p)(q+p). This gives the displayed signs after multiplication by the cubic weight. At w=w_* the lower root is −p and its putative residue vanishes. At a double root −c the factors 2q−1 and q+p are nonzero. Four subtractions are sufficient because the polynomial part has degree at most three.
