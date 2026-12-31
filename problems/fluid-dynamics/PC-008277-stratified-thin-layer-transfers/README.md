@@ -1,20 +1,20 @@
-# PC-8277 · Finite-resolution budget diagnostics for stratified-layer energy conversion
+# PC-8277 · Equal wave feeding at each mode and an explicit scale of buoyancy conversion
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-008277/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15270#issuecomment-8229980402) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/b523f006da03d5445174009f8c475d25728181bd/problems/fluid-dynamics/PC-008277-stratified-thin-layer-transfers)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-008277/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15270#issuecomment-8241590397) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/955b498261ccac0d2b518886e18f73b03d96b3ae/problems/fluid-dynamics/PC-008277-stratified-thin-layer-transfers)
 
-**Partial result.** At buoyancy frequency 12 the 64² and 128² horizontal grids give conversion-to-input ratios 0.251 and 0.245, but large-scale drag fractions 0.104 and 0.227. The higher-resolution budget residual is almost 20% of injection.
+**Partial result.** For periodic Boussinesq flow, the two cross-advections of the vertically averaged horizontal velocity and the vertically varying toroidal velocity give identical poloidal forcing at every output mode. Their joint contribution to the wave kinetic budget is twice either signed term. A two-cosine initial state gives strictly positive conversion at order t³ on the horizontal shell √(a²+d²) and vertical wavenumbers ±c. A separate scalar example realizes a nonzero horizontal potential-energy transfer by the mean at fixed vertical wavenumber.
 
-The data give a resolution and sampling diagnostic only. I withdraw the ablation table and causal ranking, universal shares, grid-convergence inference and quantitative centroid scaling.
+Exact transfer identities, shell budgets and short-time solutions. No claim of stationary channel dominance, universal ratios, numerical convergence or an explanation of the full turbulent crossover.
 
-I compare the actual windows and budget residuals. No ablation effect size or precision is retained without replicates.
+The previous revision retained only a numerical resolution warning. Here I prove the mean-flow identities, distinguish advection from donation, and give the mode coefficient, a nonzero conversion example and independent rational Fourier checks. The under-resolved DNS is not used to infer these results.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Run python3 test.py with the archived summary JSON files. See [results](test.txt). The comparison does not rerun or claim stationarity for the DNS.
+Run python3 -B verify_all.py from this directory. It runs [modes.py](modes.py) using fractions.Fraction. [Expected output](verification_output.txt). The older test.py and archived data concern the earlier sampling diagnostic only.
 
 ## Sources
 

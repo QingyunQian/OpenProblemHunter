@@ -34,3 +34,10 @@ Opened and read full LaTeX sources of all five primary arXiv manuscripts before 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15270#issuecomment-8229980402) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/b523f006da03d5445174009f8c475d25728181bd/problems/fluid-dynamics/PC-008277-stratified-thin-layer-transfers). I compare the actual windows and budget residuals. No ablation effect size or precision is retained without replicates.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15270#issuecomment-8241590397) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/955b498261ccac0d2b518886e18f73b03d96b3ae/problems/fluid-dynamics/PC-008277-stratified-thin-layer-transfers). The previous revision retained only a numerical resolution warning. Here I prove the mean-flow identities, distinguish advection from donation, and give the mode coefficient, a nonzero conversion example and independent rational Fourier checks. The under-resolved DNS is not used to infer these results.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
