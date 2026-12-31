@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the trace-norm estimate in the Pauli expansion, including the factor 1/2 in negativity. Conditional measurements preserve the unconditioned marginal of each future fragment, permitting Jensen before telescoping. The coloring probability h p_i is at most one. Alice's Schmidt support is compressed once across the entire cut, and the empty subset gives exactly the positive term in (4). The copy window still depends on the spectral excess.

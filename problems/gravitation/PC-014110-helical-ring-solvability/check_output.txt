@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked that the leading term is independent of weights at fixed L even off balance. In the projected normal block the squared rotation rate loses exactly |Jt|². The fixed-temperature Myers–Perry expansion gives a relative mass correction −z and the balanced boost contributes 1/n. The even powers of the two logarithm series cancel identically and the odd coefficients are positive. The test is conditional on the stated effective action and derivative control.
