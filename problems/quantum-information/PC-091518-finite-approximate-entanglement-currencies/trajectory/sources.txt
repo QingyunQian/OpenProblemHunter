@@ -1,0 +1,1 @@
+Remote HTML source comparison. 2612.23769 section 12 poses the finite tolerance question. The 2612.22293 supplement equations S146, S165, S171 and S324-S327 supplied the implicit parameter, profile, endpoint scale and norm inequality. The public script read.py extracts mathematical alt text from arXiv HTML in both documents. The third party texts are omitted.

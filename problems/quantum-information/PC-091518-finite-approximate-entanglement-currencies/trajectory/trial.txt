@@ -1,0 +1,5 @@
+one-event patterns [(0, 1, 1), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
+8 log block length, residual mean 1.0000498055
+16 log block length, residual mean 1.0000500001
+32 log block length, residual mean 1.0000500008
+64 log block length, residual mean 1.0000500008

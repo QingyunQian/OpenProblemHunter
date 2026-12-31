@@ -1,0 +1,7 @@
+grid size 2 inverse coefficient sum 11.0
+grid size 3 inverse coefficient sum 241.0
+grid size 5 inverse coefficient sum 154881.0
+grid size 8 inverse coefficient sum 3143014655.0
+grid size 16 inverse coefficient sum 1.3649643167906338e+21
+tail vs inverse margin through grid size 64 passed
+block weights and tail checks passed
