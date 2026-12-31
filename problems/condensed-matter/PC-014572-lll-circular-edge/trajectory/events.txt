@@ -1,0 +1,5 @@
+2026-12-31 07:59:04–08:02:43 UTC | Inspected catalogue and all-state GitHub issue title index. PC-14572 was free with no issue references. Read the problem and its statement about the restricted minimizer.
+2026-12-31 08:02:43–08:07:52 UTC | Queried the literature on LLL vortex counting, opened arXiv 2201.04418, 2612.25476 and 2612.37587. Read Part I, especially the paragraph after (3.7) on the restricted class, the proof of Corollary 1.5 and the smooth count in §5.4.
+After 08:07:52 UTC | Developed independent weighted Euler and stability estimates at moving centers, tested scaling, and checked the chemical-radius shift by varying total mass.
+2026-12-31 08:12:38 UTC | Remote CPU, python3 14572_verify.py
+2026-12-31 08:12:38 UTC | Verification completed successfully.

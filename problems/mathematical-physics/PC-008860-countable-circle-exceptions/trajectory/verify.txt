@@ -1,0 +1,3 @@
+projective derivative / 2: A*b + A*c*u - B*a + B*c*u**2 - C*a*u - C*b*u**2
+distinct determinant-one pairs: 990
+nested transversal tower tests PASS (illustration only)

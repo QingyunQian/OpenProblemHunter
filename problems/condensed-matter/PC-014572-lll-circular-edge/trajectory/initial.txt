@@ -1,0 +1,3 @@
+Normalized monomial identity: degrees 0 through 100
+1000 rational rescalings, Laplacians, normalizations and TF energies
+PASS

@@ -1,0 +1,12 @@
+A N, b0, norm squared/N 8 0.9999990464 2.0130832
+A N, b0, norm squared/N 32 0.9999999998 2.0424338
+A N, b0, norm squared/N 128 1 2.044289
+A N, b0, norm squared/N 512 1 2.044405
+Poisson kernel check OK
+model spectral weights n^(-1-alpha), 200000 terms plus constant kernel tail
+alpha 0.5 r 0.1000 scaled 0.47955283 log slope 0.50611280
+alpha 0.5 r 0.0200 scaled 0.47766234 log slope 0.50063918
+alpha 0.5 r 0.0040 scaled 0.47747259 log slope 0.50006074
+alpha 0.66666667 r 0.1000 scaled 0.33134435 log slope 0.67640220
+alpha 0.66666667 r 0.0200 scaled 0.32910130 log slope 0.66794964
+alpha 0.66666667 r 0.0040 scaled 0.32881743 log slope 0.66682227

@@ -1,0 +1,7 @@
+Lagrange exactness and crossed residual, m=2..24, OK
+dimension 2 transition power of L 2/3 uniform power of V 2/3
+dimension 3 transition power of L 3/5 uniform power of V 2/5
+dimension 4 transition power of L 4/7 uniform power of V 2/7
+dimension 5 transition power of L 5/9 uniform power of V 2/9
+dimension 6 transition power of L 6/11 uniform power of V 2/11
+Exceptional-set powers and balancing, d=2..32, OK
