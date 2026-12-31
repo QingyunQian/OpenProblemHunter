@@ -1,0 +1,5 @@
+Pulse normalizer numerator: (Omega**4*t**4 - 12*Omega**2*t**2 + 504)/630 . Pulse integral: 1/30
+Replica coefficient: (1-exp(-u^2))/u^2 tends to one.
+Left twist derivative and velocity normalization checked.
+Kinetic commutator identities with nonzero forcing checked for every vertex.
+Drift and degree-two multiplier margins checked.
