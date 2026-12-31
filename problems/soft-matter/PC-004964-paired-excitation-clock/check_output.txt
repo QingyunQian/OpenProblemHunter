@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Summing the four transition rates in the odd sector gives a determinant of $4AB/\epsilon$ and the same resolvent as the path calculation. The bound on the slow-mode weight uses the difference of the two diagonal entries. The integrated error has an extra inverse power of $\beta$ from translating the exponential profile. A measurement of the mean sign following field removal is sufficient without any saddle observations during the decay.
