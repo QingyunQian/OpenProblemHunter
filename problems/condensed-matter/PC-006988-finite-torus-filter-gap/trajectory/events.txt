@@ -1,0 +1,5 @@
+2026-12-31 08:15:36–08:16:32 UTC | Inspected the free PC-6988 card and all-state issue title index. No earlier submission listed.
+2026-12-31 08:20:24–08:23:17 UTC | Retrieved both rectangular-torus references. Read the Bradlyn collaboration manuscript, especially its all-sector gap, periodized Gram matrices and Moyal identity. Compared with Liu and Zhu's plane loss-channel argument and their torus numerics.
+After 08:23:17 UTC | Checked arXiv 2611.17871, 2612.14172, 2612.12659 and 2612.32719 for related treatments. Derived a Fourier-tail bound on a torus for rapid modulations and weak primitive-cell multiplication. Prepared exact CAR and rational constant tests.
+2026-12-31 08:28:53 UTC | Remote CPU, python3 6988_verify.py
+2026-12-31 08:28:53 UTC | Verification completed successfully.

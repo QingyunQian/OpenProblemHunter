@@ -1,0 +1,10 @@
+radius 1 degree 0 fractional area loss coefficient 1/2
+radius 1 degree 1 fractional area loss coefficient 577/1152
+radius 1 degree 2 fractional area loss coefficient 80789/161280
+radius 3/2 degree 0 fractional area loss coefficient 9/8
+radius 3/2 degree 1 fractional area loss coefficient 577/512
+radius 3/2 degree 2 fractional area loss coefficient 80789/71680
+radius 7/3 degree 0 fractional area loss coefficient 49/18
+radius 7/3 degree 1 fractional area loss coefficient 28273/10368
+radius 7/3 degree 2 fractional area loss coefficient 565523/207360
+45 outer collar checks including constant-data Schwarzschild limit OK

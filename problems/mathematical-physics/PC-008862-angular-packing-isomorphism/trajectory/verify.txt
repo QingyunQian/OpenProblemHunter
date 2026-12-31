@@ -1,0 +1,2 @@
+Jacobian and clock cocycle verified
+Parabolic and hyperbolic maximal-weight cell tests passed
