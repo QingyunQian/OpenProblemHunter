@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The joint XZ error probability contributes to both the Bloch multipliers and the complementary Pauli weights. At the upper corner the sum of the nonidentity probabilities is 0.055216. The two linear margins in the homogenized quadratic are 0.00643225 and 0.00130624, and all remaining nonzero coefficients are positive. The tensor comparison uses positive conditional operators and the entropy transfer repeats a fixed joint input, keeping continuity costs sublinear in the repetition count.

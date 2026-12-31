@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The lower arc here means the top of the lower patch. With counterclockwise contours the minus sign in (1.6) of the source gives weights a and −b. Testing the slope equation with a moving average uses only the L² spatial derivative, at cost d^{1/2−p}. The gap then changes by o(d) for each fixed rescaled horizon. In the distant integral the subtracted kernel is independent of the test coordinate, and the tangent error integrates to O(d^p). The relative velocity is −(a+b)D, giving a negative discriminant at A=D for both choices of common sign.
