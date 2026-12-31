@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Parallel page boundaries with matching slopes can be made disjoint. After innermost-disk removals every cut piece has nonpositive Euler characteristic. Closing the sum by annuli therefore preserves the stated complexity bound. Distinct images in the seminorm quotient have distance at least one. On a torus a loop of nonzero fibration degree commutes with an intersection curve, giving its periodic free homotopy class. A peripheral meridian rules out loss under restriction to the reference fiber.
