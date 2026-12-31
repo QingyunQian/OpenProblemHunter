@@ -1,0 +1,17 @@
+Antisymmetric relay projection: probability 1/4. Phase and herald times verified.
+Clean success 0.000239080971, conservative flagged contamination 0.008616
+Clean coincidences/s total 2390.8097, per mode 597.7024, nominal seconds 669.229
+Simultaneous sampling radius 0.00882226
+GHz 0.1 min Fourier amplitude 0.9665693 99pct phase-time bound 30.99462 ps
+GHz 8 min Fourier amplitude 0.4468650 99pct phase-time bound 0.83821 ps
+GHz 40 min Fourier amplitude 0.1693614 99pct phase-time bound 0.44311 ps
+Unwrapping passes. Two-way total bound 0.74311 ps
+Bell fidelity floor 0.96030
+direction 1 GHz 0.1 magnitude 0.96809 lifted delay ps 2477.22302
+direction 1 GHz 8.0 magnitude 0.45667 lifted delay ps 2492.07308
+direction 1 GHz 40.0 magnitude 0.17755 lifted delay ps 2492.12601
+direction -1 GHz 0.1 magnitude 0.97535 lifted delay ps -737.33807
+direction -1 GHz 8.0 magnitude 0.45470 lifted delay ps -744.97344
+direction -1 GHz 40.0 magnitude 0.16122 lifted delay ps -744.60823
+Simulated offset ps 1618.36712 error ps 0.16712
+PASS synthetic test

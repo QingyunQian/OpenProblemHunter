@@ -1,0 +1,2 @@
+3 shell increments, correction on vacuum and full 16x16 factorization PASS
+4 sites, reflection character -1, unique ground state, exact gap 1 PASS
