@@ -1,0 +1,8 @@
+Twist knots. Miura's comparison gives sqrt(E) < 159/10. Triple points cost 3 sqrt(varpi) > 159/10.
+Try radial ambient velocities f(X) X. On a sphere: X.T=0, X.K=-1.
+First variation density on unit-length limit: 2 f K^2 - 2 f'' + (E-3 K^2) f.
+With strong compactness, this forces curvature magnitude sqrt(E) except possibly cancellations between visits. Coincident H2 graphs agree to order two a.e. on the coincidence set.
+A spherical arc then has only two curvature choices. Target: show a decomposition into closed circles, even for nonisolated double contacts.
+At isolated crossing, use arbitrary derivative of test field. At tangent double points, both curvature values can only be permuted.
+Compare Reiter and von der Mosel, Theorem 12.1, the planar case. Still need to justify no accumulation of switching events.
+2 < sqrt(E)/(2 pi) < 53/20

@@ -1,0 +1,6 @@
+Radial first variation: E*f - c**2*f - 2*ddf
+Circular arc force at an endpoint vanishes
+All 9 pairs of outward sign counts checked
+Transverse dual covector checked when sin(angle) is nonzero
+Strict upper comparison < 159/10 < 6 pi, triple point > 159/10
+No integer strictly between 2 and 3. All checks passed.
