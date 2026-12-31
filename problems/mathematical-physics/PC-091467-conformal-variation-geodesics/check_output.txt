@@ -1,0 +1,3 @@
+Squared conformal scale differentials for both monomial directions checked
+Both local tube comparison limits checked
+Replacement on a single component is necessary in the diamond example
