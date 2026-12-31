@@ -32,3 +32,10 @@
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14307#issuecomment-8211669408) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/30ed160f84490426a32eea6e57dcf40b75a7a679/problems/soft-matter/PC-012631-confined-active-droplet-instability). The referee identified the missing modes. The new study tests both vertical parities for m=1,2,3, retaining complex eigenvalues, in both interface models at two resolutions.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14307#issuecomment-8231616405) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/702849df10cb301d42bf1d64df26432ab97a3727/problems/soft-matter/PC-012631-confined-active-droplet-instability). Following the reviewer I match the azimuthal number and axial parity in the rigid control. I withdraw the inference from the axisymmetric swirl comparison and all unpaired rate claims.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

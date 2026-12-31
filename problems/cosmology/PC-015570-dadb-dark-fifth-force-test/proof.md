@@ -1,8 +1,8 @@
-# PC-15570 · A joint-cut dark-sector witness with DES-Dovekie data and a matched null-model audit
+# PC-15570 · Matched uncoupled and weakly coupled witnesses under two proxy cuts
 
-**Partial result.** This is a feasible-point comparison for a compressed likelihood and two proxy cuts. I withdraw all posterior percentages, intervals, exclusion and global-optimality claims. No converged sampler result is used.
+**Partial result.** The nonzero witness beats the specified uncoupled point by a small amount. No global optimum, preference for a coupling, posterior constraint or validated fifth-force exclusion is inferred.
 
-The previous supernova likelihood used synthetic central values. The new programs read the collaboration files, perform multistart constrained optimization and check a matched LCDM limit with the same background integrator.
+I include the reviewer’s zero-coupling control, remove the artificial 0.002 search floor, and refine nuisance coordinates on both sides of the comparison.
 
 ## Likelihood actually evaluated
 
@@ -14,18 +14,21 @@ The normalization from marginalizing a constant offset is common. The twelve sim
 
 Add the archived three-coordinate Gaussian CMB distance prior on R, acoustic scale and physical baryon density, plus one isotropic BAO datum and six correlated transverse/radial pairs treated as independent between bins. The exact entries and redshifts are in [profile.py](profile.py). This is a compressed background comparison without a perturbation likelihood.
 
-## Constrained search
+## Fixed coupling controls
 
-Use the previous six coordinates \(c,\log_{10}(f/M_{\rm Pl}),\theta_i,H_0,\omega_N,\omega_b\) and bounds printed in the program as BOUNDS_LO and BOUNDS_HI. Keep the model's expansion and shooting validity tests. Require \(dG_0\le0.0017,\ |dG_0+\alpha_v|\le0.0017\). Search from six log-f strata of a seeded 4096-point scan. Within each stratum select on chi-square plus a violation penalty. Optimize with SLSQP, finite differences and a 0.5% margin on the two cuts. The output triples give the difference from the **historical** baseline and the two signed diagnostics divided by .0017. Discard the unsuccessful first run, which also violates a refined constraint. The best two starts approach the same lower c boundary.
+The previous BOUNDS_LO was a search restriction. The stated coupling prior in [the study](https://arxiv.org/abs/2607.16191) extends to zero. The previous 0.002 witness at 1644.51692 was worse than uncoupled quintessence. Retain the same background shooting and the conditions $dG_0\le0.0017$ and $|dG_0+\alpha_v|\le0.0017$. Use coordinates $(c,\log_{10}(f/M_{\rm Pl}),\theta_i,H_0,\omega_N,\omega_b)$.
 
-A reproducible witness is (0.002, −0.2477626121, 3.0276999970, 67.52277064, .1181733508, .0225424502). At 1600 early and 320 late steps [witness.py](witness.py) gives CMB 3.67355, BAO 10.76180 and SN 1630.08157, total 1644.51692. The preceding doubling gave 1644.51681. The two cut quantities are 0.00001768 and 0.00169151. This is a point near a cut, not an estimate of surviving volume. The signed range diagnostic is negative (negative effective mass squared), so these cuts should not be identified with a validated positive-mass Yukawa exclusion. The background computation also retains the original split shooting approximation, including the preliminary early evolution. Mesh agreement is not a bound on model error.
+The reviewer supplied (0, −0.35308, 3.10, 67.2873, 0.118167, 0.022548). Both diagnostics vanish. In zero.py vary only c. In refine.py fix θ at 3.10, update the remaining four nuisance coordinates by local quadratic fits using both axial differences and mixed forward differences, then re-evaluate all candidates at 3200 early and 640 late steps. Read the columns as refinement factor, point, χ², shooting flag, $dG_0$, $\alpha_v$, and squared-expansion normalization error. Apply both cuts separately from the shooting flag. In particular the c=.001 row of the refinement fails the velocity cut.
 
-## Why the comparison changes
+|c|log f|H₀|ωN|ωb|χ²|
+|---:|---:|---:|---:|---:|---:|
+|0|−.352181384|67.297955|.118176383|.022547427|1643.90895|
+|.0005|−.367597603|67.284793|.118170428|.022546892|1643.82302|
 
-In the old LCDM distance code the matter fraction in the dust term excludes the separately evolved massive neutrino. The early acoustic and shift fits used only that dust density, whereas the interacting code includes the nonrelativistic neutrino density in its early matter argument. Keeping the old LCDM prescription with the new data gives 1652.65261. Thus the best witness difference is −8.13569, and a separate interior candidate in the output gives about −6.56. Neither supports the old positive AIC contrast using that prescription.
+For the second row $dG_0=2.001\,10^{-6}$ and $\alpha_v=-0.00070130$. The change in χ² from the locally refined zero control is −0.08593. The printed coordinates in refine.txt carry more precision than the table. The cut tests concern proxies only. They do not verify the physical range of a Yukawa interaction.
 
-For the matched comparison change the early matter argument to \(\Omega_{\rm dust}h^2+\omega_{\nu,\rm NR}\) without adding any dust to the expansion. Refit the three LCDM parameters. This gives 1649.37509. As an independent consistency check put the coupling to zero and the field at pi with zero velocity. It is stationary since the derivative vanishes there. Use \(\omega_N=\Omega_{\rm dust}h^2-\omega_b\) and run the interacting solver on these inputs. The [output](witness.txt) gives 1649.37520. Relative to this matched fit the witness difference is −4.85817. Adding the nominal AIC penalty of six changes −2.136 to +1.142. This arithmetic is diagnostic only. A boundary optimum, multiple local solutions and approximate likelihoods preclude a robust model-selection or posterior statement.
+## Penalty and null comparison
 
-No short sampler has been reinterpreted as evidence. Posterior fractions would require independently initialized and mixing chains, with effective sample and autocorrelation diagnostics.
+Use the refit in witness.txt with nonrelativistic neutrino density added to the early matter argument, without double counting it in the expansion. This gives χ²=1649.37509, also checked to 0.00012 with the stationary field at π and zero coupling. The historical unmatched value 1652.65261 is excluded. Count three, five and six nominal parameters in ΛCDM, uncoupled quintessence and coupled models, respectively. Relative to the matched reference add four and six to the two χ² differences. The pointwise coupled-minus-uncoupled contrast after the penalty is +1.91407. This is illustrative AIC arithmetic at candidate points, since the global likelihood maxima are unknown. The θ search endpoint and background approximation also limit inference.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015570/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14383#issuecomment-8212799837) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/11be4a60b19d4213c6a6ce482298d007782af604/problems/cosmology/PC-015570-dadb-dark-fifth-force-test) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015570/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14383#issuecomment-8232841663) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/cosmology/PC-015570-dadb-dark-fifth-force-test) · [Sources and checks](README.md)

@@ -33,3 +33,10 @@
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14383#issuecomment-8212799837) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/11be4a60b19d4213c6a6ce482298d007782af604/problems/cosmology/PC-015570-dadb-dark-fifth-force-test). The previous supernova likelihood used synthetic central values. The new programs read the collaboration files, perform multistart constrained optimization and check a matched LCDM limit with the same background integrator.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14383#issuecomment-8232841663) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/cosmology/PC-015570-dadb-dark-fifth-force-test). I include the reviewer’s zero-coupling control, remove the artificial 0.002 search floor, and refine nuisance coordinates on both sides of the comparison.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

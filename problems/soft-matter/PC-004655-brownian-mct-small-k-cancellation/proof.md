@@ -1,8 +1,8 @@
-# PC-4655 · Identifiability and sharp error thresholds for small-wavevector Brownian memory cancellation
+# PC-4655 · Joint consistency tests for a three-term integrated memory reconstruction
 
-**Partial result.** An analytic identity, conditioning theorem and audit of stored summaries. I withdraw the claims of independent BD confirmation, measured asymptotic coefficients, quantitative MCT comparison and a causal explanation of Stokes–Einstein breakdown.
+**Partial result.** An algebraic consistency and uncertainty test only. No claim of measured cancellation, independently obtained raw integrals, or glass scaling survives.
 
-The review identified dependent inputs and conflicting inversions. This revision uses only the two named summary files as numerical inputs. Original correlators, their reduction scripts and sub-22 interpolation provenance are unavailable. No result requiring those inputs is retained.
+The reviewer identified inconsistency in the old WCA inputs. The third term shares the same memory parameter. The prior data directory is historical and excluded from this result.
 
 ## Algebra at fixed nonzero wavevector
 
@@ -14,20 +14,16 @@ In the archived reconstruction put $A=I-S$. The assigned terms are
 $$
  I_1=A^2+SKS,\quad I_2=-2A^2+AKS+SKA,\quad I_3=A^2+AKA .
 $$
-Their sum is $(S+A)K(S+A)=K$ for **every** fitted matrix. The number-number entry of the pure $K_{cc}$ contribution has coefficients $S_{nc}^2(1,-2,1)$, even with arbitrarily poor concentration estimates. This proves only a property of the reconstruction. In particular an error in the unreported concentration tail can change the separate terms without changing their sum. The lowest-shell ratios in [audit.txt](audit.txt) are nonmonotone. At $10^4T=6.4$ even the first four estimates of $K_{nn}/k^2$ vary from about 812 to 337. There is no plateau claim.
+Their sum is $(S+A)K(S+A)=K$ for **every** fitted matrix. The number-number entry of the pure $K_{cc}$ contribution has coefficients $S_{nc}^2(1,-2,1)$, even with arbitrarily poor concentration estimates. This proves only a property of the reconstruction. In particular an error in the unreported concentration tail can change the separate terms without changing their sum.
 
-## An attainable uncertainty threshold
+## Exact joint correction test
 
-For independently integrated real numbers $x_i$ let $L=\sum |x_i|>0$, $s=\sum x_i$. Under a joint error budget $\sum|e_i|\le bL$, the exact possible sums form $[s-bL,s+bL]$. The inclusion follows by the triangle inequality and equality follows by placing the correction on one coordinate. Thus $|s|/L$ is exactly the relative budget at which a nonzero sign can first be lost. The least budget needed to agree with another determination $z$ is $|z-s|/L$. This statement assumes no other constraints on errors. For $b<1$ the corrected cancellation ratio is bounded below by $(|s|/L-b)_+/(1+b)$ and above by the smaller of one and $(|s|/L+b)/(1-b)$ by the reverse triangle inequality.
+With one component let $A=1-S$, $u=A^2(1,-2,1)$ and $w=(S^2,2AS,A^2)$. Under the stated identities the corrected data must be $u+wK$. In particular $I_3=A^2(1+K)$; for $A\ne0$ it fixes $K$ once $S$ is fixed. For any prescribed value $K_0$ the required absolute correction to a raw triplet $x$ is exactly
+$$
+L(K_0)=\sum_i |x_i-u_i-w_iK_0|\ \ge\ |\sum_i x_i-K_0|.
+$$
+The sum-only budget misses discrepancies that cancel between entries. For example a perturbation $(t,-t,0)$ to an exact triplet leaves the sum unchanged while costing $2|t|$ to restore at that memory. A fraction requires division by $\sum|x_i|>0$.
 
-For the first WCA shell at $T=3$ the stored $L$ is 3.490716. Holding that denominator fixed gives the following diagnostic.
+If memory is estimated from the same data, minimize $L(K)$. Terms with $w_i=0$ have constant cost. The rest are absolute deviations from $(x_i-u_i)/w_i$ with weights $|w_i|$. The left and right derivatives enclose zero exactly when the weights strictly on either side are each at most half the total. Thus a weighted median is optimal, clipped to $[0,\infty)$ if nonnegativity is imposed. This works even at $S=1$ and for negative $2AS$. It assumes noiseless S. Estimation uncertainty in S needs an additional joint uncertainty model.
 
-| estimator | sum | absolute sum divided by raw L | minimum correction budget |
-|---|---:|---:|---:|
-|raw|.040595|.011629|0|
-|Volterra|.023045|.006602|.005028|
-|GLE|.309491|.088661|.077032|
-
-The spread is method sensitivity, not a statistical interval. With replicate runs the appropriate uncertainty of the raw sum would use all covariance entries, $\mathbf1^T\Sigma\mathbf1$ for covariance of the estimators. Means alone cannot determine this quantity. Two replicates offset by opposite vectors of arbitrary length give identical means. No statistical precision or direct comparison of independently measured binary terms is claimed. Neither the original simulation harness nor the scMCT tables enter this result.
-
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004655/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13625#issuecomment-8204996474) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/78d93273c7a82d15318787b12f8978419fc8678a/problems/soft-matter/PC-004655-brownian-mct-small-k-cancellation) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004655/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13625#issuecomment-8233321311) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/888098a4a22d0ed9d4b57888b54df5b9b60ac80f/problems/soft-matter/PC-004655-brownian-mct-small-k-cancellation) · [Sources and checks](README.md)

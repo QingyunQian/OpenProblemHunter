@@ -32,3 +32,10 @@
 2. **Toy-Model Transparency & Removal of `IMRPhenomXHM`/`SEOBNRv5HM` Conclusions:** Clearly labeled all numerical vulnerability rankings, $\rho_{\mathrm{res,adm}}$, $\alpha_\perp$, and $\mathcal{M}_{\mathrm{adm}}$ values in `proof.md`, `README.md`, `verify_all.py`, and the issue body as analytic toy-model estimates based on synthetic `'imr_mr'`/`'hm_omit'` deformations scaled to representative residual-SNR scales from arXiv:2612.13688, removed all pass/fail conclusions about actual `IMRPhenomXHM`/`SEOBNRv5HM` models, and narrowed the submission claim to `partial result`.
 3. **Removal of Flawed Suite 3C Sky-Mode-Reversal Claim:** Removed Suite 3C, the $14.2\text{--}14.7\times$ residual-amplification claim, and the zero-reversal requirement derived from it, noting explicitly in `proof.md` §4 that a genuine sky-mode reversal in arXiv:2612.13688 selects the reflected mode when it has *higher* likelihood (smaller residual) than the main mode, so fitting a disfavored reflected mode does not measure reversal-induced residual inflation.
 4. **Re-Verification:** Re-ran `verify_all.py` cleanly; `ALL 6 VERIFICATION SUITES PASSED SUCCESSFULLY in 44.8 s` with zero warnings and exact output archived in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14051#issuecomment-8231604465) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/688d4002fa3f01e9c1cad3fa2f90175733782a68/problems/gravitation/PC-016207-lisa-mbhb-residual-contamination). I distinguish assumed prior penalties from measured overlap. I withdraw both isolated-mode thresholds, and label dimension scaling as an untested extrapolation.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

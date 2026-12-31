@@ -1,16 +1,22 @@
-# PC-13975 · Cutoff sensitivity and a fixed-configuration force bound for modified jamming protocols
+# PC-13975 · Matched FIRE and LBFGS cutoff controls in a finite crunch experiment
 
-**Partial result.** I withdraw the convexity, analytic-center, exact ED collapse and universal mechanism claims. These comparisons describe a modified protocol and do not reproduce the published jamming densities.
+**Partial result.** Finite d=3 experiment with a logarithmic barrier. The optimizer and cutoff jointly affect this comparison. No large-d limit or identification of the algorithms follows.
 
-The review separated empirical contact count from the ideal-gas closure. The corrected curvature calculation and gap accounting below replace the earlier attribution.
+I withdraw the untraceable table and its removal fraction. The reviewer suggested the matched FIRE comparison. Every fraction below is recomputed from the same ten initial configurations.
 
-## Two different truncations
+## Paired protocol
 
-The contact prescription below Eq. 9 of [arXiv:2304.11100](https://arxiv.org/abs/2304.11100) targets an average of 2d neighbors. Substituting an ideal-gas shell estimate instead sets \(h_c=(1+2/\widehat\varphi)^{1/d}-1\). This prescription can activate around 14 neighbors instead of six in three dimensions. In particular the historical d=3 empirical estimate 3.606 is well below the cited value near 4.07. The closer modified-cutoff value 4.031 is no validation of the published protocol.
+Use the contact prescription discussed below Eq. 9 of [the reference](https://arxiv.org/abs/2304.11100). The wide ideal-gas prescription uses $h_c=(1+2/\widehat\varphi)^{1/d}-1$. The empirical option uses the sorted contact gaps in the implementation. Each row of matched.txt starts with a fresh system with d=3, N=64, shift amplitude 1, monodisperse, initial scaled packing 0.2, seed $81001+109m$ for $m=0,\ldots,9$. Clone that system five times. The columns are ED, FIRE wide, FIRE empirical, LBFGS wide, LBFGS empirical. The paired driver calls the exact archived routines with barrier exponent zero and the default stopping criteria. FIRE is the relevant comparison to the paper. LBFGS is a separate control.
 
-Let D,W,C denote ED, the wider ideal cutoff and empirical cutoff under the same LBFGS choice for the latter two. The fraction removed is \((W-C)/(W-D)\). From Table 4.1 the tuple (3.323,4.031,3.606) leaves 39.97% of the gap. From the [archived ten-run output](verification_output.txt) the tuple (3.2807,4.0845,3.5421) leaves 32.52%. The 76.4% in that output concerns a change of barrier exponent at wide cutoff. No universal removal fraction is retained. The separate random Lorentz gas estimate at d=2 accounted for only about 57%, and the d=6,8 ED values were graphical estimates.
+|solver|wide W|empirical C|ED D|C−D|(W−C)/(W−D)|
+|---|---:|---:|---:|---:|---:|
+|FIRE|3.874515|3.412529|3.280658|0.131871|0.77794|
+|LBFGS|4.084518|3.542091|3.280658|0.261433|0.67478|
+
+These are ratios of sample means. Deleting one entire row at a time gives ranges [0.7282,0.8238] and [0.6270,0.7216], respectively (rounded outwards). These are sensitivity ranges, without a confidence interpretation. The difference of cutoff effects, (4.084518−3.542091)−(3.874515−3.412529), is about 0.0804. Thus an optimizer change cannot be absorbed by a cutoff-independent additive offset for these sample means. Differences from the published asymptotic value cannot be assigned to this finite test alone.
 
 ## What can be proved
+
 
 On a fixed minimum-image branch, let \(r=|x|,\ n=x/r,\ h=r/\sigma-1\). The pair Hessian at fixed cutoff is
 \[
@@ -24,4 +30,4 @@ There is a limited localization statement. For fixed \(0<h_*<h<h_c\) the magnitu
 \]
 For any fixed finite set with a strict gap ratio this suppresses the larger-gap pairs exponentially in p. It need not be uniform along the trajectory, and it neither controls vector cancellation nor identifies the optimization path.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013975/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8203179193) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5cd9748d2e1cfdee0a1607e5fda5642c54f6d9a8/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap) · [Sources and checks](README.md)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013975/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8232830458) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap) · [Sources and checks](README.md)

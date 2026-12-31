@@ -37,3 +37,10 @@ Executed `verify_all.py` end-to-end across all six suites (`PC13871_BSM_WALKS=24
 - **Suite 5:** 4 nuclear flow models $\times$ 6 yield models ($N > 184$, $N \le 184$, combined) & Roederer (2023) test — **PASS**
 - **Suite 6:** Complete six-axis systematic uncertainty decomposition — **PASS**
 - **Verdict:** `ALL VERIFICATION CHECKS PASSED` (exit code 0), full output archived in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15477#issuecomment-8232346558) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/61d1410e889581c10330102e498f5c7101af2cbf/problems/nuclear/PC-013871-rprocess-fission-fragment-yields). The contribution beyond the primary tables and Vassh et al. (2020) is the conditional allocation bound applied here. The former independent inequalities missed the joint constraint. I withdraw the full-solution and uncertainty claims.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

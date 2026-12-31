@@ -1,20 +1,20 @@
-# PC-12631 · Odd-parity instabilities missed by an even-shape truncation of an active droplet
+# PC-12631 · Odd internal-flow instabilities with and without interface motion
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012631/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14307#issuecomment-8211669408) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/30ed160f84490426a32eea6e57dcf40b75a7a679/problems/soft-matter/PC-012631-confined-active-droplet-instability)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-012631/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14307#issuecomment-8231616405) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/702849df10cb301d42bf1d64df26432ab97a3727/problems/soft-matter/PC-012631-confined-active-droplet-instability)
 
-**Partial result.** For activity 3.5, height 5.5 and radius 1.9 the odd m=1 growth rate is +0.0689 or +0.0632 in models N and P while the computed swirl threshold exceeds 3.5. At activity 2.5, height 5.5 and radius 4.5 the two m=2 parities give opposite stability signs.
+**Partial result.** At height 5.5, odd m=1 (activity 3.5, radius 1.9) gives growth +0.05757 rigid, +0.06892 N and +0.06315 P, with all three neutral at 3.41305 to displayed precision. Odd m=2 (2.5, 4.5) gives +0.13010 rigid, +0.13291 N and +0.13091 P, neutral near 2.35599 in all three cases.
 
-I withdraw the phase diagram, Tables 3–4 and all flow-first, radius-ratio and crossover-tension claims depending on them. The replacement is a set of sector counterexamples. A complete competition including deforming m=0 and arbitrarily high m is open.
+Free plates, tension 2, resolution 7. These finite-collocation instabilities already occur for a rigid boundary. They do not establish a distinct interface-driven onset or a first instability.
 
-The referee identified the missing modes. The new study tests both vertical parities for m=1,2,3, retaining complex eigenvalues, in both interface models at two resolutions.
+Following the reviewer I match the azimuthal number and axial parity in the rigid control. I withdraw the inference from the axisymmetric swirl comparison and all unpaired rate claims.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3 with NumPy and SciPy. With a single BLAS thread run python3 -B parities.py. It uses the original discretization in verify_all.py and prints all examined sectors and both resolutions. Compare [parities.txt](parities.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 matched.py with NumPy and SciPy, BLAS threads set to one. Compare [matched.txt](matched.txt). parities.txt is historical.
 
 ## Sources
 

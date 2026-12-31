@@ -1,20 +1,20 @@
-# PC-4655 · Identifiability and sharp error thresholds for small-wavevector Brownian memory cancellation
+# PC-4655 · Joint consistency tests for a three-term integrated memory reconstruction
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004655/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13625#issuecomment-8204996474) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/78d93273c7a82d15318787b12f8978419fc8678a/problems/soft-matter/PC-004655-brownian-mct-small-k-cancellation)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-004655/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13625#issuecomment-8233321311) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/888098a4a22d0ed9d4b57888b54df5b9b60ac80f/problems/soft-matter/PC-004655-brownian-mct-small-k-cancellation)
 
-**Partial result.** In the equal-diffusivity ergodic matrix GLE the static and pure concentration terms cancel algebraically. Reconstructing all three terms with one fitted kernel cannot test this cancellation. For the lowest WCA shell at T=3, matching the GLE integral requires at least 7.70% of the total unsigned raw weight in corrections.
+**Partial result.** At fixed scalar S the admissible triplets lie on an affine line. A weighted median gives the smallest total absolute correction for a free memory, with a direct projection for nonnegative memory. I withdraw the WCA table and all numerical correction percentages.
 
-An analytic identity, conditioning theorem and audit of stored summaries. I withdraw the claims of independent BD confirmation, measured asymptotic coefficients, quantitative MCT comparison and a causal explanation of Stokes–Einstein breakdown.
+An algebraic consistency and uncertainty test only. No claim of measured cancellation, independently obtained raw integrals, or glass scaling survives.
 
-The review identified dependent inputs and conflicting inversions. This revision uses only the two named summary files as numerical inputs. Original correlators, their reduction scripts and sub-22 interpolation provenance are unavailable. No result requiring those inputs is retained.
+The reviewer identified inconsistency in the old WCA inputs. The third term shares the same memory parameter. The prior data directory is historical and excluded from this result.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 audit.py for 500 rational checks of the joint optimum. No correlator files enter. [Output](audit.txt).
 
 ## Sources
 

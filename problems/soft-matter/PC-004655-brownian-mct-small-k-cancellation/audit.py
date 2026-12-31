@@ -1,19 +1,14 @@
-import json
-from pathlib import Path
-def load(name):return json.load(open(Path("data")/(name+"_summary.json")))
-for b in load("binary_harmonic").values():
- shells=list(b['shells'].values())[:4]
- for r in shells:
-    a,d,c=[r['I'+str(i)+'nn'] for i in [1,2,3]]
-    assert abs(a+d+c-r['Knn'])<1e-7*max(1,abs(r['Knn']))
-    assert abs(abs(a+d+c)/(abs(a)+abs(d)+abs(c))-r['Cnn'])<1.e-8
- print("T*1e4",b['T_e4'],"shell K/k2",[round(r["Knn_k2"],5) for r in shells],"ratio",[round(r['Cnn'],7) for r in shells])
-for b in load('mono_wca').values():
- r=b['shells']['0']
- d=sum(abs(r['I'+str(i)]) for i in [1,2,3])
- raw=r['Sum_Kom']
- assert abs(raw-sum(r['I'+str(i)] for i in [1,2,3]))<1.e-9
- print("T",b['T'],"L1",d,"method, K, abs(K)/L1, minimum relative L1 correction")
- for k in ['Sum_Kom','K_vol','K_gle']:
-    z=r[k]
-    print(k,z,abs(z)/d,abs(z-raw)/d)
+from fractions import Fraction as Q
+from itertools import product
+for S in (Q(1,8),Q(1,2),Q(1),Q(5,4)):
+ A=1-S
+ u=(A*A,-2*A*A,A*A)
+ w=(S*S,2*A*S,A*A)
+ for x in product(range(-2,3),repeat=3):
+  a=[((r-b)/m,abs(m)) for r,b,m in zip(x,u,w) if m]
+  p=next(t for t,m in sorted(a) if 2*sum(h for s,h in a if s<=t)>=sum(h for s,h in a))
+  def L(k):return sum(abs(r-b-k*m) for r,b,m in zip(x,u,w))
+  assert L(p)==min(L(t) for t,m in a)
+  assert L(max(0,p))==min([L(0)]+[L(t) for t,m in a if t>=0])
+  assert L(p)>=abs(sum(x)-p)
+print("500 exact cases, including zero and negative coefficients")

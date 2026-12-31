@@ -18,3 +18,10 @@ Identify the physical mechanism controlling the jamming-density gap between the 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8203179193) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5cd9748d2e1cfdee0a1607e5fda5642c54f6d9a8/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap). The review separated empirical contact count from the ideal-gas closure. The corrected curvature calculation and gap accounting below replace the earlier attribution.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8232830458) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap). I withdraw the untraceable table and its removal fraction. The reviewer suggested the matched FIRE comparison. Every fraction below is recomputed from the same ten initial configurations.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

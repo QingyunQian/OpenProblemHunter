@@ -1,20 +1,20 @@
-# PC-13975 · Cutoff sensitivity and a fixed-configuration force bound for modified jamming protocols
+# PC-13975 · Matched FIRE and LBFGS cutoff controls in a finite crunch experiment
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013975/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8203179193) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5cd9748d2e1cfdee0a1607e5fda5642c54f6d9a8/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-013975/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13400#issuecomment-8232830458) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/statistical/PC-013975-mari-kurchan-crunch-jamming-gap)
 
-**Partial result.** For the d=3, N=64 historical benchmark, replacing the ideal-gas cutoff by the empirical one removes 60.0% of the density gap to ED. The separate ten-run check removes 67.5%. A bound applies to relative forces at a fixed geometry, not the final density.
+**Partial result.** For ten paired 64-particle samples, replacing the wide cutoff by the empirical 2d cutoff removes 77.79% of the mean gap to ED with FIRE and 67.48% with LBFGS. The respective remaining gaps are 0.132 and 0.261.
 
-I withdraw the convexity, analytic-center, exact ED collapse and universal mechanism claims. These comparisons describe a modified protocol and do not reproduce the published jamming densities.
+Finite d=3 experiment with a logarithmic barrier. The optimizer and cutoff jointly affect this comparison. No large-d limit or identification of the algorithms follows.
 
-The review separated empirical contact count from the ideal-gas closure. The corrected curvature calculation and gap accounting below replace the earlier attribution.
+I withdraw the untraceable table and its removal fraction. The reviewer suggested the matched FIRE comparison. Every fraction below is recomputed from the same ten initial configurations.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3 standard library. Run python3 -B audit.py and compare [audit.txt](audit.txt). The program checks the two printed gap calculations, the second derivative and force inequality. The density inputs are historical, not new simulations. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 matched.py with g++ and the Python dependencies of verify_all.py. Compare [all ten pairs and leave-one-out checks](matched.txt). The older verification_output.txt has different controls.
 
 ## Sources
 
