@@ -1,0 +1,9 @@
+triple nonzero slopes 168
+Traceback (most recent call last):
+  File "verify.py", line 66, in <module>
+    count+=check(X,G)
+           ^^^^^^^^^^
+  File "verify.py", line 44, in check
+    assert not any(add(*map(momentum,X)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

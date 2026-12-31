@@ -1,0 +1,3 @@
+negative legs (0, 2, 4) only expected slope losses
+negative legs (0, 4, 5) only expected slope losses
+Back branch null list [(0, 1), (2, 3), (0, 1, 4)]

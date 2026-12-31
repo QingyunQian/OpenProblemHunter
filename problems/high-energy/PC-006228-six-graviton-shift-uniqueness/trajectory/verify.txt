@@ -1,0 +1,12 @@
+triple nonzero slopes 168
+n 6 pair cuts 1 nonzero slopes 336
+n 6 pair cuts 2 nonzero slopes 112
+n 8 pair cuts 1 nonzero slopes 3720
+n 8 pair cuts 2 nonzero slopes 2976
+n 8 pair cuts 3 nonzero slopes 992
+n 10 pair cuts 1 nonzero slopes 28448
+n 10 pair cuts 2 nonzero slopes 30480
+n 10 pair cuts 3 nonzero slopes 24384
+n 10 pair cuts 4 nonzero slopes 8128
+Six-point splits: 9 mixed in one permutation orbit, 1 unmixed
+PASS

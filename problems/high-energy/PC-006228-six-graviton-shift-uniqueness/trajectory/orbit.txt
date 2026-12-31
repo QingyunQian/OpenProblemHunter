@@ -1,0 +1,3 @@
+rank-one transverse specialization at fixed P Matrix([[1, 0, x], [e, 0, e*x]])
+four good (--+) side shifts and all equal-helicity moves OK
+residual polynomial has weights four in c,d and four in the opposite free angle spinor

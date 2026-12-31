@@ -1,0 +1,5 @@
+local product and triple-product checks 48
+d 1/10 speed identity OK, six simple roots, h pole 19 position pole 18 squared speed differential pole 36
+d 1/100 speed identity OK, six simple roots, h pole 19 position pole 18 squared speed differential pole 36
+d 1/1000 speed identity OK, six simple roots, h pole 19 position pole 18 squared speed differential pole 36
+two projection indicial difference OK
