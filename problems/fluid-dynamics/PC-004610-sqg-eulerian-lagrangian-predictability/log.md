@@ -27,3 +27,10 @@
 ## Phase 4: Multi-Resolution Campaign & Final Verification
 - Completed statistically stationary DNS + triplet + closure + shared-forcing twin campaign spanning $256^2, 512^2,$ and $1024^2$ ($Re_{\mathrm{VBT}} \in [1630, 24275]$, $Re_f \in [832, 9924]$).
 - Built zero-third-party-dependency `verify_all.py` covering analytical/PDE theorem proofs, live C++17 unit tests and end-to-end forced SQG DNS + Gaussian-OU verification, and full deterministic audit of the multi-resolution archive in `data/`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15441#issuecomment-8231945504) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/62cb9652838b7169d02ec00dfad0d889eac34440/problems/fluid-dynamics/PC-004610-sqg-eulerian-lagrangian-predictability). I restore the omitted bins and withdraw the universal speed ratio, the claimed exponent agreement, monotone steepening and the crossover extrapolation.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

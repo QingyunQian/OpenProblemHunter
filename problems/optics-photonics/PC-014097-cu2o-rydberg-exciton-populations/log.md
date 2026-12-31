@@ -26,3 +26,10 @@
 ## 3. Final Verification
 - Executed standalone `verify_all.py` cleanly on remote scientific compute node (single-threaded BLAS) and saved full output to `verification_output.txt`.
 - Result: `ALL VERIFICATION CHECKS PASSED (elapsed: 203.87s)`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15376#issuecomment-8230764137) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/6b14025f35576e511117577d98f3addce9f94570/problems/optics-photonics/PC-014097-cu2o-rydberg-exciton-populations). I replace the invalid universal slope and endpoint caps by a test of the complete ten-component response. I withdraw the convergence and zero-crossing agreement claims.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

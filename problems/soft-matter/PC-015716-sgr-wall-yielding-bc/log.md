@@ -23,3 +23,10 @@
 ## Phase 4: Final Unified Verification Suite
 - Consolidated deterministic SGR, OpenMP-parallel WTMC, and the 118-run constant-$P_{yy}$ 2D emulsion MD campaign (Exp A bulk, Exp B 7-wall Couette + sub-yield, Exp C gap scaling $H = 12, 22, 32$, Exp D asymmetric Poiseuille) into `pc15716_sim.cpp` and `verify_all.py`.
 - Full end-to-end execution passed **16/16 quantitative verification gates** in `141.9s` (`verification_output.txt`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15283#issuecomment-8229982066) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/8d2a799e9fe619858aac4662116944fa30eb320f/problems/soft-matter/PC-015716-sgr-wall-yielding-bc). I withdraw the complete-resolution claim, blanket rejection of static elevation and the 1.25-fold ceiling. The old cosh curves had independent fitted amplitudes and did not solve spatial SGR.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

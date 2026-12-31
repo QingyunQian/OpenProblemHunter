@@ -1,20 +1,20 @@
-# PC-14179 · Grid dependence of the mass-function sign crossing in a truncated crossed-field system
+# PC-14179 · Inner-quadrature dependence of two real-part zeros in a cut-off field model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014179/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13424#issuecomment-8203702458) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1cc49fe95f6100aef5d9ee0505abb71e0796b17b/problems/high-energy/PC-014179-crossed-field-dyson-schwinger-propagators)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014179/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13424#issuecomment-8232831893) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/high-energy/PC-014179-crossed-field-dyson-schwinger-propagators)
 
-**Partial result.** With 1280 logarithmic nodes the uncoupled and complex-pole coupled real-part zeros are about 6.50e8 and 6.73e8. At chi = 2.6e6 the changes in M and Pi1 are about 0.540% and 2.372%.
+**Partial result.** At 320 χ nodes, refining the internal grids moves the uncoupled zero from 6.463 to 6.795 × 10⁸ and the complex-pole zero from 6.697 to 7.050 × 10⁸. The paired shift is smaller than the individual grid drifts.
 
-These are conditional numerical results of the specified truncation. I withdraw the crossed-ladder bound and any claim of controlled closure, a physical instability or a proof of uniqueness.
+Numerical sign changes of the real mass operator for the stated cutoff and closures. No converged physical critical field or cutoff-independent location is claimed.
 
-The review identified a coarse-grid error, a coupled/uncoupled ambiguity and a surrogate integral. I recomputed both zeros and fixed-coordinate comparisons on seven meshes.
+This replaces the earlier χ-only precision claim. The definition below includes the inner integrations, subtraction and proper-time cutoff.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3 with NumPy and SciPy. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 grid.py with NumPy and SciPy and the original verify_all.py. [Complete output](grid.txt) includes the last relative step. The earlier audit.py only varied the external mesh.
 
 ## Sources
 

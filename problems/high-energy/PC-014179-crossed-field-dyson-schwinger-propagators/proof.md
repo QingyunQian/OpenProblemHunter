@@ -1,25 +1,43 @@
-# PC-14179 · Grid dependence of the mass-function sign crossing in a truncated crossed-field system
+# PC-14179 · Inner-quadrature dependence of two real-part zeros in a cut-off field model
 
-**Partial result.** These are conditional numerical results of the specified truncation. I withdraw the crossed-ladder bound and any claim of controlled closure, a physical instability or a proof of uniqueness.
+**Partial result.** Numerical sign changes of the real mass operator for the stated cutoff and closures. No converged physical critical field or cutoff-independent location is claimed.
 
-The review identified a coarse-grid error, a coupled/uncoupled ambiguity and a surrogate integral. I recomputed both zeros and fixed-coordinate comparisons on seven meshes.
+This replaces the earlier χ-only precision claim. The definition below includes the inner integrations, subtraction and proper-time cutoff.
 
-## Mesh test
+## Implemented equations
 
-Use the earlier CoupledCCF_DSE equations with inner quadrature setting 24 and grid bounds \(10^{-2},10^{14}\). With zero electron input compute the first polarization pair and uncoupled electron solution. Starting there update both polarizations from the current electron solution and recompute the complex-pole mass. Stop on an undamped relative mass update below \(10^{-8}\), with denominator floored at \(10^{-12}\), or 60 steps. At 1280 nodes mix old and new equally to stabilize the iteration. Locate the first high-field positive-to-negative real-part crossing above \(10^5\) by linear interpolation in log chi. The label g uses the coupled crossing.
+Use the dimensionless normalization and α of verify_all.py. Write $f(z)=i\int_0^\infty e^{-i(zs+s^3/3)}ds$, $f_1(z)=\int_z^\infty(f(y)-1/y)dy$ with the damped contour convention of the code. For $X=x(1-x)$ set
+$$
+z_x={1+(1-x)M(x\chi)+xM((1-x)\chi)\over(X\chi)^{2/3}},
+\qquad
+\Pi_j={4\alpha\over3\pi}\chi^{2/3}\int_{10^{-10}}^{1/2}
+ X^{2/3}(1/X+b_j)f'(z_x)dx,\quad b=(-1,2).
+$$
+For $q=\chi/(1+u)$, $l=uq$, $P_j=\Pi_j(l)$, set
+$$
+D={(1+u)M(q)-M(\chi)\over u},\quad
+z_0=(u/\chi)^{2/3}(1+D),\quad
+t={1+u\over\chi^{2/3}u^{4/3}},\quad z_j=z_0+tP_j .
+$$
+The external subtraction uses the full complex value. In the uncoupled test compute Π with zero M and take D=0. With $\sigma_0=\min(1,l^{-2/3})/t$ let $T_p(z)=\int_{\sigma_0}^\infty s^p e^{-i(zs+s^3/3)}ds$. For $B=u^2+2u+2$, $C=B/(1+u)$, $V=(\chi/u)^{2/3}$ and $e=(1,-1)$, the map is
+$$
+M_{\rm next}={\alpha\over\pi}\int_{10^{-16}}^U{du\over(1+u)^2}
+\left[f_1(z_0)+CVf'(z_0)+
+{V\over2}\sum_{j=1}^2(C+e_j)(T_1(z_j)-T_1(z_0))
++{B\over4u^2}\sum_{j=1}^2P_jT_{-1}(z_j)\right].
+$$
+Interpolate complex parts separately in log χ. Below $a=.01$, multiply real parts by $(\chi/a)^2$, imaginary M by $\chi/a$, imaginary Π by $\exp[-8/(3\max(\chi,10^{-6}))+8/(3a)]$ with exponent clipped to [−700,0]. The cutoff is part of this prescription. The review reports a shift of the uncoupled zero to about $5.78\,10^8$ on nearly removing it. I do not treat this as an independently reproduced limit.
 
-|nodes|uncoupled / 1e8|coupled / 1e8|g|M change %|Pi1 change %|
-|---|---|---|---|---|---|
-|20|1.5354|1.5720|2125|.8673|3.1140|
-|40|4.9895|5.1438|4685|.6516|2.5889|
-|80|5.7169|5.8720|5117|.5712|2.4232|
-|160|6.3638|6.5804|5521|.5492|2.3834|
-|320|6.4633|6.6967|5586|.5439|2.3747|
-|640|6.5094|6.7406|5610|.5410|2.3727|
-|1280|6.4975|6.7298|5604|.5404|2.3723|
+## Internal resolution
 
-Each percent is 100 times the modulus of the complex ratio minus one **inside** the modulus, at the common chi of 2.6 million. Interpolate numerator and denominator separately in log chi. The [full table](audit.txt) gives eight coordinates for every mesh. The last doubling changes the coupled crossing by about 0.16%. The approach is not monotone. This is a refinement diagnostic without a continuum error certificate. Older grid-based numbers, other prescription comparisons and contraction estimates are superseded.
+On 320 geometrically spaced χ nodes from .01 to $10^{14}$ use trapezoids in log x and log u with Jacobians. Iterate the map starting at the uncoupled value, seek a relative step below $10^{-8}$ and interpolate the first positive-to-negative transition above $10^5$ in log χ. The last column pair is in units of $10^8$.
 
-The integral involving \(a_1a_2/(a_1+a_2)\) is a model. It has neither the required Dirac numerator nor the crossed-field phases of the omitted two-loop diagram. No error budget follows from that integral. A small discretization change within the coupled iteration cannot control these separate missing terms.
+|x points|u points|U|quadrature order|uncoupled|complex pole|
+|---:|---:|---:|---:|---:|---:|
+|56|85|1000|24|6.46330|6.69669|
+|224|85|1000|24|6.72924|6.97251|
+|224|420|1000000|44|6.79520|7.05038|
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014179/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13424#issuecomment-8203702458) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1cc49fe95f6100aef5d9ee0505abb71e0796b17b/problems/high-energy/PC-014179-crossed-field-dyson-schwinger-propagators) · [Sources and checks](README.md)
+The observed spreads are sensitivity ranges, not error bars. The final comparison changes the u domain, spacing and quadrature together. Neither sign-change stability across these three tests nor a small iteration residual proves continuum convergence.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014179/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13424#issuecomment-8232831893) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/01c176ddb0c8a224092b9e8eb7ef2386c6754fcf/problems/high-energy/PC-014179-crossed-field-dyson-schwinger-propagators) · [Sources and checks](README.md)

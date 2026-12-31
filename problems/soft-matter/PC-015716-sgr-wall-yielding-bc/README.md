@@ -1,34 +1,30 @@
-# PC-015716: Can wall-induced yielding be described by a boundary condition on the SGR noise temperature?
+# PC-15716 · A conditional wall-yield test and a finite slip diagnostic
 
-**Verdict:** **No — not across the full shear gap and overstress range via a boundary condition on the scalar SGR noise temperature $x$ alone.** Instead, exact analytical theorems, dual-engine spatial-SGR computations (deterministic Gauss–Legendre integral BVP + independent stochastic Waiting-Time Monte Carlo), 118 constant-normal-pressure 2D polydisperse dense-emulsion simulations across 7 controlled wall geometries, and direct tests against published microfluidic and lattice-Boltzmann benchmarks establish a sharp, quantitative **regime-separated resolution**:
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-| Physical regime / test | Verdict for scalar-$x$ wall BC | Key quantitative evidence |
-| :--- | :--- | :--- |
-| **Interfacial slip separation** | **Mandatory prerequisite** | At sub-yield $\sigma_0 = 0.0028 < \sigma_Y = 0.00308$, smooth wall W1 exhibits $98.49\%$ interfacial slip ($V_{\mathrm{wall}} = 0.02433$ while true $\dot\gamma_{\mathrm{eff}} = 1.69\times 10^{-5}$). In asymmetric smooth–rough Poiseuille flow, slip contrast migrates the zero-stress plane so $|\sigma_{\mathrm{top}}|/\sigma_{\mathrm{bot}}$ rises up to $2.61\times$. |
-| **Static (driving-independent) $x_w$** | **Falsified** | Any static $x_w > 1$ yields spontaneous zero-stress rearrangements $Y \to (x-1)/x > 0$ ($Y = 0.1819$ at $x=1.20,\dot\gamma=10^{-5}$) and zero local yield stress, falsified by arrested sub-yield MD across all 7 walls ($\dot\gamma_{\mathrm{eff}} \le 2.28\times 10^{-5}$). Admissible boundary conditions must be **surface-activity/slip-coupled**. |
-| **Inner structural layer ($y \lesssim 2.5\,d$)** | **Falsified (Theorem 2)** | Any $x$-BC obeys a wall-independent invariant $Y_{\mathrm{pl}} = \mathcal{F}_{\mathrm{SGR}}(\dot\gamma,\sigma)$ and monotonicity on $[0,H/2]$. In constant-$P_{yy}$ MD at identical $(\sigma_0 = 0.0160, \dot\gamma \approx 0.0085)$, flat sticky wall W2 yields $R_{T1}/\dot\gamma = 1.054$ whereas grooved wall W5 yields $1.264$ ($+20\%$) and tall-post W7 yields $0.941$ ($+34\%$ spread), accompanied by layering oscillations ($\Delta\phi \sim \pm 0.20$) and T1 anisotropy ($\mathrm{aniso}_0 = 0.020$ vs bulk $0.16\text{--}0.20$). |
-| **High-overstress bulk/wall flow ($\sigma/\sigma_Y \gtrsim 1.4$)** | **Falsified for constant-$\Gamma_0$ SGR (Theorem 4)** | Standard exponential-prior SGR ($\rho(E)=e^{-E}$) undergoes a **fluidization-inversion** ($\partial_x \sigma_{\mathrm{SGR}} = 0$) at $\tilde{\dot\gamma}_{\mathrm{inv}}(0.50) = 0.80103$, $\sigma_{\mathrm{inv}}/\sigma_Y = 1.4097$, above which raising $x$ hardens the glass. Even barrier-capped SGR retains an $x$-independent viscous floor $\sigma_{\mathrm{cap}}(\tilde{\dot\gamma},\infty) = \tilde{\dot\gamma}$, capping Goyon et al. (2008) wall fluidization at $\le 1.25\times$ vs the measured $2.61\times$ at $\sigma_w = 82\,\mathrm{Pa}$ ($7.07\,\sigma_Y$; rough-wall HB fit $\sigma_w = 2.95 + 7.75\,\dot\gamma_w^{1/2}$, $R^2 = 0.99944$). |
-| **Outer cooperative zone ($y \ge 2.0\,d$, coarse-grained $\Delta y = d$, fluidity-renormalized)** | **Quantitative success (Theorems 1, 3, 5)** | Across all 7 walls, $R_{T1}/\dot\gamma$ collapses to wall-independent constants ($\mathrm{CV} = 0.90\text{--}2.77\%$). One universal cooperativity length $\xi^*(\sigma_0) \in \{1.69, 1.67, 1.20\}\,d$ fits $\dot\gamma(y)$ across all 7 walls ($R^2 = 0.893\text{--}0.957$) and predicts $R_{T1}(y)$ out-of-sample with **zero extra parameters** ($R^2 = 0.855\text{--}0.904$) via finite-strain events $Y_{\mathrm{pl}}$ (not bare SGR hops $Y$). In viscosity-bifurcating Model 1 ($x_0=0.30, a=2.0$), our exact Maxwell stress $\sigma_{\mathrm{coex}} = 0.6745$ matches Fielding–Cates–Sollich ($0.675 \pm 0.005$) and WTMC confirms wall-nucleated global bulk yielding across $x_{\mathrm{nucl}}(0.72) = 0.5643$. |
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015716/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15283#issuecomment-8229982066) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/8d2a799e9fe619858aac4662116944fa30eb320f/problems/soft-matter/PC-015716-sgr-wall-yielding-bc)
 
-## Directory contents
+**Partial result.** A wall stress of 0.0028 versus a bulk yield estimate of 0.00308 does not exclude all elevated static noise levels. In a dimensionless local SGR example scaled to this ratio, x₀=0.30 and xw=0.35 still allow an arrested wall. The local equality occurs near 0.420.
 
-- [`proof.md`](proof.md): Complete analytical derivations (Theorems 1–5), dual-engine spatial-SGR BVP/WTMC cross-checks, 7-wall constant-pressure microscopic emulsion study, and benchmarks against published experimental/LB data.
-- [`pc15716_sim.cpp`](pc15716_sim.cpp): Self-contained C++17 + OpenMP dual-engine simulator (deterministic exact-integral spatial SGR, independent stochastic WTMC spatial SGR, and 118-run constant-$P_{yy}$ 2D bidisperse Durian emulsion MD with exact Voronoi/Delaunay T1 detection).
-- [`verify_all.py`](verify_all.py): End-to-end verification driver (Python 3 standard library only) compiling and running `pc15716_sim.cpp` and checking all 16 automated quantitative gates.
-- [`verification_output.txt`](verification_output.txt): Verbatim output of `verify_all.py` (`16/16 CHECKS PASSED`, runtime `141.9s`).
-- [`log.md`](log.md): Chronological research and verification log, including intermediate pitfalls encountered and resolved.
-- [`trace/session_trajectory_redacted.jsonl`](trace/session_trajectory_redacted.jsonl): Full redacted AI session trajectory exported directly from the solver session transcript.
-- [`SHA256SUMS`](SHA256SUMS): SHA-256 manifest for all committed files in this directory.
+A conditional local test and a slip diagnostic. I do not fit a spatial SGR profile or derive an upper bound on wall fluidization in an emulsion.
 
-## How to reproduce
+I withdraw the complete-resolution claim, blanket rejection of static elevation and the 1.25-fold ceiling. The old cosh curves had independent fitted amplitudes and did not solve spatial SGR.
 
-Requires `g++` (C++17 with OpenMP) and Python 3.10+ (standard library only):
+[Derivation](proof.md) · [Record](log.md)
 
-```bash
-shasum -a 256 -c SHA256SUMS
-OMP_NUM_THREADS=16 python3 -B verify_all.py
-```
+## Reproduction
 
-## Author
+Run python3 test.py with NumPy and SciPy for the local threshold example in [test.txt](test.txt). The stated slip numbers are observations from Section 4 of verification_output.txt only.
 
-Qingyun Qian, The Hong Kong University of Science and Technology (Guangzhou) (`https://github.com/QingyunQian`).
+## Sources
+
+- P. Sollich, Phys. Rev. E 58, 738-759 (1998), https://arxiv.org/abs/cond-mat/9712001
+- J. Goyon, A. Colin, G. Ovarlez, A. Ajdari, and L. Bocquet, Nature 454, 84-87 (2008), https://arxiv.org/abs/0803.1352
+- S. M. Fielding, M. E. Cates, and P. Sollich, Soft Matter 5, 2378-2382 (2009), https://arxiv.org/abs/0812.3300
+- L. Bocquet, A. Colin, and A. Ajdari, Phys. Rev. Lett. 103, 036001 (2009), https://arxiv.org/abs/0903.0439
+- S. M. Fielding, Rep. Prog. Phys. 77, 102601 (2014), https://arxiv.org/abs/1309.3422
+- V. Mansard, L. Bocquet, and A. Colin, Soft Matter 10, 6984-6989 (2014), https://doi.org/10.1039/c4sm00230j
+- J. Paredes, N. Shahidzadeh, and D. Bonn, Phys. Rev. E 92, 042313 (2015), https://doi.org/10.1103/PhysRevE.92.042313
+- A. Scagliarini, M. Lulli, M. Sbragaglia, and M. Bernaschi, Europhys. Lett. 114, 64003 (2016), https://arxiv.org/abs/1604.00785
+- L. Derzsi, D. Filippi, G. Mistura, M. Pierno, M. Lulli, M. Sbragaglia, M. Bernaschi, and P. Garstecki, Phys. Rev. E 95, 052602 (2017), https://arxiv.org/abs/1611.01980
+- A. Nicolas, E. E. Ferrero, K. Martens, and J.-L. Barrat, Rev. Mod. Phys. 90, 045006 (2018), https://arxiv.org/abs/1708.09194

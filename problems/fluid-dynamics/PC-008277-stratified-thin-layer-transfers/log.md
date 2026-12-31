@@ -27,3 +27,10 @@ Opened and read full LaTeX sources of all five primary arXiv manuscripts before 
   - `no_2dv_mix_3d` (`Nb=8`): unexpected compensatory overshoot — blocking only the catalytic half `3DV -> 3DW_K (by 2DV)` inflated $E_{3DV}$ by $+84\%$, doubling the direct half `2DV -> 3DW_K (by 3DV)` and surging `3DV -> 3DW_K (by R)` by $35\times$.
   - `no_vshf` (`Nb=8` and `Nb=16`): falsified any naive hypothesis that `VSHF` is *required* for upscale suppression — removing `VSHF` partially recovered upscale flux ($+25\%$ at $N_b=8$, $+53\%$ at $N_b=16$), yet `3DV`/`3DW` advection compensated to keep `2DV -> 3DV` and conversion strong.
 - **Robustness suite:** Confirmed all findings across `64x64x32` vertical doubling, `128x128x16` horizontal doubling, `RK4` integration, higher-$Re_H$ biharmonic ($p=2$), thinner layer ($S=0.1875$), and unfrictionalized free-growth ($\alpha = 0$).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15270#issuecomment-8229980402) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/b523f006da03d5445174009f8c475d25728181bd/problems/fluid-dynamics/PC-008277-stratified-thin-layer-transfers). I compare the actual windows and budget residuals. No ablation effect size or precision is retained without replicates.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

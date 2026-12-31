@@ -1,7 +1,7 @@
 # Research & Verification Log — PC-013870
 
-**Problem:** PC-013870 — *Survival of $r$-process progenitors to transactinides during beta decay*  
-**Field:** Nuclear physics (`nuclear`)  
+**Problem:** PC-013870 — *Survival of $r$-process progenitors to transactinides during beta decay*
+**Field:** Nuclear physics (`nuclear`)
 **Author:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou))
 
 ---
@@ -42,3 +42,10 @@
 
 ### Phase 4 — Final Verification & Publication Packaging
 7. Executed the complete end-to-end offline verification suite `verify_all.py` (Sections 1–6, all 16 assertions passing with zero failures), saved full verbatim output to `verification_output.txt`, exported and strictly redacted the full session trajectory to `trace/session_trajectory_redacted.jsonl`, generated `SHA256SUMS`, and passed repository CI `check_repo.py`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15354#issuecomment-8230747123) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/9e4e59bd04234276da75aa24403017034d462cd0/problems/nuclear/PC-013870-rprocess-transactinide-survival). The original comparison changed two inputs simultaneously. I withdraw its first-forbidden attribution, the universal neutron-number trend and the claim of reconciliation with Holmbeck et al.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
