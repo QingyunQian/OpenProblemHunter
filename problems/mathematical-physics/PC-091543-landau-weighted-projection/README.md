@@ -20,4 +20,4 @@ Read [solution.md](submission/solution.md). From submission/ run `python3 verify
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-091543/) · [Official proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/5038)
 
-[Problem and previous bounds](https://github.com/OpenRSI-Foundation/physics-commons/issues/5038). [Carrapatoso, Desvillettes and He](https://arxiv.org/pdf/1510.08704), Theorem 1 and (18), for the qualitative inequality. I use the classical antisymmetric representation of the dissipation and give the quantitative argument below independently.
+[Problem and previous bounds](https://github.com/OpenRSI-Foundation/physics-commons/issues/5038). [Carrapatoso, Desvillettes and He](https://arxiv.org/pdf/1510.08704), Theorem 1 and (18), for the qualitative inequality. [X. Feng and Z. Wang, Proposition 5.8](https://arxiv.org/pdf/2612.05077#page=32) gives the finite-particle coercivity estimate corresponding to the first step. The referee identified this overlap after the original submission.

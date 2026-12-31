@@ -1,5 +1,7 @@
 # Research record for PC-91532
 
+[Original session with timestamped searches, messages, input files and tool outputs](trace/session.md) · [Event data](trace/session.jsonl)
+
 AI-assisted work with Codex (GPT-6). Public research artifacts and UTC run markers are preserved in [trajectory](trajectory/). This is a redacted task record. It contains only task-specific artifacts and omits unrelated session content. The research summary below is retrospective.
 
 Reviewed the problem's averaging and centering conventions, the conditional coverage estimate in Cutoff for activated random walk, the section on remixing in the stationary ARW paper, and the pinned signed sampler and box bounds. Compared prior PC-13976. The outline run records the proposed route through arbitrary centering, short suffixes and cut slopes. Checked the one-sided and uniform integrability arguments with general powers and used deterministic boxes at random cuts. Implemented the auxiliary checks before preparing the manuscript. The limiting argument is in the proof.

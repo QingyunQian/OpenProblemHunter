@@ -1,5 +1,7 @@
 # Research record for PC-91467
 
+[Original session with timestamped searches, messages, input files and tool outputs](trace/session.md) · [Event data](trace/session.jsonl)
+
 AI-assisted work with Codex (GPT-6). Public research artifacts and UTC run markers are preserved in [trajectory](trajectory/). This is a redacted task record. It contains only task-specific artifacts and omits unrelated session content. The research summary below is retrospective.
 
 Checked the revised proposal including the distinction between a loop-selected carpet and a carpet in a fixed disk. Checked Miller–Tian's actual scale axiom and subsequential convergence, the whole-plane loop intensity identification, and Zhan's subdomain restriction formula. Developed a two-sided local comparison with rational dilations on a common subsequence. The polynomial first variations were implemented as local flows so that the test function at the image is independent of the flow time. Checked that replacing just one arc removes cancellation between different components. The finite tests cover the derivatives and an example of this cancellation. The conclusion rests on the written proof.

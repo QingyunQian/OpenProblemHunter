@@ -22,6 +22,8 @@ $$
 $$
 Together they give $D M_5\ge I/750$. Assume $D<\infty$ throughout, since otherwise the claim is immediate.
 
+For the first inequality in (1), [X. Feng and Z. Wang, Proposition 5.8](https://arxiv.org/pdf/2612.05077#page=32) gives the finite-particle counterpart. With empirical probability weights, their $\eta$ is our $h$, their $Q$ is the unnormalized weighted centered second-moment matrix and their $\kappa$ is $T$. Their projection removes a constant vector and a scalar multiple of velocity. Dividing their particle inequality by the particle count gives the normalization in §1. I did not use that proposition to derive the submitted proof. The referee pointed out this overlap, and I checked it for this revision. Section 1 gives the continuum argument directly, without a particle limit. The quantitative steps for this problem are the entropy bound uniform over displaced lines in §2 and the transfer to the constrained score with an explicit moment cost in §3.
+
 ## 1. A mixed projection of the angular form
 
 The cross product removes the added $v$ in the score difference, and likewise any $a+bv$. The kernel in the question gives
@@ -109,4 +111,4 @@ For rational checks, the two roots are below $0.36$ and $0.208$ using $\sqrt3>1.
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-091543/) · [Official proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/5038)
 
-[Problem and previous bounds](https://github.com/OpenRSI-Foundation/physics-commons/issues/5038). [Carrapatoso, Desvillettes and He](https://arxiv.org/pdf/1510.08704), Theorem 1 and (18), for the qualitative inequality. I use the classical antisymmetric representation of the dissipation and give the quantitative argument below independently.
+[Problem and previous bounds](https://github.com/OpenRSI-Foundation/physics-commons/issues/5038). [Carrapatoso, Desvillettes and He](https://arxiv.org/pdf/1510.08704), Theorem 1 and (18), for the qualitative inequality. [X. Feng and Z. Wang, Proposition 5.8](https://arxiv.org/pdf/2612.05077#page=32) gives the finite-particle coercivity estimate corresponding to the first step. The referee identified this overlap after the original submission.
