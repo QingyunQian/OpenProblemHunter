@@ -1,0 +1,12 @@
+f 1 a 0.5 predicted scaled limit 0.0450454625
+  nu 4096 scaled value 0.0451687909 relative error 0.00273787
+  nu 65536 scaled value 0.0450787173 relative error 0.00073825
+  nu 1048576 scaled value 0.0450539275 relative error 0.00018792
+f 2 a 2 predicted scaled limit 0.4941872369
+  nu 4096 scaled value 0.4845212069 relative error 0.01955945
+  nu 65536 scaled value 0.4917652956 relative error 0.00490086
+  nu 1048576 scaled value 0.4935814091 relative error 0.00122591
+f 6 a 5 predicted scaled limit 0.5822766606
+  nu 4096 scaled value 0.5706922429 relative error 0.01989504
+  nu 65536 scaled value 0.5791664309 relative error 0.00534150
+  nu 1048576 scaled value 0.5814847982 relative error 0.00135994

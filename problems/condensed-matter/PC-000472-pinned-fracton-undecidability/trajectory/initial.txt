@@ -1,0 +1,6 @@
+plane marker triples on L=3,4,5,6 PASS
+acceptance, rejection and tape exit on L=3 through 23 PASS
+cubic code L 3 logical qubits 2
+cubic code L 5 logical qubits 2
+cubic code L 9 logical qubits 2
+32 transverse logical products, Gram orthogonality and dimension obstruction PASS
