@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+In the normalized collision sum a repeated word contributes $2^m p_e^2/Q_{s(e)}$. Grouping the other words by their nonzero difference gives (1). The radical of the syndrome kernel is the check space, which accounts for the extra term in the second moment of the omitted-word estimate. I checked the two entropy constraints on the ordered four-vector, the three overlapping intervals in §4, the factor $2\kappa$ in the convolution, and the use of convexity only after taking a common event for all laws.
