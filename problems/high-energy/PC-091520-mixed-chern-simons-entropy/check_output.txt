@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+At u=0 the cosh expansion produces the alternating fourth-power sum. At u=1 the two kernel values are ζ(3) and 3ζ(3)/4. The common C_T normalization therefore gives 7/8 at the free endpoint. In the supersymmetric gap equation the real part of the ratio inside the argument is positive, fixing the arctangent branch. The 1/t singularity of the mass derivative produces the logarithm in the endpoint expansion.

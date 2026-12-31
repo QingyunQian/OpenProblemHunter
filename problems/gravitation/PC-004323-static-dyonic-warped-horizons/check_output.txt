@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+In the example T=6, B=0 the minors are −9/2, 0, −15/2 in the order of (3). The two axes are independent since the endpoint determinant is eT. The metric determinant follows from det E=−eF and the determinant of the diagonal quadratic form in (4). The trace in (7) equals −2(1+F), and the first diagonal residual (8) vanishes identically. Smoothness kills the radial integration constant. Existence needs no classification theorem.
