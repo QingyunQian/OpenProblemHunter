@@ -1,0 +1,3 @@
+exhaustive n=1..16 (cases, negative c, ties including empty) 131070 1512 236
+seeded n=30 3000 498 0
+orders [1, 2, 3, 6] c1 -5/1024 H 209/1024 width 3/32

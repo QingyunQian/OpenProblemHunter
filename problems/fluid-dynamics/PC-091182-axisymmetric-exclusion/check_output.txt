@@ -1,0 +1,3 @@
+Jacobi coefficient and differential checks 276 asymmetric and 47 axial
+pole budgets L=3..500, ten odd primes PASS
+factorial valuation checks 50000 PASS
