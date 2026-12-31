@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The second-moment contractions give $4-2|p|^2/E^2$ and $-15$ before division by $4E$. The second term in the Pauli matrix product cancels in the canonical spin average. With correlated spinors one can keep that term, using the spin-reversed ensemble for the centered construction. The two distant bumps recover the exact gradient norm and momentum mean. The lower endpoint at zero is a limit and the position-space comparison uses finite resolution.
