@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The local test reads sites within 2r. A mesh segment of length L supplies order L/r disjoint tests. The weights for tied dyadic lengths are bounded by a geometric sum. The omitted resolutions s<10h cost a geometric sum of multiples of (h/L)^2. Multiplication of the successive scale inequalities produces the logarithm in (1).

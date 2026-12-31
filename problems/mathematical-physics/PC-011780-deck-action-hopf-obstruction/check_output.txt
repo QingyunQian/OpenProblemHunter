@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The factorization of 1−T^{sk} uses commuting factors and implies both surjectivity and injectivity for 1−T^s. Reduction modulo p then makes every nonzero Laurent polynomial invertible. Finite dimension in degree 2m−1 kills the Hurewicz image, whereas degree 2m imposes only finitely many linear conditions on the pairing. The Laurent polynomials tested by the product classes are independent even in characteristic two.
