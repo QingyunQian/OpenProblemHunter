@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the ordered removal law, the conversion from the suppressed creation identity to (7), and the cap per removed row in (8). Retaining the first mass in Hölder gives k_b g_b^(3/4). The joint geometric limit applies to the mixed square-root occupation by uniform second moments. Splitting the geometric sum at one gives a deficit greater than 1/32. For the exception estimate 16/600 + 192/16^4 is less than 1/32, while 0.7/600 exceeds 1/900. The last selection is over network draws only after trace averaging on fixed input subspaces.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Compared the two review objections to #11178 with the present variables. With the real dual n-form the constrained variation has continuous tangential A and B and transmitted D times the two curls. The determinant and outward mean curvature stay fixed on the vector path, including a jump of the normal radius derivative. The algebraic mass has a unique null direction at the dipole, imposing a constant combination of the curl multipliers without division by the dipole mass. The TT curvature term gives k_T²+2. There is no inference from the sign of a radial lapse variation.
