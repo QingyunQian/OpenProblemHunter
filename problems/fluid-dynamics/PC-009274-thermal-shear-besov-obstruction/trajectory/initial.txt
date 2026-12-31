@@ -1,0 +1,7 @@
+temperature, n*temperature, injection, start-cost powers 11/4 1/2 0 13/4
+transverse stress contractions OK
+A, normalized squared increment at t=1/2 2 0.07597984141
+A, normalized squared increment at t=1/2 4 0.06896783006
+A, normalized squared increment at t=1/2 16 0.06341643954
+A, normalized squared increment at t=1/2 64 0.06200299735
+A, normalized squared increment at t=1/2 256 0.06164846485

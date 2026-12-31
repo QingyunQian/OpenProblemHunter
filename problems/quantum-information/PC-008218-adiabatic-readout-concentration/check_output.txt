@@ -1,0 +1,3 @@
+Domain-wall words inspected: 8128
+All valid-sector edges, controlled rotations and 77 conductance tests passed
+PASS

@@ -1,0 +1,4 @@
+Traceless determinant identity OK
+Ratio, remainder, Duhamel constants < 14 19 3300
+Incompatible amplitude bounds 47643/50000 1999879/2000000
+PASS for gap 1/100000000000

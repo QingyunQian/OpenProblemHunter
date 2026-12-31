@@ -1,0 +1,3 @@
+9 charges, 8 anisotropic nonzero charges
+729 pairs of hexagon identities and 72 cell identifications
+PASS

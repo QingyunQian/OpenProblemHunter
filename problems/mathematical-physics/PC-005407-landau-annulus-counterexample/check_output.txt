@@ -1,0 +1,9 @@
+p 1 floor of 10^6 times relative margin 18867
+p 2 floor of 10^6 times relative margin 54700
+p 3 floor of 10^6 times relative margin 159941
+p 4 floor of 10^6 times relative margin 356194
+p 5 floor of 10^6 times relative margin 342275
+p 6 floor of 10^6 times relative margin 263220
+p 7 floor of 10^6 times relative margin 207471
+p 8 floor of 10^6 times relative margin 170752
+strict count 8 proposed bound 31/4 excess 1/4

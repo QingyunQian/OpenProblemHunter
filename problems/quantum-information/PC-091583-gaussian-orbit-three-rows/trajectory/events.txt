@@ -1,0 +1,5 @@
+2026-12-31 08:39:12–08:39:17 UTC | Read new problem PC-91583. The catalogue showed free status and no issue-title references in the all-state index.
+After 08:39:17 UTC | Searched for Mamon Gaussian orbit conjecture J1, equally spaced phases and PC-91583. Opened arXiv 2506.07995, Appendix J, Eq. (J29). Reversed the mode labels after sorting and derived the reduced phase matrix.
+After 08:39:17 UTC | Proved the contradiction from three consecutive rows, checked the final-two-rows case separately, and implemented an independent finite-field cyclic-span test.
+2026-12-31 08:42:13 UTC | Remote CPU, python3 91583_verify.py
+2026-12-31 08:42:14 UTC | Verification completed successfully.
