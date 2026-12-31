@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The two real ratio conditions and unit trace leave a nonzero direction on any rank-two support. For a triangle the derivative of the homogeneous product identity makes one ratio condition redundant, with no division by the intensities of the final pure components. The row sums reproduce the second marginal by trace preservation. The two partial-transpose witnesses have negative expectations, and a simple output spectrum fixes the basis needed for the commutator check.
