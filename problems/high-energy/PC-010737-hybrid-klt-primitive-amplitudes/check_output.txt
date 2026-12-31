@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the residue of the inverse identity in fixed complementary bases. The leading inverse kills the residue on both sides and the first derivative restricts to the lower tensor inverse. The fixed complementary rows on a common channel contain a product of lower bases. This also kills the poles of the mixed block times the right sine kernel. On cuts the logarithm splits into commuting lower logarithms. The last possible obstruction has degree h+4−n. In the four-point mixed entry the even Gamma factors of the auxiliary sandwich cancel against q_z(s), leaving twice the odd logarithm. The argument uses the given relation spaces and formal weights only.

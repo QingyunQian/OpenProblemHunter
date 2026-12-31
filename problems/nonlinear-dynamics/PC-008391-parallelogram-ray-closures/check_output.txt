@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the signs of the folded moves using the determinant and the parity of the integer orientation. The center increment depends on the crossed integer edge and its sign, including on a return. The finite interval map can be completed off the forward orbit, so no new cut intersects a retained branch. Short flights near a common vertex have a nonzero two-step angle drift. The tube intersection bound and Cauchy–Schwarz yield the k⁵ loss, harmless below exponent two. Transfer from the reduced tile to the physical plane uses boundedness.
