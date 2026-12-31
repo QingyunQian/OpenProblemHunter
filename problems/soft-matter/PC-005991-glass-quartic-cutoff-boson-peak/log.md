@@ -24,3 +24,10 @@
 - Completed all 33 primary 3D production state points ($N = 8{,}000$ KPM + $N = 2{,}000$, $S = 64\text{--}120$ exact Lanczos) across all 6 glass formers plus the $N = 2{,}000 \to 32{,}000$ finite-size ladder.
 - Confirmed decisive breakdown of single-frequency scaling under deep swap annealing in `IPL12-Swap` ($z = -13.31\sigma$, $\omega_g/\omega_p: 0.277 \to 0.666$), `IPL6-Swap` ($z = -12.68\sigma$, $\omega_g/\omega_p: 0.267 \to 1.001$ right at $\Gamma = 1.99 \approx \Gamma_c = 2$ with super-quartic shoulder $R_{\min} = 0.22$), and `LJ-Poly-Swap` ($z = -6.41\sigma$, $\omega_g/\omega_p: 0.317 \to 0.637$), contrasted against statistical constancy in non-swap `KA-BMLJ` ($\chi^2/\mathrm{dof} = 0.07$) and marginal `Harmonic`/`Hertzian` jammed packings ($\omega_g/\omega_p \approx 0.32$), with all 33 points collapsing onto $\omega_g/\omega_p = 1.353\,\Gamma^{-0.370}$ ($r = -0.9671$, $R^2 = 0.9352$, 33/33 bound compliance).
 - Executed end-to-end self-contained verification script `verify_all.py` covering all 7 live analytical, mean-field, unit-test, dense-QL, 3D multi-model, and statistical audit suites (`ALL 7 VERIFICATION SUITES PASSED`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15267#issuecomment-8229978756) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/da26c8e04a0ea1ef5a8578549023f4668a1b2acf/problems/soft-matter/PC-005991-glass-quartic-cutoff-boson-peak). This replaces the previous threshold implication with a necessity and sufficiency proof and an explicit condition for restoring the implication. The earlier 33-state analysis and the regional classification are withdrawn. The missing raw inputs preclude a reliable protocol sensitivity test.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

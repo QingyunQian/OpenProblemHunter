@@ -27,3 +27,10 @@
 - Discovered the **CMB-aberration sign obstruction** in uncompensated single-scale voids/overdensities (Class 1 LTB and Class 2 minimal 1-scale centered Szekeres), where lensing convergence pulls $v_{\mathrm{aberr}}$ down to $62\text{--}77\,\mathrm{km\,s^{-1}}$ ($> 2.2\sigma$ tension with Planck).
 - Discovered the **decaying-mode kSZ catastrophe** via exact nonlinear ray-traced kSZ: $|t_B(0)| = 4.8\times 10^{-5}\,H_0^{-1} \approx 0.7\,\mathrm{Myr}$ yields $D_{3000}^{\mathrm{kSZ}} = 7.77\times 10^4\,\mu\mathrm{K}^2$, strictly enforcing $t_B'(r) \approx 0$.
 - Identified three globally admissible, compensated multi-scale pure-growing-mode $\Lambda$-Szekeres solutions (**Models S1, S2, S3**) dropping 10-observable $\chi^2$ from $56.39$ ($\Lambda$CDM) to $8.27, 4.68,$ and $1.91$, and verified full 240-ray 3D directional & masked-sky recovery (including non-axisymmetric rotating axes $P',Q'\neq 0$), catalogue systematics, redshift-tomography predictions, and $\Lambda$CDM primordial Gaussian excursion rarity ($10\sigma\text{--}272\sigma$).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15424#issuecomment-8231363992) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1273b98d9a83b6db53e7ed1f7504ff8279426eac/problems/cosmology/PC-009575-szekeres-cosmic-dipole). The former amplitude statistic omitted the directional penalty. The previous centre-based kSZ proxy is replaced by propagation from the actual observer, with a homogeneous control, angular refinement and a separate radial grid comparison. All other numerical profile comparisons in the prior version are exploratory only.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

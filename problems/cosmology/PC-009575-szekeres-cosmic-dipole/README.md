@@ -1,31 +1,21 @@
-# PC-009575: Can a quasi-spherical Szekeres model explain the excess cosmic dipole?
+# PC-9575 · Directional obstruction in the S3 axial fit and an off-centre light-cone kSZ estimate
 
-## Verdict
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Conditionally YES — with explicit structural requirements and sharp cosmological caveats.**
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-009575/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15424#issuecomment-8231363992) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/1273b98d9a83b6db53e7ed1f7504ff8279426eac/problems/cosmology/PC-009575-szekeres-cosmic-dipole)
 
-Using exact 4D general-relativistic null-geodesic and Jacobi/Sachs optical-scalar ray tracing in general quasi-spherical $\Lambda$-Szekeres spacetimes (including Ricci focusing, Petrov-D electric Weyl shear $\Psi_2$, observer Lorentz boosts, exact survey masks, and nonlinear ray-traced kinetic Sunyaev–Zel'dovich scattering), we resolve PC-009575 across six major cosmological probes (**CatWISE2020** quasars, **NVSS**, **RACS-low3**, **LoTSS-DR2**, **Planck 2018 CMB** $T_{\ell=1,2,3}$ + CMB aberration + **SPT kSZ**, and **Pantheon+ SNe Ia** + **DESI/BOSS BAO**):
+**Partial result.** The S3 amplitude fit fails a joint directional check. The amplitude and angular contributions to the diagonal cost are 1.68 and 54.17. Even after arbitrary retuning of the amplitudes, a positive common axis has angular cost at least 53.15 for Planck, CatWISE and NVSS alone. The revised kSZ estimate evaluates local CMB dipoles on the displaced observer's light cone and projects them along the ray at each event.
 
-1. **No-Homogeneous-Dipole Obstruction (Theorem 1):** A shell-density dipole in a quasi-spherical $\Lambda$-Szekeres metric vanishes identically unless accompanied by a Gpc-scale radial monopole inhomogeneity ($\kappa(r) \neq 0$ or $t_B(r) \neq 0$). In the homogeneous limit $\kappa = t_B = 0$, arbitrary $S'(r), P'(r), Q'(r) \neq 0$ are pure gauge and globally isometric to flat $\Lambda$CDM (verified to $< 10^{-6}$). We also prove $E'/E = -\mathcal{A}(r)\cos\gamma$ is strictly pure $\ell=1$ (correcting an $A_0 = -S'/S$ monopole/quadrupole typo in Célérier 2026, `arXiv:2609.01154`, eqs. 33–34).
-2. **CMB-Aberration Sign Obstruction for Single-Scale Models & Benchmark Audit (Theorem 2):** In any uncompensated single-scale void/overdensity (whether off-center spherical LTB or minimal 1-scale centered Szekeres), amplifying the $z \sim 1$ source-count dipole induces an anti-aligned CMB lensing convergence dipole $\delta d_A(z_*)/d_A$ that pulls the effective CMB aberration velocity down to $62\text{--}77\,\mathrm{km\,s^{-1}}$ ($> 2.2\sigma$ tension with Planck's $384 \pm 139\,\mathrm{km\,s^{-1}}$). Exact 4D ray tracing also shows that the spherical LTB benchmark of Cai, Ding & Wang (2025, `arXiv:2211.06857`) double-counted the void-pull Doppler term $v_H/c$, overestimating $T_{\mathrm{dip}}$ by nearly a factor of two ($6.40\times 10^{-4}$ exact GR vs $1.23\times 10^{-3}$ claimed).
-3. **Decaying-Mode kSZ Catastrophe & Compensated Multi-Scale Resolution (Theorem 3):** Even a tiny inhomogeneous big-bang time $|t_B(0)| = 4.8\times 10^{-5}\,H_0^{-1} \approx 0.7\,\mathrm{Myr}$ explodes the exact nonlinear ray-traced kSZ power to $D_{3000}^{\mathrm{kSZ}} = 7.77\times 10^4\,\mu\mathrm{K}^2$ ($> 26{,}000\times$ SPT's $2.9\pm 1.3\,\mu\mathrm{K}^2$ bound), enforcing pure growing-mode $t_B'(r) \approx 0$. In contrast, physically admissible **compensated two-scale and multi-shell pure-growing-mode $\Lambda$-Szekeres models** (shell-crossing-free from $t_{\mathrm{ls}}$ through $t_0$ to $1.5\,t_0$) drop the 10-observable joint $\chi^2$ from **`56.39` (kinematic $\Lambda$CDM)** to **`8.27`** (deep centered Model S1, $r_{\mathrm{obs}}=0$, $|\delta_0|=3.0\%$), **`4.68`** (intermediate centered Model S2, $r_{\mathrm{obs}}=0$, $|\delta_0|=8.7\%$), and **`1.91`** (multi-shell off-center Model S3, $r_{\mathrm{obs}}=664\,\mathrm{Mpc}$, $|\delta_0|=11.2\%$, matching all CMB, aberration, kSZ, BAO, SNe Ia, quasar, and radio observables simultaneously).
-4. **3D Directional Recovery, Systematics, Primordial Rarity, & Falsifiable Predictions (Theorem 4):** Full 240-ray 3D ray tracing with a misaligned observer velocity ($v_{\mathrm{obs}} = 204.5\,\mathrm{km\,s^{-1}}$) locks Planck CMB to $0.0^\circ$ while matching CatWISE2020, NVSS, and RACS-low3 under exact survey masks (mask coupling $< 0.5\%$, $< 1.7^\circ$). However, every viable model requires a Gpc-scale radial monopole contrast $|\delta_0| = 0.03\text{--}0.11$ — a **$20\sigma\text{--}270\sigma$ excursion** relative to standard Gaussian $\Lambda$CDM — and predicts a sharp, falsifiable non-monotonic redshift-tomography signature $\mathcal{D}(z)$ for SPHEREx, Euclid, and SKA.
+One specified axial profile, a common positive dipole axis and a collinear observer velocity. The earlier simultaneous-fit claim and the class-wide claims in Theorems 2(3) and 3(1) are withdrawn. Non-axial velocities, twisting profiles, masks and a full survey likelihood remain open.
 
-## Repository Contents
+The former amplitude statistic omitted the directional penalty. The previous centre-based kSZ proxy is replaced by propagation from the actual observer, with a homogeneous control, angular refinement and a separate radial grid comparison. All other numerical profile comparisons in the prior version are exploratory only.
 
-- [`proof.md`](proof.md) — Complete analytical derivations (Theorems 1–4), verified observational summary tables, 6-class model comparison, 3D masked-sky results, systematic robustness audit, and falsifiable tomographic predictions.
-- [`szekeres_dipole.cpp`](szekeres_dipole.cpp) — Self-contained C++17 + OpenMP exact 4D $\Lambda$-Szekeres null-geodesic and Jacobi optical-scalar ray tracer.
-- [`verify_all.py`](verify_all.py) — Automated Python 3 stdlib verification wrapper compiling and executing `szekeres_dipole.cpp` and asserting all mathematical, curvature, and observational checks.
-- [`verification_output.txt`](verification_output.txt) — Exact saved output of `python3 -B verify_all.py` (`ALL CHECKS PASSED`).
-- [`log.md`](log.md) — Research methodology, literature verification, numerical diagnostics, and error-resolution log.
-- [`trace/session_trajectory_redacted.jsonl`](trace/session_trajectory_redacted.jsonl) — Complete redacted AI session trajectory.
-- [`SHA256SUMS`](SHA256SUMS) — SHA-256 integrity manifest for all files in this directory.
+[Derivation](proof.md) · [Record](log.md)
 
-## How to Verify
+## Reproduction
 
-```bash
-shasum -a 256 -c SHA256SUMS
-python3 -B verify_all.py
-```
+Run python3 -B rerun.py to compile observer.cpp and regenerate fit.txt and cone.txt, then fit.py evaluates both data selections. See [raw audit](audit.txt) and [fit output](joint.txt). The control uses the same observer in a homogeneous background. The previous szekeres_dipole.cpp and its test output are historical and are not run for this revision.
 
-Requires `g++` (C++17, optionally with OpenMP `-fopenmp`) and Python 3.10+ (standard library only).
+## Sources
+
+[Planck 2018 I, Solar dipole](https://arxiv.org/abs/1807.06205) for the dipole, [Secrest et al., Sec. 3](https://arxiv.org/abs/2206.05624) for CatWISE and NVSS, [Oayda et al., Fig. 8](https://arxiv.org/abs/2610.35207) for the RACS-low3 posterior summaries. These summaries are used as diagonal diagnostics. The model parameters and original ray equations are in the pinned prior submission.

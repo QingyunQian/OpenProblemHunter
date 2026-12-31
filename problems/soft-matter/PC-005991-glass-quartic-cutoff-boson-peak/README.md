@@ -1,41 +1,35 @@
-# PC-005991: Single-Frequency Scaling Between the Quartic-Tail Cutoff and the Intrinsic Boson-Peak Frequency in Structural Glasses
+# PC-5991 · Sharp range of the quartic first passage at fixed normalized peak height
 
-**Contributor:** Qingyun Qian (The Hong Kong University of Science and Technology (Guangzhou)) — `https://github.com/QingyunQian`  
-**Field:** Soft Matter (`soft_matter`)  
-**Status:** Resolved (analytical theorems + exact mean-field & HET benchmarks + 6-glass-former 3D Swap-MC/KPM/Lanczos campaign + reproducible verification)
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-## Summary of Resolution
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005991/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15267#issuecomment-8229978756) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/da26c8e04a0ea1ef5a8578549023f4668a1b2acf/problems/soft-matter/PC-005991-glass-quartic-cutoff-boson-peak)
 
-We test whether the ratio $\omega_g/\omega_p$ between the quartic-tail cutoff $\omega_g$ (defined by $A_g \omega_g^4 / D_G(\omega_g) = 2$ as in Suda, Lerner & Bouchbinder 2026, `arXiv:2607.23603`) and the intrinsic boson-peak frequency $\omega_p = \arg\max_{\text{low-}\omega} D_G(\omega)$ remains constant across annealing histories and across distinct structural glass formers.
+**Partial result.** For positive continuous, strictly unimodal excess spectra with a quartic tail, the attainable first-passage ratios at fixed $\Gamma$ are exactly $0<t<(2/\Gamma)^{1/4}$ with $t=1$ excluded, plus $t=1$ when $\Gamma=2$. Thus even at fixed $\Gamma<2$ either ordering is possible. The prior 33-state empirical claims are withdrawn.
 
-- **Exact Governing Identity (Theorem 2):** In terms of the dimensionless peak-deficit invariant $\Gamma \equiv A_g \omega_p^4 / D_G(\omega_p)$, every excess spectrum obeys
-  $$\frac{\omega_g}{\omega_p} = \left(\frac{2}{\Gamma}\right)^{1/4}\left(\frac{D_G(\omega_g)}{D_G(\omega_p)}\right)^{1/4} \le \left(\frac{2}{\Gamma}\right)^{1/4},$$
-  with an exact sub-peak breakdown threshold at $\Gamma_c = 2$ ($\Gamma \le 2 \implies \omega_g \ge \omega_p$).
-- **Annealing Histories of a Fixed Glass Former:** **No — single-frequency scaling breaks down decisively under deep swap annealing below $T_{\mathrm{MCT}}$.** While $\omega_g/\omega_p$ stays flat ($\approx 0.27\text{--}0.35$) on the high-$T$ liquid plateau (and in conventional non-swap `KA-BMLJ`, $\chi^2/\mathrm{dof} = 0.07$), deep swap annealing exponentially depletes $A_g$ while piling up modes at $D_G(\omega_p)$, driving $\Gamma$ down and forcing $\omega_g/\omega_p$ up by $2\times\text{--}3.75\times$:
-  - `IPL12-Swap` ($T_p = 1.00 \to 0.062$): $0.277 \to 0.666 \pm 0.039$ ($\chi^2/\mathrm{dof} = 26.48$, $z = -13.31\sigma$).
-  - `IPL6-Swap` ($T_p = 1.00 \to 0.036$): $0.267 \to 1.001 \pm 0.070$ at $\Gamma = 1.99 \approx \Gamma_c = 2$ ($\chi^2/\mathrm{dof} = 29.12$, $z = -12.68\sigma$), directly exhibiting a super-quartic excess shoulder ($R_{\min} = 0.22$).
-  - `LJ-Poly-Swap` ($T_p = 2.00 \to 0.22$): $0.317 \to 0.637 \pm 0.033$ ($\chi^2/\mathrm{dof} = 8.28$, $z = -6.41\sigma$).
-- **Across Glass Formers & Jammed Packings:** All 6 glass formers (`IPL12-Swap`, `IPL6-Swap`, `LJ-Poly-Swap`, `KA-BMLJ`, `Harmonic`, `Hertzian`; 33 production state points) cluster at $\omega_g/\omega_p \approx 0.27\text{--}0.36$ when $\Gamma \in [30, 88]$ (including $33\times$ pressure sweeps in `Harmonic` and `Hertzian` jammed packings) and collapse globally onto $\omega_g/\omega_p = 1.353\,\Gamma^{-0.370}$ ($r = -0.9671$, $R^2 = 0.9352$, 33/33 satisfying the exact upper bound).
-- **Breakdown Regimes:** Complete four-regime breakdown taxonomy covering deep annealing / QLE depletion ($\Gamma \downarrow 2$), weak/moderate 3D Schirmacher HET disorder ($\Gamma < 2 \implies \omega_g/\omega_p > 1$), critical HET elastic instability ($\Gamma \to \infty \implies \omega_g/\omega_p \to 0$), and mean-field strong-coupling saturation ($h=0$, large $J$).
+Part 3 at the level of admissible spectral shapes. The result tests what follows from the definitions. It does not establish the realizability of the examples by structural glasses, constancy across annealing histories or trends across glass formers.
 
-## Files
+This replaces the previous threshold implication with a necessity and sufficiency proof and an explicit condition for restoring the implication. The earlier 33-state analysis and the regional classification are withdrawn. The missing raw inputs preclude a reliable protocol sensitivity test.
 
-- `proof.md` — Complete analytical proofs (Theorems 1–4), exact mean-field and 3D HET benchmarks, 6-glass-former production tables, finite-size convergence ladder ($N = 2{,}000 \to 32{,}000$), and breakdown phase diagram.
-- `verify_all.py` — Zero-dependency Python 3 + C++17 verification suite compiling and running all 7 live analytical, mean-field, unit-test, exact-QL, 3D Swap-MD/jammed-sphere, and production statistical checks.
-- `verification_output.txt` — Recorded output of `python3 verify_all.py`.
-- `glass_vdos.cpp` — Pure C++17 + OpenMP 3D glass engine (6 $C^2$-smooth glass formers, Hybrid Swap-MD, FIRE 2.0, exact Born–Huang + non-affine CG elastic moduli, overflow-proof Block-8 Chebyshev KPM, shift-invert Lanczos).
-- `mf_exact_diag.cpp` — Pure C++17 + OpenMP exact Householder + implicit QL solver for the mean-field anharmonic oscillator model.
-- `kpm_eval.cpp` — High-resolution Jackson-kernel KPM spectrum and continuum/discrete Debye evaluator.
-- `val_eigh_cpp.cpp` — Exact dense Householder + implicit QL cross-validator against shift-invert Lanczos and KPM.
-- `analyze_3d_all.py` & `master_analysis.py` — Uniform three-protocol spectral extraction, joint bootstrap, Debye sensitivity, and statistical constancy suite.
-- `log.md` — Chronological research, negative-finding, and debugging log.
-- `trace/session_trajectory_redacted.jsonl` — Full redacted AI session trajectory exported directly from the live session transcript.
-- `SHA256SUMS` — Cryptographic checksums for all tracked files.
+[Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Requires only Python 3 (standard library) and `g++` with C++17/OpenMP support:
+Run python3 -B verify_all.py with assertions enabled. The test constructs the spectra, checks monotonicity on a grid and brackets first crossings. See [output](verification_output.txt). The other simulation files are historical and support no current claim.
 
-```bash
-python3 verify_all.py
-```
+## Sources
+
+- M. Suda, E. Lerner & E. Bouchbinder, Phys. Rev. B 114, 134113 (2026), https://arxiv.org/abs/2607.23603, DOI 10.1103/wtds-jlcz
+- A. Moriel, E. Lerner & E. Bouchbinder, Phys. Rev. Research 6, 023053 (2024), https://arxiv.org/abs/2304.03661, DOI 10.1103/PhysRevResearch.6.023053
+- L. Wang, A. Ninarello, P. Guan, L. Berthier, G. Szamel & E. Flenner, Nat. Commun. 10, 26 (2019), https://arxiv.org/abs/1804.08765, DOI 10.1038/s41467-018-07978-1
+- A. Ninarello, L. Berthier & D. Coslovich, Phys. Rev. X 7, 021039 (2017), https://arxiv.org/abs/1704.08864, DOI 10.1103/PhysRevX.7.021039
+- L. Berthier, E. Flenner, C. J. Fullerton, C. Scalliet & M. Singh, J. Stat. Mech. 064004 (2019), https://arxiv.org/abs/1811.12837, DOI 10.1088/1742-5468/ab1910
+- C. Rainone, E. Bouchbinder & E. Lerner, Proc. Natl. Acad. Sci. U.S.A. 117, 5228 (2020), https://arxiv.org/abs/1911.07744, DOI 10.1073/pnas.1919958117
+- E. Lerner, G. During & E. Bouchbinder, Phys. Rev. Lett. 117, 035501 (2016), https://arxiv.org/abs/1604.05187, DOI 10.1103/PhysRevLett.117.035501
+- E. Lerner & E. Bouchbinder, J. Chem. Phys. 155, 200901 (2021), https://arxiv.org/abs/2108.13859, DOI 10.1063/5.0069477
+- H. Mizuno, H. Shiba & A. Ikeda, Proc. Natl. Acad. Sci. U.S.A. 114, E9767 (2017), https://arxiv.org/abs/1703.10004, DOI 10.1073/pnas.1709015114
+- M. Shimada, H. Mizuno & A. Ikeda, Phys. Rev. E 97, 022609 (2018), https://arxiv.org/abs/1711.04929, DOI 10.1103/PhysRevE.97.022609
+- M. Shimada, H. Mizuno & A. Ikeda, Soft Matter 16, 7279 (2020), https://arxiv.org/abs/1907.06851, DOI 10.1039/D0SM00376J
+- E. Bouchbinder, E. Lerner, C. Rainone, P. Urbani & F. Zamponi, Phys. Rev. B 103, 174202 (2021), https://arxiv.org/abs/2012.11558, DOI 10.1103/PhysRevB.103.174202
+- E. DeGiuli, A. Laversanne-Finot, G. During, E. Lerner & M. Wyart, Soft Matter 10, 5628 (2014), https://arxiv.org/abs/1401.6563
+- W. Schirmacher, G. Ruocco & T. Scopigno, Phys. Rev. Lett. 98, 025501 (2007), https://arxiv.org/abs/cond-mat/0701112
+- A. Weisse, G. Wellein, A. Alvermann & H. Fehske, Rev. Mod. Phys. 78, 275 (2006), https://arxiv.org/abs/cond-mat/0504627, DOI 10.1103/RevModPhys.78.275
