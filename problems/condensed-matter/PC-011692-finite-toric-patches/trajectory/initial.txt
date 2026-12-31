@@ -1,0 +1,6 @@
+Rank and commutation on clipped U-shaped disks: 1620
+r 2 string lengths 80 80 both crossings odd
+r 3 string lengths 120 120 both crossings odd
+r 5 string lengths 200 200 both crossings odd
+Single-neighbor influences, interior and end: 4/17 1/4
+PASS

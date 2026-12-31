@@ -1,0 +1,13 @@
+rect 3 sites 42 rank 41 positive relation, local image rank 8
+skew 3 sites 36 rank 35 positive relation, local image rank 8
+rect 4 sites 72 rank 71 positive relation, local image rank 8
+skew 4 sites 64 rank 63 positive relation, local image rank 8
+rect 5 sites 110 rank 109 positive relation, local image rank 8
+skew 5 sites 100 rank 99 positive relation, local image rank 8
+rect 6 sites 156 rank 155 positive relation, local image rank 8
+skew 6 sites 144 rank 143 positive relation, local image rank 8
+rect 8 sites 272 rank 271 positive relation, local image rank 8
+skew 8 sites 256 rank 255 positive relation, local image rank 8
+rect 10 sites 420 rank 419 positive relation, local image rank 8
+skew 10 sites 400 rank 399 positive relation, local image rank 8
+PASS
