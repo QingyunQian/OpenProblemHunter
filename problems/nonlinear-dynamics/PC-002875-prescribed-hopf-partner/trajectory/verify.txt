@@ -1,0 +1,2 @@
+checked longitude and meridian signs for c = 1,3,...,59
+checked regular fiber signs on 4374 primitive weight pairs
