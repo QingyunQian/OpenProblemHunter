@@ -1,0 +1,15 @@
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.125 0.03125 0.000435609 0.0224041
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.125 0.125 0.145812 0.600038
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.125 0.5 0.706962 0.995935
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.03125 0.0078125 0.0004281 0.0228829
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.03125 0.03125 0.139481 0.604228
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.03125 0.125 0.512397 0.999774
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.0078125 0.001953125 0.000427613 0.0229132
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.0078125 0.0078125 0.139081 0.604488
+delta, w, w^5 norm_H1^2, w^3 norm^2: 0.0078125 0.03125 0.500191 0.999791
+exponent 0.5 relative small-r errors 6.6e-06 3.304e-10 3.768e-09
+azimuthal ratio, polar ratio 0.1999999 0.6363641
+exponent 1.0 relative small-r errors 0.0004228 4.229e-07 4.229e-10
+azimuthal ratio, polar ratio 0.3333333 0.5000001
+exponent 1.5 relative small-r errors 0.02232 0.000706 2.232e-05
+azimuthal ratio, polar ratio 0.4285714 0.3846154

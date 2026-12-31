@@ -1,0 +1,7 @@
+Depolarization and range projection: 36 entries verified
+Bounded-energy faces and 21 one-particle tail cutoffs verified
+Stack height 1 orthogonal loop characters 4
+Stack height 2 orthogonal loop characters 16
+Stack height 3 orthogonal loop characters 64
+Stack height 4 orthogonal loop characters 256
+PASS
