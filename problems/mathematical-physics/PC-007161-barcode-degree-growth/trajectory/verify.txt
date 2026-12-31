@@ -1,0 +1,3 @@
+All bar endpoint degree offsets checked
+Prime counts n+1, dimensions n=3..79: case split verified
+Resonance sign and alternating half-weight checked

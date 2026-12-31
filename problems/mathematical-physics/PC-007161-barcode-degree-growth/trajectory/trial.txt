@@ -1,0 +1,7 @@
+All bar endpoint degree offsets checked
+Prime counts n+1, dimensions n=3..79: case split verified
+Traceback (most recent call last):
+  File "/tmp/oph36q1231/work/7161/verify.py", line 31, in <module>
+    assert sum(F(1,d) for d in deltas[:3])+F(1,2*deltas[-1])==F(1,2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
