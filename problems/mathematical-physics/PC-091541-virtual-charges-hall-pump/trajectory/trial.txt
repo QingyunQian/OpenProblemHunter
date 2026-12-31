@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "verify.py", line 33, in <module>
+    assert (Q[k]-J[k]+J[k-1])*v==s.zeros(64,1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
