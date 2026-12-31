@@ -1,0 +1,9 @@
+v, E/m, P/m, invariant squared ratio 0 1.000000000 0.000000000 1.0000000000
+v, E/m, P/m, invariant squared ratio 0.3 1.048284837 -0.314485451 1.0000000000
+v, E/m, P/m, invariant squared ratio 0.6 1.250000000 -0.750000000 1.0000000000
+v, E/m, P/m, invariant squared ratio 0.8 1.666666667 -1.333333333 1.0000000000
+v, E/m, P/m, invariant squared ratio 0.95 3.202563076 -3.042434922 1.0000000000
+decay 3/5 gap power -1/5 log factor False
+decay 3/4 gap power -1/2 log factor False
+decay 9/10 gap power -4/5 log factor False
+decay 1 gap power -1 log factor True

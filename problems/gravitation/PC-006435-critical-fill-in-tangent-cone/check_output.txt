@@ -1,0 +1,7 @@
+harmonic kernel l=0,1 and correction eigenvalues through l=20 OK
+affine source mass/pi and z-moment/pi 4/3 2/15
+z power 1 smooth coefficient -1/6 Shi-Tam coefficient 0
+z power 2 smooth coefficient -1/6 Shi-Tam coefficient -1/6
+z power 3 smooth coefficient -1/10 Shi-Tam coefficient 0
+z power 5 smooth coefficient -1/14 Shi-Tam coefficient 0
+second-order scalar and boundary reserve coefficients 12 -2

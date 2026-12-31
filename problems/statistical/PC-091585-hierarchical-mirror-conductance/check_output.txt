@@ -1,0 +1,9 @@
+generation 100 lower mean 5939178916619/549755813888
+generation 200 lower mean 10582867573423/549755813888
+generation 300 lower mean 15203136898513/549755813888
+generation 400 lower mean 9906435902157/274877906944
+generation 500 lower mean 6085831630507/137438953472
+x 2 increment > -8/25 new ratio < 5/4
+x 5/4 increment > -11/100 new ratio < 19/20
+x 19/20 increment > -1/50 new ratio < 17/20
+x 17/20 increment > 9/1000 new ratio < 17/20
