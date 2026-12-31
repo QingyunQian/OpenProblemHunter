@@ -1,14 +1,14 @@
-# PC-2046 · A local circuit test for a symmetric gapped termination
+# PC-2046 · From symmetric short-range-entangled states to uniformly gapped boundary Hamiltonians
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Criterion for an anomalous boundary of an interacting crystalline SPT phase](https://openrsi.foundation/openrsi-physics/commons/p/PC-002046/)
 
-**Full solution**
+**Partial result**
 
-Cut a symmetry-forgetting preparation of the bulk to the actual sample. In that frame test whether the induced symmetry admits a circuit taking the product vacuum to an invariant ray with rapidly vanishing single-site defects into the interior. This is necessary and sufficient in the short-range-entangled circuit formulation. The proof constructs boundary interactions with a uniform gap, including for approximate bulk agreement. Interior fixed-point charges are allowed.
+Partial result. Given a symmetric short-range-entangled state whose one-site defects decay rapidly into the interior in the cut preparation frame, I construct a symmetric local parent with a volume-independent gap. Conversely, for the canonical positive bulk parent, arbitrary local boundary modifications force rapid interior defect decay in any ground state. Condition (1) expresses an existence problem for states and supplies no decision procedure or obstructed example.
 
-This is a phase-level criterion for short-range entanglement defined by uniform local preparation without the protecting symmetry. It allows rapidly decaying interactions and gives finite-range parents for exact bounded-depth data with exact collar agreement. It is a variational criterion, not a promise of a terminating algorithm on arbitrary microscopic inputs or a theorem that all invertible phases obey a given generalized-homology classification.
+Assume uniformly local preparation after forgetting the protecting symmetry and allow rapidly decaying interactions. Exact bounded-depth data with exact agreement outside a boundary collar give finite-range terms. The result does not decide whether the required state exists for a given crystalline phase and boundary geometry.
 
 ## Reproduction
 

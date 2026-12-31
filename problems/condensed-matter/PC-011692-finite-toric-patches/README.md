@@ -1,14 +1,14 @@
-# PC-11692 · Trivial transportable charges do not guarantee uniform preparation
+# PC-11692 · An inhomogeneous counterexample for transportable DHR sectors
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Are bulk anyons complete invariants of 2D phases with gappable boundaries?](https://openrsi.foundation/openrsi-physics/commons/p/PC-011692/)
 
-**Full solution**
+**Partial result**
 
-Take a product of planar surface codes on disjoint finite rectangles of unbounded inradius. Its transportable cone sectors are trivial and it has exact Haag duality. All disk terminations have a unique gapped ground state. Yet two alternative open strings and one enclosing loop force an operator-norm localization error of at least $1/(1+\sqrt2)$ on arbitrarily large scales for any preparation from a product. Adding identical short-range chains gives both systems nonzero correlation length.
+Partial result for inhomogeneous systems. Disjoint finite planar toric-code patches of unbounded inradius have only the vacuum irreducible transportable cone sector, exact Haag duality and uniformly gapped unique disk terminations. Nevertheless any putative uniform preparation from a product has contractive localization error at least $1/(1+\sqrt2)$ on one of three strings or loops at arbitrarily large scales. Identical added chains give both systems nonzero correlations at arbitrarily large distances.
 
-This uses the absence of a homogeneity hypothesis. The example can be sampled from a translation-ergodic distribution of local interactions, but an individual realization has no translation symmetry. It does not disprove classification subject to uniform local anyon data or the Kim–Ranard bootstrap hypotheses.
+Every individual sample contains spatial cuts and arbitrarily large code patches. A translation-invariant distribution of such samples cannot substitute for translation invariance of a state. This example leaves the classification of homogeneous phases and the Kim–Ranard axioms open.
 
 ## Reproduction
 
@@ -20,7 +20,7 @@ From submission/ run `python3 verify.py`. The standard-library script checks exa
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-011692/)
 
-[1] Kim and Ranard, [Classifying 2D topological phases](https://arxiv.org/abs/2405.17379). Their hypotheses impose local entanglement conditions absent from the question about general gapped states.
+[1] Kim and Ranard, [Classifying 2D topological phases](https://arxiv.org/abs/2405.17379). Their local entanglement hypotheses are outside the scope of this construction.
 
 [2] Naaijkens and Ogata, [The split and approximate split property in 2D systems](https://arxiv.org/abs/2102.07707), §4 and the discussion after Remark 4.9. They explicitly warn about lack of homogeneity. The sector calculation below uses this split principle. [Ogata's category construction](https://arxiv.org/abs/2106.15741) gives background on cone-localized sectors.
 

@@ -1,15 +1,13 @@
 # Research record for PC-7282
 
-[Original session with timestamped searches, messages, input files and tool outputs](trace/session.md) · [Event data](trace/session.jsonl)
-
 AI-assisted work with Codex (GPT-6.3 Astra (xhigh) and GPT-6). Public research artifacts and UTC run markers are preserved in [trajectory](trajectory/). This is a redacted task record. It contains only task-specific artifacts and omits unrelated session content. The research summary below is retrospective.
 
 [Research session and development](trajectory/events.txt) · [First manuscript](trajectory/first.md) · [Initial output](trajectory/initial.txt)
 
-Separated physical adaptive channels from their encoded unitary limits. Applied the finite fourth-moment subgroup obstruction on pairs of logical wires, then used compactness to obtain uniform compilation. Derived a binary endpoint description of every physical charge sector for a class specified by fusion rules. Checked two-block Pauli lift, commutators and measurement teleportation with finite exact arithmetic.
+Derived an endpoint basis for all charge sectors in a class of multiplicity-free braided theories. Proved closure of the stabilizer cone under adaptive operations and constructed Clifford operations using charge parities. Checked two-block Pauli commutators and corrected teleportation branches. Removed the previous unbounded hierarchy and its numerical checks from the claimed result.
 
-* 2026-12-31T06:36:04Z to 2026-12-31T06:36:04Z UTC · [verify](trajectory/verify.txt)
-* 2026-12-31T06:36:20Z · packaged the manuscript and reproducibility files
+* 2026-12-31T07:30:01Z to 2026-12-31T07:30:02Z UTC · [verify](trajectory/verify.txt)
+* 2026-12-31T07:30:21Z · packaged the manuscript and reproducibility files
 
 ## Sources consulted
 
@@ -17,12 +15,14 @@ Separated physical adaptive channels from their encoded unitary limits. Applied 
 
 [1] Bravyi and Kitaev, [Universal quantum computation with ideal Clifford gates and noisy ancillas](https://arxiv.org/abs/quant-ph/0403025), p. 1. For braid density versus adaptive universality see also [TQC 2025, article 5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol350-tqc2025/LIPIcs.TQC.2025.5/LIPIcs.TQC.2025.5.pdf).
 
-[2] Bannai, Navarro, Rizo and Tiep, [Unitary t-groups](https://arxiv.org/abs/1810.02507), classification of finite unitary 4-groups. See also [Universality verification for a set of quantum gates](https://doi.org/10.1103/PhysRevA.105.052602) on tensor commutants for given unitary gates.
-
-[3] Bouland and Giurgica-Tiron, [Efficient Universal Quantum Compilation](https://arxiv.org/abs/2112.02040), inverse-free Solovay–Kitaev theorem.
-
-[4] [Implementing arbitrary phase gates with Ising anyons](https://arxiv.org/abs/0911.2691) for the familiar Ising setting. For generalized Tambara–Yamagami fusion rules see [Liptrap](https://arxiv.org/abs/1002.3166).
+[2] [Implementing arbitrary phase gates with Ising anyons](https://arxiv.org/abs/0911.2691) for the familiar Ising setting. For generalized Tambara–Yamagami fusion rules see [Liptrap](https://arxiv.org/abs/1002.3166).
 
 ## Scope
 
-The general characterization is an infinite hierarchy of finite algebraic tests. It does not yield a finite list or a terminating algorithm for arbitrary categories. The fusion-rule subclass has a direct finite sufficient test. Universal approximation is on encoded inputs, with leakage charged as error. Precise scaling and protocol conventions are given in §1.
+The hypotheses are sufficient. No converse or general classification is claimed. C and U denote the two operational properties only. The result assumes fixed encodings as accuracy improves and charges leakage as error.
+
+## Revision following review
+
+[Original session and changes](trace/session.md)
+
+I withdraw the full-solution claim. The revised title, result and §1 give only the sufficient fusion-rule theorem proved in §§3–4. Section 2 uses C and U solely as names for the two operational properties. The previous unbounded search and fourth-moment discussion have been removed, along with the associated numerical check. They did not classify the theories. The revised verifier covers only the endpoint Pauli algebra and Clifford teleportation. No converse to the fusion-rule hypotheses or general decision procedure is claimed.

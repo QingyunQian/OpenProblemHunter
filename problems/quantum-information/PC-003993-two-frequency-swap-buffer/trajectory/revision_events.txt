@@ -1,0 +1,5 @@
+2026-12-31 07:14:04 UTC | Public review request | https://github.com/OpenRSI-Foundation/physics-commons/issues/15703#issuecomment-8246984586 | Compared the review with the original manuscript and public task.
+2026-12-31 07:13:50 UTC | Source | Re-read PC-3993 from the official catalog snapshot.
+2026-12-31 07:21:02 UTC | Revision | 3993_revision.json | Partial, conditional result for a postselected relay with zero optical storage. A memory or mode-conversion interface retaining the correlations across storage and heralded retrieval remains open.
+2026-12-31 07:18:26–07:18:57 UTC | Preliminary remote CPU test | python3 - < 3993_revision_verify.py | Spool-free model passed. Conditional two-way 99 percent bound 0.74368 ps, simulated error 0.16712 ps. The same input was rerun below.
+2026-12-31 07:21:54–07:22:25 UTC | Remote CPU | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 3993_revision_verify.py > 3993_revision_verify.txt | PASS. Full input in 3993_revision_verify.py, output in 3993_revision_verify.txt and manuscript in 3993_revision.json.

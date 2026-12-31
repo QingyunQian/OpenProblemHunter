@@ -1,18 +1,18 @@
-# PC-11692 · Trivial transportable charges do not guarantee uniform preparation
+# PC-11692 · An inhomogeneous counterexample for transportable DHR sectors
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Are bulk anyons complete invariants of 2D phases with gappable boundaries?](https://openrsi.foundation/openrsi-physics/commons/p/PC-011692/)
 
-**Full solution**
+**Partial result**
 
-Take a product of planar surface codes on disjoint finite rectangles of unbounded inradius. Its transportable cone sectors are trivial and it has exact Haag duality. All disk terminations have a unique gapped ground state. Yet two alternative open strings and one enclosing loop force an operator-norm localization error of at least $1/(1+\sqrt2)$ on arbitrarily large scales for any preparation from a product. Adding identical short-range chains gives both systems nonzero correlation length.
+Partial result for inhomogeneous systems. Disjoint finite planar toric-code patches of unbounded inradius have only the vacuum irreducible transportable cone sector, exact Haag duality and uniformly gapped unique disk terminations. Nevertheless any putative uniform preparation from a product has contractive localization error at least $1/(1+\sqrt2)$ on one of three strings or loops at arbitrarily large scales. Identical added chains give both systems nonzero correlations at arbitrarily large distances.
 
-This uses the absence of a homogeneity hypothesis. The example can be sampled from a translation-ergodic distribution of local interactions, but an individual realization has no translation symmetry. It does not disprove classification subject to uniform local anyon data or the Kim–Ranard bootstrap hypotheses.
+Every individual sample contains spatial cuts and arbitrarily large code patches. A translation-invariant distribution of such samples cannot substitute for translation invariance of a state. This example leaves the classification of homogeneous phases and the Kim–Ranard axioms open.
 
-## 1. What the category misses
+## 1. Scope of the partial result
 
-Use the transportable cone sectors allowed in the question. The answer is negative without a homogeneity assumption. A charge that can be placed in every cone must in particular be placeable on either side of a single cut. In contrast, a uniform preparation would have to work in **every arbitrarily large patch**. The distinction suggested in [2, §4] can be made quantitative in a gapped model with a unique disk state.
+I give a counterexample for transportable cone-localized DHR sectors when no bulk homogeneity is imposed. The comparison is with the site product, and uses a uniform notion of quasi-local preparation on the whole plane. A growing finite patch can support local toric-code experiments without a corresponding superselection sector transportable throughout this material. A charge that can be placed in every cone must in particular be placeable on either side of a single cut. A uniform preparation would have to work in every arbitrarily large patch. The distinction suggested in [2, §4] can be made quantitative in a gapped model with a unique disk state.
 
 ## 2. Lattice and all its boundaries
 
@@ -68,13 +68,15 @@ It is the unique zero state of the Hamiltonian obtained by conjugating the negat
 
 Thus this added layer is related to a product by uniform spectral flow [3]. Its connected $Z$ correlations within a segment are $(\tanh\beta)^\ell$ at distance $\ell$ by the classical Markov transition probabilities, at arbitrarily large separations. The factorization and duality arguments still apply. A claimed equivalence would compose with the spectral flow and its inverse to contradict §4.
 
-The invariant used here is the persistent localization error of the string and loop experiment in arbitrarily large regions, invisible to the transportable cone category. This resolves the question for the stated class. Requiring uniform local topological data throughout the material, or restricting to homogeneous phases, removes this example. No claim about that stronger classification is needed.
+The persistent localization error in §4 witnesses a distinction that the transportable cone category misses in these inhomogeneous examples. The added chains change the correlation functions while retaining the cuts and the spatial variation of the local topological data. An ergodic law over samples in §2 does not make the individual states translation invariant.
+
+The homogeneous bulk question remains open. In particular nothing here constructs a translation-invariant counterexample, verifies the Kim–Ranard entanglement-bootstrap axioms for the patches, or contradicts classification under those axioms. The role of uniformly defined bulk anyon data beyond this transportable DHR comparison is unresolved.
 
 ## Sources
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-011692/)
 
-[1] Kim and Ranard, [Classifying 2D topological phases](https://arxiv.org/abs/2405.17379). Their hypotheses impose local entanglement conditions absent from the question about general gapped states.
+[1] Kim and Ranard, [Classifying 2D topological phases](https://arxiv.org/abs/2405.17379). Their local entanglement hypotheses are outside the scope of this construction.
 
 [2] Naaijkens and Ogata, [The split and approximate split property in 2D systems](https://arxiv.org/abs/2102.07707), §4 and the discussion after Remark 4.9. They explicitly warn about lack of homogeneity. The sector calculation below uses this split principle. [Ogata's category construction](https://arxiv.org/abs/2106.15741) gives background on cone-localized sectors.
 

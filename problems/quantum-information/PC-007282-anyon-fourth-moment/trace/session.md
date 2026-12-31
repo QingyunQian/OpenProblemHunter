@@ -1,10 +1,18 @@
-# PC-7282 · Original Codex research session excerpts
+# PC-7282 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-007282/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/3332bd157caafddbdb51c41adaa670ea93d9ccbf/problems/quantum-information/PC-007282-anyon-fourth-moment)
 
-## What the record contains
+## Revision following review
+
+I withdraw the full-solution claim. The revised title, result and §1 give only the sufficient fusion-rule theorem proved in §§3–4. Section 2 uses C and U solely as names for the two operational properties. The previous unbounded search and fourth-moment discussion have been removed, along with the associated numerical check. They did not classify the theories. The revised verifier covers only the endpoint Pauli algebra and Clifford teleportation. No converse to the fusion-rule hypotheses or general decision procedure is claimed.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T07:30:01Z to 2026-12-31T07:30:02Z UTC. Earlier claims, code and output below document the original submission. Its full-solution claim is withdrawn. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -60,7 +68,7 @@ Suppose in addition some simple $X$ has dimension $\sqrt2$. It need not be self-
 
 ### 04 · 2026-12-31T06:35:59.562Z · File input
 
-[7282_verify.py](../trajectory/verify.py)
+[7282_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/3332bd157caafddbdb51c41adaa670ea93d9ccbf/problems/quantum-information/PC-007282-anyon-fourth-moment/trajectory/verify.py)
 
 ~~~python
 """Binary endpoint checks and exact unnormalized Clifford teleportation."""

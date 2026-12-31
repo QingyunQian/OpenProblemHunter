@@ -6,9 +6,13 @@ from cmath import exp as cis
 
 def bell_check():
     # A, R1 form a pair, R2, B form another. Bin 0 is low and 1 high.
-    delay = (15000, 7000, 2000, 9000)  # ns
+    delay = (0, 5000, 0, 5000)  # ns, no delay spools
     assert delay[1] == 5000 + delay[2]
-    assert min(delay[0], 5000+delay[3]) > delay[1]+1000+5000
+    nominal = delay[1]+delay[3]-delay[0]-delay[2]
+    assert nominal == 10000
+    herald = delay[1]+1000+5000
+    assert max(delay[0], 5000+delay[3]) < herald == 11000
+    print("Zero optical storage. Nominal path %d ns, herald %d ns."%(nominal,herald))
     f = .04
     tau = (17.4, 9.2, 2.3, 21.8)  # arbitrary perturbation in ps
     v = {}
@@ -36,11 +40,12 @@ def budget():
     N = 400000
     trials = 1e7
     q, a = .10, .6
-    single = q*q*.25*a**4*10**(-.2*6.6/10)
+    single = q*q*.25*a**4*10**(-.2*2/10)
+    print("Spool-free rate factor over old 6.6 km model %.6f"%10**(.2*(6.6-2)/10))
     false = 2e-6+6e-6*q*q+15e-12
     eps = .01
     assert false/single < eps
-    print('Clean success %.9g, conservative flagged contamination %.6f'%(
+    print('Clean success %.9g, spoilage / nominal success %.6f'%(
           single,false/single))
     print('Clean coincidences/s total %.4f, per mode %.4f, nominal seconds %.3f'%(
           single*trials, single*trials/4, 4*N/(trials*single)))
@@ -50,7 +55,8 @@ def budget():
     for f in (.0001,.008,.040):
         damp = exp(-(2*pi*f*4)**2)
         contrast = envelope(f)**2 if f<.001 else .94*.5
-        mu = (1-eps)*contrast*damp
+        phase_slack = 5.10 if f<.001 else .20
+        mu = (1-eps)*contrast*damp*cos(2*pi*f*phase_slack)
         bound = asin((eps+rad)/mu)/(2*pi*f)
         errors.append(bound)
         print('GHz %g min Fourier amplitude %.7f 99pct phase-time bound %.5f ps'%(
@@ -60,13 +66,15 @@ def budget():
     assert errors[1]+errors[2]+1<12.5
     assert errors[2]+.30<1
     print('Unwrapping passes. Two-way total bound %.5f ps'%(errors[2]+.30))
-    print('Bell fidelity floor %.5f'%((1-eps)*(1+.94)/2))
+    print('Calibrated clean Bell fidelity floor %.5f'%((1+.94)/2))
     return errors
 
 
 if __name__ == '__main__':
     bell_check()
     budget()
+
+
 def simulate():
     """Synthetic time tags sampled from the relayed coherent density.
     Uses low-rate errors, time smearing and a nonzero unknown path delay.
@@ -88,7 +96,7 @@ def simulate():
         # No nominal delay or true offset enters the estimator or its lift.
         rel = 873.7 + sigma*1618.2
         # effective branch-dependent calibration offset, in ps
-        rel += sigma*.17
+        rel += sigma*.08
         out = {}
         for f in (.008,.040):
             z,w = 0j,0j
@@ -101,7 +109,7 @@ def simulate():
                         dt = draw()-draw()
                         if 2*rng.random() < 1-.94*cos(2*pi*f*dt):
                             break
-                    d = rel+dt+rng.gauss(0,sqrt(2)*4)
+                    d = rel+dt+sigma*.09+rng.gauss(0,sqrt(2)*4)  # drift
                 z -= cis(2*pi*1j*f*d)
                 if f==.008:
                     w += cis(2*pi*1j*.0001*d)

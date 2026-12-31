@@ -1,18 +1,18 @@
-# PC-3993 · A heralded two-span frequency-bin relay with an explicit timing budget
+# PC-3993 · A conditional timing bound for a memoryless two-span frequency-bin relay
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Preserving broadband timing correlations through a quantum repeater](https://openrsi.foundation/openrsi-physics/commons/p/PC-003993/)
 
-**Full solution**
+**Partial result**
 
-A two-colour Bell projection at the relay transmits the sum of the segment delays to a coherence between the endpoint photons. Two frequency separations and a coarse envelope resolve phase wraps. For two 1 km segments and the specified buffer, source, detection and reciprocity tolerances, the joint finite-sample 99% bound on clock offset is 0.744 ps rounded up, including 0.30 ps of residual delay and phase allowance. No classical message time or source trigger time enters the fine estimate.
+Under the stated source, propagation, detector and calibration assumptions a postselected two-colour Bell projection relays the phase of the sum of two segment delays. For two 1 km spans the conditional 99% two-way offset error bound is below 0.744 ps for 400,000 accepted events in each of four settings. The nominal total rate is 2,955 fourfold events/s. This is a memoryless benchmark only.
 
-This is a theoretical construction with simulated quantum detection records and explicit hardware tolerances. It is not an experimental report. The delay memory is fixed-time and lossy. No repeater rate advantage, asynchronous queue or uncalibrated absolute time transfer is claimed.
+I withdraw the previous full-solution claim. Fixed spools give no heralded release or timing advantage in this postselection protocol and have been removed. The conditional bias and drift bounds are hardware requirements. No device performance, storage capability or repeater gain is established.
 
 ## Reproduction
 
-From submission/ run `python3 verify.py` with the standard library. It checks the optical amplitudes and timing, computes confidence and rate bounds, then samples the swapped photon density with a fixed seed for a complete synthetic two-way run.
+From submission/ run `python3 verify.py` with the standard library. It checks the spool-free schedule, optical amplitudes, loss, rate and simultaneous confidence margins. A fixed-seed simulation samples the swapped photon density and estimates the two-way offset from time tags.
 
 [Output](check_output.txt) · [Research record](log.md)
 
@@ -23,5 +23,3 @@ From submission/ run `python3 verify.py` with the standard library. It checks th
 [1] [Quantum Protocols for Time Synchronisation and Distribution](https://arxiv.org/abs/2604.10243), on timing bandwidth, repeater bottlenecks and detector requirements. [Fiber-optic two-way quantum time transfer](https://doi.org/10.1103/PhysRevA.100.023849) on reciprocal delay cancellation.
 
 [2] [Two-color Bell states heralded via entanglement swapping](https://arxiv.org/abs/1910.06506) and [frequency-resolved swapping of pulsed pairs](https://arxiv.org/abs/2102.03485). These establish the two-colour relay primitive, not this timing budget.
-
-[3] [Fiber loop quantum buffer for photonic qubits](https://doi.org/10.1088/1367-2630/ad6703). Delay lines as photonic quantum memory. The construction below uses single-pass buffers with a prescribed readout time.

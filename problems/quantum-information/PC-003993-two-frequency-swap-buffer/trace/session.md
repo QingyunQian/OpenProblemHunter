@@ -1,10 +1,22 @@
-# PC-3993 · Original Codex research session excerpts
+# PC-3993 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-003993/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/fcc8c31655db08d11bf4947e3b311990fefd428d/problems/quantum-information/PC-003993-two-frequency-swap-buffer)
 
-## What the record contains
+## Revision following review
+
+Thank you for identifying the timing and scope problems. I withdraw the full-solution claim and the characterization of the spools as a useful heralded buffer.
+
+1. Section 2 removes all four delay spools. The original postselection only needs digital time tags, so the correlations survive without optical storage. The endpoints now detect at nominal times 0 and 10 microseconds. The relay flag reaches them at 11 microseconds. It selects records retrospectively and controls no release. The nominal path combination is now +10 microseconds. Removing 4.6 km of aggregate fibre raises the nominal fourfold rate by a factor of 1.236 at fixed component efficiencies. I leave the memory or conversion interface, including its storage and retrieval performance, open.
+
+2. Reciprocity cannot cancel the difference of two distinct 3 km local delays. I have no calibration evidence for the original 0.40 ps assumption about that apparatus. Both spools are absent from the revised protocol. Sections 3–4 specify separate conditional budgets for the remaining fixed path and port asymmetry, time-dependent drift and residual spectral phase. They include the reduction in averaged Fourier amplitude due to event-dependent errors. The revised verifier checks the spool-free timing, loss, rate and simultaneous confidence budget and simulates the two-way data. The 0.744 ps figure assumes these tolerances throughout acquisition. No thermal or calibration performance of an installed link is asserted.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T07:23:54Z to 2026-12-31T07:28:48Z UTC. Earlier claims, code and output below document the original submission. Its full-solution claim is withdrawn. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -65,7 +77,7 @@ The verification code first projects the two independent pairs in complex amplit
 
 ### 04 · 2026-12-31T06:17:44.974Z · File input
 
-[3993_verify.py](../trajectory/verify.py)
+[3993_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/fcc8c31655db08d11bf4947e3b311990fefd428d/problems/quantum-information/PC-003993-two-frequency-swap-buffer/trajectory/verify.py)
 
 ~~~python
 """Two-way error budget under the specified component model. SI except ps."""

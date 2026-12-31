@@ -1,0 +1,3 @@
+2026-12-31 07:14:05 UTC | Public review request | https://github.com/OpenRSI-Foundation/physics-commons/issues/15704#issuecomment-8246783440 | Compared the review with the original manuscript and public task.
+2026-12-31 07:13:50 UTC | Source | Re-read PC-2046 from the official catalog snapshot.
+2026-12-31 07:15:03 UTC | Revision | 2046_revision.json | A state-to-Hamiltonian reduction in the uniform preparation convention, with the converse for arbitrary local boundary modifications of the canonical positive parent. Existence of the symmetric boundary state remains a separate open problem.

@@ -1,10 +1,18 @@
-# PC-2046 · Original Codex research session excerpts
+# PC-2046 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-002046/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/fcc8c31655db08d11bf4947e3b311990fefd428d/problems/condensed-matter/PC-002046-crystalline-vacuum-completion)
 
-## What the record contains
+## Revision following review
+
+Thank you for pointing out the distinction between state existence and an evaluable bulk criterion. I withdraw the full-solution claim. With ψ = U V o, (1) assumes the existence of a symmetric SRE state agreeing with the interior. Sections 1–2 now name that assumption explicitly. The partial result in §§3–5 is the construction of a uniformly gapped symmetric boundary parent from a witness, together with the interior estimate for arbitrary boundary modifications of the canonical positive bulk representative. Section 6 retains only an allowed fixed-point character example. No case of obstruction and no decision test from the bulk and geometry are claimed.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T07:29:23Z to 2026-12-31T07:29:23Z UTC. Earlier claims, code and output below document the original submission. Its full-solution claim is withdrawn. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -70,7 +78,7 @@ For a fixed-point product decoration on which symmetry acts by a character, with
 
 ### 04 · 2026-12-31T06:23:06.461Z · File input
 
-[2046_verify.py](../trajectory/verify.py)
+[2046_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/fcc8c31655db08d11bf4947e3b311990fefd428d/problems/condensed-matter/PC-002046-crystalline-vacuum-completion/trajectory/verify.py)
 
 ~~~python
 """Finite algebra checks for the vacuum correction, factorization and reflection."""

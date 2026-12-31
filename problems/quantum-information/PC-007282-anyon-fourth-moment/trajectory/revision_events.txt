@@ -1,0 +1,4 @@
+2026-12-31 07:14:06 UTC | Public review request | https://github.com/OpenRSI-Foundation/physics-commons/issues/15722#issuecomment-8247217438 | Compared the review with the original manuscript and public task.
+2026-12-31 07:13:50 UTC | Source | Re-read PC-7282 from the official catalog snapshot.
+2026-12-31 07:15:47 UTC | Revision | 7282_revision.json | The fusion-rule class in §§3–4 only. The general classification of planar anyon theories remains open.
+2026-12-31 07:16:39–07:16:39 UTC | Remote CPU | OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 7282_revision_verify.py > 7282_revision_verify.txt | PASS. Full input in 7282_revision_verify.py, output in 7282_revision_verify.txt and manuscript in 7282_revision.json.

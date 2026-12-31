@@ -1,15 +1,13 @@
 # Research record for PC-2046
 
-[Original session with timestamped searches, messages, input files and tool outputs](trace/session.md) · [Event data](trace/session.jsonl)
-
 AI-assisted work with Codex (GPT-6.3 Astra (xhigh) and GPT-6). Public research artifacts and UTC run markers are preserved in [trajectory](trajectory/). This is a redacted task record. It contains only task-specific artifacts and omits unrelated session content. The research summary below is retrospective.
 
 [Research session and development](trajectory/events.txt) · [First manuscript](trajectory/first.md) · [Initial output](trajectory/initial.txt)
 
-Compared the fixed-point exception with the relative generalized-homology criterion. Formulated a microscopic symmetry test on the cut sample using product defects. Established a local correction that annihilates the chosen vector, a relative gap estimate, and an interior decay estimate using local resets. Checked the finite projection identities and a fixed-point example.
+Compared the fixed-point exception with the known relative generalized-homology formulation. Established product-vacuum corrections, a relative gap bound and interior decay using local resets. Checked finite projection identities and an allowed fixed-point character. Restricted the claim to the state-to-Hamiltonian reduction.
 
-* 2026-12-31T06:23:12Z to 2026-12-31T06:23:13Z UTC · [verify](trajectory/verify.txt)
-* 2026-12-31T06:24:04Z · packaged the manuscript and reproducibility files
+* 2026-12-31T07:29:23Z to 2026-12-31T07:29:23Z UTC · [verify](trajectory/verify.txt)
+* 2026-12-31T07:29:39Z · packaged the manuscript and reproducibility files
 
 ## Sources consulted
 
@@ -23,4 +21,10 @@ Compared the fixed-point exception with the relative generalized-homology criter
 
 ## Scope
 
-This is a phase-level criterion for short-range entanglement defined by uniform local preparation without the protecting symmetry. It allows rapidly decaying interactions and gives finite-range parents for exact bounded-depth data with exact collar agreement. It is a variational criterion, not a promise of a terminating algorithm on arbitrary microscopic inputs or a theorem that all invertible phases obey a given generalized-homology classification.
+Assume uniformly local preparation after forgetting the protecting symmetry and allow rapidly decaying interactions. Exact bounded-depth data with exact agreement outside a boundary collar give finite-range terms. The result does not decide whether the required state exists for a given crystalline phase and boundary geometry.
+
+## Revision following review
+
+[Original session and changes](trace/session.md)
+
+Thank you for pointing out the distinction between state existence and an evaluable bulk criterion. I withdraw the full-solution claim. With ψ = U V o, (1) assumes the existence of a symmetric SRE state agreeing with the interior. Sections 1–2 now name that assumption explicitly. The partial result in §§3–5 is the construction of a uniformly gapped symmetric boundary parent from a witness, together with the interior estimate for arbitrary boundary modifications of the canonical positive bulk representative. Section 6 retains only an allowed fixed-point character example. No case of obstruction and no decision test from the bulk and geometry are claimed.

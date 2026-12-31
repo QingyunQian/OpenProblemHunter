@@ -1,18 +1,18 @@
-# PC-7282 · A fourth-moment criterion for planar anyons and a stabilizer class from fusion rules
+# PC-7282 · A sufficient fusion-rule class for exact Clifford operations without planar universality
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Which planar anyon theories realize the full Clifford group with no universal gate set?](https://openrsi.foundation/openrsi-physics/commons/p/PC-007282/)
 
-**Full solution**
+**Partial result**
 
-I give a necessary and sufficient hierarchy over planar fusion data. Exact Clifford coverage is checked by Pauli frame identities. Nonuniversality is the failure on every scalable encoding of a target-independent fourth-moment test with a fixed numerical gap. Separately, multiplicity-free theories with elementary abelian 2-group pointed adjoint part cannot be universal, including with adaptive measurements. Within this class a simple of dimension √2 suffices for all the required Clifford operations.
+Partial result. In a multiplicity-free unitary braided fusion theory whose adjoint subcategory is pointed with elementary abelian 2-group of simples, every allowed planar channel on fixed registers has its Choi matrix in a finitely generated stabilizer cone. This excludes dense logical unitaries on any fixed encoding even with adaptive charge measurements. If a simple object of quantum dimension $\sqrt2$ exists, the theory also realizes the full qubit Clifford operations exactly.
 
-The general characterization is an infinite hierarchy of finite algebraic tests. It does not yield a finite list or a terminating algorithm for arbitrary categories. The fusion-rule subclass has a direct finite sufficient test. Universal approximation is on encoded inputs, with leakage charged as error. Precise scaling and protocol conventions are given in §1.
+The hypotheses are sufficient. No converse or general classification is claimed. C and U denote the two operational properties only. The result assumes fixed encodings as accuracy improves and charges leakage as error.
 
 ## Reproduction
 
-Run `python3 verify.py` in submission/. It checks the binary endpoint algebra and measurement protocol on two encoded qubits and the constants in the fourth-moment criterion. The classification arguments are analytical.
+Run `python3 verify.py` in submission/. It checks the binary endpoint algebra, two-block commutation and the corrected teleportation branches for Hadamard, phase and controlled-NOT. The fusion-category proof is analytical.
 
 [Output](check_output.txt) · [Research record](log.md)
 
@@ -22,8 +22,4 @@ Run `python3 verify.py` in submission/. It checks the binary endpoint algebra an
 
 [1] Bravyi and Kitaev, [Universal quantum computation with ideal Clifford gates and noisy ancillas](https://arxiv.org/abs/quant-ph/0403025), p. 1. For braid density versus adaptive universality see also [TQC 2025, article 5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol350-tqc2025/LIPIcs.TQC.2025.5/LIPIcs.TQC.2025.5.pdf).
 
-[2] Bannai, Navarro, Rizo and Tiep, [Unitary t-groups](https://arxiv.org/abs/1810.02507), classification of finite unitary 4-groups. See also [Universality verification for a set of quantum gates](https://doi.org/10.1103/PhysRevA.105.052602) on tensor commutants for given unitary gates.
-
-[3] Bouland and Giurgica-Tiron, [Efficient Universal Quantum Compilation](https://arxiv.org/abs/2112.02040), inverse-free Solovay–Kitaev theorem.
-
-[4] [Implementing arbitrary phase gates with Ising anyons](https://arxiv.org/abs/0911.2691) for the familiar Ising setting. For generalized Tambara–Yamagami fusion rules see [Liptrap](https://arxiv.org/abs/1002.3166).
+[2] [Implementing arbitrary phase gates with Ising anyons](https://arxiv.org/abs/0911.2691) for the familiar Ising setting. For generalized Tambara–Yamagami fusion rules see [Liptrap](https://arxiv.org/abs/1002.3166).

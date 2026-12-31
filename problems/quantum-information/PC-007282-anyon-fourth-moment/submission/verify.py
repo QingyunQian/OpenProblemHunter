@@ -1,11 +1,5 @@
 """Binary endpoint checks and exact unnormalized Clifford teleportation."""
 from itertools import product
-from fractions import Fraction as F
-from math import factorial
-
-assert 24 + F(4**8-24,2**19) < F(97,4)
-assert factorial(4)==24
-print("Haar expected potential",24 + F(4**8-24,2**19),"< 24.25")
 
 def parity(n):
     return bin(n).count("1")%2

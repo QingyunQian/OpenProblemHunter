@@ -1,10 +1,18 @@
-# PC-11692 · Original Codex research session excerpts
+# PC-11692 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-011692/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/132357a6dbf42f47716184247f08333618fc48c8/problems/condensed-matter/PC-011692-finite-toric-patches)
 
-## What the record contains
+## Revision following review
+
+Thank you for identifying the scope issue. I withdraw the full-solution claim. The revised title, result and §§1 and 5 restrict the counterexample to transportable cone-localized DHR sectors without a homogeneity assumption. Section 5 explains why adding short-range chains and considering a stationary distribution leave the inhomogeneity intact. The uniform-bulk and translation-invariant cases and the Kim–Ranard bootstrap setting remain open. The disk, sector and localization arguments and their finite checks are unchanged.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T07:23:45Z to 2026-12-31T07:23:46Z UTC. Earlier claims, code and output below document the original submission. Its full-solution claim is withdrawn. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -65,7 +73,7 @@ Add a second layer to **each** system on the vertices. In every vertical segment
 
 ### 04 · 2026-12-31T06:10:16.248Z · File input
 
-[11692_verify.py](../trajectory/verify.py)
+[11692_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/132357a6dbf42f47716184247f08333618fc48c8/problems/condensed-matter/PC-011692-finite-toric-patches/trajectory/verify.py)
 
 ~~~python
 """Binary ranks, local crossings, and exact heat-bath coefficients."""

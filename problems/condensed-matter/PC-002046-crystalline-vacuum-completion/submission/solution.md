@@ -1,24 +1,24 @@
-# PC-2046 · A local circuit test for a symmetric gapped termination
+# PC-2046 · From symmetric short-range-entangled states to uniformly gapped boundary Hamiltonians
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Criterion for an anomalous boundary of an interacting crystalline SPT phase](https://openrsi.foundation/openrsi-physics/commons/p/PC-002046/)
 
-**Full solution**
+**Partial result**
 
-Cut a symmetry-forgetting preparation of the bulk to the actual sample. In that frame test whether the induced symmetry admits a circuit taking the product vacuum to an invariant ray with rapidly vanishing single-site defects into the interior. This is necessary and sufficient in the short-range-entangled circuit formulation. The proof constructs boundary interactions with a uniform gap, including for approximate bulk agreement. Interior fixed-point charges are allowed.
+Partial result. Given a symmetric short-range-entangled state whose one-site defects decay rapidly into the interior in the cut preparation frame, I construct a symmetric local parent with a volume-independent gap. Conversely, for the canonical positive bulk parent, arbitrary local boundary modifications force rapid interior defect decay in any ground state. Condition (1) expresses an existence problem for states and supplies no decision procedure or obstructed example.
 
-This is a phase-level criterion for short-range entanglement defined by uniform local preparation without the protecting symmetry. It allows rapidly decaying interactions and gives finite-range parents for exact bounded-depth data with exact collar agreement. It is a variational criterion, not a promise of a terminating algorithm on arbitrary microscopic inputs or a theorem that all invertible phases obey a given generalized-homology classification.
+Assume uniformly local preparation after forgetting the protecting symmetry and allow rapidly decaying interactions. Exact bounded-depth data with exact agreement outside a boundary collar give finite-range terms. The result does not decide whether the required state exists for a given crystalline phase and boundary geometry.
 
-## 1. Two forms of the criterion
+## 1. Scope and the state existence problem
 
-In a description by equivariant generalized homology the appropriate test is known [2]. For sample $X$, boundary $Y$ and the actually preserved spatial group $H$, take the relative bulk class $x\in h_0^H(X,Y)$. The obstruction is
+The partial result is the microscopic reduction in §§3–5. For context, in a description by equivariant generalized homology the relative obstruction was already proposed in [2]. For sample $X$, boundary $Y$ and the actually preserved spatial group $H$, take the relative bulk class $x\in h_0^H(X,Y)$. The obstruction is
 $$
  \partial x\in h_{-1}^H(Y).
 $$
 It vanishes exactly when $x$ lifts to $h_0^H(X)$ by the exact sequence of the pair. The boundary here includes the lower-dimensional strata, so solving independent face problems does not suffice. A decoration supported entirely on an interior fixed point comes from an absolute class. This explains why the restriction of the abstract bulk symmetry class to $H$ alone is the wrong test [1].
 
-I give a second version which does not require a classification by generalized homology. It is a circuit feasibility test with a constructive gap estimate. No Hamiltonian, gap or unknown excitation spectrum on the boundary is an input to the test. The part requiring care is that local errors small deep inside can occur on arbitrarily many sites. Summing their norms would not give a uniform gap.
+The question of whether a symmetric boundary state exists remains open here. My claim concerns what follows **given** such a state, together with a converse for a specified representative. Local errors that are small deep inside can occur on arbitrarily many sites. Simply summing their norms does not give a uniform gap. Sections 3–5 address this problem without using a generalized-homology classification.
 
 Use the microscopic phase convention in which a short-range-entangled (SRE) state is preparable from a product after forgetting the protecting symmetry by a uniformly local circuit or finite-time locally generated evolution. Include product ancillas as usual, with any allowed symmetry representations specified. Locality includes faster-than-any-power tails, as in spectral flow [3]. All bounds are uniform on the sample family. Write $f(r)$ for a nonnegative bound $O_p((1+r)^{-p})$ for every $p$, allowed to change from line to line. Lattices have bounded site dimension and polynomial ball growth. A bulk representative of the SPT phase is a symmetric state $\omega$ with such an unconstrained preparation $U$. This is the symmetry-forgetting SRE hypothesis on the bulk. For fermionic tensor factors use even operations, retaining fermion parity, with a product of local parity eigenvectors. The estimates use even projections. The assertion concerns local boundary conditions for a phase, so a symmetric parent representative may be chosen. A problem fixing every term of some supplied non-frustration-free Hamiltonian would be more restrictive.
 
@@ -27,7 +27,7 @@ $$
  C_\Lambda(h)=U_\Lambda^\dagger u_\Lambda(h) U_\Lambda.
 $$
 
-**Test.** Search over uniformly local SRE preparation circuits $V_\Lambda$, without a symmetry constraint on the gates. The conditions are
+**State hypothesis.** Suppose there is a family of uniformly local SRE preparation circuits $V_\Lambda$, with no symmetry constraint on their individual gates, satisfying
 $$
  \left|\langle o|V_\Lambda^\dagger C_\Lambda(h)V_\Lambda|o\rangle\right|=1
  \quad(h\in H),\qquad
@@ -35,13 +35,15 @@ $$
       \langle o|V_\Lambda^\dagger p_j V_\Lambda|o\rangle<\infty
  \quad(p=1,2,\ldots). \tag{1}
 $$
-The same family has to pass all powers. A symmetric gapped SRE termination exists exactly when this test passes. It tests rays, so a symmetry character is allowed. The second test needs only one-site probabilities in the cut preparation frame. Circuits may act everywhere, which avoids assuming that a preparation with trivial bulk output can always be compressed to a thin boundary circuit. The test is variational and need not be efficient.
+The same family must satisfy the bound for all powers. With $\psi_\Lambda=U_\Lambda V_\Lambda o$, these conditions just ask for a symmetric ray with an SRE preparation and rapid interior agreement. The ray may carry a symmetry character. The second condition uses one-site probabilities in the cut preparation frame. Circuits may act throughout the sample.
 
-## 2. Necessity and independence of the representative
+Condition (1) leaves a state existence quantifier. It does not determine its own feasibility from a crystalline invariant and geometry. The reduction proved below gives a uniformly gapped symmetric termination from a witness to (1), and shows how a symmetric SRE ground state of the canonical bulk parent with general boundary terms gives such a witness.
 
-An SRE termination agreeing with the bulk state on deep interior probes has a uniform preparation $W_\Lambda$. Set $V_\Lambda=U_\Lambda^\dagger W_\Lambda$. The first test follows from symmetry. To see the second, test the deep interior by $U_\Lambda p_j U_\Lambda^\dagger$, truncating to a ball of radius $d_j/3$ with error $f(d_j)$. Its bulk expectation is zero up to the cut error. Here bulk agreement means errors $f(d_j)$ on such norm-one probes, equivalently allowing any fixed polynomial factor in the ball radius. Section 5 proves this property for arbitrary boundary terms on the canonical positive bulk representative.
+## 2. Interpreting interior agreement
 
-Conversely the one-site test implies this full local agreement. For $\phi=V_\Lambda o$, the probability of any defect on a set $S$ is at most $\sum_{j\in S}\langle p_j\rangle_\phi$. The trace distance of its reduction from the product there is at most the square root of that sum. Apply the cut preparation, using a slightly larger ball still in the deep interior. All polynomial volume losses preserve rapid decay. This also proves independence of the choice of $U$. Applying a symmetry-preserving bulk circuit cut equivariantly to the sample transports a passing family to one for the new representative. One can cut a symmetric generator by retaining whole symmetry orbits of terms inside the sample. The same argument applies to the inverse. Thus the test depends on the phase and geometry, with the same stable degrees of freedom allowed on both sides.
+An SRE termination agreeing with the bulk state on deep interior probes has a uniform preparation $W_\Lambda$. Set $V_\Lambda=U_\Lambda^\dagger W_\Lambda$. The first equality follows from symmetry. To see the second condition, test the deep interior by $U_\Lambda p_j U_\Lambda^\dagger$, truncating to a ball of radius $d_j/3$ with error $f(d_j)$. Its bulk expectation is zero up to the cut error. Here bulk agreement means errors $f(d_j)$ on such norm-one probes, equivalently allowing any fixed polynomial factor in the ball radius. Section 5 proves this property for arbitrary boundary terms on the canonical positive bulk representative.
+
+Conversely the one-site condition implies this full local agreement. For $\phi=V_\Lambda o$, the probability of any defect on a set $S$ is at most $\sum_{j\in S}\langle p_j\rangle_\phi$. The trace distance of its reduction from the product there is at most the square root of that sum. Apply the cut preparation, using a slightly larger ball still in the deep interior. All polynomial volume losses preserve rapid decay. This also proves independence of the choice of $U$. Applying a symmetry-preserving bulk circuit cut equivariantly to the sample transports a witnessing family to one for the new representative. One can cut a symmetric generator by retaining whole symmetry orbits of terms inside the sample. The same argument applies to the inverse. Thus a witness is transported under such changes of representative, with the same stable degrees of freedom allowed on both sides.
 
 ## 3. Two estimates about a product
 
@@ -56,7 +58,7 @@ $$
 $$
 Indeed each shell kills the product so it can be right-multiplied by $1-\prod_{j\in B(i,r)}(1-p_j)$. Telescope this expression as $\sum_j[\prod_{k<j}(1-p_k)]p_j$ within the ball. Its coefficients have norm at most one. Summing shells gives (2) with the row localized at $i$. If also $\|D_i\|\le f(d_i)$ the coefficient bound can be taken to be $f(d_i)f(\operatorname{dist}(i,j))$ by the same geometric-mean argument. Such matrices of operator coefficients are bounded on the Hilbert direct sum over sites by the ordinary row and column sum test applied to their norms. In the last case their restriction to rows $d_i>w$ has norm tending to zero uniformly with $w$. All these assertions use polynomial ball growth.
 
-## 4. Constructing the gapped boundary from a passing circuit
+## 4. Constructing the gapped boundary from a witness
 
 Suppress sample indices and put $A_i=V p_i V^\dagger$. These are commuting projectors with $\sum A_i\ge I-|\phi\rangle\langle\phi|$. By (1), $\|V^\dagger p_i V o\|\le f(d_i)$. Apply the correction to $V^\dagger p_i V$ and set
 $$
@@ -108,7 +110,7 @@ $$
 $$
 For the second direction apply (2) to $q_{ig}$ before averaging. In particular the full symmetric parent has a uniform bulk gap in the product representation by summing the first inequality.
 
-Compress each $q_{jg}$ and $Q_j$ to the sample by taking the product expectation outside. Use bars for these compressions. An operator centered at $i$ changes by $f(d_i)$ under compression, with the compressed operator extended back by identity. For a passing circuit we can carry out §4 with bulk terms $\overline{Q}_j$. For each $g$ use $B_{jg}=\overline q_{jg}-VY_{jg}V^\dagger$ with the same correction procedure, since $\|\overline q_{jg}\phi\|\le f(d_j)$ by §2. In (3) first write the corrected $A_i$ as a row times $p_j$, then use the reverse factorization above and replace every $q_{jg}$ by $B_{jg}$, dropping exterior columns. The substitution error is centered and $f(d_i)$ by the same near/far splitting as in (3). More explicitly, do these substitutions on the infinite lattice with the finite operators extended by identity, then compress the resulting equation. A factor $B_{jg}$ on the right passes through compression. Products of rows retain rapid decay by convolution. The residual kills $\phi$ exactly. The rest of the gap proof is unchanged with constants uniform in $g$. Moreover $B_{jg}^\dagger B_{jg}-\overline q_{jg}$ is centered and $f(d_j)$ since $q_{jg}^2=q_{jg}$ before compression. Average the resulting positive parents along the same subsequence, refining for convergence on finite samples as needed. Conjugate back and average over $H$ as in §4. The resulting bulk parent in the physical frame is $U(\sum_j Q_j)U^\dagger$.
+Compress each $q_{jg}$ and $Q_j$ to the sample by taking the product expectation outside. Use bars for these compressions. An operator centered at $i$ changes by $f(d_i)$ under compression, with the compressed operator extended back by identity. Given a witness to (1) we can carry out §4 with bulk terms $\overline{Q}_j$. For each $g$ use $B_{jg}=\overline q_{jg}-VY_{jg}V^\dagger$ with the same correction procedure, since $\|\overline q_{jg}\phi\|\le f(d_j)$ by §2. In (3) first write the corrected $A_i$ as a row times $p_j$, then use the reverse factorization above and replace every $q_{jg}$ by $B_{jg}$, dropping exterior columns. The substitution error is centered and $f(d_i)$ by the same near/far splitting as in (3). More explicitly, do these substitutions on the infinite lattice with the finite operators extended by identity, then compress the resulting equation. A factor $B_{jg}$ on the right passes through compression. Products of rows retain rapid decay by convolution. The residual kills $\phi$ exactly. The rest of the gap proof is unchanged with constants uniform in $g$. Moreover $B_{jg}^\dagger B_{jg}-\overline q_{jg}$ is centered and $f(d_j)$ since $q_{jg}^2=q_{jg}$ before compression. Average the resulting positive parents along the same subsequence, refining for convergence on finite samples as needed. Conjugate back and average over $H$ as in §4. The resulting bulk parent in the physical frame is $U(\sum_j Q_j)U^\dagger$.
 
 Conversely any local termination of this canonical parent in the cut frame has the form
 $$
@@ -133,9 +135,9 @@ $$
 $$
 Start at $R=D/2$ with the trivial polynomial volume bound and iterate any fixed number of times, losing a factor of four in radius each time. This proves $e_x\le f(D)$ for arbitrary ground states, as required. No stability assumption on the edge was needed for this interior estimate.
 
-## 6. Reading the test
+## 6. An allowed example and the unresolved step
 
-For a fixed-point product decoration on which symmetry acts by a character, with trivial exterior vacuum, $V=I$ passes. The same holds for a local cluster carrying the character if $U$ prepares that cluster inside the sample. A two-spin singlet on a reflection-exchanged pair at the center of an otherwise polarized sample illustrates a minus sign in (1). Product-projector parents dressed on that pair give a gap of one. A requirement of literal vector invariance would discard such representatives. At the other extreme, failure of (1) for every uniformly local family excludes any simultaneous realization of symmetry, a unique uniform gap and SRE in this phase convention. The test makes no assertion about which alternative is energetically preferred.
+For a fixed-point product decoration on which symmetry acts by a character, with trivial exterior vacuum, $V=I$ satisfies (1). The same holds for a local cluster carrying the character if $U$ prepares that cluster inside the sample. A two-spin singlet on a reflection-exchanged pair at the center of an otherwise polarized sample illustrates a minus sign in (1). Product-projector parents dressed on that pair give a gap of one. A requirement of literal vector invariance would discard such representatives. This example illustrates the allowed case only. I have no obstructed example from (1) and no method here for deciding the state existence condition from the bulk phase and the termination. Finding that obstruction or an evaluable criterion remains open.
 
 ## Sources
 
