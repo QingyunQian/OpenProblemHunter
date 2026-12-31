@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The derivative uses words of length six at a simple spectral projector of cost five. The two routes use distinct positions for the imaginary step, so killing the fourth functional still allows independent terminal columns. I checked the kernel transfer at word degrees two and three, the commutator in the cube of the coupling matrix, and the three cost tests at the other roots. In the commuting case the imaginary part of the bottom-left block of the squared matrix vanishes after rephasing, forcing the interpolating matrix on each doubled character to be scalar.
