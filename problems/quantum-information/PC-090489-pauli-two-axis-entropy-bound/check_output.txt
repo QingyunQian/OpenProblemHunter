@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For the one-axis profile, twice the positive-part gap plus the parameter is increasing. The difference from the chosen triangle can only cross upward. The comparison for the second axis uses the loss after complete dephasing on that axis and the 1-Lipschitz property. This controls either ordering of S and S′. At a regular boundary point the quartic coefficient is strictly negative. In the rare-error decomposition the four weighted masses sum to 1−e+d₀ and the remaining single Pauli costs at most (e−d₀) ln 2 in nats. The repetition bound uses the published second moment from #13239 in the same normalization.
