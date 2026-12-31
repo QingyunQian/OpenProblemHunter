@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Cao's plane density has leading coefficient 1.93 log(4)/3 > 0.89. Rooting the capped Poisson tree uniformly gives the squared final component sizes. The pair count includes the diagonal and multiple surviving branches of an ancestor. The exploration reveals no edge internal to the remaining fresh vertices, and the cap is fixed before the number of scans and dimension are increased. The transverse return estimate needs the conditional thinning probability to exceed the full return probability.

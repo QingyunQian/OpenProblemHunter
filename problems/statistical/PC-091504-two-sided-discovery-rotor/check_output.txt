@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The two end edges of a shortest path are distinct for D≥2. Each saves one unit in the width of the time difference. An initial label is recorded at every endpoint used in that refinement. The white-site collision events use disjoint destination indicators, so the negative covariance bound applies. The four displayed cost bounds total less than 0.882, and the two final entropy tests have strict margins.
