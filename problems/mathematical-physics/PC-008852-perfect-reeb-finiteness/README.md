@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-Yes. One can take $B(n)=2n-3$ for every $n\ge3$, with exactly three simple orbits when $n=3$. I prove finiteness without assuming it, using bounded discrepancy of the good action count, Smith dilation of filtered ranks in characteristic two, and a Fourier coefficient for each rational period class consisting only of alternating primes. The numerical bound then follows from Çıneli, Ginzburg and Gürel.
+Yes. One can take $B(n)=2n-3$ for every $n\ge3$, with exactly three simple orbits when $n=3$. Gürel's ordering supplies bounded discrepancy under perfection. A Smith dilation estimate on filtered ranks gives bounded multiplicity, after which Titov's Fourier obstruction from PC-6266 gives finiteness. The numerical bound then follows from Çıneli, Ginzburg and Gürel.
 
 The argument includes bad iterates when counting multiplicities at a common period. It uses rational perfection only for the good orbit data. Sharpness of the upper bound in higher dimensions is not asserted.
 
@@ -19,6 +19,8 @@ From submission/ run `python3 verify.py` (standard library). These are auxiliary
 ## Sources
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-008852/)
+
+Denis Titov's [PC-6266 submission #1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866), [proof §§3–5](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) covers the shared finiteness mechanism for the rank-one problem.
 
 [Gürel, Perfect Reeb flows and action-index relations](https://arxiv.org/pdf/1401.2665), Theorem 1.2, Corollary 1.6 and §3.1, for the rational action ordering and the non-alternating bound.
 
