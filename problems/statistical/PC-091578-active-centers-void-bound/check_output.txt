@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The projected sign changes preserve the near-cell indicators. The same true removed fraction enters the void and active-normal bounds before the union bound is taken. The nearest partner forces the smaller slice radius. The old level and tail bounds are read directly from the published rational certificate of #16025 and used as lemmas. The proof compares the two maxima and the first two mandatory parent costs by inequalities. No additional grid computation is claimed.

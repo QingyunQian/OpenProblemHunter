@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The row-strip and column-strip uses of trace concavity both have the same superadditive sign. A rank-one auxiliary input can be spread to make every block a nonzero multiple of the original input. In the transverse estimate the kernel projection removes double-zero terms, and stationarity in the second space removes the cross terms. For the rectangular example the two contributions at the worst phase give 8/17−(10/51)/8 = 91/204.
