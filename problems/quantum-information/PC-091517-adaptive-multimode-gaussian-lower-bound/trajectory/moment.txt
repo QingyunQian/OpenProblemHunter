@@ -1,0 +1,6 @@
+Use R=trace, A_b=sum E(delta^2 R)^(2/3), B_b=sum E(delta^2 R_projected).
+Prior score cost Hoelder (4/3,4). Active batch compensation cost Hoelder (2,2).
+No differentiated frame weight: E[(W*sum R_K)^(2/3)] <= (E W^2)^(1/3) (E sum R_K)^(2/3).
+B <= poly*(delta+Aprev^3/4); S <= poly*(delta+Aprev^3/4+B^1/2).
+A <= Aprev + poly*S^2/3. Track max(delta^(4/3), A). Worst update exponent 1/4.
+Use trace arctan instead of a determinant branch.

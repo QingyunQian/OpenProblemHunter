@@ -1,0 +1,8 @@
+After cross-checking #15635 (mixed witnesses), isolate pure necessity. Count by copies BEFORE the measured batch.
+Indexing invariant holds including oversized measurements, skipped and singleton blocks.
+Take h=n-10. Inverse fourth moments exist for chi-square degrees >=12.
+Projection cost and block recurrence unchanged, c<1/log(4).
+A candidate within any fixed trace error <1 has expectation of its rank-one test >=1-epsilon.
+For M candidates separated by L delta, Gram operator <=1+(M-1) sqrt(2/L).
+L=8/(1-epsilon)^2 gives sqrt(2/L)=(1-epsilon)/2.
+Fiber length bound 2L delta * 2/(1-epsilon).

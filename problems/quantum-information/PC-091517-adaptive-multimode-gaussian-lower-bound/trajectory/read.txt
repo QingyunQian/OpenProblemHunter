@@ -1,0 +1,1 @@
+Export note. The early literature lookup used read.py on the HTML pages of arXiv:2607.12983 and arXiv:2612.18669. Third-party page text is omitted. The research session excerpts cover the later solution work and exact checks.

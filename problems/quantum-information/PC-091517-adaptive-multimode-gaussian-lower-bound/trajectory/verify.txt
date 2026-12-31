@@ -1,0 +1,3 @@
+Pure entangled seeds, Schur complement, trace derivative and compensated divergence: exact
+Leave-one-batch projections: frame inequality and nesting for all ordered contiguous partitions tested
+Block packing and exponent updates: exact

@@ -1,0 +1,9 @@
+F=I_m tensor H. M=[[P,PZ],[ZP,ZPZ+delta^2 P^-1]].
+S=(F-Z)D(F-Z)+delta^2 D^-1, D=P/(I+P). Score weight R=Tr S^-1.
+d arg det(F-Z-i delta D^-1)[dH=K] = delta Tr(S^-1 (I_m tensor K)).
+Try K=project away every input in present block but batch j. Independent of x_j.
+compensate x_j by -L' C^-1 J (I_m tensor K) x_j. The other batches in the block remain unchanged.
+use W=1+tr(G)*tr(G^-1) on current k inputs, k<=n/4. Need also dW/dx_j.
+control E W^2 + E |grad W|^2 by distance chi-squares without conditioning on the batch schedule.
+Projected delta^2 sum B<=poly*(delta+sqrt(Aprev)); total A<=poly*(delta+sqrt(Aprev)+sqrt(B)+Aprev).
+Compensated score identity exact in example.
