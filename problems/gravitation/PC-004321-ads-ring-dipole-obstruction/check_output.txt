@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The orientation of the radial electric form fixes the signs of the two angular Maxwell equations and of the Page term. In the transverse branch the cubic terms in T and E(H+2h) cancel. In the aligned branch the two endpoint equations for a nonzero dipole have different coefficients of κD. When the dipole vanishes the magnetic potential extends over both axes and the remaining twist term is an exact derivative. The Maxwell equality case is excluded by the opposite endpoint signs of Q′.

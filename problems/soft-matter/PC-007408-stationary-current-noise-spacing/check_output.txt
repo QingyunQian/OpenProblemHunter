@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The signed couplings cancel in the inverse-Laplacian norm with weight −b/c. The feedback shift has bounded Cameron–Martin cost because the coupled distance decays at least linearly near the endpoint. For the many-window bound the independent densities come from separate compactly supported current shifts. Independence of the peak events is never assumed. The long-gap tail uses a count of sites and handles a possible empty snapshot at positive thresholds.
