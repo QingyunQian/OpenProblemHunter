@@ -1,0 +1,28 @@
+=== PC-006680 Independent Verification Suite ===
+[Check 1/5] Theorem 1: Exact Schur-complement Weyl-symmetry lock (gamma == 1)
+  PASS: Schur complement K_eff(gamma) = n^2/(n-(1-gamma)) and Delta_q(gamma) verified (max err = 8.88e-16)
+  PASS: Weyl symmetry Delta_q == Delta_{1-q} holds iff gamma == 1 (beta_gamma == 0)
+
+[Check 2/5] Theorem 2: Exact 2-loop integral cancellation I_2(v; a, R) = -pi/R^2 -> 0
+  a=0.200: [r>1+a]=+2.1816615650, [1<r<1+a]=-0.6775987868 (r>1 sum=+1.5040627782), [1-a<r<1]=-1.5040627782, TOTAL=-8.882e-15
+  a=0.100: [r>1+a]=+2.5963575650, [1<r<1+a]=-1.0589029115 (r>1 sum=+1.5374546534), [1-a<r<1]=-1.5374546534, TOTAL=+2.753e-14
+  a=0.050: [r>1+a]=+2.8495171461, [1<r<1+a]=-1.2953885279 (r>1 sum=+1.5541286183), [1-a<r<1]=-1.5541286183, TOTAL=+7.505e-14
+  a=0.010: [r>1+a]=+3.0796908672, [1<r<1+a]=-1.5122278820 (r>1 sum=+1.5674629851), [1-a<r<1]=-1.5674629851, TOTAL=-1.970e-12
+  PASS: Exact cancellation I_2(v; a, infty) = 0 verified to 1.97e-12
+
+[Check 3/5] Theorems 3-4: Exact 2-coupling marginal RG classes & Bernoulli crossover
+  PASS: Class I conic two-ray attractor (y*=1.000) verified for both signs of g2
+  PASS: Class II exact Bernoulli closed-form verified (max ODE err = 6.29e-14, early ratio=0.8540)
+  PASS: Class III (r=2) convergent Callan-Symanzik integral verified (err = 0.00e+00)
+
+[Check 4/5] Theorem 5: Exact torus CFT scaling function F_q(x), Weyl symmetry, and CPT
+  PASS: Exact Weyl symmetry M_0.1 == M_0.9 verified (max err = 5.00e-16)
+  PASS: Fig. 2 values reproduced: F(0.01)=1.12153, F(0.18)=0.85691, F(0.50)=0.65873, undressed=0.77189
+  PASS: CPT identity verified (max err = 1.02e-13); shape ratios: GFF=1.5049, Equal=2.6284, Dress=6.5782
+
+[Check 5/5] Exact Chalker-Coddington solver validation & 4-family RG signature audit
+  PASS: CC network unitarity (4.44e-16), flux (1.24e-14), Redheffer-vs-dense (1.98e-15)
+  PASS: Shape-ratio asymmetry: below (CC1+Geo) = 3.162+-0.156 > 2.628 > above (CC2a+CC2b) = 2.348+-0.058 (z = 4.90 sigma)
+  PASS: Callan-Symanzik CC2b drift (q=0.10): observed=+0.01320, predicted=+0.01297
+
+ALL 5 VERIFICATION CHECKS PASSED
