@@ -1,0 +1,28 @@
+width 1 retained for joins 0
+width 2 retained for joins 1
+width 3 retained for joins 2
+width 4 retained for joins 4
+width 5 retained for joins 7
+width 6 retained for joins 12
+width 7 retained for joins 23
+width 8 retained for joins 44
+width 9 retained for joins 84
+width 10 retained for joins 160
+width 11 retained for joins 306
+width 12 retained for joins 592
+width 13 retained for joins 1131
+width 14 retained for joins 2193
+width 15 retained for joins 4222
+width 16 retained for joins 8187
+width 17 retained for joins 15938
+width 18 retained for joins 31040
+width 19 retained for joins 60655
+width 20 retained for joins 0
+width 21 retained for joins 0
+width 22 retained for joins 0
+width 23 retained for joins 0
+width 24 retained for joins 0
+0 1/5 T C K test (ceilings in units 1e-7) 77130 2994646 60000000 5637068
+1/5 11/50 T C K test (ceilings in units 1e-7) 166948 3377969 31763077 6581072
+11/50 23/100 T C K test (ceilings in units 1e-7) 250762 3805982 29586287 8597118
+all interval certificates passed

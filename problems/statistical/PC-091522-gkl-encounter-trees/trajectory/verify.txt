@@ -1,0 +1,26 @@
+width 1 count 0
+width 2 count 1
+width 3 count 2
+width 4 count 4
+width 5 count 7
+width 6 count 12
+width 7 count 23
+width 8 count 44
+width 9 count 84
+width 10 count 160
+width 11 count 306
+width 12 count 592
+width 13 count 1131
+width 14 count 2193
+width 15 count 0
+width 16 count 0
+width 17 count 0
+width 18 count 0
+width 19 count 0
+all histogram entries checked independently through width 19
+0 1/5 T C K test (ceilings in units 1e-7) 21579 2826223 60000000 3548142
+1/5 9/40 T C K test (ceilings in units 1e-7) 74937 3446208 31517648 4887716
+9/40 6/25 T C K test (ceilings in units 1e-7) 158863 4159797 28793038 7292660
+6/25 49/200 T C K test (ceilings in units 1e-7) 199917 4390746 27239153 8274013
+49/200 1/4 T C K test (ceilings in units 1e-7) 252742 4681971 26734414 9764236
+all interval certificates passed

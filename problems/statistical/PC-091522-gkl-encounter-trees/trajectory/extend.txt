@@ -1,0 +1,6 @@
+0 1/5 T C K test (ceilings in units 1e-7) 21579 2826223 60000000 3548142
+1/5 9/40 T C K test (ceilings in units 1e-7) 74937 3446208 31517648 4887716
+9/40 6/25 T C K test (ceilings in units 1e-7) 158863 4159797 28793038 7292660
+6/25 49/200 T C K test (ceilings in units 1e-7) 199917 4390746 27239153 8274013
+49/200 1/4 T C K test (ceilings in units 1e-7) 252742 4681971 26734414 9764236
+all interval certificates passed

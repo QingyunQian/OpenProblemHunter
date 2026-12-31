@@ -1,0 +1,31 @@
+width 1 count 0
+width 2 count 1
+width 3 count 2
+width 4 count 4
+width 5 count 7
+width 6 count 12
+width 7 count 23
+width 8 count 44
+width 9 count 84
+width 10 count 160
+width 11 count 306
+width 12 count 592
+width 13 count 1131
+width 14 count 2193
+width 15 count 4222
+width 16 count 8187
+width 17 count 15938
+width 18 count 31040
+width 19 count 60655
+0.1 base 6.08e-05 linear 0.04879 test 0.087004
+0.12 base 0.0002696 linear 0.07428 test 0.154715
+0.14 base 0.0009424 linear 0.10724 test 0.25764
+0.15 base 0.0016452 linear 0.12694 test 0.325651
+0.16 base 0.0027644 linear 0.14902 test 0.406602
+0.18 base 0.0070774 linear 0.20114 test 0.613272
+0.2 base 0.0162461 linear 0.26518 test 0.889604
+0.22 base 0.0340831 linear 0.34271 test 1.247142
+0.24 base 0.0662692 linear 0.43506 test 1.696195
+0.26 base 0.1206778 linear 0.5431 test 2.244941
+0.28 base 0.2074839 linear 0.66701 test 2.898517
+0.3 base 0.3389402 linear 0.80608 test 3.658201
