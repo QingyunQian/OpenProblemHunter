@@ -1,0 +1,20 @@
+Wed Dec 30 23:56:22 UTC 2026
+n=8
+780
+n=9
+4796
+n=10
+23370
+n=11
+94484
+n=12
+331005
+n=13
+1031961
+n=14
+2925098
+6486
+graphs 6481 queries 1439073 negative-coefficient cases 9 zero cumulative 0
+134.25user 0.00system 2:14.39elapsed 99%CPU (0avgtext+0avgdata 2896maxresident)k
+0inputs+0outputs (0major+207minor)pagefaults 0swaps
+Wed Dec 30 23:58:44 UTC 2026

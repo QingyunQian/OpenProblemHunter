@@ -1,0 +1,8 @@
+s derivative 30*(453*s**3 - 708*s**2 + 368*s - 64)
+d^2 coefficient 405*s**2 - 600*s + 240 global minimum 160/9
+g real roots 1
+f second derivative 30*(1359*s**2 - 1416*s + 368)
+s times real, imaginary and mixed (last divided by sqrt(W)) -890304*s**2/22801 + 2051584*s/22801 - 827392/22801 2794176*s**2/22801 - 2692608*s/22801 + 643072/22801 38976*s**2/151 - 35328*s/151 + 6144/151
+bracket 622543/1000000 6225439/10000000 -2618987335829/1000000000000000000 9236700568622107/1000000000000000000000
+all sign tests passed
+metric and normalized quartic tail bounds passed

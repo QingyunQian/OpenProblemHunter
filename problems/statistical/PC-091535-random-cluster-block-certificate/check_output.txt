@@ -1,0 +1,10 @@
+n=3 m<=3 input=1 graphs 1 queries 3 negative-coefficient cases 0 zero cumulative 0
+n=4 m<=6 input=3 graphs 3 queries 27 negative-coefficient cases 0 zero cumulative 0
+n=5 m<=10 input=10 graphs 9 queries 240 negative-coefficient cases 0 zero cumulative 0
+n=6 m<=15 input=56 graphs 55 queries 3183 negative-coefficient cases 0 zero cumulative 0
+n=7 m<=21 input=468 graphs 457 queries 51294 negative-coefficient cases 0 zero cumulative 0
+n=8 m<=28 input=7123 graphs 7055 queries 1459590 negative-coefficient cases 10 zero cumulative 0
+n=9 m<=14 input=7036 graphs 6216 queries 286287 negative-coefficient cases 8 zero cumulative 0
+n=10 m<=14 input=7063 graphs 3219 queries 36222 negative-coefficient cases 2 zero cumulative 0
+n=11 m<=15 input=19934 graphs 3294 queries 19626 negative-coefficient cases 1 zero cumulative 0
+n=12 m<=16 input=51454 graphs 1508 queries 4524 negative-coefficient cases 1 zero cumulative 0

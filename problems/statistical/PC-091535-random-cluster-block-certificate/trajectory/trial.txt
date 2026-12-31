@@ -1,0 +1,25 @@
+n=3
+graphs 1 queries 3 negative-coefficient cases 0 zero cumulative 0
+0.00user 0.00system 0:00.00elapsed 100%CPU (0avgtext+0avgdata 2868maxresident)k
+0inputs+0outputs (0major+145minor)pagefaults 0swaps
+n=4
+graphs 3 queries 27 negative-coefficient cases 0 zero cumulative 0
+0.00user 0.00system 0:00.00elapsed 66%CPU (0avgtext+0avgdata 2868maxresident)k
+0inputs+0outputs (0major+148minor)pagefaults 0swaps
+n=5
+graphs 9 queries 240 negative-coefficient cases 0 zero cumulative 0
+0.00user 0.00system 0:00.00elapsed 50%CPU (0avgtext+0avgdata 2896maxresident)k
+0inputs+0outputs (0major+160minor)pagefaults 0swaps
+n=6
+graphs 55 queries 3183 negative-coefficient cases 0 zero cumulative 0
+0.00user 0.00system 0:00.00elapsed 77%CPU (0avgtext+0avgdata 2840maxresident)k
+0inputs+0outputs (0major+168minor)pagefaults 0swaps
+n=7
+graphs 457 queries 51294 negative-coefficient cases 0 zero cumulative 0
+0.65user 0.00system 0:00.65elapsed 99%CPU (0avgtext+0avgdata 2840maxresident)k
+0inputs+0outputs (0major+184minor)pagefaults 0swaps
+n=8
+FAIL G?rFf_ 54 32 0 0 0 0 16 -20 22 31 10 1 0 0 0 0 0 0 0
+Command exited with non-zero status 2
+0.03user 0.00system 0:00.04elapsed 93%CPU (0avgtext+0avgdata 2868maxresident)k
+0inputs+0outputs (0major+195minor)pagefaults 0swaps
