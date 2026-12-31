@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the conditional list law after the first occurrence, the operator mean of ordered rejections and the centered square inequality. Contracting a continued port inserts exactly 1−1/(2L), so the L accepted terms give at least (1−exp(−1))/2 times the requested substate. The low bin costs MPDₓP and a high bin costs LP, both charged to MDₓ. The decoder acts on side information independent of the prepared port conditional on the label. Retaining orthogonal records and returning purifiers by feedback justifies Uhlmann alignment. The comparison also works at m=0 and the logarithmic overhead divided by n vanishes.

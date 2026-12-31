@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the normal-order signs on the unit and one-forms. On the quotient by the stable term the adjoint is nilpotent, so a nonzero coordinate in a candidate weight forces its simultaneous generalized eigenspace back into the stable term. The restricted product traces are checked separately before applying Cartan's criterion. With diagonal grading a fifth consecutive matter site would put the middle one beyond every grading mode. A nonzero matter bracket cannot output either input. For the exact sign comparisons the gap argument applies to rational dyadics only, after the quadratic irrational is removed.
