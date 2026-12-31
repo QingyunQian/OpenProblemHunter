@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The meridional conservation law gives $(s^3p)'=s^2 c a$ on both hemispheres, reversing orientation at the south pole. I checked the kernel on the constant function, the twist weights and the sign of the smoothed spin rotation factor. The great-circle example saturates the exponent without asserting microscopic realizability.

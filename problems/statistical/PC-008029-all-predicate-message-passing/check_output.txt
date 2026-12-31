@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the whole-slot covariance with repeated indices, the two independent sources of variance at the restart, the last-column identity in the Gaussian score, and the deletion-mask calculation. Two independent masks can replace the selected tables at a cost of at most $1/n$ in the expected squared overlap. The event that all clauses are retained shows why the counterexample is excluded by uniform independent resampling.

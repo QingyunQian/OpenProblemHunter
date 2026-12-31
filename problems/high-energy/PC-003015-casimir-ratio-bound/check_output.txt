@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The mixed anomaly identities include the dimensions of all spectator representations. I checked the exceptional small-rank indices, the strict cutoff used for the tensor product step and the independent endpoint test for the SO family. At the record rank the right endpoint is still negative. The assumptions on elementary charges are essential for both comparisons.
