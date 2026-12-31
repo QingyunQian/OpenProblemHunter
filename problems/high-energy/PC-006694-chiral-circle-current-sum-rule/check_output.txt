@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the sign of the winding term by setting the background connection to a pure gauge. For a constant tangent the bulk normalization follows from the boundary orientation in Stokes' formula. Before the soft limit both current contractions at independent momenta are needed to eliminate the two polynomial coefficients. The collision dimensions 2−n and 1−n exclude an odd semilocal shift under the stated primary and locality hypotheses. The gapped corollary needs analytic response.

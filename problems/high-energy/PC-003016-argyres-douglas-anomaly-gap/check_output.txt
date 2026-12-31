@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the boundary contribution where iq+jp=pq and the common-divisor correction to the positive-part sum. The anomaly map is decreasing in x for a on the entire range used. The low ranks require a separate check of the allowed powers, including the exclusion of equality in the chiral bound. The two isolated pairs are existing candidates. The proof gives a conditional exclusion over both indices, with no existence inference from anomaly matching.

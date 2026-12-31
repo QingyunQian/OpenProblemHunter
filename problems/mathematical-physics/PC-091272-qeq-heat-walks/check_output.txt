@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the Fourier identity for all nonzero modes with 2b=a+1. The constant field equation is exactly neutrality, and the constant term of B acts trivially there. Packing is applied on the periodic lift, including images. The weighted path estimate controls omitted absolute weights after the separate norm truncation. Each integer displacement uses unary cost bounded by the corresponding physical step plus a constant. The scalar bit precision is fixed after the word count. At N=2 the final bound is already below 1/16.
