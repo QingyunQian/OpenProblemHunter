@@ -1,0 +1,7 @@
+4 independent Kraus products, Choi block ranks 1,1 PASS
+slots 17 hard ratio 7/4 full diamond error at most 3/17
+slots 65 hard ratio 13/8 full diamond error at most 1/13
+slots 257 hard ratio 25/16 full diamond error at most 9/257
+slots 1025 hard ratio 49/32 full diamond error at most 17/1025
+slots 4097 hard ratio 97/64 full diamond error at most 33/4097
+finite energy constraints and fallback probabilities PASS

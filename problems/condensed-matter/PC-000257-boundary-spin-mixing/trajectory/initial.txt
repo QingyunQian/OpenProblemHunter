@@ -1,0 +1,3 @@
+cut [0, 1] rank-one blocks 36 distinct masses 6
+cut [0, 3, 4] rank-one blocks 36 distinct masses 6
+local entropy mask identities PASS
