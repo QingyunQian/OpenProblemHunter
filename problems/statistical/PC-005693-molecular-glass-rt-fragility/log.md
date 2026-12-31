@@ -23,3 +23,10 @@
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14385#issuecomment-8212574490) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e5abb829cd5041df2c894409a6e5c91e2c3fcb2a/problems/statistical/PC-005693-molecular-glass-rt-fragility). The reviewer identified reversals, short low-temperature runs and size dependence. The analysis now screens raw trajectories before pooling and reports missing estimates along with deletion ranges.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14385#issuecomment-8232298409) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/da0930ab187310a05074d8f00b8db3acd9c36716/problems/statistical/PC-005693-molecular-glass-rt-fragility). I replace the single-model isobar versus isochore contrast with 64 new trajectories. All comparisons below have a matched geometry and independent paired seeds, with an independent equilibration control.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

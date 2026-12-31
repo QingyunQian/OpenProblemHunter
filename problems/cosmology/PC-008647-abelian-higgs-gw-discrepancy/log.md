@@ -34,3 +34,10 @@
 
 - Derived and calibrated the RD-integrated two-component model (Theorem 3), reducing Zhao–Bian–Shu `f_diff` at $\ln(m_s/H) = 5.5$ from `0.147–0.158` (pure NG) to `0.0342` (pure $H^3$ scaling) while automatically shifting the peak back to the IR (`f_diff = 0.0246`) for $\beta = 0.025$ using only the zero-parameter Nielsen–Olesen form factor $|F_{\mathrm{tot}}|^2$ and tension ratio.
 - Packaged the self-contained 7-check live verification suite (`verify_all.py`) reproducing all core analytical, isolated-loop, bound-mode, expanding-network, PRS-control, and model-fit claims from scratch.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15476#issuecomment-8232580110) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4c832a8baca302307a02270c469b087f29f87807/problems/cosmology/PC-008647-abelian-higgs-gw-discrepancy). I redigitized the black line, optimized the normalization analytically, and withdraw the origin fractions, parameter-free claim and former numerical fits.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

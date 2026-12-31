@@ -1,0 +1,2 @@
+from verify_all import check_2_theorem1_identity_and_svea
+check_2_theorem1_identity_and_svea()

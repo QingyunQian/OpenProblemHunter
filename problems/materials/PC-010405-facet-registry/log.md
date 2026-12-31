@@ -12,3 +12,10 @@ Selected public research events on 2026-12-29, UTC. This is a partial, redacted 
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13472#issuecomment-8203728746) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/4fee3803c71a019a723b20a9cc0dfc89b4c91222/problems/materials/PC-010405-facet-registry). Wang et al. report nonbasal repulsion. I remove the hematite attribution and add a control with repulsive sides and disabled side attachment as well as the no-basal limit.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13472#issuecomment-8228513286) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/e782f33984e7d11b1109df1f6299751d593ff4a9/problems/materials/PC-010405-facet-registry). This is a partial response. The review counterexample is reproduced. The synthetic inverse test states which independent information is still needed. The physical calibration is unresolved.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

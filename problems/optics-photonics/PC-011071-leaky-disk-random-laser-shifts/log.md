@@ -14,3 +14,10 @@
 - Derived **Theorem 1** (exact non-SVEA & SVEA algebraic identity for $k_\mu^{(c)}$, verified to $\le 5.5\times 10^{-13}$), **Corollary 1** (uniform $\kappa/(\kappa+\gamma_\perp) < 1$ saturation bound and $O(1/(k_a R))$ decay of the non-SVEA curvature shift), **Theorem 2** (gain-bandwidth & decay-rate-spread floor $|\Delta k_\mu^{(0)}|/\gamma_\perp = \Theta(1)$), and **Theorem 3** (Petermann–self-averaging cancellation $K_m/\sqrt{N_{\mathrm{cell}}} = O(\min(1, \ell_t/R))$, multimode SHB smoothing $\propto 1/\sqrt{N_{\mathrm{act}}}$, exact biorthogonal Parseval identity verified to $1.23\times 10^{-16}$, and absence of small denominators $|k_\mu - k_n^\mu| \ge \kappa_n^\mu$).
 - Executed full multi-regime 2D SALT scaling sweeps across $k_a R = 10\text{--}90$ (quasi-ballistic 6-seed open ensembles, exact Science 2008 parameters FULL vs SVEA, Polar FD strong-scattering diffusive disks $\ell_t/R = 0.84 \to 0.28$, Li Ge Fig. 7.8 benchmark, high-pump $P \le 6$, $\kappa/\gamma_\perp \in [1.2, 10.4]$, $N_{\mathrm{CF}} = 24 \to 72$ basis convergence, exact $k_\mu$-dependent CF basis audit, and asymptotic non-Hermitian RMT SALT).
 - Verified every core claim end-to-end with the standalone pure-CPU `verify_all.py` suite (6/6 checks passing; verbatim log recorded in `verification_output.txt`).
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15264#issuecomment-8229974581) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/357cfc93e91ccb46631122c81df598ea0f85c8c1/problems/optics-photonics/PC-011071-leaky-disk-random-laser-shifts). I withdraw Tables 1–4 and the assertions concerning the larger disks and independent-width selection. All numerical claims here use the packaged three-case run. The bounds below keep the extra factor.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

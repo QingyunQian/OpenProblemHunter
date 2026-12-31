@@ -41,3 +41,10 @@ Chronological summary of theoretical derivations, computational experiments, fai
 
 - Measured 2D and 4D escape statistics for $N = 1{,}600$ chaotic orbits placed strictly inside vs. strictly outside Cantorus-NHIM A ($x \approx 0.5398$), confirming a $78.1\times$ jump in 2D mean escape time and a $32.0\times$ jump in 4D median escape time ($18.1\times$ in 4D mean).
 - Consolidated all seven verification components into `paraboloid_flux_suite.cpp` and `verify_all.py`, executed end-to-end on the remote compute cluster, and verified **16/16 automated assertions passing** in `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15349#issuecomment-8230398344) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/c14f84c6e9b105b290ca0201930465ae01d543e7/problems/nonlinear-dynamics/PC-014364-paraboloid-billiard-partial-barriers). I remove the extra half integral in the earlier check, specify the extra cap hypotheses, and withdraw the cutoff-independent and observed-transport claims. The junction mechanism and former Theorem 2 remain conjectural.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

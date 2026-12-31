@@ -49,3 +49,10 @@ Executed the self-contained 8-suite verification script `verify_all.py` (compile
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13793#issuecomment-8207060701) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/d7fc7f62d44b6ce2a2efd2a21f0471345cd1f2c5/problems/high-energy/PC-015885-linearly-polarized-saturation-shower). The review supplied an alternative kernel and flagged the mismatch between the two computed curves. The new comparison uses the actual BK grid saturation scales, and the revised tail prescription enforces matching explicitly.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13793#issuecomment-8232573074) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/da0930ab187310a05074d8f00b8db3acd9c36716/problems/high-energy/PC-015885-linearly-polarized-saturation-shower). The earlier six-point metric omitted three momentum ratios and a matching window broke real-virtual cancellation. The following gives all points and the flow equations.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

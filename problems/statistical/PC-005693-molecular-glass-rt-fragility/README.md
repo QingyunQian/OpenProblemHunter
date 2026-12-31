@@ -1,20 +1,20 @@
-# PC-5693 · Temperature deletion and split-run sensitivity of molecular glass fragility estimates
+# PC-5693 · Paired stiffness effects on rotational and translational relaxation along a pressure-matched series
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005693/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14385#issuecomment-8212574490) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e5abb829cd5041df2c894409a6e5c91e2c3fcb2a/problems/statistical/PC-005693-molecular-glass-rt-fragility)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-005693/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14385#issuecomment-8232298409) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/da0930ab187310a05074d8f00b8db3acd9c36716/problems/statistical/PC-005693-molecular-glass-rt-fragility)
 
-**Partial result.** After a split-run and duration screen the atomic sbb-trimer m2.5 estimates are 5.807 at P30 and 4.221 at V116. Conditional single-temperature deletion ranges are [5.710,5.864] and [4.186,4.356]. Several earlier comparisons no longer have enough coverage.
+**Partial result.** Changing the angular spring from 0 to 300 increases rotational relaxation and the single-molecule rotation–translation correlation in all eight seed pairs at each of three temperatures near pressure 30. At T=4 the mean correlation difference is 0.02198 ± 0.00662 and a fresh doubled-equilibration control gives 0.02560 ± 0.00554 (paired t half-widths).
 
-I withdraw the causal theorem, universal ordering and quantitative pressure amplification law. The result is a sensitivity analysis of existing trajectories with no equilibrium or infinite-size inference.
+A finite bent-trimer stiffness comparison at matched target pressure. Changes in the selected density are included in this contrast. Fragility in the deep glass regime and a causal link between coupling and fragility remain open.
 
-The reviewer identified reversals, short low-temperature runs and size dependence. The analysis now screens raw trajectories before pooling and reports missing estimates along with deletion ranges.
+I replace the single-model isobar versus isochore contrast with 64 new trajectories. All comparisons below have a matched geometry and independent paired seeds, with an independent equilibration control.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3 standard library. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 matched_glass.py with g++ for T=5. Set the --T argument in the script to 6.5 or 4.0 for the other primary runs. Run python3 long.py for the preparation control. Outputs are T6.5.txt, paired.txt, T4.0.txt and long.txt. Each data row lists pair, stiffness, T, molecular and atomic pressures, density, atomic and CM relaxation, two half estimates, rotation time, correlation and displacement correlation. Run python3 diagnostics.py for [checks](diagnostics.txt). Four independent single-thread processes at most.
 
 ## Sources
 

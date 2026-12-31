@@ -15,3 +15,10 @@ The problem and the prior work used here are linked in [README.md](README.md). T
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13890#issuecomment-8207294118) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ec833355b999802746dd0a14da7a9ca25314a3e7/problems/materials/PC-001910-matched-coverage). The reviewer identified threshold and model dependence. I add a stronger trained pair representation, same-split composition control, sharp finite-support oracle limits, development errors at both sizes and all six threshold choices.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13890#issuecomment-8233765660) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/80571a7c380d3924a29d6ae0509dd5d4c611e468/problems/materials/PC-001910-matched-coverage). Following the reviewer I replace the inaccurate pair model with a learned local model. The matched contrast weights each formula equally. This revision keeps the split and coverage statistic fixed.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

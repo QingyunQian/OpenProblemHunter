@@ -1,8 +1,8 @@
-# PC-10405 · Facet first passage in a conditional two-family prism model
+# PC-10405 · Sharp kinetic intervals and an identifiability limit for facet selection
 
-**Partial result.** Both the surface law and kinetic parameters are imposed. There is no calibration to hematite or explanation for crystals lacking basal facets.
+**Partial result.** A model identifiability result only. Independent material-specific rates, a roughness calibration and a quantitative application remain missing.
 
-Wang et al. report nonbasal repulsion. I remove the hematite attribution and add a control with repulsive sides and disabled side attachment as well as the no-basal limit.
+I recover the review counterexample and derive an occupation-time criterion for robust selection under uncertain sticking rates. I cannot infer the material parameters independently from alignment data.
 
 Consider a model of two like hypothetical hydroxylated prisms at fixed dilute concentration in water at 298 K, with fixed screening and surface state. Specify the chemistry by an effective interaction law below. Compare regular hexagonal prisms of equal volume with basal faces B normal to the $c$ axis and one symmetry family S of six side faces. Join only matching families in registry. The measured frequency is the family fraction among **successful pairs**, counting one completed attachment per pair. Failed pairs return to the well-mixed reservoir. This is a conditional theoretical prediction. The absolute potential and kinetic parameters are declared inputs, so these numbers do not estimate a particular sample from its habit alone.
 
@@ -21,7 +21,7 @@ $$
  U=-D_j e^{-m_j\sigma-r/2}
  [1+0.12(\cos(\pi t/3)+\cos(\pi x/3))],\qquad D=(5,1,2).
 $$
-The inward force is $-\partial_r U$ in gap-step units. The twist torque and sliding force are the corresponding negative derivatives in phase coordinates. Facing-pair changes sample the difference between the tilt wells. The extra topography reduces the overlap of the short-range attractions and slows fine registry through a mobility factor $d_j=e^{-2m_j\sigma}$. This is a coarse-grained asperity model. Only $A$ or $\sigma$ is changed in the primary comparisons.
+The inward force is $-\partial_r U$ in gap-step units. The twist torque and sliding force are the corresponding negative derivatives in phase coordinates. Facing-pair changes sample the difference between the tilt wells. The extra topography reduces the overlap of the short-range attractions and slows fine registry through a mobility factor $d_j=e^{-2m_j\sigma}$. This is a coarse-grained asperity model. The following uncertainty calculation is at zero stand-off and also varies the depth and the terminal reaction rates.
 
 From transient state $i$ to adjacent state $k$ the rate is $a_{ik}\exp[(U_i-U_k)/2]$. The prefactors in common inverse time units are
 
@@ -35,28 +35,48 @@ Thus the closed internal process is reversible with weights $g_j e^{-U_i}$, sinc
 
 Let $Q$ be the transient row generator including losses, $R$ the rates into the three joining families and escape. Every transient state can escape. First-step conditioning therefore gives the unique absorption matrix $P=(-Q)^{-1}R$. The entry distribution $p$ gives yields $pP$. Normalize the first three outcomes by their sum to condition on a join. To measure first-contact selection solve the same system with **all** gap-zero states absorbing and tagged by family. Normalize by the probability of reaching contact. In particular, changes from mixed first contacts to a matching join are possible only in the continuing process.
 
-|$A$|$\sigma$|first contact BB / mixed / SS|total join yield|BB among joins|BB with no tilt|BB with 10× slower twist and slide|
-|---:|---:|---|---:|---:|---:|---:|
-|0.25|0|.816 / .105 / .079|.489|.982|.871|.987|
-|1|0|.306 / .230 / .465|.399|.793|.296|.830|
-|4|0|.027 / .118 / .855|.322|.139|.026|.198|
-|0.25|.25|.684 / .199 / .117|.299|.843|.820|.840|
-|1|.25|.199 / .258 / .543|.274|.252|.222|.250|
-|4|.25|.018 / .106 / .875|.307|.020|.018|.017|
-|0.25|.5|.570 / .277 / .152|.136|.366|.577|.431|
-|1|.5|.139 / .266 / .595|.242|.035|.079|.044|
-|4|.5|.013 / .098 / .889|.304|.00245|.005|.003|
+## A sharp kinetic identification interval
 
-The SS share among joins is the complement. At unit aspect ratio smooth basal surfaces win despite more SS first contacts. Freezing pair identity reverses that verdict. Raising the basal stand-off to 0.25 reverses it even with tilt allowed. Slower registry can bias the conditional yield toward longer-lived contacts.
+The numerical prefactors above are hypothetical. Replace the two rates at the single registered BB and SS states by positive free rates $k_B,k_S$. Remove these two sinks temporarily, retaining physical escape. Write $A_0$ for the resulting negative transient generator, $U$ for the two indicator columns of the registered states, and $p$ for the row of initial probabilities. Because escape remains accessible from every transient state, the following occupation times are finite:
+$$
+ G=U^T A_0^{-1}U,\qquad (b,s)=p A_0^{-1}U .
+$$
+$G_{ij}$ is expected time at $j$ starting at $i$. For $K=\mathrm{diag}(k_B,k_S)$ the unconditional join probabilities are
+$$
+ y=p(A_0+UKU^T)^{-1}UK=(b,s)(K^{-1}+G)^{-1}.
+$$
+The identity follows by multiplying the resolvent by $A_0+UKU^T$. Thus
+$$
+ \frac{y_B}{y_S}=\frac{b/k_S+bG_{SS}-sG_{SB}}{s/k_B+sG_{BB}-bG_{BS}} .
+$$
+Both constant terms are nonnegative. For example $G_{SB}/G_{BB}$ is the probability of ever reaching B from S before escape, by stopping on the first visit to B. The probability of reaching B from entry is at least the probability of reaching S and then B, giving the numerator bound. The other follows by exchange. This reasoning allows reorientation and repeated registry loss.
 
-For an interpretable threshold define $Y_{ij}$ as the probability to end in join $j$ starting from entry family $i$, averaged over the initial phases. B wins exactly when $\sum_i g_i(Y_{i0}-Y_{i2})>0$. With tilt frozen this reduces to $Y_{00}/Y_{22}>4A^2$. For equal interaction strengths and mobilities it gives a purely geometrical BB fraction $1/(1+4A^2)$. With tilt present, even mixed and side entries can feed basal joins. In a separate stronger-attraction control $D=(13,1,2)$ at zero stand-off the BB fractions are .996, .960, .698, preserving basal preference for all three shapes. This illustrates one route to habit-insensitive selection. It does not identify a unique cause in the hematite experiments.
+For accessible sites, the odds strictly increase with $k_B$ and decrease with $k_S$. Hence a rectangular calibration interval gives a **sharp** interval by evaluating just two corners. For two geometries under the same kinetics, the sign of their odds difference after clearing positive denominators is bilinear in $1/k_B,1/k_S$ (the separate quadratic terms are absent). Its extrema on a rectangle occur at corners. Testing four shared corners is therefore necessary and sufficient for a strict ordering throughout. In contrast, with neither rate constrained, holding one fixed and sending the other to zero in turn gives the full open interval $(0,1)$ of possible shares by continuity, even if **all** motion before joining is known.
 
-[Verification](verify.py) checks the probability equations, normalization, positivity, the geometrical no-tilt limit and a neutral model allowing all three joins. Rates and surface potentials from independent force, torque and registry measurements can replace the explicit inputs to predict sample-specific frequencies.
+## What survives a specified uncertainty set?
 
-## Limits from a repulsive side channel
+At zero roughness, $D=(d,1,2)$, $d\in\{3,4,5\}$, vary both rates independently from 2 through 32. These are illustrative sensitivity bounds, not experimental confidence intervals. Values below are lower and upper endpoints for the basal fraction among joins.
 
-[Wang et al.](https://doi.org/10.1073/pnas.2112679119) report repulsion for the nonbasal hematite faces they studied and attachment along [001] even for starting shapes without a basal face. The SS sink and attractive SS interaction above are illustrative choices that cannot describe such surfaces as measured. To isolate the effect, replace the depths by $(5,-1,-2)$ and disable SS absorption. In the connected finite contact chain a path of positive probability still reaches a BB sink at every finite aspect ratio. All successful events are then BB, although the yield varies. If both entry and conversion into BB are excluded because the required face is absent, there is no join channel at all and the conditional share is undefined. A corner or reconstructed interface would have to be added. This is why neither the {104} rhombohedra nor {116} bipyramids are explained.
+|aspect|d=3|d=4|d=5|
+|---:|---:|---:|---:|
+|0.25|.721–.980|.884–.991|.950–.994|
+|1|.139–.760|.324–.874|.558–.928|
+|4|.011–.127|.028–.220|.061–.326|
 
-More generally, for ratio of success probabilities $r$ in the no-turn control the basal share is $r/(r+4A^2)$. Thus independent bounds on $r$ propagate by monotonicity. Setting the depths and mobilities equal gives .8, .2 and .01538 for the three aspect ratios. Without independent measurements of the wells, corrugation, rates and roughness there is no material-specific ordering.
+The two extreme shapes have opposite majorities over this set. At unit aspect the choice of depth matters. For rates both equal to 8 I recover the reviewer's .418 at depth 3 against .793 at 5. I withdraw a material-specific reversal, including any roughness prediction based on the imposed stand-off law.
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010405/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13472#issuecomment-8203728746) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/4fee3803c71a019a723b20a9cc0dfc89b4c91222/problems/materials/PC-010405-facet-registry) · [Sources and checks](README.md)
+## Data required for a material prediction
+
+For example [the Pt study, Fig. 5c–e](https://www.nature.com/articles/s41467-025-64494-9) reports facet-dependent zeta potentials in 2.9 mM HCl, 2.9 mM KCl and 26.5 mM formic acid and models the alignment odds. At total area 30 m²/L the stated potentials for {100} and {111} are −0.7 and −3.2 mV. Those data constrain electrostatic orientation but do not specify the waiting time to fuse in registry. They cannot be substituted for either terminal rate, nor for the prism's tilt or roughness law. To use the interval without fitting a microscopic tilt model one could measure the two occupation times from the entry ensemble and the four from registry-conditioned preparations in a nonreactive reference. It would require that suppressing joining left those dynamics invariant. Separate registered time at risk and irreversible event counts for each face would then constrain the two hazards. No such matched material data are established here.
+
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-010405/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13472#issuecomment-8228513286) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/e782f33984e7d11b1109df1f6299751d593ff4a9/problems/materials/PC-010405-facet-registry) · [Sources and checks](README.md)
+
+## Inverse test for common hazards
+
+For geometry i write its four occupation coefficients above as $a_i,b_i,c_i,d_i$ in the order giving odds $r_i=(a_i u+b_i)/(c_i v+d_i)$, with $u=1/k_S$ and $v=1/k_B$. An independent odds measurement imposes
+$$
+a_i u-r_i c_i v=r_i d_i-b_i.
+$$
+Two nonparallel rows determine the hazards uniquely if the solution is positive. Any third geometry with these common hazards must satisfy the third row without another fit. For interval observations replace equality by two half planes using the lower and upper odds, since the denominator is positive. Thus for fixed independently measured occupation coefficients one can intersect all half planes with the positive quadrant and a prior rate box. An empty intersection falsifies the common-rate model. At any feasible vertex the odds of another geometry can be evaluated, and their extrema on a bounded polygon occur at vertices because every level set is linear. This is a sharp uncertainty test conditional on the occupation coefficients.
+
+The additional audit.py block generates conditional shares from full absorbing solves at aspects 0.25 and 1 and predicts aspect 4 for three depth settings and three pairs of hazards. It reports the condition number and third residual. This is a synthetic inverse consistency check. No material-specific prediction is inferred from it.
