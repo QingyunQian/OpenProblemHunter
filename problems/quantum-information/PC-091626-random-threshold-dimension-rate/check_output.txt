@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Clearing the denominator in the single-edge bound leaves 4(x−1/3)². For the rational interpolation, the degree bound is quadratic in q and h is inverse quadratic in that bound. Two Markov inequalities thus cost order q^16. In the lower transfer k m is O(d^(1/64) log^4 d), giving O(d^(−3/4) log^64 d) for the failure probability before concentration of the optimum. The upper transfer uses words through length 2n+1, including the extra distinguished letter. Concentration is applied after the expectation estimates, avoiding an invalid direct summation of the weaker probabilities.

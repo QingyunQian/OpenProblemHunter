@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For the three-wise conditional law the first three raw moments of the match count are 3, 11 and 137/3. The polynomial V thus has expectation 10/3. Its only possible negative contribution after eliminating shells 8 and 9 is −20 on a single word. The leftover 2 cannot be written with denominations 10, 4 and 6. In a one-site slice the omitted-letter witness gives 243·4/69 < 16. The final three-way split uses a coordinate that need not be one of those used for the two-site slices. The prior phase exclusion is an external theorem.
