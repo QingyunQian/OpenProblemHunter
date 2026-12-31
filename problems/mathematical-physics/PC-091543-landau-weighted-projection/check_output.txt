@@ -1,0 +1,3 @@
+General mixed Gram identity: exact
+Line dispersion bound: 5*sqrt(15)*exp(-4)/(72*pi**2) 0.000499120565220
+Rational checks: T > 0.00048 and I / (M5 ||residual||^2) < 0.36 for nonzero residual. Target 1/750 passed.
