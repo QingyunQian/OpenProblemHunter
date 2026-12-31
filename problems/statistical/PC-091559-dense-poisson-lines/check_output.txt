@@ -1,0 +1,4 @@
+max one-line drop 27/200
+shared-line exponent in R -33/200 in mu at base -8/25
+prescribed-line counts verified 1174 minimum spare exponent 4/25
+vacant induction exponent -42 dyadic boundary exponent -2

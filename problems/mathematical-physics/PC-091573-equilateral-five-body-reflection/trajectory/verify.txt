@@ -1,0 +1,13 @@
+chart 1 1 1 boxes checked 997 surviving 1
+  hull [61802864,61803976]/10^8 [32491072,32492395]/10^8 Jacobian rows 1 0 det [-69977,-69184]/10^8
+chart 1 1 -1 boxes checked 225 surviving 0
+chart 1 -1 1 boxes checked 217 surviving 0
+chart 1 -1 -1 boxes checked 17181 surviving 2
+  hull [161803245,161803889]/10^8 [72653584,72655058]/10^8 Jacobian rows 1 0 det [-344430013549,-199557974972]/10^8
+  hull [52426433,52427498]/10^8 [15392024,15392873]/10^8 Jacobian rows 1 0 det [4168446865,4233352401]/10^8
+chart -1 1 1 boxes checked 5 surviving 0
+chart -1 1 -1 boxes checked 37 surviving 0
+chart -1 -1 1 boxes checked 5 surviving 0
+chart -1 -1 -1 boxes checked 57 surviving 0
+boxes checked 18724 covered by symmetry 3
+all surviving boxes passed the mass and reflection tests

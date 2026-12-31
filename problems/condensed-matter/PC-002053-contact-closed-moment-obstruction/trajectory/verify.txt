@@ -1,0 +1,3 @@
+Anticommuting pairs on basis vectors: 75768
+Rational tangent and optimizer inequalities: 9261
+PASS
