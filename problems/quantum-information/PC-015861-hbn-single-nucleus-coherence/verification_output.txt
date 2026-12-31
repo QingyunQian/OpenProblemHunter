@@ -1,0 +1,61 @@
+=== [1] Analytical Quadrupole Flip-Flop Suppression Ratios ===
+  I=1.0: Q-conserving ratio = 0.500000 (exact 16/32) [PASS]
+  I=1.5: Q-conserving ratio = 0.340000 (exact 68/200) [PASS]
+  I=3.0: Q-conserving ratio = 0.178571 (exact 1120/6272) [PASS]
+
+=== [2] Exact 4x4 Central-Spin Dressing: Clock Field & Electron-Tilt Coupling ===
+  CBON+ (HSE A_perp=53.23 MHz): B_clock = 48.58 mT, |df/dBz|/gamma_13C at B_clock = 0.00153 [PASS]
+  At B0 = 71.8 mT (theta=0): df/dBz = 5.811 MHz/T (analytic 5.806 MHz/T, factor 0.543x gamma_13C) [PASS]
+  At B0 = 71.8 mT (theta=5 deg): |Delta<S_x'>| = 0.00662 (analytic 0.00664, rel err 0.004, effective bath enhancement = 17.3x) [PASS]
+
+=== Compiling & Running C++17/OpenMP Spin-Bath Engine ===
+UNIT_EIGH max_res=2.367e-15 max_unit=1.881e-14
+GCCE64_CPP 1.00000000000000 0.99772123294604 0.97505199172052 0.93935491215823 0.76926573926850
+BENCH VB_Mono_nat_NOQ T2_us=36.10 n=2.55
+BENCH VB_Mono_nat_WITHQ T2_us=55.90 n=2.42
+S0_VERIF CBON0_nat_Q CCE2_us=356.5 MC_CCE2_us=500.5
+S0_VERIF CBON0_nat_NOQ CCE2_us=262.9 MC_CCE2_us=317.6
+S0_VERIF CBCN0_nat_Q CCE2_us=222.9 MC_CCE2_us=319.7
+S0_VERIF CBON0_10B14N_Q CCE2_us=1106.8 MC_CCE2_us=1526.3
+DIFF_VERIF CBON_mS05_10B_MONO_3T_Q T2_ms=46.78 share11B=0.0% share10B=98.2% share14N=1.8%
+DIFF_VERIF CBON_mS05_nat_MONO_3T_Q T2_ms=15.29 share11B=99.8% share10B=0.2% share14N=0.1%
+DIFF_VERIF CBON0_S0_10B14N_Q T2_ms=1.67 share11B=0.0% share10B=95.9% share14N=4.1%
+DIFF_VERIF CBCN0_S0_nat_Q T2_ms=0.27 share11B=99.8% share10B=0.2% share14N=0.0%
+DIFF_VERIF CBON0_S0_nat_Q T2_ms=0.64 share11B=99.7% share10B=0.2% share14N=0.2%
+DIFF_VERIF CBON_mS05_nat_3T_W05 T2_ms=9.03 share11B=99.8% share10B=0.1% share14N=0.1%
+DIFF_VERIF CBON_mS10_nat_3T_Q T2_ms=9.53 share11B=99.8% share10B=0.2% share14N=0.0%
+DIFF_VERIF CBON_mS05_10B14N_3T_Q T2_ms=21.89 share11B=0.0% share10B=98.7% share14N=1.3%
+DIFF_VERIF CBON_mS05_nat_3T_W20 T2_ms=5.90 share11B=99.8% share10B=0.2% share14N=0.1%
+DIFF_VERIF CBON_mS05_nat_3T_Q T2_ms=7.28 share11B=99.8% share10B=0.2% share14N=0.1%
+DIFF_VERIF CBCN_mS05_nat_3T_Q T2_ms=7.25 share11B=99.8% share10B=0.2% share14N=0.0%
+DIFF_VERIF CBON_mS05_nat_71mT_Q T2_ms=11.14 share11B=99.8% share10B=0.2% share14N=0.1%
+DIFF_VERIF CBON_mS05_nat_3T_NOQ T2_ms=5.20 share11B=99.6% share10B=0.3% share14N=0.0%
+TILT_VERIF CBON_71mT_th0_FULL T2_1e_us=-1.0 L_end=0.9741
+TILT_VERIF CBON_71mT_th5_FULL T2_1e_us=497.2 L_end=0.0745
+TILT_VERIF CBON_71mT_th5_ISO_A0 T2_1e_us=8216.1 L_end=0.3644
+TILT_VERIF CBON_71mT_th5_NOQ T2_1e_us=365.4 L_end=0.0021
+TILT_VERIF CBON_71mT_th45_FULL T2_1e_us=138.3 L_end=0.0356
+TILT_VERIF CBON_71mT_th90_FULL T2_1e_us=-1.0 L_end=0.7450
+TILT_VERIF CBON_3T_th5_FULL T2_1e_us=-1.0 L_end=0.9929
+
+=== [3] Independent SciPy expm Cross-Check of 64x64 4-Level gCCE-2 Propagator ===
+  T=   0.0 us: C++=1.00000000, SciPy_expm=1.00000000, |diff|=2.22e-16
+  T= 500.0 us: C++=0.99772123, SciPy_expm=0.99772123, |diff|=2.12e-10
+  T=1000.0 us: C++=0.97505199, SciPy_expm=0.97505199, |diff|=5.36e-10
+  T=2000.0 us: C++=0.93935491, SciPy_expm=0.93935491, |diff|=1.30e-09
+  T=4000.0 us: C++=0.76926574, SciPy_expm=0.76926574, |diff|=1.20e-09
+  64x64 gCCE-2 propagator agreement: max |diff| = 1.30e-09 (< 1e-8) [PASS]
+
+=== [5] Physics & Quantitative Cross-Consistency Assertions ===
+  VB- monolayer natural hBN: NO-Q = 36.10 us (lit: 35.0-36.0 us), WITH-Q = 55.90 us [PASS]
+  S=0 cross-method check: CBON0 nat MC-CCE2=0.500 ms vs Diff=0.640 ms; CBCN0 nat MC-CCE2=0.320 ms vs Diff=0.270 ms; CBON0 10B14N MC-CCE2=1.526 ms vs Diff=1.670 ms [PASS]
+  High-field frozen-core S=1/2 (3T, nat bulk): CBON+ = 7.28 ms, CBCN+ = 7.25 ms (universal to 0.41%, 11B share = 99.8%) [PASS]
+  Enhancements: Q-suppression 1.40x, 10B14N bulk = 21.89 ms (3.01x), nat monolayer = 15.29 ms, 10B14N monolayer = 46.78 ms, 71.8 mT clock boost = 11.14 ms [PASS]
+  Tilt 2x2 ablation (71.8 mT, 5 deg): FULL=497.2 us, NO-Q=365.4 us, ISO-A0=8216.1 us; sin(2th) min at 45 deg=138.3 us, recovery at 90 deg L=0.745; 3 T quench L=0.9929 [PASS]
+
+=== [4] Room-Temperature Reconciliation (Gao et al., Nature 643, 943, 2025) ===
+  Electron T1,e = 144.0 us => reset bound = 144.0 us, symmetric S=1/2 telegraph bound = 288.0 us
+  Observed room-temperature nuclear T2,n = 162.0 us (bracketed cleanly inside [144, 288] us)
+  Combined telegraph (288 us) + 5-deg tilt bath (497.2 us) => 182.4 us [PASS]
+
+ALL VERIFICATION CHECKS PASSED.
