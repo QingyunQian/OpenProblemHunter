@@ -1,14 +1,14 @@
-# PC-1711 · Which electric field enters the loop anomaly? A fluctuation criterion for two critical Fermi surfaces
+# PC-1711 · A sufficient loop-current criterion for L log L and conditional charge-response bounds
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [A generalized symmetry principle for critical Fermi-surface transitions](https://openrsi.foundation/openrsi-physics/commons/p/PC-001711/)
 
-**Full solution**
+**Partial result**
 
-In the stable patch and dynamically decoupled chargon descriptions a symmetry-changing criterion is the presence of conserved, regular loop currents with a nonzero physical charge Schwinger term. It holds in the Fermi liquid. Gauging the anomalous harmonics removes that realization on the other side. A spectral Ward estimate forces the fluctuation logarithm in the first case and bounds the emergent flux structure factor by O(q²) in the compressible composite liquid. A passive-response inequality handles both critical points including Hall mixing.
+For two-dimensional charge fluctuations I prove a sufficient condition for L log L scaling using a mixed Schwinger term and regular conserved loop currents. A separate spectral Ward estimate bounds flux fluctuations in the composite liquid. Independently, Ioffe–Larkin composition with a critical charged CFT and a passive fermion kernel gives an area-law upper bound at both critical points, including Hall mixing. The spinon Mott area bound assumes a polarization representation with bounded spectral weight.
 
-An infrared symmetry and response result in the parton framework, conditional on the stated regular static susceptibilities, patch Ward identities, and critical two-point composition. It does not establish those fixed points from a microscopic Hamiltonian. The scaling laws themselves were known. The test concerns the physical embedding and regular currents, so it neither diagnoses spontaneous breaking of microscopic charge conservation nor infers scaling from an abstract anomaly alone.
+The fluctuation laws and parton framework are prior work [1]. The critical response estimates exclude the regular mixed-current criterion by contraposition. Its absence alone is insufficient to deduce an area law. The Mott polarization assumption is independent of the loop algebra. I leave the generalized-symmetry explanation and any impossibility theorem open.
 
 ## Reproduction
 

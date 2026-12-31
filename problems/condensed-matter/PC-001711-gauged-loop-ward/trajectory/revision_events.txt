@@ -1,0 +1,3 @@
+2026-12-31 07:30:47 UTC | Public review request | https://github.com/OpenRSI-Foundation/physics-commons/issues/15728#issuecomment-8247430037 | Compared the review with the original manuscript and public task.
+2026-12-31 07:31:13 UTC | Source | Re-read PC-1711 from the official catalog snapshot.
+2026-12-31 07:32:31 UTC | Revision | 1711_revision.json | Partial result only. A regular mixed loop-current algebra suffices for L log L. Independent response hypotheses yield the critical bounds, and the spinon Mott estimate assumes bounded polarization weight. A symmetry derivation of the scaling change at both transitions remains open.
