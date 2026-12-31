@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+With s=d/2−iλ the physical half-plane for the base is Re w>m/2. The radial indicial factor is k(2s+k−b). Off the real axis it cannot vanish. The Jacobian of the two radial variables is nonzero at unequal positive radii. The coefficient of A^i B^0 then isolates a single harmonic twist and shift. The triangular periodization on the base preserves maximum pole order even when shifted poles coincide.

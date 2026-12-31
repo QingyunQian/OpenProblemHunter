@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The three-form trace enters Lefschetz with sign minus. The resulting Euler number 184 gives 46 units for mobile brane-image pairs. With even fluxes and at least three mobile pairs the determinant is at most 21. Then the weak-coupling bound forces the squared norm of A to be one. In the marked plane the two retained index-21 lattices are distinct since neither contains both unit directions.

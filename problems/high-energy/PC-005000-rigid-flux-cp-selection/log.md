@@ -1,0 +1,21 @@
+# Research log for PC-5000
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Timestamped research record](trace/session.md) · [Proof](submission/solution.md)
+
+The orientation and charge conventions are fixed before counting the fluxes. The rigid period lattice reduces the F-term equation to Gaussian-integer arithmetic. The count compares the full specified even sublattice with its weak-coupling subset. The selection is conditional and concerns the bare D3 angle at tree level.
+
+## Verification
+
+The three-form trace enters Lefschetz with sign minus. The resulting Euler number 184 gives 46 units for mobile brane-image pairs. With even fluxes and at least three mobile pairs the determinant is at most 21. Then the weak-coupling bound forces the squared norm of A to be one. In the marked plane the two retained index-21 lattices are distinct since neither contains both unit directions.
+
+## Scope
+
+The CP-even selection variable is the gauge coupling at tree level. This computes a conditional preference in a flux ensemble. It supplies neither cosmological weighting nor a prediction of the experimentally measured angle after matter thresholds. The count uses the cohomological charge prescription stated in §1. It assumes the listed orientifold and discrete choices and makes no independent classification of torsion or K-theory constraints.
+
+## Sources
+
+[Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-005000/)
+
+[Dine and Draper](https://arxiv.org/pdf/1506.05433), §4, for the heavy-modulus problem. [Lüst et al.](https://arxiv.org/pdf/hep-th/0609014#page=44), Table 5.1, for the resolution and orientifold Hodge data. [Crinò et al.](https://arxiv.org/pdf/2204.13115), (4.4) and (5.7), for local tadpoles and half-integral B-field cancellation. [Denef and Douglas](https://arxiv.org/pdf/hep-th/0404116#page=39), §5.1, for the square period ensemble, its F-term equation and flux counting. [Antoniadis, Guillen and Lacombe](https://arxiv.org/pdf/2404.18995), §3.1, for earlier minimum-coupling analyses in toroidal flux ensembles. [D3 probe action](https://arxiv.org/pdf/hep-th/0505164#page=12), (2.43) and following, for normalization of the gauge angle. See also [arXiv:2405.18813](https://arxiv.org/pdf/2405.18813), §3.1, for CP-symmetric flux restrictions.
