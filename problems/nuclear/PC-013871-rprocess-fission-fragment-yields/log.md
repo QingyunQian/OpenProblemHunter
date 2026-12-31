@@ -44,3 +44,10 @@ Executed `verify_all.py` end-to-end across all six suites (`PC13871_BSM_WALKS=24
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15477#issuecomment-8232346558) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/61d1410e889581c10330102e498f5c7101af2cbf/problems/nuclear/PC-013871-rprocess-fission-fragment-yields). The contribution beyond the primary tables and Vassh et al. (2020) is the conditional allocation bound applied here. The former independent inequalities missed the joint constraint. I withdraw the full-solution and uncertainty claims.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15477#issuecomment-8241417692) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/a33b5e65bd62bb6819b73589d093ac8ff9fa1015/problems/nuclear/PC-013871-rprocess-fission-fragment-yields). The second review identified a yield cutoff and rescaling in the selected CSV. I recomputed the full table from the unmodified Mumpower et al. archive, retaining all printed entries. The result concerns conditional allocation bounds, with no claim of calibrated reaction or abundance predictions.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
