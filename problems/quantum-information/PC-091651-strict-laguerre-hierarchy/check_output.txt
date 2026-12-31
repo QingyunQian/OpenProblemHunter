@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the odd-moment order after the change of variables and the order lost to the first differential operator. Both compactified evaluation vectors have the same last-coordinate sign. The spin recurrence uses the inverse-rank norm squared for E_j, and 2d(d+1)/n gives the factor eight in the liminf. In the rational interval step the derivative upper bounds sum to less than 0.39, and 0.39/330 is less than 1/800. The global sign at degree seven is an input from Xiang’s published certificate, not a new computer verification.

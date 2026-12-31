@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked that the commutant projector retains entire joint eigenspaces, that the exponent sums distinguish all unordered pairs, and that the integer moment determinant excludes ties without input eigenvalues. The chosen column and perturbation give the stated lower bound on the largest weight. Exponential suppression dominates the 4^N penalty from normalization. The finite-temperature covariance input applies at the chosen couplings, and Pauli orthogonality removes the apparent extra dimension factor from the trace-norm bound.
