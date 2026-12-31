@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the angular hypotheses against (1.2) and the terminal mixed second-moment hypothesis in (1.27) of He et al. v3. The late-window compactness argument uses entropy production only under a fixed finite temporary cap. The first damping constant may depend on that cap and only fixes a finite sliding length. The recovered moment and the second damping constant depend on the bounded subsequence, independently of the cap. The strict improvement and the short-time upward bound preclude a finite first exit. No uniform bound on the time gaps is used.
