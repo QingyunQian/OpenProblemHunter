@@ -1,0 +1,8 @@
+Both integrations by parts passed
+Independent Wald-entropy slope at fixed temperature: -3*v*(L0**2 - 8*alpha)/(8*G)
+Reference curvature term: L*v**2*(L0**2 - 8*alpha)/(2*L0**2)
+coupling -7/36 reference coefficient 23/18
+coupling 0 reference coefficient 1/2
+coupling 9/100 reference coefficient 7/50
+coupling 1/8 reference coefficient 0
+PASS

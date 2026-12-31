@@ -1,0 +1,3 @@
+folded row sums 120 positive kernel pairs 4800
+travel multipliers including e=0 480
+normalized WKB coefficient checks 343

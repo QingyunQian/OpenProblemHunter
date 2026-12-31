@@ -1,0 +1,3 @@
+Curvature coefficient: UV + alpha*(-2(UV)"" + 2 U-prime V-prime)
+Radial NEC factor verified
+Coefficient of radial tensor principal part -2*alpha*Derivative(U(q), q)*Derivative(V(q), q)/(U(q)*V(q)) + 1
