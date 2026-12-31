@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+All period ratios are odd, so every term in the difference of consecutive pressure densities reverses at the longer half period. A strict descendant has smaller area. The induction bounds the full interior partition ratio as well as the bare magnetic sum. The torus comparison keeps the gases in the winding complements. In the infinite sample rational independence of every finite set of coefficients prevents a field-preserving change of even a single spin. Plane independence and separation of the pure states yield precisely one limiting binary entropy per observed plane.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The half-trace-norm identity gives the slope bound with the required sign on each side of the kernel zero. The two complementary side systems purify one another together with the current input and reference. After telescoping, the difference is twice the coherent information. For the private ensemble each one-erasure Gram determinant is fε(1−t²)sin²θ/4. The derivative of N/(2A) at π/4 is strictly negative for 0<t<1. The quoted numerical intervals at p=q=1/8 come from the earlier published certificate in #2794. No new numerical run is used.
