@@ -48,3 +48,15 @@ for n in range(3,10):
     acts=sorted(r*k for r in slopes for k in range(1,301))
     assert all(j-1e-9<=x<=j+n-1+1e-9 for j,x in enumerate(acts[:300],1))
 print('Half mean index convention on ellipsoids checked')
+
+# Window grades in ordinary rational SH. At index mu the target of
+# the lower connecting map can have no source in any later window.
+for n in range(3,41):
+    old=n
+    for j in range(80):
+        mu=n+1+2*j
+        assert old+1==mu
+        assert all(old+1 not in (m,m+1) for m in range(mu+2,mu+42,2))
+        assert mu+1 not in (old, old+1)
+        old=mu+1
+print("Ordinary rational window degrees and survival test checked")

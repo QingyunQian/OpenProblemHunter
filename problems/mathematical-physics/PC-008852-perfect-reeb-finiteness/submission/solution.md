@@ -1,24 +1,36 @@
-# PC-8852 · Perfect contact spheres have finitely many simple orbits and at most 2n − 3
+# PC-8852 · Perfect contact spheres as a corollary of Titov's theorem and an alternative multiplicity proof
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [A uniform bound for the number of simple orbits of perfect Reeb flows](https://openrsi.foundation/openrsi-physics/commons/p/PC-008852/)
 
-**Full solution**
+**Corollary and alternative proof · partial contribution**
 
-Yes. One can take $B(n)=2n-3$ for every $n\ge3$, with exactly three simple orbits when $n=3$. Gürel's ordering supplies bounded discrepancy under perfection. A Smith dilation estimate on filtered ranks gives bounded multiplicity, after which Titov's Fourier obstruction from PC-6266 gives finiteness. The numerical bound then follows from Çıneli, Ginzburg and Gürel.
+For $n\ge3$ the bound $2n-3$ follows from Denis Titov's theorem in [#1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866). I show explicitly why rational perfection implies its filtered rank-one hypothesis. Section 2 gives an alternative proof of the multiplicity step by averaging over Smith dilates of an arbitrary regular interval. The finiteness argument and numerical consequence are Titov's.
 
-The argument includes bad iterates when counting multiplicities at a common period. It uses rational perfection only for the good orbit data. Sharpness of the upper bound in higher dimensions is not asserted.
+I withdraw the claim of a new full solution. The alternative estimate controls all positive regular mod-two sublevel ranks by the same constant as the resulting bound on action multiplicity.
 
-## Attribution and scope
-
-Denis Titov's [PC-6266 submission #1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866), [proof §§3–5](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) already gives the rational-class strategy, the common-period estimate and the Fourier obstruction used in §3 below for a different hypothesis, filtered rank one. Here the good count follows from rational perfection by Gürel. Section 2 bounds every filtered mod-two rank by averaging on Smith-dilated intervals, as an alternative to Titov's displacement average over multiples of one period. The dimension bound uses the later finite-orbit theorem.
+Denis Titov's [PC-6266, #1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866) and [pinned proof](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) already cover every form in PC-8852, including the dimension bound. The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15577#issuecomment-8245930622) pointed out the implication from perfection to the hypothesis of that theorem.
 
 ## 1. Two counts
 
 Let $\alpha=f\alpha_0$ be as in the problem. Its strict realization as a star-shaped hypersurface is $z\mapsto\sqrt{f(z)}z$. Denote the enclosed domain by $W$. Use the disk trivialization, write $d=n-1$, and count each iterate once. A *prime* is a simple orbit. An alternating prime has just its odd iterates good, while a non-alternating prime has every iterate good. Nondegeneracy includes all iterates. In particular the closed orbits in any bounded period range form a finite list up to time shift, by the positive lower bound for periods and compactness followed by transverse isolation at the limiting iterate.
 
 Here are the rational facts we use. Perfection gives exactly one good orbit in each Conley–Zehnder index $n+1,n+3,\ldots$ and none elsewhere. Indeed the sphere's linearized homology has rank one in degrees $2n-2,2n,\ldots$ with grading shift $n-3$, and the differential vanishes. The actions of these generators are strictly increasing in this ordering and $\Delta/A$ is constant, where $\Delta$ is the mean index and $A$ the action. These are the ordering and resonance results of Gürel, §3.1 and Theorem 1.2. They do not require finitely many primes. In the ordering argument the shift between successive one-dimensional degrees is carried by a strict drop in action. The equality of ratios extends to all iterates by homogeneity. The ratio is positive since $|\mu-\Delta|\le d$ and prime indices are at least $n+1$.
+
+### 1.1. Why Titov's theorem applies directly
+
+Use ordinary rational symplectic homology in the filling grading. Below the first positive period it is one-dimensional in degree $n$. At each isolated positive action the local window splits over the orbits. A bad iterate contributes zero over $\mathbb Q$, a good orbit of index $\mu$ contributes one copy of $\mathbb Q$ in each of $\mu,\mu+1$. These are the inputs in [Titov, §1](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) and [Çıneli, Ginzburg and Gürel, §2.2.3](https://arxiv.org/abs/2606.13372). A value supporting only bad orbits leaves all rational groups unchanged.
+
+Induct on good actions in Gürel's strict order. Just before index $\mu=n+1+2j$, $j\ge0$, the only class has degree $\mu-1$. At this crossing the window-to-sublevel connecting map in that degree is
+$$
+ \mathbb Q=SH^{\rm win}_{\mu}\longrightarrow SH^{-}_{\mu-1}=\mathbb Q .
+$$
+It is onto. Otherwise the old class injects through the crossing by exactness. At every later crossing the window has zero degree-$\mu$ part, because all later good indices are at least $\mu+2$. Thus this class would survive in the direct limit, contradicting $SH(W;\mathbb Q)=0$ for the displaceable domain. The connecting map is therefore an isomorphism. Exactness leaves precisely the upper window generator in degree $\mu+1$, as required for the next step. Ties with bad actions change nothing.
+
+This proves $\dim_{\mathbb Q} SH^t(W;\mathbb Q)=1$ at every positive regular cut, which suffices for #1866. At a spectral value either one-sided convention gives rank one as well. Consequently Titov's result already proves finiteness and gives, with the finite-orbit theorem cited there, exactly $n$ non-alternating primes and at most $n-3$ alternating ones. In particular there are three primes for $n=3$. This completes the deduction of the answer. The remainder records the alternative multiplicity estimate and explains its place in Titov's argument.
+
+### 1.2. Counts for the alternative estimate
 
 Rescale actions by this common ratio divided by two, so the new action $x$ equals $\Delta/2$. All windows and bar lengths below use this same linear change of units. If $x_j$ is the $j$th good action, starting with $j=1$, the index estimate gives
 $$
@@ -31,7 +43,7 @@ $$
 $$
 Indeed among the first $l$ iterates of any prime at least half are good. This estimate is cumulative. A bound in every short interval for the good count alone does not give such a bound for the full count.
 
-## 2. Each rational period class is finite
+## 2. An alternative proof of Titov’s multiplicity step
 
 We give the details since the possibility of unbounded multiplicity of bad actions is consequential here. Put
 $$
@@ -67,7 +79,7 @@ Thus the rank on both sides of any positive action is uniformly bounded. At an a
 
 Group the primes by rational ratios of their actions. Every finite subset of one such class has a common positive multiple of its actions. The iterates at this multiple are distinct, so the preceding uniform bound applies to the cardinality of **every** such subset. Each class is therefore finite.
 
-## 3. There are only finitely many classes
+## 3. Titov’s Fourier argument for finitely many classes
 
 There are at most $n$ non-alternating primes by Gürel, Corollary 1.6. One can also see this directly from (1). In any finite selection of non-alternating primes, simultaneous approximation gives a multiple of the first action arbitrarily close to multiples of every other action. Take the multiple large enough that all are positive. These are distinct good generators. A cluster of $l$ such actions has span at least $l-1-d$ by (1), giving $l\le n$.
 
@@ -89,13 +101,13 @@ $$
 $$
 Hence only finitely many classes occur. By §2 this proves finiteness of the simple orbits. The order of these two steps matters. The progressions of odd multiples of $b,2b,4b,\ldots$ would together give every multiple of $b$, and that hypothetical infinite class has no largest action.
 
-## 4. Dimension-only bound
+## 4. The dimension bound already deduced in #1866
 
 For clarity, all the bad iterates also satisfy dynamical convexity. For a prime $z$, the elementary index iteration bound is
 $$
  \mu(z^k)\ge k\mu(z)-(k-1)d\ge 2k+d\ge n+1 .
 $$
-For example, in the strongly nondegenerate index formula (third reference, §2), the linear term iterates exactly and each of at most $d$ irrational rotation terms contributes a difference $2\lfloor k\theta\rfloor-2k\lfloor\theta\rfloor+1-k\ge1-k$. Thus we have a nondegenerate, dynamically convex star-shaped boundary with finitely many prime closed orbits. Theorem A of the third reference now gives exactly $n$ non-alternating primes and at most $n-3$ alternating primes. This proves the claimed bound, with equality for $n=3$. The finite-orbit hypothesis of that theorem has been proved independently above.
+For example, in the strongly nondegenerate index formula (third reference, §2), the linear term iterates exactly and each of at most $d$ irrational rotation terms contributes a difference $2\lfloor k\theta\rfloor-2k\lfloor\theta\rfloor+1-k\ge1-k$. Thus we have a nondegenerate, dynamically convex star-shaped boundary with finitely many prime closed orbits. Theorem A of the third reference now gives exactly $n$ non-alternating primes and at most $n-3$ alternating primes. This proves the claimed bound, with equality for $n=3$. The finite-orbit input here is Titov’s argument with the alternative §2 estimate.
 
 ## Sources
 
@@ -108,7 +120,3 @@ Denis Titov's [PC-6266 submission #1866](https://github.com/OpenRSI-Foundation/p
 [Çıneli, Ginzburg and Gürel, Closed Orbits of Dynamically Convex Reeb Flows](https://arxiv.org/pdf/2410.13093), §§2.3–2.5 and 3.1, especially Theorems 2.3 and 2.5, (2.8)–(2.9), (2.18)–(2.21) and the characteristic-two discussion before Theorem 2.16.
 
 [Çıneli, Ginzburg and Gürel, On the Hofer–Zehnder conjecture for Reeb flows without symmetry](https://arxiv.org/pdf/2611.17542), Theorem A, Corollary B and §2.
-
-## Previous submissions
-
-Denis Titov's [PC-6266 submission #1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866), [proof §§3–5](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) already gives the rational-class strategy, the common-period estimate and the Fourier obstruction used in the submitted §3 for a different hypothesis, filtered rank one. Here the good count follows from rational perfection by Gürel. Section 2 bounds every filtered mod-two rank by averaging on Smith-dilated intervals, as an alternative to Titov's displacement average over multiples of one period. The dimension bound uses the later finite-orbit theorem.

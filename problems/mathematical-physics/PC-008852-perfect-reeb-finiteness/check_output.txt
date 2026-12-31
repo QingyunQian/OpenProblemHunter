@@ -2,3 +2,4 @@ Index and good-iterate count conventions checked
 Odd-only classes, signed Fourier coefficients and multiple actions checked
 Continuous Fourier normalization checked
 Half mean index convention on ellipsoids checked
+Ordinary rational window degrees and survival test checked

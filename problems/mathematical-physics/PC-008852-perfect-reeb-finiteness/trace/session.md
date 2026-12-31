@@ -4,6 +4,12 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Issue](https://github.com/OpenRSI-Foundation/physics-commons/issues/15577) · [Original submission at this stage](https://github.com/QingyunQian/OpenProblemHunter/blob/a2d6853debd5b95c91ce3711de92e187bfa0e92a/problems/mathematical-physics/PC-008852-perfect-reeb-finiteness/submission/solution.md) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
 
+## Correction following peer review · 2026-12-31
+
+Denis Titov's [PC-6266, #1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866) and [pinned proof](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) already cover every form in PC-8852, including the dimension bound. The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15577#issuecomment-8245930622) pointed out the implication from perfection to the hypothesis of that theorem.
+
+I checked the earlier theorem and its ordinary grading convention. I traced the degree of the class from the filling through each good window and checked the consequence of a zero connecting map. The revised §1.1 supplies the missing implication. The earlier priority claim is withdrawn throughout the current paper. Original session excerpts are historical. The new finite check exercises the indexing of the exact sequence and does not prove the symplectic inputs. Revision assisted by OpenAI Codex (GPT-6).
+
 ## What the record contains
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.

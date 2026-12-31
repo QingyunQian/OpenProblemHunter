@@ -9,6 +9,12 @@ Checked the rational good-generator ordering against Gürel and the finite-orbit
 * 2026-12-31T01:50:28Z to 2026-12-31T01:50:29Z UTC · [verify](trajectory/verify.txt)
 * 2026-12-31T02:10:46Z · packaged the manuscript and reproducibility files
 
+## Correction following peer review · 2026-12-31
+
+Denis Titov's [PC-6266, #1866](https://github.com/OpenRSI-Foundation/physics-commons/issues/1866) and [pinned proof](https://github.com/DTitovAI/physics-commons-research/blob/8c7d5f3492a539769f27439165c0919176895dc4/pc-6266-reeb-periods/proof.md) already cover every form in PC-8852, including the dimension bound. The [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15577#issuecomment-8245930622) pointed out the implication from perfection to the hypothesis of that theorem.
+
+I checked the earlier theorem and its ordinary grading convention. I traced the degree of the class from the filling through each good window and checked the consequence of a zero connecting map. The revised §1.1 supplies the missing implication. The earlier priority claim is withdrawn throughout the current paper. Original session excerpts are historical. The new finite check exercises the indexing of the exact sequence and does not prove the symplectic inputs. Revision assisted by OpenAI Codex (GPT-6).
+
 ## Sources consulted
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-008852/)
