@@ -1,0 +1,12 @@
+r = log of the field amplitude; comparison is to sin(log r)
+r=5.4739 uniform grid error 0.1046
+r=164.02 uniform grid error 0.005242
+r=1.4727e+05 uniform grid error 1.218e-05
+r=1.3222e+08 uniform grid error 1.707e-08
+r=3.5572e+12 uniform grid error 5.238e-13
+Stationary linear point variance at unit diffusivity, unit noise
+8 variance/log n = 0.101888
+32 variance/log n = 0.0919078
+128 variance/log n = 0.0881935
+512 variance/log n = 0.0862415
+40 exact nonlinear and tangent H^-1 contraction tests passed

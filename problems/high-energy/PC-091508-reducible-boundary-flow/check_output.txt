@@ -1,0 +1,7 @@
+Connected color constraints and both projector labels OK
+S3 boundary spectrum multiplicity cross-check OK
+Elementary difference 0.01522422852919663539
+UV minus IR -0.67792295203074867403
+dimensionless radius 0.0001 label factor 1.999999999980260791198
+dimensionless radius 1.0 label factor 1.000000002675287991074
+dimensionless radius 10.0 label factor 1.0

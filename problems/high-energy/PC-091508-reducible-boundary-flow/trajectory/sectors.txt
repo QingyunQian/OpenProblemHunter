@@ -1,0 +1,7 @@
+Two conformally coupled scalars on AdS4.
+UV label + carries Neumann/Dirichlet, label - Dirichlet/Neumann. Exchange symmetry.
+Local constraint on boundary cells enforces a constant sign. Sewing gives the sum of the sectors on connected S3.
+Give the fluctuating boundary value a positive Robin coupling, and shift the energy density only of label minus.
+Ratio on a sphere of radius R: Z_common(g,R) * (1 + exp(-2*pi^2*R^3*lambda)).
+Both scalar sectors flow to DD. Check that the shift is physical, and finite endpoint counterterms cannot renormalize the factor of two.
+Desired inequality: zeta(3)/(8*pi^2) < 1/2 < log(2)
