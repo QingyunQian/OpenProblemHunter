@@ -1,0 +1,8 @@
+Momentum-energy Jacobian: -a*d + b*c
+Constant-mode spectral lines and all sign choices PASS
+81 normalized cubic count, sqrt-weighted count, low-band weight 0.398419 0.727481 0.003714
+625 normalized cubic count, sqrt-weighted count, low-band weight 0.39964 0.783263 0.004181
+4096 normalized cubic count, sqrt-weighted count, low-band weight 0.400448 0.80658 0.004632
+14641 normalized cubic count, sqrt-weighted count, low-band weight 0.400589 0.813925 0.004766
+65536 normalized cubic count, sqrt-weighted count, low-band weight 0.40066 0.818402 0.004818
+PASS (illustrative finite tests only)

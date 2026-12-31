@@ -1,0 +1,3 @@
+12500 metric comparisons PASS
+boundary eta=(1/2,1/3) and C4 correlation witness PASS
+Cyclic orders 3 through 64, first extra invariant at the order PASS
