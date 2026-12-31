@@ -1,0 +1,3 @@
+Gluing identity, mass and orientation of the cut: exact.
+Tent, multiplicative harmonic weight and bulk bound: passed through length 90.
+Reverse-phase rule: all tested rational grids passed.

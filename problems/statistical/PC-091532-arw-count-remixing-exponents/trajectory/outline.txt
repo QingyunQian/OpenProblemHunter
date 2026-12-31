@@ -1,0 +1,7 @@
+PC-91532. Use the signed-map convention of the pinned hyperuniformity manuscript.
+Aim to bound the record exponent by every standalone concentration power, even with arbitrary centering.
+Couple tree to left on a long prefix. Bound the last short interval by box control, and bracket the cut.
+Collapse total responses on all compact input boxes by translation and one-sided regularity.
+Then glue into a longer interval to remove the center. Subdivide to recover each separate response.
+For the converse use stationary endpoint counts and the Dirichlet Green tent at every possible unvisited point.
+No-error cut slopes: exact for both signs.
