@@ -1,0 +1,5 @@
+q 7 identity OK, 2u, z''^2, v'': -0.4802 0.235298 -0.2086
+q 41 identity OK, 2u, z''^2, v'': -0.49940565 0.24955437 -0.03655637
+q 239 identity OK, 2u, z''^2, v'': -0.49998249 0.24998687 -0.006276
+q 1393 identity OK, 2u, z''^2, v'': -0.49999948 0.24999961 -0.00107681
+Four-step recurrence and limiting cone endpoint products OK
