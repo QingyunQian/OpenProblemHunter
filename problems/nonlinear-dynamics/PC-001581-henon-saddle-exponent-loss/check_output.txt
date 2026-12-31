@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the boundedness of all saddle orbits in one square from the scalar recurrence. In the volume-nonincreasing direction the positive exponent is the weak one, and both directional deficits have the same average. The shift in the backward weights costs only two endpoint factors of a fixed-length derivative block. In the graph estimate the inverse bound at n gives 1/A_n ≤ K₀ B_n. The two transverse intersections occur at the same pair of orbit phases, so one common shift suffices even after reversing time.

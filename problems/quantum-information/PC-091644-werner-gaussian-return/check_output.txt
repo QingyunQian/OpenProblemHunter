@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Verified the Gaussian transition shifts the projected squared length by h and keeps a uniform phase. Conditioning on the two starting radii makes the total radius deterministic after n steps and gives the integral in (3). The return comparison handles the step crossing radius one from either side, and the sub-Markov square inequality yields (4). The shared branch weights do not depend on settings, the antisymmetric sums preserve normalization, and the final extrapolation cancels the full error matrix. The relative gain is 3.6w, at least 2.4.
