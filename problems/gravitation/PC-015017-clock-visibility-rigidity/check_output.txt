@@ -1,0 +1,4 @@
+Third and fourth harmonics for 1000 pairs of contractions OK
+adjoint choice -1 perturbed reference max residual 0.000351
+adjoint choice 1 perturbed reference max residual 0.000351
+phase rate, ratio at 5 s, first zero in seconds 0.29490078 0.74031874 10.65305

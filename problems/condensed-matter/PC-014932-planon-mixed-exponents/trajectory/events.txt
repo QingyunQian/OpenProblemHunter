@@ -1,0 +1,6 @@
+2026-12-31 08:12:04–08:12:48 UTC | Read PC-14932 in the free catalogue and checked the all-state issue title index. No prior entry found.
+2026-12-31 08:12:48–08:16:21 UTC | Searched for planon-only decoupling at prime powers and arbitrary fusion order. Read arXiv 2506.21773 §9 and arXiv 2612.19382. Derived a lift with the positive-power Laurent part and a top-exponent orthogonal splitting.
+2026-12-31 08:16:21 UTC | Remote exhaustive check of order-sixteen metric forms and Laurent scalars. Eight isometry classes, three admitting Lagrangians, 1024 Laurent cases passed.
+After 08:16:21 UTC | Checked Lagrangian extensions and twisted-double realizations against arXiv 1704.02401, 0705.0665 and 1211.3695.
+2026-12-31 08:20:52 UTC | Remote CPU, python3 14932_verify.py
+2026-12-31 08:20:52 UTC | Verification completed successfully.
