@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Projection of a graph limit gives independent base points conditional on the angle. Each lift has reference mass 1/d², providing a bounded density and compactness on each fiber. The nested spectral projections select a measurable field of unit eigenvectors. In the product over sheets, rescaling time by 1/d recovers the original character, including its phase against arbitrary angular tests.

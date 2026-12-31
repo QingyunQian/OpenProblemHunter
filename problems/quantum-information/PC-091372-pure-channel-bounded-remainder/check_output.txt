@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For superpositions the diagonal upper bound on the tensor product of squared norms controls all off-diagonal terms after the telescoping expansion. Achievability uses only the off-block squared Gram norms after internal diagonalization. In the converse the rank bound and the compressed probability bound each supply a factor n^{−1/2} in the squared error norm. The fixed receiver marginal removes the dimension of the entangled resource from that estimate. The zero-variance case has a separate dimension argument.
