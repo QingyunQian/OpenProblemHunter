@@ -1,0 +1,3 @@
+centered mean and triangular capacity checks 700
+capacity versus exact flow 729 feasible 268
+reference gradient bound 0.9807304, crossover direction factor below 5.9, maximum expansion above 6.3

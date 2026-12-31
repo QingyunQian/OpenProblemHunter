@@ -1,0 +1,7 @@
+symmetric positive-tail tests 1250 finite-difference costs 24
+Gram inverse and doubled partial fractions OK, n = 1
+Gram inverse and doubled partial fractions OK, n = 2
+Gram inverse and doubled partial fractions OK, n = 4
+Gram inverse and doubled partial fractions OK, n = 7
+Gram inverse and doubled partial fractions OK, n = 10
+2/K(1/2) approximately 1.186415292, previous general rate 0.636619772
