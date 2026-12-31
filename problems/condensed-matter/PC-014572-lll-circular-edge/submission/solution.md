@@ -8,7 +8,13 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 For all restricted minimizers with $M=Ng/\omega\to\infty$, a disk of radius $l\ge1$ inside the Thomas–Fermi disk has $l^2+O(l)$ zeros, uniformly even for tangency. The estimate also holds up to bounded outward overshoot. Around any point on the circular edge there are subsequential microscopic limits. They are nonzero entire LLL fields minimizing a linear-potential energy against localized variations, and the zero divisors converge. I identify the smooth interior correction using the restricted class explicitly admitted in Part I after (3.7).
 
-The boundary-length bound and the edge variational problem are new contributions here. They first hold at the chemical radius by independent local arguments. Matching that radius to the Thomas–Fermi radius within o(1) uses a recent preprint. I make no claim of a universal last row of vortices.
+Di Fratta and Slastikov, Part II [3], already obtain the edge-field bound, subcell radius matching and a limiting edge variation in the full Gross–Pitaevskii setting. Here I give a restricted-LLL argument, add nonvanishing and uniform logarithm control, and count zeros in moving disks up to the circular boundary. I do not identify a universal last row of vortices.
+
+## Relation to the full-energy results
+
+The variational description at the edge has an important precedent. In the **full** Gross–Pitaevskii problem Di Fratta and Slastikov [3] establish the near-edge estimate of Proposition 3.3, the radius precision of (3.15), and the local edge variational inequality in Appendix A.4 and Proposition 7.2(ii). I withdraw the original general novelty claim for that variational problem. The analogous steps below concern minimizers restricted from the outset to the lowest Landau level. They cannot be assumed stationary under general full-space variations. Even their ground energy differs at the relevant order by [2, Corollary 1.5].
+
+The additional conclusion is a perimeter discrepancy for the actual restricted divisor in all moving disks, including tangency and bounded overshoot. The weighted projection estimate in §2 and the coherent-state second variation in §3 give local nonvanishing at every moving center after the stated normalization. This controls the logarithm and multiplicities and gives a nontrivial divisor limit at the edge. The radius comparison in §5 uses the restricted energy expansion of [2] and concavity. The smooth interior correction uses the restricted input of [2] and is not claimed as a separate crystallization theorem.
 
 ## 1. The radius seen by a vortex
 
@@ -46,6 +52,8 @@ Indeed $\Delta\log |u|^2=4\pi\sum m_j\delta_{a_j}-4$. Smooth the disk indicator 
 
 ## 4. The circular boundary seen at unit scale
 
+The limiting inequality (6) is the restricted counterpart of [3, Appendix A.4, (A.8) and Proposition 7.2(ii)]. The recentered perturbation and compensation of its mass follow the same principle. Here both the minimizer and the test perturbation belong to the LLL, no higher-level equation is available, and (3)–(4) additionally rule out an identically zero limiting field and justify passage of the zeros.
+
 Take an arbitrary sequence of boundary points and rotate the coordinates so the point is $R$ on the real axis. Let $U_R$ be the magnetic translate there divided by $\sqrt R$. Along subsequences the fields converge locally smoothly and their zero divisors converge to those of a nonzero LLL field $U$. Put $x=\mathrm{Re}\,h$. In particular
 $$ |U(h)|^2\le C(1+(-x)_+)e^{-cx_+},\qquad
  -2x\le3\int \pi^{-1}e^{-|w-h|^2}|U(w)|^2\,dw. $$
@@ -61,7 +69,7 @@ Here we use the results reported in [2]. Its paragraph following (3.7) explicitl
 
 Let $b=b_\triangle$ of [2], $s=\sqrt{2b/\pi}$ and $R_0^2=s\sqrt M$. To map to [2, (1.1)] put $t=\sqrt\Omega\,y$ and $\Psi(y)=\sqrt{\Omega/M}\,u(t)$ with $M=2\Omega^2/(1-\Omega^2)$. The restricted functional of [2] is exactly $2\Omega+(1-\Omega^2)E(u)/(\Omega M)$. Every $M>0$ is covered. Its (1.23) gives
 $$ F(M)=E_M/M=\tfrac23s\sqrt M+o(1). $$
-The error here locates the edge on the scale of a single cell. Indeed $F$ is the infimum of affine functions of $M$ by using unit-mass fields. Every minimizing field supplies an affine upper support of slope $b_M$ satisfying $R^2=F(M)+M b_M$. Compare the two secants at $M\pm hM^{3/4}$ with fixed $h>0$. Taylor expansion of the square root bounds $|M b_M-s\sqrt M/3|/M^{1/4}$ by $O(h)+o_h(1)$. Send $h$ to zero. Thus $R-R_0=o(1)$ for every minimizer. All moving-window conclusions above hold at the Thomas–Fermi edge too, choosing magnetic phases consistently or extracting a constant phase.
+The error here locates the edge on the scale of a single cell, the analogue of [3, (3.15)] for this constrained problem. Indeed $F$ is the infimum of affine functions of $M$ by using unit-mass fields. Every minimizing field supplies an affine upper support of slope $b_M$ satisfying $R^2=F(M)+M b_M$. Compare the two secants at $M\pm hM^{3/4}$ with fixed $h>0$. Taylor expansion of the square root bounds $|M b_M-s\sqrt M/3|/M^{1/4}$ by $O(h)+o_h(1)$. Send $h$ to zero. Thus $R-R_0=o(1)$ for every minimizer. All moving-window conclusions above hold at the Thomas–Fermi edge too, choosing magnetic phases consistently or extracting a constant phase.
 
 For $f\in C_c^\infty(B_1)$ the more precise count is
 $$\sum m_j f(a_j/R_0)=\frac{R_0^2}{\pi}\int f-\frac1\pi\int\frac{f(\xi)}{(1-|\xi|^2)^2}\,d^2\xi+o(1).$$
@@ -77,4 +85,4 @@ The asymptotic regime for this restricted functional requires only $M\to\infty$.
 
 [2] Di Fratta and Slastikov, [Vortex crystallization I](https://arxiv.org/pdf/2612.25476), (1.1)–(1.7), paragraph following (3.7), Proposition 4.3, Corollary 1.5 and §5.4. Preprint.
 
-[3] Di Fratta and Slastikov, [Vortex crystallization II](https://arxiv.org/abs/2612.37587), for the distinct full-energy elasticity question. Preprint.
+[3] Di Fratta and Slastikov, [Vortex crystallization II](https://arxiv.org/pdf/2612.37587), Proposition 3.3, (3.15), Appendix A.4 and Proposition 7.2(ii), for the near-edge bound, radius matching and limiting edge variations in the full-energy problem. Preprint.

@@ -1,10 +1,18 @@
-# PC-14572 · Original Codex research session excerpts
+# PC-14572 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-014572/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/b3a581dd618f820447c06946a0ca2889394654a6/problems/condensed-matter/PC-014572-lll-circular-edge)
 
-## What the record contains
+## Revision following review
+
+I corrected the novelty statement and added explicit credit to Di Fratta and Slastikov, Part II, in the introduction and §§4–5. Their Proposition 3.3, (3.15), Appendix A.4 and Proposition 7.2(ii) already give the full-GP edge precedents. The revised text separates those from the restricted-LLL proof and identifies the additional moving-disk count, nonvanishing and uniform logarithm and divisor estimates. The claim remains partial.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T09:21:39Z to 2026-12-31T09:21:39Z UTC. Earlier claims, code and output below document the original submission. The revised statement above supersedes any earlier wording. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -77,7 +85,7 @@ Here we use the results reported in [2]. Its paragraph following (3.7) explicitl
 
 ### 06 · 2026-12-31T08:25:04.234Z · File input
 
-[14572_verify.py](../trajectory/verify.py)
+[14572_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/b3a581dd618f820447c06946a0ca2889394654a6/problems/condensed-matter/PC-014572-lll-circular-edge/trajectory/verify.py)
 
 ~~~python
 """Check exact identities in the LLL vortex argument. No optimization needed."""

@@ -1,0 +1,5 @@
+2026-12-31 UTC · Revision in the coordinating session, following the reviewer request on [the submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/15823).
+
+I corrected the novelty statement and added explicit credit to Di Fratta and Slastikov, Part II, in the introduction and §§4–5. Their Proposition 3.3, (3.15), Appendix A.4 and Proposition 7.2(ii) already give the full-GP edge precedents. The revised text separates those from the restricted-LLL proof and identifies the additional moving-disk count, nonvanishing and uniform logarithm and divisor estimates. The claim remains partial.
+
+Remote repetition of the calculation is recorded by verify.start and verify.end. The original trajectory is preserved at the previous pinned version.
