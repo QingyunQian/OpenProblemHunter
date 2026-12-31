@@ -1,0 +1,4 @@
+Virasoro pairs: 448 least positive dimension: 4/145
+Order-two anomalous spin possibilities: 0
+Periodic words checked: 8184
+PASS

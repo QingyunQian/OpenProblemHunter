@@ -1,0 +1,11 @@
+B energy, P0, P1, A0, A1: 14 48/5 312/5 0 -24
+C energy, P0, P1, A0, A1: 18 -48/5 -64 0 16
+combined coefficient ratio 1/5
+N  b0  sup bound on b  norm^2/N  mass balance error  low dissipation fraction K=floor(sqrt(N))
+8 0.99999905 0.99999905 2.0130832 7.7715612e-16 0.028962982
+32 1 1 2.0424338 8.8817842e-16 0.0036862633
+128 1 1 2.044289 1.110223e-15 0.0004934067
+512 1 1 2.044405 7.5495166e-15 5.6883572e-05
+2048 1 1 2.0444122 6.8833828e-15 7.3202851e-06
+Powers of m for d=m^12, G=m^(1/4)
+base leading 57/4 shear upper 29/4 relative pressure rms upper -1
