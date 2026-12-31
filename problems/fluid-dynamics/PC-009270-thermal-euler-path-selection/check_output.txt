@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The derivative of the moving filter contributes $d'L(d)$ in the residual. This is lower order in the ball estimate because $\sqrt{d}L(d)$ tends to zero. In the forward density inequality the diffusion cancels exactly the trace from the linear drift. I checked the dimension loss of the short-time estimate against $n\theta|\log\nu|$, and the stopping argument against the radius gap. Testing the energy identity in the interior of the time interval also covers the endpoint cutoff.

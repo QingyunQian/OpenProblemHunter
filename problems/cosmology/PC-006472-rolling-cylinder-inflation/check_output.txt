@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+In the constrained system the indicial roots are opposite and have absolute value between one and two. The response assumption removes the free positive-root coefficient. I checked the entrance radius, the bound on the duration of the exit, the cancellation of the extra scalar contribution in the symplectic form and the unit incoming normalization. Geodesic incompleteness refers only to the specified expanding region.
