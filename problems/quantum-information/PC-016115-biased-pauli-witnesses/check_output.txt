@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The chosen constants obey $1+c=2a$ and $(1-t^2)c^2=(1+t^2)a^2$. These identities make both the mean transition and each pointwise second moment equal to $K^m$. The net argument controls the modulus, including imaginary Pauli coefficients, before taking the Hermitian part. The axis distribution has total mass $2/a+1/c=1$. Its orthogonality gives the matching method bound without a tensor-product restriction on the auxiliary coefficient matrices.
