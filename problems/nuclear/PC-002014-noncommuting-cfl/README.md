@@ -1,27 +1,23 @@
-# PC-2014 · An inertia obstruction for weak neutral gluon condensates on a regular gapless branch
+# PC-2014 · A numerical neutral gCFL point and a quantitative small-field exclusion test
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002014/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13761#issuecomment-8206591897) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/5acb45afed8ab6c843c6cab5e6b743c42dc98842/problems/nuclear/PC-002014-noncommuting-cfl)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-002014/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13761#issuecomment-8233764226) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/80571a7c380d3924a29d6ae0509dd5d4c611e468/problems/nuclear/PC-002014-noncommuting-cfl)
 
-**Partial result.** On any regular neutral branch with a strictly negative spatial screening block, no stationary condensate inside an explicit joint Hessian perturbation ball is stable. This includes noncommuting fields and arbitrary orders of the same homogeneous potential. The radius in source units depends on derivative and susceptibility bounds.
+**Partial result.** At $\mu=500$, $M_s^2/\mu=100$, $T=0.5$ MeV the neutral three-gap solve gives gaps $(3.56080,19.22832,26.45413)$ MeV. After the cutoff subtraction the color-1 curvature is about $-410.385$ MeV$^2$ in source units. With the stated numerical input inequalities, a contraction and Schur-complement estimate exclude a stable stationary field for $\|gA\|\le 10^{-8}$ MeV on this branch, including noncommuting fields.
 
-A local obstruction only. The screening input is from the published neutral NJL calculation. I do not establish an obstruction at finite amplitude outside the ball or exhibit a stable microscopic solution.
+Partial, model-specific obstruction. The implication from three explicit input inequalities is analytic. The inputs are numerical, without interval certification. This very small exclusion ball says nothing about stabilization at physically large fields or other branches.
 
-The freely adjusted sixth-order completion is withdrawn as evidence for dense QCD. The new obstruction uses the same untruncated potential on the neutral and spatial directions. It does not assign Wilson coefficients after choosing a condensate.
+The previous continuity test lacked a solved point and numerical radius. This revision solves the gap and neutrality equations, includes the quadratic subtraction, tests color susceptibility, cross-checks the spatial Hessian by direct free-energy differences and bounds motion of the neutral point.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3. Run python3 -B audit.py and compare [audit.txt](audit.txt) for rational Schur examples and the rank-one boundary. The general conclusion follows from the inertia proof. The script does not fit the NJL system. The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+Run python3 -B screen.py with njl.py in this directory. [Run output](screen.txt) includes quadrature, the independent potential curvature, scalar eigenvalues, fixed-center tests and rational checks of the contraction and curvature constants. The older audit and verify scripts refer to superseded versions.
 
 ## Sources
 
-[Official statement](https://openrsi.foundation/openrsi-physics/commons/p/PC-002014/)
-
-[Neutral screening calculation](https://arxiv.org/pdf/hep-ph/0506080) · [Gluonic proposal](https://arxiv.org/pdf/hep-ph/0602251) · [Meson-current alternative](https://arxiv.org/pdf/hep-ph/0603257)
-
-[K. Fukushima, screening on neutral CFL and gCFL branches](https://arxiv.org/abs/hep-ph/0506080)
+[K. Fukushima, hep-ph/0506080](https://arxiv.org/abs/hep-ph/0506080), especially Eqs. (1)–(8), (69), (73) and Fig. 14 for the conventions, subtraction and reference check. This calculation specifies its own finite-field extension.
 
 Text and data CC BY 4.0. Code Apache-2.0.

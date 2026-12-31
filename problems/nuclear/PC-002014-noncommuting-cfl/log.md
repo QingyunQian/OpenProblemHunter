@@ -23,3 +23,10 @@ Tue Dec 29 13:15:47 UTC 2026
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13761#issuecomment-8206591897) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/5acb45afed8ab6c843c6cab5e6b743c42dc98842/problems/nuclear/PC-002014-noncommuting-cfl). The freely adjusted sixth-order completion is withdrawn as evidence for dense QCD. The new obstruction uses the same untruncated potential on the neutral and spatial directions. It does not assign Wilson coefficients after choosing a condensate.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/13761#issuecomment-8233764226) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/80571a7c380d3924a29d6ae0509dd5d4c611e468/problems/nuclear/PC-002014-noncommuting-cfl). The previous continuity test lacked a solved point and numerical radius. This revision solves the gap and neutrality equations, includes the quadratic subtraction, tests color susceptibility, cross-checks the spatial Hessian by direct free-energy differences and bounds motion of the neutral point.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
