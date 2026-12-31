@@ -1,10 +1,89 @@
-# PC-14946 · A quantitative obstruction to reconciling CaOH(d) quenching by partial-wave reweighting
+# PC-14946 · The CaOH(d) discrepancy persists at the published orbital cutoff
 
-**Partial result.** This is a finite-basis exclusion of summation and normalization fixes. It does not identify the residual cause of the discrepancy, reproduce the published calculated structure or establish a resonance assignment.
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-The review identified the wrong peak ordering and an incomplete high-field sum. This revision adds a 0–600 V/cm overlay, recomputes the sum over all incident projections, separates the individual waves, varies the radial grid and treats the transverse trap in a separate calculation without axial symmetry. The original full-solution claim is withdrawn.
+**Partial result.** [Second review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445#issuecomment-8243707724) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/1d439038a26b076970b72a626bacf3f61a0fbca6/problems/atomic-molecular/PC-014946-caoh-intermediate-field-resonances) · [Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014946/)
 
-## What the model gets wrong
+## 1. Direct comparison at the requested cutoff
+
+The earlier obstruction used $L_{\max}=4$. I have now propagated the full axial calculation at **every even cutoff from 4 through 16** for the three fields. At 16 the model predicts a ratio $K(35)/K(65)=3.23452$ against about 0.270 in the calculated reference. Increasing the basis makes the 35 V/cm discrepancy larger. At 600 V/cm convergence is appreciably slower. I retain no experimental or resonance assignment.
+
+![Angular convergence at the three fields with separate vertical scales](cutoffs.png)
+
+Here and below rates use $10^{-11}$ cm³/s. The reference is the solid quenching curve at $100$ µK in [Vilas et al., Fig. S10(d)](https://arxiv.org/pdf/2505.09592#page=22), read from the [same pixels](overlay.csv) as before. Its last digits are only used for reproducible arithmetic.
+
+| Largest even L | Incident waves with signs | 35 V/cm | 65 V/cm | 600 V/cm |
+|---:|---:|---:|---:|---:|
+|4|15|56.43046|20.36622|1.72032|
+|6|28|69.22674|23.45313|2.51014|
+|8|45|74.59986|24.01680|2.54559|
+|10|66|76.72180|24.10647|2.51283|
+|12|91|77.61993|24.13176|2.54199|
+|14|120|78.03283|24.15462|2.60460|
+|16|153|78.22834|24.18545|2.69840|
+|Fig. S10(d)| |6.26542|23.19674|0.79967|
+
+The comparison isolates the effect of the angular cutoff. It keeps the same [solver](caoh_cc_solver.cpp), hyperfine-on 24-state monomer, pair of zero-based energy ranks 15, axial projection of the trap, $r_0=30a_0$, $r_m=4000a_0$, log step .05 and unit short-range absorption used in the first table of the previous version. No extra orbital projection cap is used. Each change in cutoff rebuilds the **coupled** problem and changes both incident and exit channels. The separate radial control below uses $r_m=10000a_0$ as in [§XII of the paper](https://arxiv.org/pdf/2505.09592#page=21). Sharing the published $L_{\max}$ does not establish equality of Hamiltonians, channel selection, radial propagators or trap treatments.
+
+For cutoff $L$ and field $F$, let $k_{L,j}(F)$ be the contribution of incident $j=(\ell,|M|)$, including the factor $2-{\bf1}_{M=0}$ for opposite projections. With $i$ the prepared internal pair the quenching probability for a single incident wave is $1-\sum_{\ell',M'}|S_{i\ell'M',i\ell M}|^2$, with rate prefactor $2\pi v/k^2$. Set $K_L=\sum_j k_{L,j}$. Every block with $|M|\le L$ is included. The [raw table](scan.txt) stores **one sign**. Its columns are cutoff, field, $|M|$, matrix dimension, number of radial sectors, incident count, quenching, inelastic, absorption and quenching resolved by $\ell=0,2,\ldots,L$ in cm³/s.
+
+There are $\sum_{L=4,6,\ldots,16}3(L+1)=231$ independent blocks. At 16 the 81 sign-inequivalent entrance waves represent 153 signed waves. At zero projection the incoming state is reflection even. The dimension of that sector is $(N_{\rm raw}+12(1+L/2))/2$. Indeed the dressed monomer involution has trace zero and its square has trace 24, so the symmetric pair has trace $(0^2+24)/2=12$. Only zero projection contributes to the trace, and the orbital sign at $M_L=0$ is positive for even waves. This gives 1277 in place of 2446 at cutoff 16. The audit independently counts all other dimensions. [Angular checks](angular.txt) test the monomer reflections, the diagonal $C_{20}$ formula, spherical adjoints and $\sum_{p,\ell',m'}|\langle\ell m|C_{2p}|\ell'm'\rangle|^2=1$ on each of 153 orbital rows. The latter follows by completeness and $\sum_p|C_{2p}|^2=1$, retaining output through 18 for this identity only.
+
+## 2. How much can the remaining waves change the comparison?
+
+Distinguish a finite-cutoff bound from an extrapolation. Extend the incident vectors by zero. Write $\delta_L=K_L-K_{L-2}$ and $D_L=\sum_j|k_{L,j}-k_{L-2,j}|$. For **every** later even $m$ between $l$ and the published cutoff,
+$$
+ |K_m-K_l|\le\sum_{l<L\le16}|\delta_L|\le\sum_{l<L\le16}D_L .
+$$
+The last bound prevents hidden cancellation between old and new entrances. From 12 through 16 its three values rounded up are **0.60949, 0.05478, 0.18832**. From 14 they are **0.19555, 0.03104, 0.09601**. The [detailed calculation](convergence.txt) also gives the maximum observed motions. In particular the 35-to-65 ordering cannot reverse anywhere in the remaining range starting at 12.
+
+| Field | Added incoming $\ell=16$ | Signed shift of old waves | Sum of absolute old shifts | Total 14 to 16 | Change / final rate |
+|---:|---:|---:|---:|---:|---:|
+|35|0.015900|0.179608|0.179647|0.195508|0.250%|
+|65|0.021047|0.009784|0.009989|0.030831|0.127%|
+|600|0.036093|0.057716|0.059917|0.093808|3.476%|
+
+The last incident wave alone badly underestimates the change at 35. Conversely the already included $\ell\le4$ entrances evaluated in the **16** basis give 67.43537 at 35. Additional incident rates are nonnegative. To reach even 120% of the figure these old entrances would have to lose at least **88.85%** of their present sum in a further recalculation. This necessary condition is independent of the number of added waves. To reverse the ordering with both total rates subject to the same relative error limit would require at least $(78.22834-24.18545)/(78.22834+24.18545)=52.77\%$ relative allowance.
+
+For sensitivity beyond 16, if $|\delta_{16+2j}|\le q^j|\delta_{16}|$ for all $j\ge1$, the remaining change is bounded by $q|\delta_{16}|/(1-q)$. Even $q=.9$ would allow another 1.760, 0.278 and 0.845 respectively without resolving the discrepancy at 35 or 600. The ordering alone would persist for any common $q<0.99582$. These are **conditional** estimates. The last increments at 65 and 600 actually grow. No contraction beyond the published cutoff, infinite-basis convergence or rigorous radial discretization error follows from the table.
+
+### Radial control at the largest cutoff
+
+Recomputing the reflection-even $M=0$ block at 16 with 293 sectors in place of 99, $r_m=10000a_0$ and log step .02 gives the following **single-block** rates.
+
+| Field | Original | Finer | Relative change |
+|---:|---:|---:|---:|
+|35|20.090209|20.092323|+0.011%|
+|65|9.698554|9.638265|-0.622%|
+|600|1.397605|1.319624|-5.580%|
+
+At 35 V/cm the finer-grid inelastic part alone is 19.02937, over three times the digitized **total**. This is a lower bound on the full finer-grid quenching sum assuming passive scattering, since all additional inelastic and absorbed fluxes are nonnegative. It does not rely on carrying the coarse-grid totals over to a new radius. The finer-grid $M=0$ calculation is a separate check and is never added to coarse-grid nonzero projections. See [rates](match.txt) and [driver](match.py).
+
+## 3. A three-field obstruction that survives enlarged bases
+
+The earlier **two-field** argument cannot simply be transferred. For instance at 16 the incident $(16,16)$ wave has ratio 0.61598, below one. At 14 the smallest ratio is about 0.29317. Allow arbitrary nonnegative weights on entrance rates, common to the three fields, with a free normalization. A simultaneous three-field test still excludes a match.
+
+With $y_F$ the digitized reference define for each entrance
+$$
+ x_j=\frac{k_j(35)y_{65}}{k_j(65)y_{35}},\qquad
+ z_j=\frac{k_j(600)y_{65}}{k_j(65)y_{600}} .
+$$
+All three entries are positive. For weighted rates the normalized pair $(x,z)$ is a convex combination of these points with masses proportional to $w_j k_j(65)$. Every such combination can be realized. A multiplicative fit within factor $t$ at every field requires $x,z\le t^2$. At cutoff 16 an exact supporting inequality is
+$$
+ \lambda x_j+(1-\lambda)z_j\ge b,\qquad
+ \lambda=0.8907500042\ldots,\quad b=6.3245101557\ldots .
+$$
+The two supporting points are $(\ell,|M|)=(0,0),(16,15)$. Giving the first point mass $0.9477077691\ldots$ and the second the balance yields $x=z=b$. Normalize the 65 rate to $y_{65}/\sqrt b$ to attain $t=\sqrt b=2.51485788\ldots$. Thus the best fit still misses by that factor. The supporting mass refers to the 65-normalized convex combination, not directly to incident populations. The extreme smallness of some channels can make the required relative weights enormous. Allowing them strengthens the exclusion.
+
+[dual.py](dual.py) finds a candidate by intersecting segments with $x=z$ and testing vertices. Optimality needs no assumption about this search. It verifies the displayed dual inequality on **every** point in exact decimal arithmetic, and a matching primal mixture. The exact rational coefficients are in [the output](dual.txt). Even pooling all channels from all seven bases with arbitrary nonnegative weights gives $0.89x+0.11z\ge6.27101$. If each figure ordinate shifts independently by up to 20%, both normalized coordinates are at least $2/3$ of the tabulated ones. The pooled factor is still above 2.044. The 20% allowance is a sensitivity test. Rational arithmetic certifies the comparisons on the printed rates only.
+
+These calculations rule out changing just the angular cutoff to 16, or adjusting fixed nonnegative incident weights in these bases. They do not determine the Hamiltonian or channel convention underlying S10(d). The discrepancy in the calculated spectrum still precludes a credible identification of the experimental resonances.
+
+## Appendix · Earlier comparison at smaller cutoffs
+
+The remainder preserves the earlier $L_{\max}=4$ derivation, full field overlay and low-order nonaxial test for context. Its statements about individual entrance orderings refer only to the specified smaller bases.
+
+### Original comparison at 4
 
 I withdraw the resonance assignments, overcoupling factors and predictions of thermal visibility from the previous version. The comparison required here is first to a **calculated** rate at one collision energy. A match to a few experimental loss points cannot repair a failed comparison with that calculation. No measured-loss or bound-state identification is retained.
 

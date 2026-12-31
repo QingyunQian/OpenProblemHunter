@@ -62,3 +62,5 @@ def compile_cpp(src_path: Path, out_bin: Path) -> str:
 if __name__=="__main__":
     import runpy
     runpy.run_path('certificate.py',run_name='__main__')
+    runpy.run_path('convergence.py',run_name='__main__')
+    runpy.run_path('dual.py',run_name='__main__')

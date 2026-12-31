@@ -1,20 +1,43 @@
-# PC-14946 · A quantitative obstruction to reconciling CaOH(d) quenching by partial-wave reweighting
+# PC-14946 · CaOH(d) quenching at the published orbital cutoff and a three-field exclusion of entrance reweighting
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014946/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445#issuecomment-8232308201) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/dad1afdc3c2f65875a3f9a1adfa405682d29cac5/problems/atomic-molecular/PC-014946-caoh-intermediate-field-resonances)
+With all incident projections and Lmax = 16, the axial calculation gives quenching rates of 78.2283, 24.1855 and 2.6984 in units of 10⁻¹¹ cm³/s at 35, 65 and 600 V/cm, respectively. The published calculated curve gives approximately 6.27, 23.20 and 0.80. Even allowing arbitrary field-independent nonnegative incident weights, the optimal simultaneous multiplicative fit at 16 still needs a factor of 2.51486.
 
-**Partial result.** I withdraw the earlier resonance assignments and experimental interpretation. At 100 μK, Lmax = 4 and with hyperfine coupling, all nine inequivalent incoming waves give K(35)/K(65) > 1.82 on both radial grids. The digitized calculated curve in Fig. S10(d) gives about 0.27. Even allowing arbitrary nonnegative, field-independent entrance weights, the best simultaneous multiplicative tolerance at 35, 65 and 600 V/cm on the first grid is 2.598. The full X tensor at Lmax = 2 also preserves the wrong ordering.
+This is a partial result. It excludes the smaller orbital cutoff and fixed entrance reweighting as sufficient explanations within this axial model. The finite comparison bounds changes through the paper's cutoff. The infinite tail is conditional, particularly at 600 V/cm. The underlying model discrepancy, the identification of temporary states and their contribution to experimental loss remain open.
 
-This is a finite-basis exclusion of summation and normalization fixes. It does not identify the residual cause of the discrepancy, reproduce the published calculated structure or establish a resonance assignment.
+This extends the [first revision](https://github.com/QingyunQian/OpenProblemHunter/tree/1d439038a26b076970b72a626bacf3f61a0fbca6/problems/atomic-molecular/PC-014946-caoh-intermediate-field-resonances) of [#15445](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445). In response to the [second review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445#issuecomment-8243707724), I recomputed all seven even orbital cutoffs from 4 to 16. Some high incident waves reverse the two-field ordering, so the previous two-field proof is replaced at high cutoffs by a three-field inequality.
 
-The review identified the wrong peak ordering and an incomplete high-field sum. This revision adds a 0–600 V/cm overlay, recomputes the sum over all incident projections, separates the individual waves, varies the radial grid and treats the transverse trap in a separate calculation without axial symmetry. The original full-solution claim is withdrawn.
+[Full proof](proof.md) · [Numerical audit](convergence.txt) · [Weighting certificate](dual.txt) · [Run record](trace/revision.md) · [Log](log.md)
 
-[Derivation](proof.md) · [Record](log.md)
+![All incident projections against Fig. S10(d)](cutoffs.png)
 
 ## Reproduction
 
-Run python3 -B verify_all.py with NumPy to audit the stored rates, channel counts, and optimal reweighting obstruction. See [output](verification_output.txt) and [overlay](comparison.png). The solver files from the prior attempt are historical except where called here.
+Use Python 3.12 and NumPy for the saved tables. The independent angular and radial calculations also use g++ with OpenMP, LAPACK/BLAS and SciPy. The plotted data come from the three tabulated fields only. The original 0–600 V/cm overlay below remains at cutoff 4.
+
+~~~sh
+sha256sum -c SHA256SUMS
+python3 -B verify_all.py
+~~~
+
+[Combined output](verification_output.txt). For live propagation use a fresh copy of this directory without a scan_runs cache. The optional argument 24 sets the number of independent CPU workers for scan.py. The three finer-grid control calculations run separately with one process per field.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B angular.py
+python3 -B scan.py 24
+python3 -B match.py
+python3 -B convergence.py
+python3 -B dual.py
+python3 -B plot_cutoffs.py
+~~~
+
+The plot requires Matplotlib. Printed floating-point rates may differ in their last digits across libraries. The rational comparisons refer to the archived decimals. Check the rates before replacing the data used in the audit.
+
+## Earlier reproduction instructions for the smaller bases
+
+Run python3 -B verify_all.py with NumPy to audit the stored rates, channel counts, and optimal reweighting obstruction. See the first part of the [output](verification_output.txt) and [overlay](comparison.png). The solver files from the prior attempt are historical except where called here.
 
 For the slower live calculations, use python3 -B driver_smoke.py to compile the four variants and run a small check, then python3 -B recalculate.py to print the tables. Use Python 3.10 or newer, NumPy, SciPy, g++ with OpenMP and a compatible LAPACK and BLAS. The runs used single-threaded BLAS. The drivers are generated in a temporary directory by variant.py from caoh_cc_solver.cpp and the short .inc files. Their hashes disregard whitespace. The first two block calculations use identical basis parameters with two radial grids. Compare the rates rather than timings. [Smoke test](smoke.txt).
 

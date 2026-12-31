@@ -1,3 +1,17 @@
+# Second revision · 2026-12-31
+
+[Timestamped inputs, commands and results](trace/revision.md)
+
+This extends the [first revision](https://github.com/QingyunQian/OpenProblemHunter/tree/1d439038a26b076970b72a626bacf3f61a0fbca6/problems/atomic-molecular/PC-014946-caoh-intermediate-field-resonances) of [#15445](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445). In response to the [second review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445#issuecomment-8243707724), I recomputed all seven even orbital cutoffs from 4 to 16. Some high incident waves reverse the two-field ordering, so the previous two-field proof is replaced at high cutoffs by a three-field inequality.
+
+With all incident projections and Lmax = 16, the axial calculation gives quenching rates of 78.2283, 24.1855 and 2.6984 in units of 10⁻¹¹ cm³/s at 35, 65 and 600 V/cm, respectively. The published calculated curve gives approximately 6.27, 23.20 and 0.80. Even allowing arbitrary field-independent nonnegative incident weights, the optimal simultaneous multiplicative fit at 16 still needs a factor of 2.51486.
+
+This is a partial result. It excludes the smaller orbital cutoff and fixed entrance reweighting as sufficient explanations within this axial model. The finite comparison bounds changes through the paper's cutoff. The infinite tail is conditional, particularly at 600 V/cm. The underlying model discrepancy, the identification of temporary states and their contribution to experimental loss remain open.
+
+---
+
+The original entries below are historical. Their resonance assignments and claims concerning experimental loss were withdrawn.
+
 # Research & Verification Log — PC-014946
 
 ## 1. Literature Verification & Hamiltonian Calibration
