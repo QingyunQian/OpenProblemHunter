@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Free boundary marginalization of an attached tree contributes the same factor for either root sign. For distinct long paths a uniform anchor gives a decay bound even conditional on the geometry. For one path the number of possible origins supplies the factor m canceled by the angular intensity. Integrating over orientations gives an integrable bound at both ends exactly because 0<a<q. The boundary proof separates short open strings from the low-activity interior gas and the power law is stated after disorder averaging.

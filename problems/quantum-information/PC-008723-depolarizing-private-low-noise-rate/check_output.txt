@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The three single-site Pauli expectations give one Bloch-vector dot product for each site, uniformly in the block length. This yields the 8/3 coefficient after squaring the overlap. The binary record has orthogonal labels even though its data vectors need not be orthogonal. The identity and one-site terms account for all of F, and the Gram bound for the separate K projection is used only for the receiver's logarithmic cost. Padding by pure inputs adds zero complementary coherent information.
