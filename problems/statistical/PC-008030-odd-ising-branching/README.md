@@ -1,0 +1,23 @@
+# PC-8030 · The sharp branching obstruction for Ising spin glasses with odd interactions
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+[Sharp overlap-gap obstruction at the extended Parisi threshold for Ising spin glasses with odd interactions](https://openrsi.foundation/openrsi-physics/commons/p/PC-008030/)
+
+**Full solution**
+
+Without an evenness assumption or any attainment hypothesis, the probability that an overlap-concentrated algorithm reaches $\mathrm{ALG}_\xi+\varepsilon$ per spin tends to zero. A common vector perturbation enforces a positive semidefinite cross overlap $0\preceq R\preceq Q$. At the self-overlap $Q$ the summed tangent remainder controls a weighted square by Schur products. Shifting to the cascade tangent costs a quadratic mesh error that vanishes after averaging over the genealogy.
+
+The algorithm class uses the Huang–Sellke correlation and overlap-concentration convention. The proof covers finite mixtures, Ising outputs for finite endpoint derivative, and the regular tensor mixtures for soft outputs. It establishes the obstruction, independently of achievability or optimizer existence.
+
+## Reading and checking the result
+
+[Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
+
+This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
+
+## Sources
+
+[Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-008030/)
+
+[PC-008030](https://openrsi.foundation/openrsi-physics/commons/p/PC-008030/) · [Huang and Sellke, arXiv:2110.07847, §§2–4 and 6](https://arxiv.org/abs/2110.07847) · [Panchenko, arXiv:1512.04441, Theorems 3–4](https://arxiv.org/abs/1512.04441) · [Chen, Dafnis and Paouris, arXiv:1306.2410](https://arxiv.org/abs/1306.2410) · [Huang and Sellke, spherical result](https://arxiv.org/abs/2303.12172) · [Chen, Huang and Marwaha, 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX/RANDOM.2026.78)

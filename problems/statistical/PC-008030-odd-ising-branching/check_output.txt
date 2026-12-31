@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The sign of the cross term is the negative of the replica remainder. Panchenko's (88)–(89) apply to a limiting exchangeable Gram array only after the common perturbation. A block test on $(v,-v)$ then gives the upper matrix bound. The Schur expansion keeps a factor $p-1$ on the pure self-overlap term. The row-mass estimate uses the sum of $(2j+1)2^{-j}$, which is six. I checked the tilted root expectation, the cancellation of the external field and the ordering of the tolerance, mesh, temperature and system-size limits.
