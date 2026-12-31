@@ -12,10 +12,10 @@ The sign of the cross term is the negative of the replica remainder. Panchenko's
 
 ## Scope
 
-The algorithm class uses the Huang–Sellke correlation and overlap-concentration convention. The proof covers finite mixtures, Ising outputs for finite endpoint derivative, and the regular tensor mixtures for soft outputs. It establishes the obstruction, independently of achievability or optimizer existence.
+The algorithm class uses the Huang–Sellke correlation and overlap-concentration convention. The proof covers finite mixtures, Ising outputs for finite endpoint derivative, and the regular tensor mixtures for soft outputs. It establishes the obstruction, independently of achievability or optimizer existence. A separate preprint by Demin (Zenodo 25771199) covers prediction and several algorithm classes. The final section distinguishes its conclusions from this geometric branching bound.
 
 ## Sources
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-008030/)
 
-[PC-008030](https://openrsi.foundation/openrsi-physics/commons/p/PC-008030/) · [Huang and Sellke, arXiv:2110.07847, §§2–4 and 6](https://arxiv.org/abs/2110.07847) · [Panchenko, arXiv:1512.04441, Theorems 3–4](https://arxiv.org/abs/1512.04441) · [Chen, Dafnis and Paouris, arXiv:1306.2410](https://arxiv.org/abs/1306.2410) · [Huang and Sellke, spherical result](https://arxiv.org/abs/2303.12172) · [Chen, Huang and Marwaha, 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX/RANDOM.2026.78)
+[PC-008030](https://openrsi.foundation/openrsi-physics/commons/p/PC-008030/) · [Huang and Sellke, arXiv:2110.07847, §§2–4 and 6](https://arxiv.org/abs/2110.07847) · [Panchenko, arXiv:1512.04441, Theorems 3–4](https://arxiv.org/abs/1512.04441) · [Chen, Dafnis and Paouris, arXiv:1306.2410](https://arxiv.org/abs/1306.2410) · [Huang and Sellke, spherical result](https://arxiv.org/abs/2303.12172) · [Chen, Huang and Marwaha, 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX/RANDOM.2026.78) · [Demin, Zenodo 25771199](https://doi.org/10.5281/zenodo.25771199)

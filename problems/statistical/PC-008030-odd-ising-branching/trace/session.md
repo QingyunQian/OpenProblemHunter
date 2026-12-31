@@ -22,6 +22,7 @@ The obstruction is the sign of the Taylor error at negative overlaps. Moving the
 22:07  Wrote the matrix inequality and the common perturbation proof with a self-overlap tolerance tending to zero. Checked cascade probabilities after tilting.
 22:08  Verified the integrated mesh estimate, the scalar recursion including random fields and the tree success probability.
 22:09  Added soft-output rounding and checked that repeated tensor indices, tail truncation and coincident leaf disorder do not change the bound.
+22:10  Checked Demin, Zenodo 25771199, including the distinction between a prediction obstruction and a geometric overlap gap, and added the related-work note.
 
 ## Recorded events in the coordinating session
 
@@ -40,3 +41,7 @@ The obstruction is the sign of the Taylor error at negative overlaps. Moving the
 **2026-12-31 22:10:29 UTC** · Manuscript review
 
     The sign of the cross term is the negative of the replica remainder. Panchenko's (88)–(89) apply to a limiting exchangeable Gram array only after the common perturbation. A block test on $(v,-v)$ then gives the upper matrix bound. The Schur expansion keeps a factor $p-1$ on the pure self-overlap term. The row-mass estimate uses the sum of $(2j+1)2^{-j}$, which is six. I checked the tilted root expectation, the cancellation of the external field and the ordering of the tolerance, mesh, temperature and system-size limits.
+
+**2026-12-31 22:11:19 UTC** · Prior work update
+
+    Read Demin, Zenodo 25771199, and its discussion of prediction versus geometric overlap gaps. Added a comparison with this independent approach.
