@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Forward and reverse tag swaps pair in the Dirichlet form. The nonexchange flips at the forward endpoint still carry the factor 1/2, and their antisymmetric increments give the second term in C. The line averages telescope for every corrector. The capped intensity has a finite second moment and the line count grows as L². This gives a separate typical-sample check. The atomistic comparison uses the stated fit exponents in the text around Figs. 2 and 7, with the product growth converted from a reported slope.
