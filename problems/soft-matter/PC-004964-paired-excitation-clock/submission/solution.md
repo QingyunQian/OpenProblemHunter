@@ -4,15 +4,15 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Predicting the threshold excitation density and barrier entropy setting the absolute activation energy in supercooled liquids](https://openrsi.foundation/openrsi-physics/commons/p/PC-004964/)
 
-**Full solution**
+**Partial result**
 
-For the specified-reversible-model alternative, a disordered system of coupled pairs yields an exact finite-temperature density and relaxation quadrature. At low temperature its active fraction tends to $\sqrt{1-e^{-1}}$ per site and $t_0/t_{\rm vib}=e^{-\gamma}/(4\sqrt{ab})$ for passage multiplicities $a,b$. The barrier includes a temperature-dependent quantile correction from fast returns and a common shift of transition energies. A separate field-removal response calculation reproduces the path prediction at every temperature.
+For a postulated reversible model, a disordered system of paired signs yields an exact finite-temperature density and relaxation quadrature. At low temperature its active fraction tends to $\sqrt{1-e^{-1}}$ per site and $t_0/t_{\rm vib}=e^{-\gamma}/(4\sqrt{ab})$ for passage multiplicities $a,b$. The barrier includes a temperature-dependent quantile correction from fast returns and a common shift of transition energies. In particular, varying passage counts at fixed rearrangement density changes the limiting attempt time.
 
-The model is a discrete reversible energy landscape with a mean-field contribution to transition energies. Independent relaxation is measured through the model’s exact ensemble response to field removal. No numerical or experimental measurement on the original liquid is claimed. The barrier and entropy use an explicit threshold and 1/e response convention.
+No independent measurement or comparison is made. The cage structure, allowed paths, disorder law and saddle multiplicities are inputs. The inter-cage shift becomes deterministic in the thermodynamic limit. Equations (3) and (5) compute the same model response and serve as an internal check. No liquid data are used.
 
 ## Scope and predictions
 
-I use the specified-reversible-model option. The measurement is an exact ensemble measurement by a separate field-removal experiment in the model. No external liquid data are fitted.
+I derive conditional predictions for a postulated reversible model. The passage graph and its barrier distribution are inputs, including the need for two distinct flips to change a pair's sign. The local mismatch penalty controls returns, while the inter-cage part self-averages to a constant. Thus this model cannot establish that cooperative cages emerge in a liquid or that they require fluctuating inter-cage interactions. I make no comparison with independent relaxation data.
 
 Each two-site cage has to complete two different moves to change its structural sign. The lower saddle can be visited many times before a successful crossing. Write $\beta=1/(k_BT)$ and fix the $1/e$ convention for the normalized structural response. Set
 $$
@@ -69,7 +69,7 @@ C(t)=\frac{\mathbb E[P_d g(t)]}{\mathbb E[P_d]},\qquad
 $$
 Equations (2)–(4) and the fixed $t_0$ in (1) give a finite-temperature quadrature with one monotone root and no measured relaxation input.
 
-## Independent response measurement
+## The same relaxation law in rate-equation form
 
 Prepare a small static field coupled to a tagged $X$ and remove it at time zero. The normalized decay of the induced mean can be obtained without counting any excursions. The initial means of $X$ and $Y=(\sigma_1-\sigma_2)/2$ per unit dimensionless field are $P_d$ and 0. For finite $N$ this linear response can equivalently be measured by weighting initial equilibrium states by $X$, a bounded observable, so the preceding coupling still applies. Summing the flip rates on the four states gives
 $$
@@ -85,13 +85,7 @@ $$
 w=\frac{r-\lambda_-}{\lambda_+-\lambda_-}.
 \tag{5}
 $$
-Use its continuous limit at coincidence. Both weights are nonnegative since $\lambda_-\le r\le\lambda_+$. The average with weights $P_d$ is strictly decreasing from one to zero. Its transform agrees with (3)–(4) identically. This gives the independent dynamical comparison at all temperatures, including finite-temperature reversals.
-
-### What is measured separately
-
-In fact the comparison can use a **finite preparation**, without differentiating a small signal. Use independent replicas with the same disorder law, drawing the tagged cage's equilibrium signs conditional on alignment with $X=+1$. Sample its disorder with the equilibrium alignment bias, for example by drawing an ordinary equilibrium replica and retaining it precisely if the tagged sign is $+1$. The retention probability is $\mathbb E P_d/2$. The remaining cages have their unconditioned product law. Turn off the preparation at zero, read the sign at time $t$, and include the zero readings. The rate calculation in (5) gives the ensemble mean of this readout, since each retained type starts with means $(1,0)$. This protocol measures a population difference. It requires neither a microscopic path count nor a classification of reversals.
-
-The observed crossing time from this second experiment, divided by $t_{\rm vib}$, therefore equals the unique root in (4) for every $\beta$. For a check of observability, at each of two times bracketing that root at positive signal distance at least $\eta$ from $1/e$, $m$ independent retained replicas at each time give the two proper signs of the difference with probability at least $1-2/(m\eta^2)$ by the variance bound and a union bound. Taking the ensemble limit first gives arbitrarily close brackets at fixed temperature. The following asymptotics compare the absolute scale of this observable to the prediction based on the saddles. All values here are analytic ensemble predictions for the model.
+Use its continuous limit at coincidence. Both weights are nonnegative since $\lambda_-\le r\le\lambda_+$. The average with weights $P_d$ is strictly decreasing from one to zero. Its transform agrees with (3)–(4) identically. The agreement is an algebraic identity. In both derivations the same tagged four-state generator and the same response initial condition are used. Equation (5) supplies the two exponential modes used in the asymptotic analysis below. Neither this calculation nor the path expansion supplies independent relaxation data.
 
 ## Extracting an absolute prefactor
 
@@ -137,7 +131,7 @@ The entropy and density test different microscopic information. Changing the pas
 
 ## Relation to earlier work
 
-[The excitation study](https://arxiv.org/abs/2405.00788) motivates comparing the shift of the low barrier spectrum with that of the structural barrier. The [earlier Commons submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/6538) audits a numerical archive. This result derives a clock and a density in a specified reversible interacting landscape. The field experiment here is evaluated analytically. The model does not determine either parameter for the original polydisperse liquid.
+[The excitation study](https://arxiv.org/abs/2405.00788) motivates comparing the shift of the low barrier spectrum with that of the structural barrier. The [earlier Commons submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/6538) audits a numerical archive. The result here derives a clock and a density conditional on an assumed reversible landscape. The response is computed from its own dynamics. Fitting predictions to independent measurements would be a separate task, with all parameters fixed before comparison. The model does not determine either parameter for the original polydisperse liquid.
 
 ## Sources
 
@@ -147,4 +141,4 @@ The entropy and density test different microscopic information. Changing the pas
 
 ## Prior work on this problem
 
-[Earlier numerical archive #6538](https://github.com/OpenRSI-Foundation/physics-commons/issues/6538) reports an audit. I use no numerical inputs from that archive. The present result derives the threshold and clock and compares them with a separate relaxation observable in a specified reversible model.
+[Earlier numerical archive #6538](https://github.com/OpenRSI-Foundation/physics-commons/issues/6538) reports an audit. I use no numerical inputs from that archive. The present result derives the threshold and clock within an assumed reversible model, without a comparison to independent data.

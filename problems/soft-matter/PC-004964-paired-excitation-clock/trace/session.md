@@ -10,7 +10,7 @@ The excerpts retain task-specific searches and manuscript events. Search text re
 
 ## Development
 
-The model separates local moves from complete changes of sign. A first-return decomposition predicts the response. A separate calculation in the two-dimensional odd sector checks the prediction, including the fast branch. An explicit distribution of small mismatch energies makes that branch relevant to the absolute clock.
+The model assumes a path graph with two distinct moves for sign change. A first-return decomposition and the odd sector give equivalent response formulas. The small-mismatch distribution controls the fast branch and hence the asymptotic clock. The response cannot supply independent data to test the model.
 
 ## Contributing session
 
@@ -38,3 +38,7 @@ The model separates local moves from complete changes of sign. A first-return de
 **2026-12-31 22:03:49 UTC** · Manuscript review
 
     Summing the four transition rates in the odd sector gives a determinant of $4AB/\epsilon$ and the same resolvent as the path calculation. The bound on the slow-mode weight uses the difference of the two diagonal entries. The integrated error has an extra inverse power of $\beta$ from translating the exponential profile. A measurement of the mean sign following field removal is sufficient without any saddle observations during the decay.
+
+**2026-12-31 22:33:10 UTC** · Revision after review
+
+    Narrowed the claim to a postulated solvable model and removed the independent measurement interpretation. Both response calculations use the same generator. The original input is historical and its broader interpretation is superseded.
