@@ -1,0 +1,1 @@
+Path Green function, parabola drift and boundary layer inequalities passed.
