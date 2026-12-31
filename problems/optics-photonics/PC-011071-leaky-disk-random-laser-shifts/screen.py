@@ -1,2 +1,3 @@
-from verify_all import check_2_theorem1_identity_and_svea
-check_2_theorem1_identity_and_svea()
+"""Optional fixed-basis diagnostic. Results depend on discretization."""
+import runpy
+runpy.run_path("resolution.py",run_name="__main__")

@@ -1,8 +1,1 @@
-==============================================================================
-CHECK 2: EXACT THEOREM 1 IDENTITY & NON-SVEA vs SVEA CURVATURE SCALING
-==============================================================================
-  k_a R=10: FULL(N= 5, R=0.308, id_err=2.50e-14, curv=0.0225) | SVEA(N= 5, R=0.163, id_err=1.99e-13)
-  k_a R=20: FULL(N= 6, R=0.202, id_err=5.52e-13, curv=0.0126) | SVEA(N= 6, R=0.086, id_err=4.30e-14)
-  k_a R=30: FULL(N= 7, R=0.150, id_err=6.46e-14, curv=0.0069) | SVEA(N= 7, R=0.119, id_err=1.76e-13)
-  Max Theorem 1 identity error across all modes = 5.52e-13 (110.6s)
-  [PASS] Check 2 passed.
+The old grid output is superseded. See resolution.txt for the sensitivity test.

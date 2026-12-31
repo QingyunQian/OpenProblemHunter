@@ -1,1 +1,1 @@
-144 exact SVEA identities
+See verification_output.txt for the scalar-row tests. Disk estimates are withdrawn.

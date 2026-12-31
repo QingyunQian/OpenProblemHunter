@@ -21,3 +21,10 @@
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15264#issuecomment-8229974581) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/357cfc93e91ccb46631122c81df598ea0f85c8c1/problems/optics-photonics/PC-011071-leaky-disk-random-laser-shifts). I withdraw Tables 1–4 and the assertions concerning the larger disks and independent-width selection. All numerical claims here use the packaged three-case run. The bounds below keep the extra factor.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15264#issuecomment-8241934558) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/b2a907b738a1666e82d9cc463326ff950268c8d9/problems/optics-photonics/PC-011071-leaky-disk-random-laser-shifts). I withdraw all medians and counts as cavity predictions. Check 2 in the prior version froze the CF basis at the gain center. I reproduce the sensitivity found by the reviewer. The first-row identity is a rearrangement of Türeci et al. (S7). The contribution here is the sharp tolerance, its overlap certificate and a uniform error bound.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
