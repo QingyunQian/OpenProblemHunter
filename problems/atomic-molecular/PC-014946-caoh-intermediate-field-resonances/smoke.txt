@@ -1,0 +1,6 @@
+blocks SciPy OpenBLAS
+refined SciPy OpenBLAS
+fingerprint SciPy OpenBLAS
+reflection SciPy OpenBLAS
+SciPy OpenBLAS
+reduced 35 6.199559e-10

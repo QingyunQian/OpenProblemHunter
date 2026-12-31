@@ -1,39 +1,36 @@
-# PC-014946: Resonance Assignment for Intermediate-Field Collisions of CaOH in Level $d$
+# PC-14946 · A quantitative obstruction to reconciling CaOH(d) quenching by partial-wave reweighting
 
-## Overview
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-This directory contains a complete, self-contained resolution of OpenRSI Physics Commons problem **PC-014946** (*"Resonance assignment for intermediate-field collisions of CaOH in level $d$"*, field: `atomic_molecular`), posed by Vilas *et al.* (`arXiv:2505.09592`).
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-014946/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445#issuecomment-8232308201) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/dad1afdc3c2f65875a3f9a1adfa405682d29cac5/problems/atomic-molecular/PC-014946-caoh-intermediate-field-resonances)
 
-For identical bosonic $\mathrm{CaOH}(\tilde{X}^2\Sigma^+(010), N=1)$ molecules colliding in level $d_3 = (J=1/2^+, F=0, m_F=0)$ under the experimental $1064\,\mathrm{nm}$ $\hat X$-polarized ODT ($U_0/k_B = 4.5\,\mathrm{mK}$, $B=0\,\mathrm{G}$), we establish **four theorems** backed by a compiled C++17/OpenMP Manolopoulos (1986) close-coupling scattering engine and Johnson (1978) multichannel $Q$-space bound-state solver:
+**Partial result.** I withdraw the earlier resonance assignments and experimental interpretation. At 100 μK, Lmax = 4 and with hyperfine coupling, all nine inequivalent incoming waves give K(35)/K(65) > 1.82 on both radial grids. The digitized calculated curve in Fig. S10(d) gives about 0.27. Even allowing arbitrary nonnegative, field-independent entrance weights, the best simultaneous multiplicative tolerance at 35, 65 and 600 V/cm on the first grid is 2.598. The full X tensor at Lmax = 2 also preserves the wrong ordering.
 
-1. **Theorem 1 (Threshold-Crossing Map & Selection Rules):** Complete classification of all 96 hyperfine pair crossings with $d_3+d_3$ below $250\,\mathrm{V/cm}$ (`b+e`: $23.1\text{--}31.0$, `b+f`: $34.4\text{--}41.4$, `c+e`: $36.7\text{--}45.3$ & $179.3\text{--}193.5$, `c+f`: $48.1\text{--}65.3$ & $116.9\text{--}138.2\,\mathrm{V/cm}$), $+11.5\,\mathrm{V/cm}$ ODT shift, and the first-order vs. second-order dipolar coupling hierarchy.
-2. **Theorem 2 (Adiabatic Potentials, $Q$-Space Bound States, & Causal Ablations):** Complete separation of **universal open-channel near-threshold dipolar relaxation** (Region I peak at $35\,\mathrm{V/cm}$: $98.8\%$ in open $P$-space, $97.5\text{--}99.9\%$ short-range invariant; Feature III-A at $125\,\mathrm{V/cm}$: $99.0\%$ open-channel $d_3+d_3 \to c+f$) from **three resolved closed-channel Feshbach resonances** supported by long-range field-linked dipolar tetramers ($\langle R\rangle \approx 265\text{--}540\,a_0$, $P(R>150\,a_0) = 0.91\text{--}0.98$):
-   - **III-B** ($141.4\,\mathrm{V/cm}$ at $100\,\mu\mathrm{K}$; $131.7\,\mathrm{V/cm}$ at $10\,\mu\mathrm{K}$): pure $c+f$ (`c2+f2` $56\text{--}62\%$, `c4+f3` $17\text{--}30\%$).
-   - **IV-A** ($189.7\,\mathrm{V/cm}$, peak $191.0\,\mathrm{V/cm}$ at $100\,\mu\mathrm{K}$; $184.0\,\mathrm{V/cm}$ at $10\,\mu\mathrm{K}$): hybridized $c+e$ ($61.6\%$, `c4+e3` $51\%$) + $c+f$ ($23.8\%$).
-   - **IV-B** ($196.0\,\mathrm{V/cm}$ at $100\,\mu\mathrm{K}$; $189.4\,\mathrm{V/cm}$ at $10\,\mu\mathrm{K}$, global Region IV $k_{\rm SR}$ spike): hybridized $c+e$ ($67.3\%$, `c1+e4` $48\%$, `c2+e1` $13\%$) + $c+f$ ($9.0\%$).
-3. **Theorem 3 (Complex $S$-Matrix Poles, Overcoupling, & Short-Range Universality):** Exact causal complex $S_{00}(\mathcal{E})$ pole fits (`RMS` $= 4.8\times 10^{-4}\text{--}2.0\times 10^{-3}$) show every closed-channel resonance is **deeply overcoupled** ($(\Gamma_{\rm rel}+\Gamma_{\rm SR})/\Gamma_{\rm in} = 18\text{--}184$, with $\Gamma_{\rm in} = 0.06\text{--}3.2\,\mu\mathrm{K}$ vs. $\Gamma_{\rm rel} + \Gamma_{\rm SR} = 13\text{--}100\,\mu\mathrm{K}$), explaining their modest peak amplitudes ($\Delta P_{\rm loss} \approx 4\Gamma_{\rm in}/(\Gamma_{\rm rel}+\Gamma_{\rm SR}) \ll 1$) and universal persistence across all short-range boundary phases $\phi_{\rm SR} \in [0, \pi)$ at $y_{\rm SR}=0$.
-4. **Theorem 4 (2D Maxwell–Boltzmann Thermal Averaging & Experimental Verdict):** Individual Feshbach resonances do **not** enhance or appear individually in the measured $T \approx 100\,\mu\mathrm{K}$ intermediate-field loss of `arXiv:2505.09592`. The measured $\sim 40\,\mathrm{V/cm}$ peak ($\sim 6.5\times 10^{-10}\,\mathrm{cm^3/s}$) is quantitatively accounted for by open-channel dipolar relaxation across $M_{\rm tot} = 0, \pm 1, \pm 2$ ($5.00\times 10^{-10}\,\mathrm{cm^3/s}$ at $35\,\mathrm{V/cm}$, $94\text{--}99\%$ thermal survival). Kinetic thermal broadening ($\Delta\mathcal{E}_{\rm th} \approx 18\text{--}27\,\mathrm{V/cm}$, $100\times$ larger than Gaussian ODT trap-depth broadening $\sigma_{\mathcal{E},\rm ODT} = 0.16\,\mathrm{V/cm}$) erases III-B completely and smears IV-A/IV-B into a smooth $\sim 35\,\mathrm{V/cm}$-wide shelf ($1.62\times$ above $160\,\mathrm{V/cm}$) buried within the experimental impurity-background uncertainty ($\delta k_{\rm bg} = \pm 3\times 10^{-11}\,\mathrm{cm^3/s}$). Cooling to $T \lesssim 10\text{--}30\,\mu\mathrm{K}$ resolves IV-A ($2.33\text{--}3.31\times$) and III-B ($+80\%$, $5\times k_{\rm SR}$), while $T \lesssim 3\,\mu\mathrm{K}$ ($\delta\mathcal{E} \lesssim 0.2\,\mathrm{V/cm}$) resolves the IV-A/IV-B hyperfine doublet.
+This is a finite-basis exclusion of summation and normalization fixes. It does not identify the residual cause of the discrepancy, reproduce the published calculated structure or establish a resonance assignment.
 
-## Files
+The review identified the wrong peak ordering and an incomplete high-field sum. This revision adds a 0–600 V/cm overlay, recomputes the sum over all incident projections, separates the individual waves, varies the radial grid and treats the transverse trap in a separate calculation without axial symmetry. The original full-solution claim is withdrawn.
 
-- `proof.md` — Complete mathematical and physical proof (Theorems 1–4, Tables 1–4, verified citations).
-- `caoh_cc_solver.cpp` — Portable C++17 + OpenMP + LAPACK close-coupling scattering engine (Manolopoulos 1986 log-derivative propagator, exact $\mathcal{R}_y$ symmetry, causal channel ablations, and 2D $(E_{\rm coll}, \mathcal{E})$ thermal-grid sweep).
-- `caoh_qbound_solver.cpp` — Portable C++17 + OpenMP + LAPACK adiabatic pair-potential diagonalizer and Johnson (1978) multichannel log-derivative $Q$-space bound-state and radial-wavefunction solver.
-- `verify_all.py` — End-to-end automated verification script that compiles both C++17 solvers and independently verifies all four theorems.
-- `verification_output.txt` — Captured stdout from a complete live execution of `verify_all.py`.
-- `log.md` — Research, diagnostic, and verification log.
-- `trace/session_trajectory_redacted.jsonl` — Full redacted AI session trajectory exported directly from the solver session log.
-- `SHA256SUMS` — SHA-256 manifest for all repository files in this directory.
+[Derivation](proof.md) · [Record](log.md)
 
-## Reproducing the Verification
+## Reproduction
 
-Requires Python 3.10+ (`numpy`, `scipy`), a C++17 compiler (`g++` or `clang++`) with OpenMP, and LAPACK/BLAS (`-lopenblas` / `-llapack -lblas` / macOS `-framework Accelerate` / SciPy's bundled OpenBLAS, auto-detected by `verify_all.py`).
+Run python3 -B verify_all.py with NumPy to audit the stored rates, channel counts, and optimal reweighting obstruction. See [output](verification_output.txt) and [overlay](comparison.png). The solver files from the prior attempt are historical except where called here.
 
-```bash
-shasum -a 256 -c SHA256SUMS
-OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 python3 -B verify_all.py
-```
+For the slower live calculations, use python3 -B driver_smoke.py to compile the four variants and run a small check, then python3 -B recalculate.py to print the tables. Use Python 3.10 or newer, NumPy, SciPy, g++ with OpenMP and a compatible LAPACK and BLAS. The runs used single-threaded BLAS. The drivers are generated in a temporary directory by variant.py from caoh_cc_solver.cpp and the short .inc files. Their hashes disregard whitespace. The first two block calculations use identical basis parameters with two radial grids. Compare the rates rather than timings. [Smoke test](smoke.txt).
 
-## License
+For the independently digitized reference use the [v1 PDF](https://arxiv.org/pdf/2505.09592v1) as paper.pdf, run pdftocairo -svg -f 22 -l 22 paper.pdf c.svg, then python3 -B digitize.py using Pillow, NumPy and Matplotlib. This recreates overlay.csv and comparison.png. The extraction is calibrated to the embedded raster in this version and is approximate. No experimental data are digitized.
 
-Text and data are licensed under CC BY 4.0; code (`caoh_cc_solver.cpp`, `caoh_qbound_solver.cpp`, `verify_all.py`) is licensed under Apache-2.0.
+## Sources
+
+- N. B. Vilas, P. Robichaud, C. Hallas, G. K. Li, L. Anderegg, and J. M. Doyle, Quantum-State-Controlled Collisions of Ultracold Polyatomic Molecules, arXiv:2505.09592 (2025): https://arxiv.org/abs/2505.09592
+- L. D. Augustovicova and J. L. Bohn, Ultracold collisions of polyatomic molecules: CaOH, New J. Phys. 21, 103022 (2019), arXiv:1906.09643: https://arxiv.org/abs/1906.09643
+- C. Hallas, N. B. Vilas, L. Anderegg, P. Robichaud, A. Winnicki, C. Zhang, L. Cheng, and J. M. Doyle, Optical Trapping of a Polyatomic Molecule in an l-Type Parity Doublet State, Phys. Rev. Lett. 130, 153202 (2023), arXiv:2208.13762: https://arxiv.org/abs/2208.13762
+- L. Anderegg, N. B. Vilas, C. Hallas, P. Robichaud, A. Jadbabaie, J. M. Doyle, and N. R. Hutzler, Quantum Control of Trapped Polyatomic Molecules for eEDM Searches, Science 382, 665 (2023), arXiv:2301.08656: https://arxiv.org/abs/2301.08656
+- L. Caldwell and M. R. Tarbutt, General approach to state-insensitive optical trapping of molecules, Phys. Rev. Research 2, 013251 (2020), arXiv:1910.10689: https://arxiv.org/abs/1910.10689
+- J. F. E. Croft, J. L. Bohn, and G. Quemener, Unified model of ultracold molecular collisions, Phys. Rev. A 102, 033306 (2020), arXiv:2005.13148: https://arxiv.org/abs/2005.13148
+- J. L. Bohn, Inelastic collisions of ultracold polar molecules, Phys. Rev. A 63, 052714 (2001), physics/0008017: https://arxiv.org/abs/physics/0008017
+- A. V. Avdeenkov and J. L. Bohn, Collisional dynamics of ultracold OH molecules in an electrostatic field, Phys. Rev. A 66, 052718 (2002), physics/0203089: https://arxiv.org/abs/physics/0203089
+- D. E. Manolopoulos, An improved log derivative method for inelastic scattering, J. Chem. Phys. 85, 6425 (1986): https://doi.org/10.1063/1.451472
+- B. R. Johnson, The multichannel log-derivative method for scattering calculations, J. Comput. Phys. 13, 445 (1973): https://doi.org/10.1016/0021-9991(73)90049-1
+- B. R. Johnson, The renormalized Numerov method applied to calculating bound states of the coupled-channel Schroedinger equation, J. Chem. Phys. 69, 4678 (1978): https://doi.org/10.1063/1.436421
+- M. Li and J. A. Coxon, High-resolution analysis of the fundamental bending vibrations in the A^2Pi and X^2Sigma+ states of CaOH and CaOD: Deperturbation of Renner-Teller, spin-orbit and K-type resonance interactions, J. Chem. Phys. 102, 2663 (1995): https://doi.org/10.1063/1.468643

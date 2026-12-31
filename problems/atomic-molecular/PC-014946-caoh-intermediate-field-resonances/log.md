@@ -24,3 +24,10 @@
 ## 4. 2D Thermal Averaging & ODT Inhomogeneity
 - Computed full 24-state ($26\times 14 = 364$ pts) and 12-state all-$M_{\rm tot}$ ($30\times 14 = 420$ pts) 2D $(\mathcal{E}, E_c)$ grids over $E_c \in [2, 620]\,\mu\mathrm{K}$, plus full 24-state all-$M_{\rm tot}$ totals ($M_{\rm tot}=0, \pm 1, \pm 2$) and Gaussian ODT trap-depth shifts ($U_0 = 4.50, 4.35, 4.20\,\mathrm{mK}$).
 - Demonstrated linear energy march of the Region IV peak ($182 \to 225\,\mathrm{V/cm}$ across $2 \to 450\,\mu\mathrm{K}$), proved kinetic broadening ($\Delta\mathcal{E}_{\rm th} \approx 18\text{--}27\,\mathrm{V/cm}$) dominates ODT inhomogeneity ($\sigma_{\mathcal{E},\rm ODT} = 0.16\,\mathrm{V/cm}$) by $100\times$, and established definitive temperature thresholds ($T \le 30, 10, 3\,\mu\mathrm{K}$) for resolving individual Feshbach peaks experimentally.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15445#issuecomment-8232308201) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/dad1afdc3c2f65875a3f9a1adfa405682d29cac5/problems/atomic-molecular/PC-014946-caoh-intermediate-field-resonances). The review identified the wrong peak ordering and an incomplete high-field sum. This revision adds a 0–600 V/cm overlay, recomputes the sum over all incident projections, separates the individual waves, varies the radial grid and treats the transverse trap in a separate calculation without axial symmetry. The original full-solution claim is withdrawn.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.
