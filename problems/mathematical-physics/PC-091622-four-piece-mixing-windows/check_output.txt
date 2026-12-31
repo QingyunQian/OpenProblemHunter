@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The two stars and the clique give the two endpoint values of H. The only other candidate at the join a=1/2 has positive right derivative for 1/4<p<3/4. In the two-shift count, 100 and 110 each have one downward step, as do the return strings 010 and 101. All other strings have none. The witness for a return uses disjoint triples. Its probability needs no independence between the two overlapping four-piece tests. Dividing t/4 into j slides yields the factor 4j, giving the coefficient 2 in (1).

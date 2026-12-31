@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For A1 the restricted gradient ideal is (x^p), while differentiation on the principal slice in u=x² gives (u^((p-1)/2)). This recovers the two indices differing by one. In general the commutator contributes 2ℓ−4(p/h)|Φ⁺|=−4R. Applying B to the first zero of Q^j b therefore forces j=R−d+1. In the upper bound the lifting argument is used only for the affine ring. For a proper Levi the map to the test ring goes in the direction needed for nonvanishing only.
