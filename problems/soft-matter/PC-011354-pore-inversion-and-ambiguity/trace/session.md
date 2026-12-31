@@ -1,10 +1,18 @@
-# PC-11354 · Original Codex research session excerpts
+# PC-11354 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-011354/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/acca96ab4c5b5536d217ae014619ecda67ec725c/problems/soft-matter/PC-011354-pore-inversion-and-ambiguity)
 
-## What the record contains
+## Revision following review
+
+I withdraw the full-solution claim and now state the model restrictions at the start, including in the archive. Section 4 derives the integrated short-lag covariance formula, explains the simultaneous two-probe observation it requires, and states why one-point spectroscopy does not provide it. Sections 2 and 5 give the hazard bound and the salol limitation. The wall and state checks in §5 are proposed diagnostics without a sufficiency claim.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T09:13:57Z to 2026-12-31T09:13:57Z UTC. Earlier claims, code and output below document the original submission. The revised statement above supersedes any earlier wording. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -65,7 +73,7 @@ The attribution to restriction of cooperative regions is conditional. At a commo
 
 ### 04 · 2026-12-31T08:32:58.416Z · File input
 
-[11354_verify.py](../trajectory/verify.py)
+[11354_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/acca96ab4c5b5536d217ae014619ecda67ec725c/problems/soft-matter/PC-011354-pore-inversion-and-ambiguity/trajectory/verify.py)
 
 ~~~python
 """Exact two-size inversion and rigorous length brackets."""

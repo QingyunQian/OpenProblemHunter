@@ -1,14 +1,16 @@
-# PC-13649 · A finite-time quasilinear limit with positive leading wave work on a rotating jet
+# PC-13649 · Weak forced inertial waves on a fixed leading jet and the first stress-driven mean correction
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Controlled quasilinear limit for rotating turbulence with a condensate](https://openrsi.foundation/openrsi-physics/commons/p/PC-013649/)
 
-**Full solution**
+**Partial result**
 
-On a fixed interval of jet turnover times I obtain a controlled quasilinear limit with Coriolis frequency $N^{1/3}$, forcing wavelength of order $1/N$, wave amplitude $\delta=N^{-6}$ and viscosity $\delta^2/24$. Both systems agree to $o(\delta)$ in wave velocity and $o(\delta^2)$ in the mean at jet scales. The limiting wave work on the jet, in units of $\delta^2$, starts at $1/24$, twice the viscous loss. The shear enters the leading wave energy equation with the opposite transfer.
+On a fixed interval of jet turnover times I compare the full and quasilinear systems for a weak packet on a jet fixed at leading order with Coriolis frequency $N^{1/3}$, forcing wavelength of order $1/N$, wave amplitude $\delta=N^{-6}$ and viscosity $\delta^2/24$. Both systems agree to $o(\delta)$ in wave velocity and $o(\delta^2)$ in the mean at jet scales. The limiting wave work on the jet, in units of $\delta^2$, starts at $1/24$, twice the viscous loss. The shear enters the leading wave energy equation with the opposite transfer. The rescaled change in the mean does not enter the limiting wave equation.
 
-This is an existence result for well-prepared waves and prescribed time-dependent forcing. The mean equation is resolved on the scale of its first change, over order-one times containing increasingly many inertial periods. It does not give order-one jet evolution on the much longer viscous time, or a statistical closure for arbitrary turbulent forcing.
+I withdraw the full-solution claim. This construction does not give a two-way limiting system in which an evolving mean changes the leading wave dynamics. The forcing is prescribed and the initial packet is well prepared.
+
+**Scope after review.** The leading-order jet is frozen at $U=\sin y$. Equation (1) has no dependence on $M$. The stress drives the first change of the jet and accounts for leading exchange of wave energy. The limiting response is one-way. A leading-order coupled evolution with feedback from the changing mean to the waves is still open here.
 
 ## 1. Scales and what converges
 
@@ -104,6 +106,10 @@ $$
  =-\left\langle U' b E/(4D)\right\rangle_y .
 $$
 At zero time this is $1/24$, whereas $\kappa\langle (U')^2\rangle=1/48$. These rates refer to the averaged limiting equations. By continuity the integrated transfer dominates the viscous loss for a fixed positive time. The limiting wave energy is $\langle E\rangle/4$ in the same units, and its shear contribution is exactly the negative of that work. Thus the retained feedback has a genuine leading effect in the resolved energy budget despite the small absolute wave amplitude.
+
+## 5. Size of the missing feedback
+
+For the wave equation the extra mean-dependent interactions relative to the fixed shear are $m\cdot\nabla w$ and $w\cdot\nabla m$. For each of the two finite-$N$ systems, (3) bounds the first in $L^2$ by $\|m\|_2\|\nabla w\|_\infty$ and the second by $\|w\|_2\|\nabla m\|_\infty$, both $O(\delta^2 N^4)$. Even divided by $\delta$ they vanish at rate $O(N^{-2})$. This is why the mean response present in (5) does not yield a coupled limiting wave equation on this time interval.
 
 ## Sources
 

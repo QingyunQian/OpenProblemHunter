@@ -1,0 +1,5 @@
+2026-12-31 UTC · Revision in the coordinating session, following the reviewer request on [the submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/15829).
+
+I withdraw the full-solution claim. The revised submission and archive state the fixed leading jet and the deterministic weak-packet hypotheses. In §5 I bound both interactions of the evolving mean correction with the waves. They vanish in the normalized wave equation even though the stress contributes at leading order to the mean correction. Coupled evolution of the leading fields remains open.
+
+Remote repetition of the calculation is recorded by verify.start and verify.end. The original trajectory is preserved at the previous pinned version.

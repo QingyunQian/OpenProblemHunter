@@ -1,10 +1,18 @@
-# PC-13649 · Original Codex research session excerpts
+# PC-13649 · Research session and revision
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-013649/) · [Current manuscript](../submission/solution.md) · [Event data](session.jsonl) · [Run markers](../trajectory/)
+[Final revised manuscript](../submission/solution.md) · [Original archive](https://github.com/QingyunQian/OpenProblemHunter/tree/ae714becfe3a21eb1970bd3345fb0b6c653f5ff4/problems/fluid-dynamics/PC-013649-rotating-jet-wave-limit)
 
-## What the record contains
+## Revision following review
+
+I withdraw the full-solution claim. The revised submission and archive state the fixed leading jet and the deterministic weak-packet hypotheses. In §5 I bound both interactions of the evolving mean correction with the waves. They vanish in the normalized wave equation even though the stress contributes at leading order to the mean correction. Coupled evolution of the leading fields remains open.
+
+[Revision events](../trajectory/revision_events.txt) · [Revised manuscript input](../trajectory/revision.json) · [Remote verification input](../submission/verify.py) · [Result](../check_output.txt)
+
+Additional verification of the revised manuscript ran from 2026-12-31T09:13:52Z to 2026-12-31T09:13:54Z UTC. Earlier claims, code and output below document the original submission. The revised statement above supersedes any earlier wording. Original artifacts are available in the pinned original archive.
+
+## Original submission (superseded)
 
 These are extracts from the session that produced the solution. UTC timestamps are the recorded event times in the session export, including tool completion events. The independent remote clock readings in the run files can differ slightly. No timestamp has been estimated. Search actions show the queries and navigation available in the export. File writes link to the input texts, with quoting and JSON escapes decoded. Messages retain their original Chinese. The guide, labels, formatting and links were added on export.
 
@@ -60,7 +68,7 @@ In the frame from §2, $P_q J$ is a planar rotation generator times $1/\sqrt D$.
 
 ### 04 · 2026-12-31T08:31:14.991Z · File input
 
-[13649_verify.py](../trajectory/verify.py)
+[13649_verify.py](https://github.com/QingyunQian/OpenProblemHunter/blob/ae714becfe3a21eb1970bd3345fb0b6c653f5ff4/problems/fluid-dynamics/PC-013649-rotating-jet-wave-limit/trajectory/verify.py)
 
 ~~~python
 """Amplitude diagnostics in the two moving orthonormal directions."""

@@ -1,0 +1,5 @@
+2026-12-31 UTC · Revision in the coordinating session, following the reviewer request on [the submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/15835).
+
+I withdraw the full-solution claim and now state the model restrictions at the start, including in the archive. Section 4 derives the integrated short-lag covariance formula, explains the simultaneous two-probe observation it requires, and states why one-point spectroscopy does not provide it. Sections 2 and 5 give the hazard bound and the salol limitation. The wall and state checks in §5 are proposed diagnostics without a sufficiency claim.
+
+Remote repetition of the calculation is recorded by verify.start and verify.end. The original trajectory is preserved at the previous pinned version.

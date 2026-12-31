@@ -1,14 +1,16 @@
-# PC-11354 · What pore-size relaxation can identify about a bulk four-point length
+# PC-11354 · Nonidentifiability and conditional recovery of a four-point length in a geometric pore model
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Intrinsic correlation length from nanopore confinement near the glass transition](https://openrsi.foundation/openrsi-physics/commons/p/PC-011354/)
 
-**Full solution**
+**Partial result**
 
-Even with purely geometric confinement, all local one-point relaxation curves at every diameter can agree exactly while the bulk second-moment dynamical lengths differ. I give an explicit reversible event model demonstrating this ambiguity. I also derive sufficient conditions for recovery, either from a known participation law or from an additional integrated joint-persistence measurement in each pore. The latter yields an inversion and cross-geometry checks without fitting a crossover diameter.
+In a reversible ball-event model the local one-probe relaxation functions at all radii can agree while the bulk four-point lengths differ. Within the model the length is recoverable from an ideal full diameter series if the participation law is known or if a separate two-probe observable is available. A pore can only slow down or preserve relaxation in this model.
 
-This answers the identifiability and attribution question. The positive inversion is conditional on an independently testable geometry and event model. No numerical length is assigned to a real material. The two numerical lengths in the example are in model units.
+The checks in §5 are proposed diagnostics. I do not establish an attribution rule for real liquids, a wall correction or a thermodynamic-state correction. The model cannot explain faster-than-bulk measurements such as those on salol in lubricated pores.
+
+**Scope after review.** The mathematical results are internal to the model in §2. The numerical lengths in §3 are examples in model units. Section 5 proposes checks for applicability and does not prove that any real liquid obeys this mechanism.
 
 ## 1. Which length and which measurements?
 
@@ -25,6 +27,8 @@ A relaxation time or even the complete one-point persistence function as a funct
 ## 2. A geometric restriction model
 
 At a specified equilibrium state suppose candidate cooperative events have homogeneous Poisson centers in space and time with mark intensity $\rho(da)$ per unit volume per unit time. The space needed for an event is a ball of radius $a$. Assume finite nonzero intensity supported on a bounded interval of positive radii. A tagged probe in this ball rearranges with probability $p(a)\in(0,1]$, independently for distinct probes conditional on the event. Events in a pore occur at the same rate per admissible center as in bulk, and only if the entire ball fits. No wall mobility coefficient is introduced.
+
+Only exclusion is active. At a fixed site the allowable centers for a hit in a pore are a subset of those in the bulk for each radius, so the local hazard never exceeds its bulk value. This forbids a faster decay even after volume averaging. In particular the model does not account for the faster-than-bulk dynamics reported for salol under lubricated confinement by Arndt et al. [3].
 
 This is a consistent equilibrium relaxation model. On any finite collection of sites, update each participating orientational marker by an independent draw from its equilibrium distribution. A refresh on a fixed subset is reversible for the product equilibrium measure. So is the mixture over subsets and events. For centered unit-variance orientational markers the one-site equilibrium autocorrelation equals the probability of no refresh. The static distribution therefore offers no way to tell the examples below apart. Rescaling rates sets the common alpha time to any desired laboratory time. This is a coarse-grained model of rearrangement statistics, without a claim of microscopic accuracy for a particular liquid.
 
@@ -75,6 +79,13 @@ $$
 $$
 For a long cylinder the first spatial integral is averaged per volume and the relative-coordinate integral extends over the full interaction range. In (3) the log removes independent hits. Integrating the resulting common-hit rate counts $V(a)^2$ probe pairs per admissible event. A short-time connected persistence slope also gives (3) under this model. Neither a log of the mean nor a single fitted relaxation time substitutes for the mean of the local logs.
 
+One-point spectroscopy does not supply $H_2$. A measurement at the level of the defined variables would require simultaneous spatially resolved trajectories of pairs, with the two persistence indicators taken in the same lag window, and repeated windows under a matched equilibrium preparation. Estimate the joint frequency and both marginals for each pair before spatial integration. A second, short-lag formulation is
+$
+ H_2(R)=\lim_{t\downarrow0}\frac{1}{t|\Omega|}\int_{\Omega^2}
+ \operatorname{Cov}(P_x(t),P_y(t))\,dx\,dy.
+$
+Indeed, writing $k_x,k_y$ for the confined hazards and $J_{xy}$ for the rate hitting both, this covariance is $e^{-t(k_x+k_y)}(e^{tJ_{xy}}-1)$. The limit follows from bounded rates and finite interaction range and can also be obtained from the covariance of the two rearrangement indicators $1-P$. Finite bins must be small enough to extrapolate this slope while resolving distinct probes and correcting for pair sampling. This is an observable specification, with no demonstration of experimental access at molecular resolution.
+
 For either measurement with corresponding measure $\sigma=\mu$ or $V\lambda$,
 $$
  R^d H(R)=\int (R-a)_+^d\,d\sigma(a),\qquad
@@ -84,7 +95,7 @@ The last identity is distributional and includes atomic sizes. Thus $H_1$ is suf
 
 ## 5. Testing an attribution
 
-The attribution to restriction of cooperative regions is conditional. At a common temperature, compare pressures, density, composition and equilibrium history, including capillary pressure and any aging. If the state changes with radius one needs independently matched bulk references or an independently calibrated state correction. A measured immobile layer can alter the available geometry. It cannot be subtracted as a fixed thickness solely because that improves the collapse. Local packing, local relaxation and filling profiles for different wall chemistries should establish the accessible domain and residual wall response.
+The following checks are proposed diagnostics, with no sufficiency theorem for a molecular material. The hazard bound in §2 rules out this model for an acceleration at matched state, including the sign of the lubricated-pore salol effect [3]. Additional dynamics would be needed there. At a common temperature, compare pressures, density, composition and equilibrium history, including capillary pressure and any aging. If the state changes with radius one needs independently matched bulk references or an independently calibrated state correction. A measured immobile layer can alter the available geometry. It cannot be subtracted as a fixed thickness solely because that improves the collapse. Local packing, local relaxation and filling profiles for different wall chemistries should establish the accessible domain and residual wall response.
 
 In the geometric model both transforms must be independent of lag. The recovered measures must be nonnegative and satisfy the participation inequality. One pair of measures must predict the **local** one-point profiles, other radii, and preferably another geometry or a passivated surface at the same state. These are overidentifying tests. A failure precludes the proposed attribution without further physics. Even successful finite tests support a model-dependent inference, since cooperative shapes and the joint participation law also require calibration. The counterexample specifies exactly why correcting wall mobility alone is insufficient.
 
@@ -93,3 +104,5 @@ In the geometric model both transforms must be independent of lag. The recovered
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-011354/)
 
 C. Alba-Simionesco, [Organic Glass-Forming Liquids and the Concept of Fragility](https://comptes-rendus.academie-sciences.fr/physique/item/10.5802/crphys.148.pdf), for the dependence on thermodynamic path and the indirect character of dynamical lengths. [Dynamics of small-molecule glass formers confined in nanopores](https://pubmed.ncbi.nlm.nih.gov/21428631/) illustrates changes in the relaxation spectrum and its dependence on the probe. The identifiability construction and the paired pore transforms below are proposed here.
+
+[3] M. Arndt et al., [Length Scale of Cooperativity in the Dynamic Glass Transition](https://doi.org/10.1103/PhysRevLett.79.2077), Phys. Rev. Lett. 79, 2077 (1997), for the faster relaxation in lubricated nanopores.
