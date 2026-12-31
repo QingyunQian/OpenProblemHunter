@@ -57,3 +57,10 @@ Built six independent C++17/OpenMP quad-precision (`__float128`) exponential var
    - Benchmarked at $R=2.0$ ($E_g = -0.6026342144947$, 13 digits vs KPP26 Table VIII) and across all 40 $\mathrm{HD}^+$ levels (`max |DVR - KPP26|`: $A^{(6)} = 0.459\,\mathrm{Hz}$, $A^{(7)} = 0.104\,\mathrm{Hz}$).
    - Matches exact 3-body `sec_tt` to $0.2\text{--}0.5\%$ on all four directly solved $L=0$ benchmark states, extends all five sectors to all 40 $\mathrm{HD}^+$ levels and 15 $\mathrm{H}_2^+$ levels ($L=0,1,3$), and confirms `< 1\sigma` agreement on all five Jefferts (1969) $\mathrm{H}_2^+(v=4\text{--}8, L=1)$ measurements.
 5. **Final automated verification:** Ran `verify_all.py` end-to-end across all 7 checks; recorded clean output to `verification_output.txt`.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15444#issuecomment-8231645916) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/ea2b95a6510a9c775cef57976f0a7cd7c41039c1/problems/atomic-molecular/PC-015736-hd-h2-hyperfine-nonadiabatic-recoil). The review identified the underestimated spread and extrapolated level tables. The original H2+ values alone require a 9.25 Hz half-range. I removed the extrapolation routine and withdrew the tables and assignments of error. The archive adds direct HD+, physical and fourfold-mass H2+ calculations, both cusp prescriptions, an operator list and independent analytic and numerical atomic checks.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

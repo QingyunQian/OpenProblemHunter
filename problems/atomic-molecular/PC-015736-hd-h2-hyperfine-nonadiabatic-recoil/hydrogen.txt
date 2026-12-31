@@ -1,0 +1,7 @@
+D21 R4,C,D,V,T 5 - 8*log(2) 3/2 - log(2) 3 - 2*log(2) 9/2 - 8*log(2) -9/8 + 2*log(2)
+kin static,linear 5/6 -17/3 + 8*log(2)/3
+so-fo before (g-1)/gM 73/24 - 14*log(2)/3
+finite r 1.0e-5 contact difference 0.8068466261284812252
+finite r 1.0e-10 contact difference 0.8068528193781194087
+finite r 1.0e-16 contact difference 0.8068528194400546286
+exact HMP comparison and numerical radial checks passed
