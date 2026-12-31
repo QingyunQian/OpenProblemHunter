@@ -1,0 +1,109 @@
+====================================================================================
+PC-004347 FULL VERIFICATION & REPLAY SUITE
+Thermodynamic variational gap of a projected kagome single monopole (Nf = 8, 10, 12)
+====================================================================================
+
+[1] EXACT PLAQUETTE FLUXES, CLOSED-SHELL (P, AP) GAPS, SADDLE POINT P*, AND 1-LOOP (L = 4..16)
+   L  flux_err     gapD    zm_spl        dE0   chi*dEsp     -dVarP        dE* (dE*-dE0)L2       de1*   L*de1*
+   4   1.7e-16  1.23607  1.68e-03   0.046176   0.072187  -0.026011   0.054642   +0.135466  +0.060770 +0.24308
+   6   5.4e-16  0.84172  3.49e-07   0.037358   0.049366  -0.012008   0.041996   +0.166971  +0.039148 +0.23489
+   8   1.5e-15  0.63572  3.21e-12   0.030570   0.037699  -0.007130   0.033309   +0.175314  +0.027673 +0.22138
+  10   1.8e-15  0.51019  8.88e-16   0.025835   0.030565  -0.004729   0.027625   +0.178947  +0.021178 +0.21178
+  12   8.9e-16  0.42588  1.11e-16   0.022356   0.025723  -0.003366   0.023612   +0.180852  +0.017061 +0.20473
+  14   4.4e-16  0.36541  8.88e-16   0.019695   0.022213  -0.002518   0.020624   +0.181972  +0.014236 +0.19930
+  16   8.9e-16  0.31995  5.55e-16   0.017596   0.019550  -0.001954   0.018309   +0.182682  +0.012184 +0.19494
+
+[2] EXACT CONTINUUM DIRAC LIMIT (v_F, chi_inf, Epstein zeta + Landau levels)
+  Exact isotropic v_F        = 0.7071067811 (1/sqrt(2) = 0.7071067812)
+  zeta(-1/2)                 = -0.207886224977
+  E_LL * L (2 cones)         = 1.119902790831
+  Z_tri(-1/2; (0,1/2))       = 0.253477496659 (Ewald alpha-indep err=6.11e-16)
+  Exact L * dE_sp(L->inf)    = 1.478374104363
+  Bulk chi_inf (L=120)       = 0.2213842820
+  Exact c1^(0)=chi_inf*dE_sp = 0.3272887897
+
+[3] 1-LOOP ANALYTIC DERIVATIVE VERIFICATION (L=4 AT SADDLE POINT P*)
+  |df1|=1.67e-10, |df2|=8.16e-10, |dS2|=5.79e-09 [PASS]
+
+[4] LIVE C++ COMPILATION, EXACT L=2 ENUMERATION vs VMC, AND L=4 SPOT-CHECK
+  L=2 Nf=2 D : exact_ED=1.664134, live_VMC=1.660027+/-0.006985 (z=-0.59) [PASS]
+  L=2 Nf=2 M0: exact_ED=1.812905, live_VMC=1.808962+/-0.006022 (z=-0.65) [PASS]
+  L=2 Nf=2 M1: exact_ED=3.245356, live_VMC=3.248282+/-0.012982 (z=+0.23) [PASS]
+  Particle-hole invariance (+H0 vs -H0) at L=2 Nf=2: |E(+)-E(-)|=0.00e+00 [PASS]
+  Live L=4 Nf= 8: dE/Nf^2=0.06569+/-0.00441 vs 1-loop=0.06224 (z=+0.78) [PASS]
+  Live L=4 Nf=10: dE/Nf^2=0.06387+/-0.00377 vs 1-loop=0.06072 (z=+0.84) [PASS]
+  Live L=4 Nf=12: dE/Nf^2=0.06066+/-0.00289 vs 1-loop=0.05971 (z=+0.33) [PASS]
+
+[5] COMPLETE 117-RUN EXACT GUTZWILLER VMC ARCHIVE & SCALING ANALYSIS
+  Loaded 117 archived independent VMC runs.
+  Benchmark L=4 Nf=2 Dirac Heisenberg energy/site = -0.42943 +/- 0.00008 (ref: ~ -0.429)
+
+  L=4 Large-Nf convergence check (dE/Nf^2 vs dE* + de1*/Nf):
+    Nf= 8: VMC=0.06223+/-0.00051  exact_1loop=0.06224  diff=-0.00001 (-0.01sig)
+    Nf=10: VMC=0.06074+/-0.00045  exact_1loop=0.06072  diff=+0.00002 (+0.05sig)
+    Nf=12: VMC=0.05917+/-0.00039  exact_1loop=0.05971  diff=-0.00054 (-1.38sig)
+    Nf=20: VMC=0.05628+/-0.00086  exact_1loop=0.05768  diff=-0.00140 (-1.63sig)
+    Nf=40: VMC=0.05580+/-0.00064  exact_1loop=0.05616  diff=-0.00037 (-0.57sig)
+
+  --- Production Summary & Scaling Fits: Nf = 8 ---
+    L= 4: dE_min= 3.983+/-0.033 | dE_sym= 3.983+/-0.033 | dE_sym/Nf^2=0.06223(0.00051) | 1-loop=0.06224
+    L= 6: dE_min= 2.848+/-0.072 | dE_sym= 2.866+/-0.063 | dE_sym/Nf^2=0.04478(0.00099) | 1-loop=0.04689
+    L= 8: dE_min= 2.293+/-0.123 | dE_sym= 2.297+/-0.110 | dE_sym/Nf^2=0.03590(0.00172) | 1-loop=0.03677
+    L=10: dE_min= 1.899+/-0.266 | dE_sym= 2.019+/-0.235 | dE_sym/Nf^2=0.03154(0.00368) | 1-loop=0.03027
+    L=12: dE_min= 1.490+/-0.548 | dE_sym= 1.927+/-0.468 | dE_sym/Nf^2=0.03011(0.00730) | 1-loop=0.02574
+    L=14: dE_min=-0.065+/-1.130 | dE_sym= 0.660+/-0.996 | dE_sym/Nf^2=0.01031(0.01557) | 1-loop=0.02240
+    [literal min(M0,M1)]
+      Linear    : dE_inf=+0.5467+/-0.1557 | chi2/dof=2.20/4 | AIC=6.20
+      Quad-zero : c1/Nf2=0.3096+/-0.0166, c2/Nf2=-0.2428+/-0.0685 | chi2/dof=1.95/4 | AIC=5.95
+      Quad-free : dE_inf=+0.1422+/-0.7781 (0.18sig) | chi2/dof=1.92/3 | AIC=7.92
+      1-loop res: const=-0.00047+/-0.00045 (chi2=5.56/5) | 0-param chi2=6.67/6
+    [symmetry-pooled M0/M1]
+      Linear    : dE_inf=+0.6311+/-0.1397 | chi2/dof=1.06/4 | AIC=5.06
+      Quad-zero : c1/Nf2=0.3168+/-0.0148, c2/Nf2=-0.2719+/-0.0615 | chi2/dof=1.91/4 | AIC=5.91
+      Quad-free : dE_inf=+0.6291+/-0.6852 (0.92sig) | chi2/dof=1.06/3 | AIC=7.06
+      1-loop res: const=-0.00045+/-0.00044 (chi2=4.86/5) | 0-param chi2=5.94/6
+
+  --- Production Summary & Scaling Fits: Nf = 10 ---
+    L= 4: dE_min= 6.074+/-0.045 | dE_sym= 6.074+/-0.045 | dE_sym/Nf^2=0.06074(0.00045) | 1-loop=0.06072
+    L= 6: dE_min= 4.584+/-0.096 | dE_sym= 4.595+/-0.082 | dE_sym/Nf^2=0.04595(0.00082) | 1-loop=0.04591
+    L= 8: dE_min= 3.391+/-0.155 | dE_sym= 3.409+/-0.136 | dE_sym/Nf^2=0.03409(0.00136) | 1-loop=0.03608
+    L=10: dE_min= 2.065+/-0.357 | dE_sym= 2.241+/-0.300 | dE_sym/Nf^2=0.02241(0.00300) | 1-loop=0.02974
+    L=12: dE_min= 1.988+/-0.593 | dE_sym= 2.236+/-0.525 | dE_sym/Nf^2=0.02236(0.00525) | 1-loop=0.02532
+    L=14: dE_min= 0.773+/-1.894 | dE_sym= 2.326+/-1.707 | dE_sym/Nf^2=0.02326(0.01707) | 1-loop=0.02205
+    [literal min(M0,M1)]
+      Linear    : dE_inf=+0.8976+/-0.2031 | chi2/dof=14.43/4 | AIC=18.43
+      Quad-zero : c1/Nf2=0.3163+/-0.0140, c2/Nf2=-0.2923+/-0.0577 | chi2/dof=8.33/4 | AIC=12.33
+      Quad-free : dE_inf=-2.6468+/-1.0000 (2.65sig) | chi2/dof=1.32/3 | AIC=7.32
+      1-loop res: const=-0.00027+/-0.00039 (chi2=9.39/5) | 0-param chi2=9.87/6
+    [symmetry-pooled M0/M1]
+      Linear    : dE_inf=+0.9829+/-0.1784 | chi2/dof=14.94/4 | AIC=18.94
+      Quad-zero : c1/Nf2=0.3212+/-0.0121, c2/Nf2=-0.3115+/-0.0507 | chi2/dof=7.56/4 | AIC=11.56
+      Quad-free : dE_inf=-2.1020+/-0.8649 (2.43sig) | chi2/dof=1.65/3 | AIC=7.65
+      1-loop res: const=-0.00025+/-0.00037 (chi2=7.99/5) | 0-param chi2=8.45/6
+
+  --- Production Summary & Scaling Fits: Nf = 12 ---
+    L= 4: dE_min= 8.520+/-0.056 | dE_sym= 8.520+/-0.056 | dE_sym/Nf^2=0.05917(0.00039) | 1-loop=0.05971
+    L= 6: dE_min= 6.473+/-0.121 | dE_sym= 6.473+/-0.105 | dE_sym/Nf^2=0.04495(0.00073) | 1-loop=0.04526
+    L= 8: dE_min= 5.182+/-0.207 | dE_sym= 5.243+/-0.182 | dE_sym/Nf^2=0.03641(0.00127) | 1-loop=0.03561
+    L=10: dE_min= 4.016+/-0.524 | dE_sym= 4.203+/-0.419 | dE_sym/Nf^2=0.02919(0.00291) | 1-loop=0.02939
+    L=12: dE_min= 4.227+/-0.873 | dE_sym= 4.663+/-0.726 | dE_sym/Nf^2=0.03238(0.00504) | 1-loop=0.02503
+    L=14: dE_min= 4.662+/-2.026 | dE_sym= 5.578+/-1.829 | dE_sym/Nf^2=0.03874(0.01270) | 1-loop=0.02181
+    [literal min(M0,M1)]
+      Linear    : dE_inf=+2.0437+/-0.2662 | chi2/dof=2.61/4 | AIC=6.61
+      Quad-zero : c1/Nf2=0.3369+/-0.0125, c2/Nf2=-0.4011+/-0.0516 | chi2/dof=1.25/4 | AIC=5.25
+      Quad-free : dE_inf=+0.4334+/-1.3582 (0.32sig) | chi2/dof=1.15/3 | AIC=7.15
+      1-loop res: const=-0.00044+/-0.00034 (chi2=1.72/5) | 0-param chi2=3.36/6
+    [symmetry-pooled M0/M1]
+      Linear    : dE_inf=+2.1428+/-0.2341 | chi2/dof=3.22/4 | AIC=7.22
+      Quad-zero : c1/Nf2=0.3408+/-0.0110, c2/Nf2=-0.4168+/-0.0457 | chi2/dof=3.82/4 | AIC=7.82
+      Quad-free : dE_inf=+1.2630+/-1.1534 (1.09sig) | chi2/dof=2.62/3 | AIC=8.62
+      1-loop res: const=-0.00035+/-0.00033 (chi2=5.24/5) | 0-param chi2=6.39/6
+
+  Combined zero-parameter 1-loop chi2 across all 18 points: sym=20.78/18, min=19.90/18
+
+[6] EXACT GAPLESS 1-LOOP CURVE: LINEAR-FIT ARTIFACT DIAGNOSTIC (L = 6, 8, 10, 12, 16)
+  Nf= 8: Linear fake dE_inf=+0.2600 (max|res|=0.0266) vs Quad-zero c1/Nf2=0.33642, c2/Nf2=-0.33232 (max|res|=0.00665)
+  Nf=10: Linear fake dE_inf=+0.4174 (max|res|=0.0426) vs Quad-zero c1/Nf2=0.33206, c2/Nf2=-0.34141 (max|res|=0.01078)
+  Nf=12: Linear fake dE_inf=+0.6118 (max|res|=0.0624) vs Quad-zero c1/Nf2=0.32914, c2/Nf2=-0.34747 (max|res|=0.01590)
+
+ALL VERIFICATION CHECKS PASSED.
