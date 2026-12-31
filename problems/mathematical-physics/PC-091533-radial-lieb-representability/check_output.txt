@@ -1,0 +1,3 @@
+power 3/4 radial coefficient 21/16
+power -1/2 radial coefficient -1/4
+Wronskian, normalization, modulation and hydrogenic cusp passed
