@@ -1,0 +1,25 @@
+quadrature 12
+         reference  1.66658416  delta vs all  -0.0480842
+        CA=0 mag=0  1.70978169  delta vs all  -0.0048867
+        CA=0 mag=1  1.70667854  delta vs all  -0.0079899
+        CA=1 mag=0  1.71777902  delta vs all  +0.0031106
+        CA=1 mag=1  1.71466840  delta vs all  +0.0000000
+         restore A  1.72660764  delta vs all  +0.0119392
+         restore B  1.70876238  delta vs all  -0.0059060
+         restore C  1.68856518  delta vs all  -0.0261032
+         restore D  1.73036685  delta vs all  +0.0156984
+         restore E  1.67991456  delta vs all  -0.0347538
+      restore F_HT  1.70484051  delta vs all  -0.0098279
+quadrature 24
+         reference  1.66658416  delta vs all  -0.0475861
+        CA=0 mag=0  1.70928439  delta vs all  -0.0048859
+        CA=0 mag=1  1.70618171  delta vs all  -0.0079885
+        CA=1 mag=0  1.71728041  delta vs all  +0.0031102
+        CA=1 mag=1  1.71417025  delta vs all  +0.0000000
+         restore A  1.72610931  delta vs all  +0.0119391
+         restore B  1.70826554  delta vs all  -0.0059047
+         restore C  1.68807049  delta vs all  -0.0260998
+         restore D  1.72986451  delta vs all  +0.0156943
+         restore E  1.67942146  delta vs all  -0.0347488
+      restore F_HT  1.70484051  delta vs all  -0.0093297
+quadrature maximum difference 0.0005023391846472602

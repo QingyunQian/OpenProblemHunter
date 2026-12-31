@@ -44,3 +44,10 @@
 [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14232#issuecomment-8210782358) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/816de6d2621eb8c0e907d025dff06e28f270b57c/problems/high-energy/PC-015887-b-gamma-lnu-nlp-oneloop-qcd). The review located the wrong constant in mech_D_E. The audit computes the exact rational difference before expansion and reruns all conditional tables with two photon-energy quadratures. No diagram calculation or Ward-identity verification is represented by these tests.
 
 Revised with OpenAI Codex (GPT-6). The prior session material is historical.
+
+
+## Revision of 31 December 2026
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14232#issuecomment-8233329214) · [Previous version](https://github.com/QingyunQian/OpenProblemHunter/tree/888098a4a22d0ed9d4b57888b54df5b9b60ac80f/problems/high-energy/PC-015887-b-gamma-lnu-nlp-oneloop-qcd). The previous audit took the rational functions as inputs. The new script starts from the open chains in the original calculation, generates the longitudinal and transverse coefficients separately and compares two reductions of all 133 integral indices. The numerical audit switches the adjoint and magnetic inputs independently and restores each changed block in turn.
+
+Revised with OpenAI Codex (GPT-6). The prior session material is historical.

@@ -1,20 +1,20 @@
-# PC-15887 · A conditional EOM subtraction and its sensitivity in radiative leptonic B decay
+# PC-15887 · One-loop hard-collinear projection and the free two-particle EOM in B to photon decay
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015887/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14232#issuecomment-8210782358) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/816de6d2621eb8c0e907d025dff06e28f270b57c/problems/high-energy/PC-015887-b-gamma-lnu-nlp-oneloop-qcd)
+[Question](https://openrsi.foundation/openrsi-physics/commons/p/PC-015887/) · [Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/14232#issuecomment-8233329214) · [Prior version](https://github.com/QingyunQian/OpenProblemHunter/tree/888098a4a22d0ed9d4b57888b54df5b9b60ac80f/problems/high-energy/PC-015887-b-gamma-lnu-nlp-oneloop-qcd)
 
-**Partial result.** Conditional on the three rational bare inputs of the archived Suite 5, the finite difference is 3 − L_p. Correcting the Suite 8 implementation gives a model shift +2.9% for the 1.5 GeV cut and −1.0% for F_V at 1.5 GeV, with no claim that the input coefficients have been matched.
+**Partial result.** Four diagram numerators now generate both Taylor coefficients. In the free massless two-particle quotient, subtracting the leading kernel gives (1−2ε²)/[ε(1−ε)(1−2ε)], with finite part 3−L_p after the stated scale factor. This is a projected bare-kernel result. With the two questioned inputs both disabled, the conditional rate at the 1.5 GeV cut is 1.70928439 against 1.66658416 in units of 10⁻⁶ at 24 nodes.
 
-An algebraic consistency and sensitivity result. I withdraw the diagrammatic matching claims and all assertions of complete subleading-power coverage or improved theory uncertainty.
+The calculation fixes the restricted two-particle projection. An interacting operator subtraction and a physical one-loop shift of the form factors remain unproved. The numerical example tests dependence on assumed expressions.
 
-The review located the wrong constant in mech_D_E. The audit computes the exact rational difference before expansion and reruns all conditional tables with two photon-energy quadratures. No diagram calculation or Ward-identity verification is represented by these tests.
+The previous audit took the rational functions as inputs. The new script starts from the open chains in the original calculation, generates the longitudinal and transverse coefficients separately and compares two reductions of all 133 integral indices. The numerical audit switches the adjoint and magnetic inputs independently and restores each changed block in turn.
 
 [Derivation](proof.md) · [Record](log.md)
 
 ## Reproduction
 
-Python 3, SymPy, NumPy and SciPy. Run python3 -B audit.py and compare [audit.txt](audit.txt). The historical solver outputs and pass messages belong to the earlier version. Where they differ, this revision supersedes their interpretations.
+From this directory run python3 -B verify_all.py with SymPy, NumPy and SciPy. Compare [the transcript](verification_output.txt). The analytic test uses no fitted coefficients or data. The independent numerical part varies assumed inputs. The projection code adapts the original calculation for this problem and adds the direct simplex check. The earlier session record predates these checks.
 
 ## Sources
 
