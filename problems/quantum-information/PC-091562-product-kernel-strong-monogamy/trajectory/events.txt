@@ -1,0 +1,8 @@
+2026-12-31 09:01:54–09:01:58 UTC | Read PC-91562 and its references. The catalogue listed free status and no previous issue-title match.
+After 09:08:13 UTC | Searched four-qubit strong monogamy, the 3/2 power and known counterexamples. Read arXiv 1604.03419 and 2606.21950. Checked the most relevant alternative bounds in arXiv 2602.10668 and the discussion of squared residuals in arXiv 2002.00701.
+After 09:09:34 UTC | Searched for Schmidt rank, tree states, concurrence factorization, product kernels and strong monogamy. Checked arXiv 1405.3989, the convex roof in quant-ph/9709029 and the quartic in quant-ph/9907047. Found no matching kernel theorem in the inspected references.
+2026-12-31 09:13:35–09:13:41 UTC | Checked the problem card and the 100 latest GitHub issues in all states through #15864. No PC-91562 or three-tangle title match.
+After 09:13:41 UTC | Derived a stability estimate for an arbitrary fourth slice and chose a rank-three equality example and a full-rank strict example.
+2026-12-31 09:15:43 UTC | The first standalone exact check passed. The formal discriminant agrees with the CKW polynomial. All three balanced ranks are three and four respectively for the two examples. The full-rank bound divided by the one-tangle equals 1415/1539.
+2026-12-31 09:17:28 UTC | Remote CPU, python3 91562_verify.py
+2026-12-31 09:17:28 UTC | Verification completed successfully.

@@ -1,0 +1,3 @@
+swap slack leading minors 677504/2640625 8684928/66015625
+trace preservation and all 9 input matrix units passed
+PASS

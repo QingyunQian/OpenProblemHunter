@@ -1,0 +1,4 @@
+Formal quartic and zero-slice identity verified
+Ranks [3, 3, 3] each C 4/19 each R 8/19 squared residual 0
+Ranks [4, 4, 4] bound / one-tangle 1415/1539
+PASS
