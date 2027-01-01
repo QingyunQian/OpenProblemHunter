@@ -1,0 +1,18 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 cold_bank.py with NumPy and SciPy. The first line checks full dynamics versus the covariance solution. The sweep is illustrative.
+
+full 8-dimensional density vs covariance, max error 6.941731994460721e-17
+loss 0.000  stop 1.55597082  ground 0.945405949
+loss 0.050  stop 1.56830123  ground 0.945346351
+loss 0.400  stop 1.66191356  ground 0.944911312
+loss 1.000  stop 1.86010649  ground 0.944083925
+loss 3.000  stop 3.00000000  ground 0.939363173
+loss 4.060  stop 3.00000000  ground 0.927030211
+loss 6.000  stop 3.00000000  ground 0.897054392
+loss 10.000  stop 3.00000000  ground 0.844028075
+
+Proof checks
+
+Compared the eight-level master equation to the covariance integral for a detuned mixed helper bank, including parity factors. Checked the first-zero formula at critical damping and the strict-loss argument beyond the earlier stop.

@@ -1,0 +1,22 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 ribbon.py with SciPy. Substitution u = −log x removes the origin singularity. The omitted tail above 75 is bounded by the integral of (1+u) exp(−u).
+
+core 0.00 multiplier 1.2500000 H rates / reference for 1.7,2.0 eV 7.2496e-08 3.9845e-09
+core 0.05 multiplier 1.2896273 H rates / reference for 1.7,2.0 eV 5.3531e-09 1.8576e-10
+core 0.10 multiplier 1.3270171 H rates / reference for 1.7,2.0 eV 4.5793e-10 1.0297e-11
+core 0.20 multiplier 1.4106934 H rates / reference for 1.7,2.0 eV 1.8669e-12 1.5897e-14
+core 0.25 multiplier 1.4599857 H rates / reference for 1.7,2.0 eV 7.3011e-14 3.5088e-16
+core 0.30 multiplier 1.5163413 H rates / reference for 1.7,2.0 eV 1.7945e-15 4.4843e-18
+core 0.40 multiplier 1.6591524 H rates / reference for 1.7,2.0 eV 1.4977e-19 7.136e-23
+core 0.50 multiplier 1.8664534 H rates / reference for 1.7,2.0 eV 1.7996e-25 7.7347e-30
+target 3.5 from 2.0 needs c=0.4489317. activation rate ratio 6.326e-26
+target 3.5 from 1.7 needs c=0.5643810. activation rate ratio 5.772e-31
+target 4.2 from 2.0 needs c=0.5757699. activation rate ratio 1.101e-37
+target 4.2 from 1.7 needs c=0.6537720. activation rate ratio 1.004e-42
+J(0) 0.548222889255596
+
+Proof checks
+
+Verified the infinite-line minimum, fixed absolute cutoff, monotonicity after log substitution and inversion at all four reported energy endpoints.
