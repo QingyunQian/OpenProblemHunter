@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the single annihilator, occupation and higher normal-product recursion, the sign of the Hamiltonian inversion and the direction of micromotion composition. A diagonal constant drive returns its original rates. With a vanishing margin the inverse noise step gives no positivity guarantee.
