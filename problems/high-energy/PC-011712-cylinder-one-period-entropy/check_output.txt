@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The two radial null coordinates cover precisely the diamond. The two-level transfer has unit determinant and half-trace cosh(λa) cosh(λb). The fourth angular moment contributes 1/64 and the Hessian contributes 1/2. Direct expansion of the AdS area gives the same log term after the stress-tensor normalization. This does not determine the finite entropy.

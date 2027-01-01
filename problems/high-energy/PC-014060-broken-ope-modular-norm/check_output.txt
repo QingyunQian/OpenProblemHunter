@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The type-I norm uses the quarter powers on both sides and its dual uses the opposite powers. Multiplying the scalar insertion by R to its dimension normalizes it against the radial conjugate. The full radial tail contracts by (S/R)^D before applying the broken-state functional. Truncation precedes the large-charge limit. The indispensable domain and boundedness assumptions remain explicit.

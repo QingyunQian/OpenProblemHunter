@@ -1,0 +1,19 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 swarm.py with NumPy and SciPy. The pair integrals use Laguerre and Legendre rules of order 20 and 36. The max change column is the maximum absolute difference in the preceding four statistics. It is a convergence diagnostic, not an interval enclosure. The vertical density test uses order 36. Polarization is sampled at stationarity with the printed model parameters and fixed seeds.
+
+critical first zero / side 0.4963002257345886
+N, zero, rms radius, kx, kz 56 3.486936 9.499151 0.064759 0.039902 max change 3.685422634003288e-05
+polarization mean, standard error 0.22441272802282528 0.0013131195821847286
+scaled vertical densities at centers and midpoints [0.374558 0.087564 0.341693 0.112202 0.305297]
+N, zero, rms radius, kx, kz 72 3.570449 10.275134 0.055469 0.034011 max change 6.733331977182289e-05
+polarization mean, standard error 0.1983040179311902 0.0011726384056520735
+scaled vertical densities at centers and midpoints [0.392518 0.076278 0.355058 0.102568 0.315162]
+N, zero, rms radius, kx, kz 96 3.663569 11.252027 0.046355 0.028287 max change 0.00011229321155870053
+polarization mean, standard error 0.17226345742402271 0.0010074534299444602
+scaled vertical densities at centers and midpoints [0.4127   0.064581 0.369851 0.092364 0.325789]
+
+Proof checks
+
+In a mode the three rescaled coordinates have equal invariant variances. The first zero uses the correlation after subtracting the instantaneous mean. The laboratory distance integral and five-point vertical density check were evaluated at three sizes. In the field limit the displacement variance exponent is 69/35, below two. The radial polynomial crosses at 0.49630, with the smaller positive terms already absent.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The displayed sewing indeed gives u(−x) times the conjugate of u(x) equal to e^(−ix) I. The real and quaternionic endpoint ranks have factors 1 and 2. An interior loop has even reflected winding, while the displayed half-path changes phase by π. The endpoint parity detects η in degrees −1 and −5. The two- and three-dimensional groups follow by enumerating subset shifts.
