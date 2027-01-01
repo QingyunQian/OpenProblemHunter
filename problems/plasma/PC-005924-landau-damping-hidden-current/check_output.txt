@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked that the change to logarithmic perpendicular energy preserves passive transport and that all integer powers of perpendicular energy annihilate the periodic odd tag. Only the common marginal requires nonlinear damping. The signed current uses the causal kernel tG(t) with norm less than one, giving the strictly positive response. I checked the displacement bound used in passing to a fixed Gaussian detector and the reflection argument for equal entropies.

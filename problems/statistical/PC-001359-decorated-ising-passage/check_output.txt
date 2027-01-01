@@ -1,0 +1,17 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 check_decorations.py using the Python standard library with assertions enabled. Displayed decimals are rounded only after the exact checks.
+
+q = 2 probabilities 0.459714008 0.016258282
+q = 4 probabilities 0.222923777 0.218516604
+q = 6 probabilities 0.249857644 0.249851578
+q = 16 probabilities 0.779453659 0.779453659
+q = 2 mean b, mean d 0.237986145 1.991501201
+q = 4 mean b, mean d 0.220720190 1.816042343
+q = 6 mean b, mean d 0.249854611 1.631564447
+All brackets and strict margins verified in rational arithmetic.
+
+Proof checks
+
+I checked the temperature-independent energy tables at q=1, the two phases at q=8, and the conditioning of edge marks in the squared-density calculation. A stale edge survives both histories only when both endpoints are untouched in both. The auxiliary rational test checks the four preparation and bath brackets, the coupling upper bounds and the two strict comparison margins separately.
