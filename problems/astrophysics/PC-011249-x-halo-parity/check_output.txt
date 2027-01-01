@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The curl construction removes the apparent midplane singularity from the observed volume. Reflection changes the intrinsic polarization angle by π while preserving both the intensity and Faraday phase. The reported 1.9 kpc is a half wavelength. The slab slope is half the background depth. Differentiating the shear displacement along a field line gives exactly the requested line-of-sight field.

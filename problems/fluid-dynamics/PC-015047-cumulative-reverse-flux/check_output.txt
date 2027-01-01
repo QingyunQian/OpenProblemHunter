@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The stress-free boundary conditions kill both boundary terms in the weighted fourth-order identity. The k≤1 trace uses mean-zero v′. For k>1 both short-interval estimates have constants independent of horizontal period. The K integral of the differentiated weight is 1/(cz²), giving the logarithm only above the small-layer cutoff. The choice l=2/N then gives the fourth-power condition.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+At the crossing the real part of the inverse root derivative is positive. The chosen multiplier cancels the derivative at the first phase π. The high-frequency envelope estimate uses q of order δ⁻². Outside the odd harmonic windows the real part is uniformly positive, and the cutoff derivative gives two point masses controlled in the weighted L² estimate. No three frequencies in the windows can sum to zero.
