@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The two joint swaps have a common positive eigenvector supported on the mismatched pairs. Projecting the real Gram matrix along the third branch and choosing antiparallel residuals saturates both the missing overlap bound and the fidelity bound. Substitution at q=1 gives unity and at q=2/3 gives 1/9.

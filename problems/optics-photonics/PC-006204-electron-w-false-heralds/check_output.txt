@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Final emitter patterns have orthogonal electron strings for different initial sites. The generating function at f=0 recovers the true yield. The logarithmic derivative gives a unique positive optimum. In the pair estimator, half the trials times the reciprocal pair count times N−1 gives the required coefficient 1/N for each exchange observable.

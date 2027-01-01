@@ -1,0 +1,30 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 onset.py with the standard library. All numerical results are generated for the stated model. The program uses no observed waveforms.
+
+T 5 exponents at 1,2,3 percent [1.158, 1.209, 1.423]
+T 10 exponents at 1,2,3 percent [1.366, 2.002, 3.192]
+T 15 exponents at 1,2,3 percent [1.737, 3.349, 5.771]
+T 20 exponents at 1,2,3 percent [2.316, 5.037, 9.117]
+T 25 exponents at 1,2,3 percent [3.023, 7.062, 13.257]
+N 10 lag 0 exponent at 10s, 3% 3.191740629671239
+N 10 lag 0.02 exponent at 10s, 3% 2.7360286528058504
+N 40 lag 0 exponent at 10s, 3% 1.55962383848911
+T 5 matching rms (%) at f/Q .01 and .05 for 2,3,4 [4.301, 5.949, 7.31, 2.835, 4.961, 6.48]
+T 10 matching rms (%) at f/Q .01 and .05 for 2,3,4 [1.998, 2.857, 3.555, '-', 1.718, 2.657]
+T 15 matching rms (%) at f/Q .01 and .05 for 2,3,4 [1.222, 1.824, 2.302, '-', '-', 1.303]
+T 20 matching rms (%) at f/Q .01 and .05 for 2,3,4 [0.824, 1.305, 1.674, '-', '-', '-']
+T 25 matching rms (%) at f/Q .01 and .05 for 2,3,4 [0.567, 0.992, 1.296, '-', '-', '-']
+5-20 s secant 0.01 0 1.3399270106370396
+5-20 s secant 0.01 0.01 1.4804952043762163
+5-20 s secant 0.01 0.02 2.3625731571310125
+5-20 s secant 0.01 0.03 3.8437289116427986
+5-20 s secant 0.05 0 2.6996350531851974
+5-20 s secant 0.05 0.01 2.8402032469243745
+5-20 s secant 0.05 0.02 3.7222811996791707
+5-20 s secant 0.05 0.03 5.203436954190957
+
+Proof checks
+
+Two independent angular components yield one reciprocal factor per cosine mode. The mean delay is β/6 and the original sample at the pick has zero regression weight. The square-root power derivative cancels the factor two from T². The script tests this derivative, local inverse examples and window changes.

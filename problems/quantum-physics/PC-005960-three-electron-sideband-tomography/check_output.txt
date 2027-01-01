@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The phase bit cancels diagonal terms. Bessel symmetry and recurrence yield the factor 4 J₁²/z. Counting the 63 full and 15 comparison coefficients gives the two union bounds. In the noisy GHZ example the partial transpose has just one potentially negative eigenvalue. Twice the stated radius is smaller than 3/8, as needed for the positive lower endpoint on the simultaneous good event.
