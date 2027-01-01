@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The axial field is exactly the rotational Killing field of the frozen cut. Integration of the momentum constraint fixes the normalization, while axial covariance eliminates the other charges. The antisymmetric connection contribution gives the moving-source coefficient −2 in the relative orbital formula. Transforming the norm cancels both boost terms and the scalar potential. A spin along the initial separation has a transverse residual proportional to sin(2f) before correcting the boost. This tests instantaneous direction independently of accumulated rotation.
