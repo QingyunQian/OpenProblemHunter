@@ -1,0 +1,20 @@
+n=2 meshes=4 full quadratic rank=1
+  right depth <=0 matrices=3 / 6
+  right depth <=1 matrices=6 / 6
+n=3 meshes=16 full quadratic rank=3
+  right depth <=0 matrices=141 / 168
+  right depth <=1 matrices=168 / 168
+n=4 meshes=128 full quadratic rank=6
+  right depth <=0 matrices=5572 / 20160
+  right depth <=1 matrices=17270 / 20160
+  right depth <=2 matrices=20154 / 20160
+  right depth <=3 matrices=20160 / 20160
+n=5 meshes=2048 full quadratic rank=10
+  right depth <=0 matrices=2454350 / 9999360
+  right depth <=1 matrices=9804055 / 9999360
+  right depth <=2 matrices=9999360 / 9999360
+n=6 meshes=65536 full quadratic rank=15
+  direct plane triples=19494815
+  input layer maps=43
+  plane triples=93327360 missing=0 direct/one-layer/fallback=19494815 73810058 22487
+All checks passed.

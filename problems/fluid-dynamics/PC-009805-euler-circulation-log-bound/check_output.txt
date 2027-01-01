@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Radial integration by parts uses the signed disk integral before taking absolute values. The geometric summation of the high-amplitude contribution requires p>1. The multiplier contributes 2^{-j} and the cubed block weight converts to 2^{-2j}, exactly canceled by the envelope. The weight ratio bound allows the flux convolution. Divergence of the reciprocal weights yields one common subsequence in integrated total variation.

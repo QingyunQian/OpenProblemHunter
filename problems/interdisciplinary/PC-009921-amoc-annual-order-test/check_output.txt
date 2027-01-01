@@ -1,0 +1,36 @@
+No checking program for this problem (expert review).
+Two conditional prediction tests were run on a remote CPU. It is not an official checker.
+
+Run python3 annual.py on the specified branch files. For each run r1 denotes the lag-one residual correlation from the best Gaussian cubic fit on the scoring segment. Log ratios for separate orders use lag counts 1,2,5,10,20. Threshold components use the three training quartiles in order.
+
+numpy 2.4.3 h5py 3.16.0
+0600 fb43288430a3e93080ff73e259b234008923a28a700d0b43a7c9c8c440b30346
+score window 767 1100 n 334 r1 0.009803 logE 6.066256 order logE -0.947328
+AR log ratios: -15.33474 -17.44131 1.12717 7.67178 1.67543
+1500 2338a0f00b885374c96eded2b25f8d8932377dff973dfb457578f72def2ae080
+score window 1667 2000 n 334 r1 0.027461 logE 10.945495 order logE 1.525867
+AR log ratios: -20.18691 -21.11457 6.30066 11.98035 11.72285
+order components 1 -9.5345135 -22.3323160 -19.4629078
+order components 2 -8.2594202 -19.5060067 -14.7883845
+order components 5 -2.3459733 -7.9670544 3.1593240
+order components 10 0.6086801 -0.6384149 19.8062068
+order components 20 1.9343283 -1.6594644 17.9957268
+1550 74a3ec22a4ed1c87c6cb8502104060f2e56cecea1103a229f9863ecda18d44ad
+score window 1717 2050 n 334 r1 -0.106932 logE 41.464094 order logE 17.249654
+AR log ratios: -15.87083 -10.23884 21.40104 42.72846 41.84195
+1600 ca1277c38399da5a2e64cb614c8e51cbe9b027bab3a42a61d07497cb6e1d039f
+score window 1634 1700 n 67 r1 0.032407 logE -8.760206 order logE -1.762155
+AR log ratios: -14.20490 -14.41797 -10.09873 -7.20629 -40.79290
+1650 be8bdffdb25d8623d670aa0dbded9bf92bf94276c0d5165fe7341638c88190dd
+score window 1684 1750 n 67 r1 0.030807 logE -6.133966 order logE -3.303146
+AR log ratios: -10.83980 -11.23586 -9.27938 -4.53623 -41.36017
+1700 ee48f5d88a9e7d15091c1315cc8dcca5d937f98236e0299807cca10b3c822b12
+score window 1734 1800 n 67 r1 -0.286914 logE -4.429149 order logE -2.601322
+AR log ratios: -15.72920 -11.08515 -2.82000 -13.12947 -69.06883
+QE b48e26fb08f045c3fd53ee7ef1b9b9a53c61ae5501ef85fcda0729f97cbbb71e
+score window 567 1700 n 1134 r1 -0.007842 logE 40.931580 order logE -
+AR log ratios: -216.71687 -164.55445 -22.65318 41.92944 41.75905
+
+Proof checks
+
+The null likelihood uses the entire scoring sample but the alternative updates only after prediction. The first third supplies standardization and quantiles. The unrestricted cubic design matrices have full column rank. On the constant-forcing branches the Bernoulli maxima agree between adjacent pooling and the minimum-prefix method. The direct-state observation and constant-forcing restrictions are essential.

@@ -1,0 +1,48 @@
+No checking program for this problem (expert review).
+A matched block analysis was run on a remote CPU. It is not an official checker.
+
+Run python3 contrasts.py in the same directory as the three cited data files. Output columns for the main site rows are width, pair, interval, n, early agreements, late agreements, gains, losses, gain tail, late tail, then two mean squares and a cross product for early and late blocks. See contrasts.csv for detailed results.
+
+GICC05modelext_GRIP_and_GISP2_and_resampled_data_series_Seierstad_et_al._2014_version_10Dec2014-2.xlsx 30564ea58bf61f610023b4a41f3956cd682e26bf1ae3624fa93ba2c421e8661c
+NGRIP_d18O_and_dust_5cm.xlsx 4fb2b4d6cce7c02c40b3d05812526b71bc7bd972945093e8dd7a798f949b3321
+NEEM_d18O.tab f4b823e9b4f2a919a6e1f7233bd1bdb4f3d2ffc54b814d4fead666388cb81cf6
+10 NE 1 208 105 112 55 48 0.277301 0.149148 3.09516 3.60115 0.110107 3.50292 3.68402 0.360746
+10 NE 6 22 11 14 6 3 0.253906 0.143139 1.93524 3.70838 0.89943 4.74828 2.49717 -0.092079
+10 NE 12 54 28 24 13 17 0.819203 0.829555 1.79855 1.89865 -0.179018 2.17402 2.89442 -0.347462
+10 NE all 713 369 389 182 162 0.152818 0.00823902 2.64055 3.15353 0.0599256 3.07197 3.16996 0.22187
+20 NG all 347 208 200 79 87 0.757522 0.0025862 1.52567 1.23656 0.210556 1.77236 1.30116 0.232918
+20 NI all 336 177 180 84 81 0.438165 0.104752 1.50599 0.938349 0.0513265 1.77647 1.08975 0.181686
+20 NE all 349 158 182 95 71 0.0369595 0.226831 1.52256 1.74223 -0.086817 1.76569 1.84792 0.133477
+20 GI all 337 188 188 89 89 0.52986 0.0191477 1.2428 0.937644 0.174876 1.31628 1.08414 0.245982
+20 GE all 349 193 207 94 80 0.162187 0.00029657 1.23024 1.7524 0.173483 1.30791 1.85444 0.11414
+20 IE all 338 158 181 96 73 0.0451453 0.105429 0.936007 1.71411 -0.0056519 1.08715 1.8402 0.112648
+scale nplus nminus p_direction min_event_p_gain event
+10NE 7 10 0.83385 0.03515625 3
+20GE 9 8 0.5 0.0625 11
+20GI 9 8 0.5 0.05387607216835022 2
+20IE 9 8 0.5 0.03271484375 8
+20NE 8 9 0.68547 0.00011112248131084357 1
+20NG 8 9 0.68547 0.25 10
+20NI 9 8 0.5 0.1875 YD
+lag guard stride 10NE xy changes DO-1 DO-6 DO-12 pooled, pooled p_gain
+0 40 1 0.250639 -0.991509 -0.168444 0.161944 0.152818
+-10 40 1 -0.486887 -1.28913 0.534573 -0.240654 0.811127
+10 40 1 0.459863 1.09705 -0.744886 0.0226231 0.221506
+0 100 1 0.266961 -0.91809 -0.138394 0.180368 0.108264
+0 40 2 -0.383784 0.188381 -0.0642731 -0.0241473 0.592565
+DO1 20y sensitivity. pair shift n early late gains losses p_gain p4 p10
+NE -20 104 55 44 18 29 0.96053 0.967447 0.882812
+NE -10 104 47 57 32 22 0.110164 0.111972 0.15332
+NE 0 104 36 62 37 11 0.000111122 0.00126076 0.0078125
+NE 10 104 53 47 22 28 0.838882 0.825966 0.828125
+NE 20 104 55 36 19 38 0.996246 0.997143 0.994141
+RE -20 104 51 38 20 33 0.973281 0.972168 0.9375
+RE -10 104 51 49 25 27 0.661096 0.627462 0.605469
+RE 0 104 46 64 38 20 0.012373 0.0277863 0.0507812
+RE 10 104 45 63 39 21 0.0136701 0.0215187 0.0380859
+RE 20 104 53 52 23 24 0.614567 0.633995 0.658203
+primary and enlarged Bonferroni multipliers applied to primary minimum: 0.013223575275990385 0.06611787637995192
+
+Proof checks
+
+The age arrays, sheet indices and isotope columns were compared against the pinned data source. The contrasts use disjoint blocks and pair them from opposite ends. The exact grouped sign enumeration reproduces the individual binomial calculation at group size one. Repeating the remote run after fixing the CSV line endings produced identical printed statistics. Large differences between shifts and the conditional nature of the tails are part of the result.
