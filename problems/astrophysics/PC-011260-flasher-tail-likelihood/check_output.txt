@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the 18 midpoints and half spacings, both overlap endpoints and the extremal uniform against the wol bracket. The bound with misses allows the first negative to be spurious.
