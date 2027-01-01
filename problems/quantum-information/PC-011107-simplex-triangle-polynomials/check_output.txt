@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked Laurent exponents, signature factors, minimal-face interior and all slack bounds, including identically vanishing coefficients and an empty sign product. All faces enter the common height constants.

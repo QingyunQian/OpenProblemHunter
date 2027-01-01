@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the two uses of concentration, zero-frequency subtraction, shell-projection loss and uniformity in time. The two-site expansion of the cat second moment never connects distinct branches.
