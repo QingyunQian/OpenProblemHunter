@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the four normalization factors by vectorization. The Choi transpose changes only a sign on Y. The norm bound on a projection layer uses commuting factors only within an original layer. Interpolation is applied after summing terms, using contractivity of the actual unexpanded observable. The auxiliary count was removed completely because the projection inequality only needs a vacuum subspace, which may be degenerate.

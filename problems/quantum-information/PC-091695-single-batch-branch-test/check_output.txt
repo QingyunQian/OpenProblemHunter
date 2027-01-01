@@ -1,0 +1,14 @@
+No checking program for this problem. Expert review.
+
+Verified all 32,768 accepted/rejected pattern decisions, the elementary coefficient overestimates, and four exact rational comparisons with the benchmark formula. This is not an exhaustive stabilizer search.
+
+Remote CPU output from python3 test.py
+
+upper constant odd numerator 469.0995019697591
+upper constant acceptance derivative 94.78099501969758
+upper constant acceptance times log derivative 1421.714925295464
+[1, 0, 0, 35, 105, 168, 280, 435, 435, 280, 168, 105, 35, 0, 0, 1]
+1 0.003608768396532329
+2 0.006491943871522909
+100 0.28939489894532133
+10000 28.86872217094588
