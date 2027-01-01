@@ -20,3 +20,11 @@ M. Abért, P. Csikvári and T. Hubai, [Matching measure, Benjamini–Schramm con
 ## Scope
 
 The integral uses oscillatory elementary functions to implement integer arithmetic. It is a formal analytic evaluation of the kind allowed by the statement, with very large intermediate quantities. The series is the more practical of the two formulas. I make no efficiency claim for the elementary integral or improvement to the reported high-precision numerical enclosures.
+
+## Revision · 2027-01-01 06:24:33 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15854#issuecomment-8250699873)
+
+Separated the convergent coefficient formula from its formal dyadic encoding and withdrew the limit-free claim.
+
+Explicit convergent series and formal integral encoding. A limit-free evaluation eliminating the growing word sums remains open.

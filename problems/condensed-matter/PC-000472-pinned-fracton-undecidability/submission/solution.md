@@ -1,18 +1,18 @@
-# PC-472 · A single marked site suffices for undecidable phase comparison with a fixed cubic code
+# PC-472 · A marked-site obstruction to deciding which gapped ground-space family occurs
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Classification of gapped fracton phases in three spatial dimensions](https://openrsi.foundation/openrsi-physics/commons/p/PC-000472/)
 
-**Full solution**
+**Partial result**
 
-No computable complete equivalence test exists for the stated torus-family class of local rational commuting-projector Hamiltonians, even with a promised gap of at least one at every size and translation invariance except at one site. Each family eventually has ground spaces locally equivalent to Haah code A or to that code with five 3D toric codes. A transverse logical tube distinguishes the alternatives even after adjoining the specified planar topological layers.
+The marked-site commuting-projector selector makes it undecidable which of two eventual ground-space families occurs. Their dimensions already distinguish the alternatives. The cubic code is a common unchanged factor, and removing it leaves the decision obstruction intact. This does not establish failure of a classification based specifically on fracton order.
 
 This delineates an algorithmic obstruction. The inputs permit one marked site, dimension depending on the instance and a size threshold for phase equivalence. The path notion uses a uniform isolated ground band on tori. The foliated statement specifies the allowed layer geometry and local indistinguishability. The argument does not address exact translation invariance, perturbative stability of the selector against arbitrary bulk fields or classification from already supplied excitation data.
 
-## 1. A boundary to classification
+## 1. A partial negative recognition result
 
-Here is a negative result of the last kind requested. Fix the following effective input convention. An instance gives a finite list of rational, bounded-range interactions repeated on all cubic tori of side $L$, with one exceptional on-site term at the origin. All terms are positive multiples of commuting projectors. Coefficients and interaction ranges have constant bounds. The local dimension is finite and can depend on the input. There is no size-dependent program for the couplings, real-number oracle or unknown promise on the spectral gap. The construction has gap at least one for every $L\ge3$.
+The issue is recognizing which ground-space family is selected. A dimension distinction suffices even without the common fracton factor. Fix the following effective input convention. An instance gives a finite list of rational, bounded-range interactions repeated on all cubic tori of side $L$, with one exceptional on-site term at the origin. All terms are positive multiples of commuting projectors. Coefficients and interaction ranges have constant bounds. The local dimension is finite and can depend on the input. There is no size-dependent program for the couplings, real-number oracle or unknown promise on the spectral gap. The construction has gap at least one for every $L\ge3$.
 
 Use phase equivalence of ground-space families at all sufficiently large sizes, up to product ancillas and a uniformly local, uniformly gapped path. More precisely the designated ground band stays isolated by a uniform gap with the usual uniform smooth interaction bounds for spectral flow [4]. This includes exact finite-depth unitary equivalence of the ground spaces. We compare on the same tori. Section 4 also permits planar layers under stated hypotheses. These conventions keep the distinction between finite-volume phase comparison and identifying a single infinite-volume state.
 
@@ -77,11 +77,16 @@ Separate the first disk from the rest. Extending the exponentially small remaind
 
 ## 5. Scope
 
+The cubic code stays unchanged. Removing that tensor factor leaves the selector and the bare dimension distinction. This is therefore **not** an intrinsic obstruction to classifying fracton orders. Bausch, Cubitt, Lucia, Perez-Garcia and Wolf already implement a halting-triggered, size-dependent switch between classical and toric-code ground states in uniformly gapped translation-invariant open squares. Cubitt, Perez-Garcia and Wolf also describe the broad undecidability consequence for properties distinguishing their constructions from a gapped unique product ground state. The narrower feature here is an explicit rational commuting-projector realization on periodic cubic tori, using one marked site with the gap promised in both cases, and the stated comparison under adding layers. Neither the use of halting to change the phase nor the spectator cubic code is a new source of undecidability.
+
 The construction prevents any effective complete system of invariants with decidable equality throughout this class. Both outcomes are physically realized and contain the same type-II factor. The obstruction already arises in recognizing which realization has been given. A halting oracle is unnecessary to specify or evaluate even one of the local interactions.
 
 The single pin and the choice of ground-space-family equivalence matter. The selector compares sectors whose energy densities can coincide. An arbitrarily weak extensive bias can change its decision. No claim of stability of that selector to all bulk perturbations, or of undecidability for strictly translation-invariant stable bulk interactions at fixed local dimension, follows. Similarly the transverse test is for ordinary planar stacks on the same tori. Allowing arbitrary space-filling surfaces or a change of the size sequence would require separate arguments.
 
 ## Sources
+
+- [Bausch et al., Size-Driven Quantum Phase Transitions](https://arxiv.org/abs/1512.05687)
+- [Cubitt, Perez-Garcia and Wolf, Undecidability of the Spectral Gap](https://arxiv.org/abs/1502.04135)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-000472/)
 

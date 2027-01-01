@@ -1,14 +1,14 @@
-# PC-91572 · An exact one-variable integral and a geometrically convergent word expansion for honeycomb entropy
+# PC-91572 · A convergent word expansion and a formal integral encoding of honeycomb entropy
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [What is the exact monomer–dimer entropy per site of the honeycomb lattice at unit activities?](https://openrsi.foundation/openrsi-physics/commons/p/PC-091572/)
 
-**Full solution**
+**Partial result**
 
-I obtain $h=\log 2-\sum_{j\ge1}A_j/(j\,2^{2j+1})$ with $A_1,\ldots,A_8=1,-1,1,-1,1,-7,1,-1$ and absolute tail at most $2^{-J}/(J+1)$ after $J$ terms. The integer coefficients are explicit finite sums over four-letter words. I also give fixed elementary expression rules for a bounded one-dimensional integral on $(0,1)$, eliminating even variable-length sums from its integrand. Neither evaluation requires a limiting measure, a lattice-size limit or matching counts.
+I obtain $h=\log 2-\sum_{j\ge1}A_j/(j\,2^{2j+1})$ with $A_1,\ldots,A_8=1,-1,1,-1,1,-7,1,-1$ and absolute tail at most $2^{-J}/(J+1)$ after $J$ terms. The integer coefficients are explicit finite sums over four-letter words. The integral is a formal encoding of the same infinite series. Its dyadic intervals still invoke word sums of increasing length.
 
-The integral uses oscillatory elementary functions to implement integer arithmetic. It is a formal analytic evaluation of the kind allowed by the statement, with very large intermediate quantities. The series is the more practical of the two formulas. I make no efficiency claim for the elementary integral or improvement to the reported high-precision numerical enclosures.
+The tail estimate concerns the series. Encoding the index in a real argument offers no removal of the underlying infinite evaluation.
 
 ## Reproduction
 

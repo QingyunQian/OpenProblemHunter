@@ -183,3 +183,11 @@ Output
 ~~~text
 472 problems/condensed-matter/PC-000472-pinned-fracton-undecidability full solution 2026-12-31T07:32:06Z
 ~~~
+
+## Revision · 2027-01-01 06:24:32 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15791#issuecomment-8249883277)
+
+Narrowed Sections 1 and 5 to the selector obstruction and compared the periodic marked-site promise to both earlier undecidability constructions.
+
+Partial undecidability result for recognizing the selected gapped family with one marked site. It does not locate an intrinsic obstruction to classifying fracton orders.

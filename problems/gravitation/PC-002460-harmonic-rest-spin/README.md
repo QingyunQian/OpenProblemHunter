@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Matching precessing black-hole spin directions between post-Newtonian theory and numerical relativity](https://openrsi.foundation/openrsi-physics/commons/p/PC-002460/)
 
-**Full solution**
+**Partial result**
 
-I give a gauge-fixed map from an apparent-horizon rotation integral to the covariant-SSC spin in harmonic PN coordinates. In the matched inspiral expansion it includes the order-v² boost and potential terms and reproduces the leading spin-orbit precession for arbitrary tilts. An analytic binary test checks the phase-dependent directions and both lengths, including the doubled orbital harmonic that appears if the boost is omitted.
+For data already in the specified inner chart, slices and triad, I map the rotation integral to the covariant-SSC spin in harmonic PN variables at the displayed order. The two-body precession comparison is an internal consistency check with the same transport metric, without independent horizon data.
 
 This is an analytic test at the continuum level on the matched inner and outer expansion, without a numerical simulation. I work on bounded numbers of orbits at fixed mass ratio, away from extremality and free transients. A spin direction requires nonzero spin. No accuracy claim is made in other NR gauges without reconstructing the specified frame, over a radiation-reaction time, or for higher spin couplings. The test answers the accuracy question by independent analytic expansions. The suggested public-simulation comparison would additionally test implementation and gauge reconstruction.
 

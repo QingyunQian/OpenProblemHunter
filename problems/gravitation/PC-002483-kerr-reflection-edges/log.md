@@ -25,3 +25,11 @@ This is in-principle identifiability within a specified reduced-atom, single-int
 ## Prior work on this problem
 
 The matching issue #14556 corrected the description of screened scalar hair. I found no PC-2483 solution in the all-state search. The original iron-line proposal motivates the experiment. The new discriminator uses the continuum calculated from the same local coupling as the ion populations and lines.
+
+## Revision · 2027-01-01 06:22:49 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17280#issuecomment-8271402880)
+
+Specified the one-electron regime and showed explicitly how a varying rest threshold can mimic the inferred coupling.
+
+Ideal identifiability only for an optically thin, single-interaction, one-electron reflection model with known mass, spin and radial edges.

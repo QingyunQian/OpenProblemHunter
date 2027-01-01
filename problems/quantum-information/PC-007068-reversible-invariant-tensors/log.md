@@ -24,3 +24,11 @@ Compared the unrestricted question with ball and classical-register subcases. Us
 ## Scope
 
 This classification gives parameter spaces and reconstruction, including disconnected groups. It is not a finite table. Even fixed local dimensions allow unbounded tensor degrees. Arbitrary noneffective local sets and arbitrary dense subgroups are handled set-theoretically. The result uses the exact product-effect admissibility definition in the question. Stronger marginal requirements can be imposed as described.
+
+## Revision · 2027-01-01 06:24:32 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15736#issuecomment-8249882059)
+
+Added a direct no-interaction theorem for polygon–qubit pairs, including disconnected transformations. Specified the decision promises and proved the valid-marginal obstruction to the separate transitive construction.
+
+A classification for full-effect polygon–qubit pairs containing all local qubit rotations, plus general tensor tests and a restricted noisy-ball threshold. Classification of arbitrary interacting triples remains open.

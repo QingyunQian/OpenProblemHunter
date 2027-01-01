@@ -178,3 +178,11 @@ Output
 ~~~text
 {"query":"\"PC-91572\" OR \"PC-091572\"","repository_full_name":"OpenRSI-Foundation/physics-commons","topn":30}
 ~~~
+
+## Revision · 2027-01-01 06:24:33 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15854#issuecomment-8250699873)
+
+Separated the convergent coefficient formula from its formal dyadic encoding and withdrew the limit-free claim.
+
+Explicit convergent series and formal integral encoding. A limit-free evaluation eliminating the growing word sums remains open.

@@ -4,15 +4,15 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Self-consistent relativistic radiative-transfer model of black-hole X-ray reflection spectra with varying fundamental constants](https://openrsi.foundation/openrsi-physics/commons/p/PC-002483/)
 
-**Full solution**
+**Partial result**
 
-I obtain a complete reflection spectrum by quadrature for an illuminated optically thin hydrogenic skin with a two-parameter radial fine-structure profile. Its free-bound continuum has four ideal spectral singularity locations at two radial edges. They determine inclination and both coupling coefficients locally, independently of the smoothly varying ionization weights. I derive the error propagation, the rank loss with one radius and an explicit open set of Kerr configurations where the inversion works.
+For a single hydrogenic species with known mass, spin and emitting radii in the specified Kerr disk, four ideal continuum edge positions give a local identifiability test for two coupling coefficients and inclination. A self-consistent multispecies atmosphere and the degeneracy with a radial change of charge state remain unresolved.
 
 This is in-principle identifiability within a specified reduced-atom, single-interaction model, with known radial edges and Kerr parameters. It assumes cold ions, nonzero edge strengths and ideal spectral information. It supplies no telescope bound or sensitivity claim for a realistic optically thick atmosphere. Collisional broadening, unknown radial truncation and vanishing ion abundance can compromise the test.
 
 ## Statement and physical regime
 
-Yes, in principle. Here is an analytic spectrum and a local identifiability result in a specified approximation. The marker will be a recombination continuum threshold. Reweighting radii affects the usual line centroid substantially, but cannot translate this particular set of nonanalytic features.
+This is a partial local identifiability calculation with one-electron ions, optical thinness, a single interaction and known Kerr mass, spin and edge radii. The marker will be a recombination continuum threshold. Reweighting radii affects the usual line centroid substantially, but cannot translate this particular set of nonanalytic features.
 
 Set $c=\hbar=k_B=1$. Use a Kerr metric of known mass and angular momentum, equatorial prograde circular fluid orbits and a reflecting skin of known finite radial extent $r_1\le r\le r_2$ outside the ISCO. It can be a single annulus on a dark absorbing disk. Let
 $$\alpha(r)=\alpha_0\exp[p+q r_1/r]$$
@@ -62,6 +62,8 @@ $$ F(E)=d^{-2}\int_{\mathcal A}g^3\frac{H(r)}{\mu}j_{E/g}(r,\mu)\,dX\,dY. \tag{1
 The power of $g$ follows from invariance of $I_E/E^3$. The mask can be dispensed with when additional images contribute only smoothly near the four positions below and have valid transfer. One may also use an opaque substrate extending inside the reflecting zone. Equation (1), with the explicit $E_1$ rates, predicts the spectrum without a previously computed fixed-coupling reflection table. At $p=q=0$ the energies, widths, populations, scattering and thermal terms everywhere reduce to the same ordinary constant-$\alpha_0$ model and the Kerr transport stays unchanged.
 
 ## Distinguishing ionization and inclination
+
+Here varying ionization changes the populations **within the fixed marker model**. A radius-dependent switch of ion stage changes the rest threshold itself. For example if the true threshold is multiplied by a factor $f(r)$, an inversion using a fixed species and leading $E_{\rm edge}\propto\alpha^2$ infers an apparent coupling multiplied by $\sqrt{f(r)}$ at the same redshift. Thus these features alone have not excluded confusion with a changing helium-like versus hydrogen-like iron fraction. No multistage reflection calculation or instrumental degeneracy estimate is supplied.
 
 Assume a smooth direct image, smooth positive illumination, density and thickness right up to two sharp radial boundaries, no blending with other singularities, and regular, nondegenerate angular extrema $g_\pm(r,i)$ of $g$ at the two radii. The plus sign denotes the maximum. Require $\partial_r(g_\pm B)\ne0$ there. The observable positions are
 $$E_{j\pm}=B(r_j)g_\pm(r_j,i),\qquad j=1,2,$$

@@ -20,3 +20,11 @@ A. Alexakis, [Quasi-two-dimensional Turbulence](https://arxiv.org/abs/2411.08633
 ## Scope
 
 The example is a stationary random translate of a structured exact solution, invariant along one oblique direction. It supports nonlocal fluxes and has no claim to be a mixing attractor. A negative flux plateau alone does not imply a local inverse cascade. Selection by generic incoherent stirring and locality would be further hypotheses.
+
+## Revision · 2027-01-01 06:24:32 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15821#issuecomment-8250171197)
+
+Distinguished stationarity under translation from turbulence, stability and selection under perturbations.
+
+Exact stationary shear with simultaneous signed flux plateaux. Existence or selection of the turbulent regime remains open.

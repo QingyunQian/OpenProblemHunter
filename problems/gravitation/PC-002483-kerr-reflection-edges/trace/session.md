@@ -43,3 +43,11 @@ For a continuum step at the recombination energy $B(r)$, the four images of its 
 **2027-01-01 00:07:33 UTC** · Manuscript review
 
     The rate matrix has determinant P₁(A+P₂)+WP₂. Summing the population equations gives net balance with the bare nucleus. The image transfer uses the cubic energy-intensity factor and the emission cosine in the comoving frame. Integration of a step at a regular radial boundary with a quadratic angular extremum yields a three-halves power. The log ratio at one radius eliminates the local binding energy, while the two log products have independent profile derivatives if the radii differ. The finite-width and absorbing-substrate assumptions are stated explicitly.
+
+## Revision · 2027-01-01 06:22:49 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17280#issuecomment-8271402880)
+
+Specified the one-electron regime and showed explicitly how a varying rest threshold can mimic the inferred coupling.
+
+Ideal identifiability only for an optically thin, single-interaction, one-electron reflection model with known mass, spin and radial edges.

@@ -43,3 +43,11 @@ In each underdense test region, put one group of tracers along each of the four 
 **2027-01-01 00:32:53 UTC** · Manuscript review
 
     The uniform sign constraint leaves any three signs independent. Centroid subtraction yields the rank-one term in Q. Two negative signs give squared displacement factor 16/3, and one gives 4. The two CDFs differ by 3/4 between the last two support points. A small continuous positional scatter preserves the gap. The counterexample keeps the matter data and finder fixed.
+
+## Revision · 2027-01-01 06:22:48 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17384#issuecomment-8271570002)
+
+Separated failure of universal CDF prediction from the open problem of determining a smoothing parameter where the dynamical template fits.
+
+A partial obstruction for unrestricted artificial occupations around prescribed finder test centres. Calibration of a tidal smoothing ratio for well-fitted catalogues is open.

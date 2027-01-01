@@ -43,3 +43,11 @@ Use horizon-regular rest-frame harmonic Cartesian coordinates on the inner Kerr 
 **2027-01-01 00:04:51 UTC** · Manuscript review
 
     The axial field is exactly the rotational Killing field of the frozen cut. Integration of the momentum constraint fixes the normalization, while axial covariance eliminates the other charges. The antisymmetric connection contribution gives the moving-source coefficient −2 in the relative orbital formula. Transforming the norm cancels both boost terms and the scalar potential. A spin along the initial separation has a transverse residual proportional to sin(2f) before correcting the boost. This tests instantaneous direction independently of accumulated rotation.
+
+## Revision · 2027-01-01 06:22:49 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17264#issuecomment-8271255385)
+
+Made the chart, slicing and triad input assumptions explicit and identified the common-metric comparison as an internal check.
+
+Conditional analytic coordinate map for horizon data already supplied in the matched comoving harmonic chart. Reconstruction from a simulation gauge and an independent numerical test remain open.

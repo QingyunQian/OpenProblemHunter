@@ -25,3 +25,11 @@ The answer establishes compatibility and the limits of inference from these obse
 ## Prior work on this problem
 
 CHANG-ES reports coherent halo structure and northern sign changes in NGC 4631. Magnetic winds and dynamos have both been modeled. The increment here is an explicit degeneracy of the entire wavelength-dependent signal under two distinct parities, with two realizable ideal-induction histories, and separation of signed column constraints from component-wise conclusions. No earlier solution was located in the issue search.
+
+## Revision · 2027-01-01 06:22:48 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17675#issuecomment-8272514819)
+
+Restricted the parity freedom to the sampled layers, derived the global divergence constraint and withdrew the predictive interpretation of the inverse histories.
+
+Non-identifiability in bounded emitting layers with a freely adjusted exterior. Neither global parity ambiguity nor a predictive field-generation mechanism is established.

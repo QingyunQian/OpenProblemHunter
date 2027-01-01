@@ -126,3 +126,11 @@ Output
 ~~~text
 2724 problems/fluid-dynamics/PC-002724-thick-layer-split-flux full solution 2026-12-31T08:24:10Z
 ~~~
+
+## Revision · 2027-01-01 06:24:32 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15821#issuecomment-8250171197)
+
+Distinguished stationarity under translation from turbulence, stability and selection under perturbations.
+
+Exact stationary shear with simultaneous signed flux plateaux. Existence or selection of the turbulent regime remains open.

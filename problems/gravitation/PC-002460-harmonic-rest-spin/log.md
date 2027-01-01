@@ -22,3 +22,11 @@ This is an analytic test at the continuum level on the matched inner and outer e
 - [Black Hole Spin Axis in Numerical Relativity](https://arxiv.org/abs/1708.07325), [Finding black hole spins efficiently during a numerical binary evolution](https://arxiv.org/abs/2608.12211) and the [PN/NR precession comparison](https://arxiv.org/abs/1502.01747) for axis and gauge issues.
 - [Cook and Scheel](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.56.4775), [Ireland et al., Appendix B](https://arxiv.org/pdf/1512.05650#page=17) and [precessing asymptotic matching](https://arxiv.org/abs/1608.01033) for the harmonic inner chart and matched framework.
 - [Kidder](https://arxiv.org/abs/gr-qc/9506022) for the independent leading spin-orbit equation and [Faye, Blanchet and Buonanno](https://arxiv.org/abs/gr-qc/0605139) for the covariant spin formalism.
+
+## Revision · 2027-01-01 06:22:49 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17264#issuecomment-8271255385)
+
+Made the chart, slicing and triad input assumptions explicit and identified the common-metric comparison as an internal check.
+
+Conditional analytic coordinate map for horizon data already supplied in the matched comoving harmonic chart. Reconstruction from a simulation gauge and an independent numerical test remain open.

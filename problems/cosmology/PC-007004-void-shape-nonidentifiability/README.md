@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [What sets the Lagrangian smoothing scale that predicts galaxy-void ellipticities?](https://openrsi.foundation/openrsi-physics/commons/p/PC-007004/)
 
-**Full solution**
+**Partial result**
 
-There is no universal smoothing ratio determined by number density, bias and void definition. I construct two real-space samples with identical conditional tracer statistics through order three, identical void selections, radii, occupancies and underlying tidal fields at every smoothing scale, but different inertia ellipticity laws. Their exact distributions identify an additional four-tracer statistic. The separation persists under continuous position scatter and for arbitrarily large occupancies.
+Artificial occupations with equal low-order statistics around the same test centres give different ellipticity laws. The marks have no dynamical tidal response and neither law admits an exact scalar smoothing fit. This does not establish different fitted α values in a common successful Zel’dovich model.
 
-This is a negative result for the requested sample-independent determination and a constructive prediction with additional inputs. The counterexample uses an explicit spherical underdensity finder and stochastic tracer occupation. It does not refute a successful empirical fit in any specific VIDE sample, assign numerical ratios to those samples, or exclude useful calibrated models with additional assumptions on tracer statistics.
+The CDF obstruction is to a universally exact distribution based on these inputs over the constructed class. It gives no estimate of α for physical tracer populations.
 
 ## Reading and checking the result
 

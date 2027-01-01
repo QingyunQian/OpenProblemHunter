@@ -4,13 +4,15 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Absence of inverse energy cascade at ultra-large horizontal scales in thick fluid layers](https://openrsi.foundation/openrsi-physics/commons/p/PC-002724/)
 
-**Full solution**
+**Partial result**
 
-Yes for the signed flux criterion. I obtain $\Pi(K)/\varepsilon\to-1/2$ throughout the specified low-wavenumber interval and $+1/2$ on an expanding high-wavenumber interval. Stirring occupies a shrinking relative shell of vertically varying modes. The inverse transfer is entirely a direct interaction of two forcing-scale modes with the drag-scale mode. Its sign need not suppress the inverse flux.
+For a structured steady solution, not stationary turbulence, the signed criterion is attainable. I obtain $\Pi(K)/\varepsilon\to-1/2$ throughout the specified low-wavenumber interval and $+1/2$ on an expanding high-wavenumber interval. Stirring occupies a shrinking relative shell of vertically varying modes. The inverse transfer is entirely a direct interaction of two forcing-scale modes with the drag-scale mode. Its sign need not suppress the inverse flux.
 
 The example is a stationary random translate of a structured exact solution, invariant along one oblique direction. It supports nonlocal fluxes and has no claim to be a mixing attractor. A negative flux plateau alone does not imply a local inverse cascade. Selection by generic incoherent stirring and locality would be further hypotheses.
 
 ## 1. Geometry and scales
+
+A random translate makes this steady solution stationary in law. It gives no chaotic time dynamics or attractor. In particular a flux calculation along a shear solution does not control its linear instabilities or show that generic perturbations retain the plateau. The construction tests the insufficiency of the signed-flux diagnostic for the turbulent question.
 
 Use mean kinetic energy $\langle|u|^2\rangle/2$, with normalized volume average. Fix the injection rate to one. Take integers $m\to\infty$ and set
 $$

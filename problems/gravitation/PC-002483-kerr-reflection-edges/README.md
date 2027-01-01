@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Self-consistent relativistic radiative-transfer model of black-hole X-ray reflection spectra with varying fundamental constants](https://openrsi.foundation/openrsi-physics/commons/p/PC-002483/)
 
-**Full solution**
+**Partial result**
 
-I obtain a complete reflection spectrum by quadrature for an illuminated optically thin hydrogenic skin with a two-parameter radial fine-structure profile. Its free-bound continuum has four ideal spectral singularity locations at two radial edges. They determine inclination and both coupling coefficients locally, independently of the smoothly varying ionization weights. I derive the error propagation, the rank loss with one radius and an explicit open set of Kerr configurations where the inversion works.
+For a single hydrogenic species with known mass, spin and emitting radii in the specified Kerr disk, four ideal continuum edge positions give a local identifiability test for two coupling coefficients and inclination. A self-consistent multispecies atmosphere and the degeneracy with a radial change of charge state remain unresolved.
 
 This is in-principle identifiability within a specified reduced-atom, single-interaction model, with known radial edges and Kerr parameters. It assumes cold ions, nonzero edge strengths and ideal spectral information. It supplies no telescope bound or sensitivity claim for a realistic optically thick atmosphere. Collisional broadening, unknown radial truncation and vanishing ion abundance can compromise the test.
 

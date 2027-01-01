@@ -26,3 +26,11 @@ Compared existing compactification calculations with the undecidability alternat
 ## Scope
 
 This delineates an algorithmic obstruction. The inputs permit one marked site, dimension depending on the instance and a size threshold for phase equivalence. The path notion uses a uniform isolated ground band on tori. The foliated statement specifies the allowed layer geometry and local indistinguishability. The argument does not address exact translation invariance, perturbative stability of the selector against arbitrary bulk fields or classification from already supplied excitation data.
+
+## Revision · 2027-01-01 06:24:32 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/15791#issuecomment-8249883277)
+
+Narrowed Sections 1 and 5 to the selector obstruction and compared the periodic marked-site promise to both earlier undecidability constructions.
+
+Partial undecidability result for recognizing the selected gapped family with one marked site. It does not locate an intrinsic obstruction to classifying fracton orders.

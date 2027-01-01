@@ -1,12 +1,12 @@
-# PC-472 · A single marked site suffices for undecidable phase comparison with a fixed cubic code
+# PC-472 · A marked-site obstruction to deciding which gapped ground-space family occurs
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Classification of gapped fracton phases in three spatial dimensions](https://openrsi.foundation/openrsi-physics/commons/p/PC-000472/)
 
-**Full solution**
+**Partial result**
 
-No computable complete equivalence test exists for the stated torus-family class of local rational commuting-projector Hamiltonians, even with a promised gap of at least one at every size and translation invariance except at one site. Each family eventually has ground spaces locally equivalent to Haah code A or to that code with five 3D toric codes. A transverse logical tube distinguishes the alternatives even after adjoining the specified planar topological layers.
+The marked-site commuting-projector selector makes it undecidable which of two eventual ground-space families occurs. Their dimensions already distinguish the alternatives. The cubic code is a common unchanged factor, and removing it leaves the decision obstruction intact. This does not establish failure of a classification based specifically on fracton order.
 
 This delineates an algorithmic obstruction. The inputs permit one marked site, dimension depending on the instance and a size threshold for phase equivalence. The path notion uses a uniform isolated ground band on tori. The foliated statement specifies the allowed layer geometry and local indistinguishability. The argument does not address exact translation invariance, perturbative stability of the selector against arbitrary bulk fields or classification from already supplied excitation data.
 
@@ -17,6 +17,9 @@ Run `python3 verify.py` in submission/. The script verifies the marker rule, sam
 [Output](check_output.txt) · [Research record](log.md)
 
 ## Sources
+
+- [Bausch et al., Size-Driven Quantum Phase Transitions](https://arxiv.org/abs/1512.05687)
+- [Cubitt, Perez-Garcia and Wolf, Undecidability of the Spectral Gap](https://arxiv.org/abs/1502.04135)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-000472/)
 

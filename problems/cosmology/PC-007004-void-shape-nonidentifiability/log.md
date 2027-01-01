@@ -25,3 +25,11 @@ This is a negative result for the requested sample-independent determination and
 ## Prior work on this problem
 
 The earlier submission [#15073](https://github.com/OpenRSI-Foundation/physics-commons/issues/15073) uses a variance-matching model including sampling, watershed and tensor-convention effects. The issue here is identifiability of a universal mapping even with more information than density and conventional bias. I give an exact pair of catalogues and a missing fourth-order parameter. Their conditional lower-order statistics, including radial moments, agree.
+
+## Revision · 2027-01-01 06:22:48 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17384#issuecomment-8271570002)
+
+Separated failure of universal CDF prediction from the open problem of determining a smoothing parameter where the dynamical template fits.
+
+A partial obstruction for unrestricted artificial occupations around prescribed finder test centres. Calibration of a tidal smoothing ratio for well-fitted catalogues is open.

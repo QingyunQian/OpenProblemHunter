@@ -1,14 +1,14 @@
-# PC-7068 · A tensor parametrization of all admissible interacting reversible groups
+# PC-7068 · No reversible interaction for a full-effect polygon and a qubit, and restricted group tests
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Classification of interacting reversible transformation groups in locally tomographic bipartite generalized probabilistic theories](https://openrsi.foundation/openrsi-physics/commons/p/PC-007068/)
 
-**Full solution**
+**Partial result**
 
-For arbitrary local bodies and spanning allowed effects I give a complete parametrization by finite lists of invariant projections, with an explicit equivalence relation and a rule retaining nonclosed subgroups. For semialgebraic local data each stratum is effectively semialgebraic. Membership for finitely generated algebraic triples is decidable. A separate sharp threshold for transitive joint rotations of noisy local balls is η_A + η_B + η_A η_B ≤ 1.
+For a polygon with at least four vertices and a qubit, full effects and all local qubit rotations exclude every reversible interaction, including disconnected extensions. General tensor reconstruction is a parametrization. The effective test assumes semialgebraic local data and the promise of local preservation and inclusion of H_A⊗H_B in G. The separate noisy-ball threshold permits nonlocal marginals outside the local unit balls. With local marginals, none of those transitive groups is admissible.
 
-This classification gives parameter spaces and reconstruction, including disconnected groups. It is not a finite table. Even fixed local dimensions allow unbounded tensor degrees. Arbitrary noneffective local sets and arbitrary dense subgroups are handled set-theoretically. The result uses the exact product-effect admissibility definition in the question. Stronger marginal requirements can be imposed as described.
+The polygon theorem assumes unrestricted local effects. The noisy-ball example uses a different, restricted set of tests. Removing the subgroup inclusion promise is outside the algorithm.
 
 ## Reproduction
 
@@ -17,6 +17,8 @@ From submission/ run `python3 verify.py`. The script checks exact rational thres
 [Output](check_output.txt) · [Research record](log.md)
 
 ## Sources
+
+- [Local marginal and composite constraints for balls](https://arxiv.org/abs/1111.4060)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-007068/)
 

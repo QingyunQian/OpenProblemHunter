@@ -1,14 +1,14 @@
-# PC-11249 · An exact parity ambiguity for X-shaped radio halos with signed Faraday stripes
+# PC-11249 · A layer-restricted parity ambiguity in edge-on radio halos
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Three-dimensional magnetic geometry of X-shaped spiral-galaxy halos](https://openrsi.foundation/openrsi-physics/commons/p/PC-011249/)
 
-**Full solution**
+**Partial result**
 
-I construct finite, solenoidal three-dimensional fields with an X and a prescribed signed Faraday pattern. Opposite midplane parities of both sky components give the same broadband Stokes maps and background rotation measures. A disk-injected wind and in situ halo stretching plus shear reproduce both observables in kinematic induction, including the northern NGC 4631 reversal scale. I give parity tests that survive unknown positive electron weights.
+Opposite transverse parities within truncated layers can yield identical ideal edge-on polarization maps and Faraday columns. Global solenoidality with definite parity and localization removes this freedom. The two inverse kinematic histories take their inputs from the target, so they test only realizability.
 
-The answer establishes compatibility and the limits of inference from these observables. It is a test of kinematic wind and local field amplification, without a nonlinear steady dynamo claim, a fit to individual survey pixels, or a selection of the true history of a particular galaxy. The exact parity construction is edge-on and does not assume axisymmetry.
+The exterior field is part of the construction. A generative wind or dynamo fit with independently constrained inputs remains open.
 
 ## Reading and checking the result
 

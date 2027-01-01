@@ -4,17 +4,19 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [What sets the Lagrangian smoothing scale that predicts galaxy-void ellipticities?](https://openrsi.foundation/openrsi-physics/commons/p/PC-007004/)
 
-**Full solution**
+**Partial result**
 
-There is no universal smoothing ratio determined by number density, bias and void definition. I construct two real-space samples with identical conditional tracer statistics through order three, identical void selections, radii, occupancies and underlying tidal fields at every smoothing scale, but different inertia ellipticity laws. Their exact distributions identify an additional four-tracer statistic. The separation persists under continuous position scatter and for arbitrarily large occupancies.
+Artificial occupations with equal low-order statistics around the same test centres give different ellipticity laws. The marks have no dynamical tidal response and neither law admits an exact scalar smoothing fit. This does not establish different fitted α values in a common successful Zel’dovich model.
 
-This is a negative result for the requested sample-independent determination and a constructive prediction with additional inputs. The counterexample uses an explicit spherical underdensity finder and stochastic tracer occupation. It does not refute a successful empirical fit in any specific VIDE sample, assign numerical ratios to those samples, or exclude useful calibrated models with additional assumptions on tracer statistics.
+The CDF obstruction is to a universally exact distribution based on these inputs over the constructed class. It gives no estimate of α for physical tracer populations.
 
 ## Scope of the obstruction
 
-If tracer bias means the usual bias relative to matter, even supplemented by the complete conditional mean intensity and all two- and three-point tracer statistics, the requested function of density, bias and finder does not exist. The difficulty survives knowledge of the underlying matter realization, the full count distribution of selected voids, and all radial moments of their members. If instead “bias” includes the complete conditional stochastic law of galaxy positions then there is sufficient input for a forward calculation. Even then there need not be a single smoothing radius that gives the full shape distribution.
+If tracer bias means the usual bias relative to matter, even supplemented by the complete conditional mean intensity and all two- and three-point tracer statistics, an exact ellipticity law for all the artificial occupations below cannot be a function of density, bias and finder alone. The difficulty survives knowledge of the underlying matter realization, the full count distribution of selected voids, and all radial moments of their members. If instead “bias” includes the complete conditional stochastic law of galaxy positions then there is sufficient input for a forward calculation. Even then there need not be a single smoothing radius that gives the full shape distribution.
 
 ## Same voids in the same matter realization
+
+Here the occupation rule uses the finder’s own test centres. The orientations and signs are independent of the local tidal field. The construction tests whether low-order data force an ellipticity law across this broad class, not whether fitted smoothing parameters among successful dynamical templates agree.
 
 Use one fixed real-space counts-in-spheres finder. Test disjoint balls of radius $R$ around a prespecified sampling grid with spacing $L>2R$, keep the ones below a tracer-density threshold, and use all members for their shapes. The void volume is the ball volume, $R_{\rm eff}=R$. Use the equal-weight member centroid for the inertia calculation. A grid with random orientation and shift gives a stationary, isotropic experiment. Equivalently use a stationary isotropic separated process of test centres independent of the tracer marks. The grid and all matter data can be held common and conditioned on throughout.
 

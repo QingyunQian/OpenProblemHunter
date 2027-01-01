@@ -23,3 +23,11 @@ The construction question allows changes to the kinetic architecture. Chen’s #
 ## Prior work on this problem
 
 [Yixiong Chen, #8132](https://github.com/OpenRSI-Foundation/physics-commons/issues/8132) studied two-dimensional models with modest hopping-product growth. Here a different three-dimensional model gives strong decoupling with long-time tag diffusion controlled in the presence of returns.
+
+## Revision · 2027-01-01 06:22:49 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16572#issuecomment-8263314039)
+
+Identified the zero-coupling limit and the explicit choices that produce the stretching and transport behavior.
+
+A disorder-driven construction with bounded stress corrections. Whether elastic interactions generate these signatures remains open.

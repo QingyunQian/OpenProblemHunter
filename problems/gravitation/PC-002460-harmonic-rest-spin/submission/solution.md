@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Matching precessing black-hole spin directions between post-Newtonian theory and numerical relativity](https://openrsi.foundation/openrsi-physics/commons/p/PC-002460/)
 
-**Full solution**
+**Partial result**
 
-I give a gauge-fixed map from an apparent-horizon rotation integral to the covariant-SSC spin in harmonic PN coordinates. In the matched inspiral expansion it includes the order-v² boost and potential terms and reproduces the leading spin-orbit precession for arbitrary tilts. An analytic binary test checks the phase-dependent directions and both lengths, including the doubled orbital harmonic that appears if the boost is omitted.
+For data already in the specified inner chart, slices and triad, I map the rotation integral to the covariant-SSC spin in harmonic PN variables at the displayed order. The two-body precession comparison is an internal consistency check with the same transport metric, without independent horizon data.
 
 This is an analytic test at the continuum level on the matched inner and outer expansion, without a numerical simulation. I work on bounded numbers of orbits at fixed mass ratio, away from extremality and free transients. A spin direction requires nonzero spin. No accuracy claim is made in other NR gauges without reconstructing the specified frame, over a radiation-reaction time, or for higher spin couplings. The test answers the accuracy question by independent analytic expansions. The suggested public-simulation comparison would additionally test implementation and gauge reconstruction.
 
@@ -17,6 +17,8 @@ Set $G=c=1$. Take a slow, well separated vacuum inspiral with $M=m_1+m_2$, separ
 This prescription requires access to the metric in the inner and overlap regions. A file of spin components with unknown coordinates is insufficient.
 
 ## Frames and the horizon measurement
+
+The inner harmonic coordinates, constant-T sections and transported triad are inputs to the map. The calculation does not infer them from a numerical lapse, shift or coordinate horizon. A generic simulation time section need not agree with the section used here.
 
 Use asymptotically inertial barycentric harmonic coordinates $t,x^i$ with axes fixed at infinity. Use the Tulczyjew–Dixon centre $p_\mu S^{\mu\nu}=0$. In the local momentum rest frame it is the point of vanishing mass dipole. In matching, fix its translation by setting the decaying mass dipole in the rest buffer expansion to zero. The PN spin four-vector $S^\mu$ is the dual of the spin tensor with $p^\mu/m$ and has spatial sign chosen to agree with positive Kerr angular momentum. Use the regular external metric at the centre, i.e. omit the self field. To the accuracy needed for transport it has
 $$g_{00}=-1+2U+O(\epsilon^4),\quad g_{ij}=(1+2U)\delta_{ij}+O(\epsilon^4),\quad g_{0i}=-4V_i+O(\epsilon^4),$$
@@ -43,7 +45,9 @@ Independently, the decaying current dipole of the rest buffer has
 $$g_{TA}=-2(\mathbf J_{\rm buf}\times X)_A/|X|^3+\text{gradient and other multipoles}.$$
 For Kerr, $g_{t\varphi}=-2m_1 a\sin^2\theta/r+O(r^{-2})$ gives $\mathbf J_{\rm buf}=m_1a\,\hat z$. An additive radial time gauge affects only the gradient at this order. The PN pole-dipole field has the same coefficient with the rest spin, as follows by differentiating the $1/r$ Green function for a point angular momentum current $T^{0i}=-\tfrac12\epsilon^{ijk}S^j\partial_k\delta$. This fixes the normalization independently of the cut integral. The mass dipole convention prevents a translation contribution.
 
-## Map and a two-body test
+## Map and a two-body consistency check
+
+The horizon vector is assumed fixed to the stated order in a frame transported with the same PN metric that enters the comparison. The agreement below checks frame conversion and order counting only. Independent simulation spin and gauge-matching data would be needed for a physical validation.
 
 The answer for the constant-norm PN spin is $s=R J+O(\epsilon^3)$. For the contravariant spatial components $\mathbf S$ in barycentric coordinates the answer is
 $$\mathbf S=(1-U)RJ+\tfrac12 v_1(v_1\cdot RJ)+O(\epsilon^3),\qquad S^0=v_1\cdot RJ+O(\epsilon^3). \tag{1}$$

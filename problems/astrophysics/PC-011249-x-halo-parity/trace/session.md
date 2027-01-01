@@ -47,3 +47,11 @@ A stream function depending on sky coordinates makes a solenoidal projected X. I
 **2027-01-01 01:40:07 UTC** · Manuscript review
 
     The curl construction removes the apparent midplane singularity from the observed volume. Reflection changes the intrinsic polarization angle by π while preserving both the intensity and Faraday phase. The reported 1.9 kpc is a half wavelength. The slab slope is half the background depth. Differentiating the shear displacement along a field line gives exactly the requested line-of-sight field.
+
+## Revision · 2027-01-01 06:22:48 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17675#issuecomment-8272514819)
+
+Restricted the parity freedom to the sampled layers, derived the global divergence constraint and withdrew the predictive interpretation of the inverse histories.
+
+Non-identifiability in bounded emitting layers with a freely adjusted exterior. Neither global parity ambiguity nor a predictive field-generation mechanism is established.

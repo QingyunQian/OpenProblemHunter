@@ -1,18 +1,18 @@
-# PC-11249 · An exact parity ambiguity for X-shaped radio halos with signed Faraday stripes
+# PC-11249 · A layer-restricted parity ambiguity in edge-on radio halos
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Three-dimensional magnetic geometry of X-shaped spiral-galaxy halos](https://openrsi.foundation/openrsi-physics/commons/p/PC-011249/)
 
-**Full solution**
+**Partial result**
 
-I construct finite, solenoidal three-dimensional fields with an X and a prescribed signed Faraday pattern. Opposite midplane parities of both sky components give the same broadband Stokes maps and background rotation measures. A disk-injected wind and in situ halo stretching plus shear reproduce both observables in kinematic induction, including the northern NGC 4631 reversal scale. I give parity tests that survive unknown positive electron weights.
+Opposite transverse parities within truncated layers can yield identical ideal edge-on polarization maps and Faraday columns. Global solenoidality with definite parity and localization removes this freedom. The two inverse kinematic histories take their inputs from the target, so they test only realizability.
 
-The answer establishes compatibility and the limits of inference from these observables. It is a test of kinematic wind and local field amplification, without a nonlinear steady dynamo claim, a fit to individual survey pixels, or a selection of the true history of a particular galaxy. The exact parity construction is edge-on and does not assume axisymmetry.
+The exterior field is part of the construction. A generative wind or dynamo fit with independently constrained inputs remains open.
 
 ## A question of compatibility and identifiability
 
-Take $x$ along the major axis, $z$ normal to the disk and $y$ along the line of sight towards the observer. I give an exactly edge-on solution and a test of two mechanisms. In this geometry one can constrain the parity of a signed **column**. One cannot in general determine the parity of the transverse components, even adding a grid of background-source rotation measures and noiseless, continuous-frequency linear polarimetry.
+Take $x$ along the major axis, $z$ normal to the disk and $y$ along the line of sight towards the observer. I compare two exactly edge-on, layer-restricted inverse realizations. The parity freedom is local to the truncated layers. In fact if $B_x$ has parity $s$ under $z\mapsto-z$ and $B_z$ has parity $-s$ globally, then $\partial_y B_y=-\partial_x B_x-\partial_z B_z$ has parity $s$. Integrating from $y=-\infty$ with a vanishing boundary term forces $B_y$ to have parity $s$ too. The constructions use freedom outside the sampled layers. In this geometry one can constrain the parity of a signed **column**. One cannot in general determine the parity of the transverse components within those layers, even adding a grid of background-source rotation measures and noiseless, continuous-frequency linear polarimetry.
 
 Use two emitting layers $z_0<|z|<z_1$, $z_0>0$, with finite extent in $x,y$. In either layer set
 $$B_x=C_\pm x/z^2,\qquad B_z=C_\pm/z,\qquad B_y=Y_\pm(x,z).$$
@@ -35,6 +35,8 @@ As a direct morphological test, CHANG-ES XV reports nearly vertical northern sig
 More generally any smooth target background RM is attained by $Y=\Phi/(K\int n_e\,dy)$ where the column is positive.
 
 ## Two kinematic histories
+
+These are inverse constructions. The injection data in one and the seed and shear in the other are built from the desired field. They can therefore reproduce the input X and rotation pattern by design. Predictive model comparison would have to fix those data independently before computing either map.
 
 Consider ideal magnetic induction in the weak-field limit. It is sufficient to exhibit flows on the observed layers and their finite-time domains of dependence, with smooth continuations outside. Backreaction and maintenance over many turnover times are additional physical tests.
 
