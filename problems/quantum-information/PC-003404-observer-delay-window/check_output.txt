@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the innovation correction, the delay interval before stochastic increments are available, every constant in the increment estimate, and passage from endpoint norms to the segment supremum.

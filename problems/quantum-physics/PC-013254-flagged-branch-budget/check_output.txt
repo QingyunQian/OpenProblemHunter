@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the logical parity experiment, treatment of the protected flags, both binomial-tail directions, and the restriction of soft-record optimization to unspread seeds.

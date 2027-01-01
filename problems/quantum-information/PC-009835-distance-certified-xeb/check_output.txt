@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the isometry pinching norm, the gain set bound without a factor of support size, half-diamond budgeting, and the failure at distance equality.
