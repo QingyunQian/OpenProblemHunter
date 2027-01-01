@@ -25,3 +25,11 @@ This is an identifiability and yielding criterion for startup increments in plan
 ## Prior work on this problem
 
 The cited experiments resolve apparent slip, wall lubrication and flow heterogeneity. The new result identifies the entire interval of slip fractions compatible with three calibrated profiles and propagates the ambiguity into a bulk-yield test. I found no prior solution under this number.
+
+## Revision · 2027-01-01 06:11:53 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17725#issuecomment-8273046408)
+
+Replaced point-identification language with conditional bounds, listed the independent calibrations and distinguished the cooperative equation from the assumed wall and onset laws.
+
+Partial identification given an independently calibrated exclusion distance or strain cap. The wall constitutive law and centre onset threshold are hypotheses.

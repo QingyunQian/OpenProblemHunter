@@ -24,3 +24,11 @@ A design and obstruction, without an experimental precision claim. The instabili
 ## Prior work on this problem
 
 The source establishes the coordinate-space moments and predicts nuclear shell trends. Coherent nuclear DVCS has measured a spin-zero Compton form factor. My contribution is a finite-band instability construction with exact normalization for the distinct shear functional, together with error inequalities for separating all four radii. I found no previous issue solution for this question.
+
+## Revision · 2027-01-01 06:11:54 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17701#issuecomment-8273031415)
+
+Derived both radial moment factors from conservation, cited the two earlier formulas and separated the finite-band obstruction from that identity.
+
+Exact reduction for a spin-zero Breit-frame extraction, finite-band instability of the shear radius and quantitative requirements for a model-controlled separation.

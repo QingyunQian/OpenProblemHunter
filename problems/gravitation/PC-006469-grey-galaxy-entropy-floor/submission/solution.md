@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-Write $D=E-J_1-J_2>0$ for the scaled excess with nonnegative spins. For $J_1\ge4D^2/\pi$, a rank-two or rank-four Grey Galaxy at the same charges has scaled entropy at least $4\pi D\sqrt{a_0}/(3+a_0)$, where $8D/\pi=a_0(3+a_0)/(1-a_0)$. This bound is attained on the singly spinning edge of this construction. The leading thin-ring branch lies strictly below it at every ring radius for the explicit thinness range below. The comparison allows co-rotating null radiation and the transverse spin of a local Kerr string.
+Write $D=E-J_1-J_2>0$ for the scaled excess with nonnegative spins. For $J_1\ge4D^2/\pi$, a rank-two or rank-four Grey Galaxy at the same charges has scaled entropy at least $4\pi D\sqrt{a_0}/(3+a_0)$, where $8D/\pi=a_0(3+a_0)/(1-a_0)$. This bound is attained on the singly spinning edge of this construction. The leading thin-ring branch lies strictly below it at every ring radius for the explicit thinness range below. The comparison allows co-rotating null radiation and the transverse spin of a local Kerr string. The core comparison uses the corrected slope bound a′ ≥ −2b/(1+b²).
 
 The limit of small transverse thickness is distinct from small total charges. The comparison includes arbitrarily large radii in the model. The finite inequality can separately test exact or numerical ring data with controlled errors.
 
@@ -50,9 +50,9 @@ $$
 Its second spin increases strictly. In fact
 $$
  \partial_b\log D_c\le \frac{2b}{a+b^2}+\frac{2b}{1-b^2},\qquad
- a'(b)\ge-\frac{2b(1-a)}{1-b^2}\ge-1 .
+ a'(b)\ge-\frac{2b(1-a^2)}{1-b^4}\ge-\frac{2b}{1+b^2}\ge-1 .
 $$
-The derivative estimate follows by dividing the two bounds when $\partial_b\log D_c$ is positive, and is automatic otherwise. Differentiating $j_2/D=2b/((1-b^2)W)$ for $b>0$ gives
+The ratio of the displayed derivative bounds contains the factor $(1+a)/(1+b^2)$ from combining the two terms in each sum. Explicitly the numerator bound is $2b(1+a)/[(a+b^2)(1-b^2)]$ and the denominator lower bound is $(1+b^2)/[(a+b^2)(1-a)]$. Use $a\ge b$ in the second inequality and $(1-b)^2\ge0$ in the last. The derivative estimate follows by dividing the two bounds when $\partial_b\log D_c$ is positive, and is automatic otherwise. Differentiating $j_2/D=2b/((1-b^2)W)$ for $b>0$ gives
 $$
  \frac{d}{db}\log(j_2/D)
  =\frac1b+\frac{2b}{1-b^2}+\frac{2}{(1+b)^2W}

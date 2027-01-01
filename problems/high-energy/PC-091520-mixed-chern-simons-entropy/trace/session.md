@@ -38,3 +38,11 @@ I compared the single-species thermal kernel against the on-shell mixed free ene
 **2026-12-31T17:33:49.125Z** · Web findInPage
 
     '(7.16)' in https://arxiv.org/pdf/1211.4843
+
+## Revision · 2027-01-01 06:10:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16546#issuecomment-8262429380)
+
+Attributed the uniform paired bound to the several-flavor result after (S62) and isolated the stronger coupling-dependent and supersymmetric statements.
+
+Leading planar coefficients for a complex fundamental scalar and a Dirac fundamental in the same U(N) Chern–Simons theory on the standard homogeneous thermodynamic saddles. This leaves arbitrary three-dimensional CFTs and finite-N corrections open.

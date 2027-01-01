@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-The scalar-normalized ratio $R=c_S/(16\pi\zeta(3) C_T)$ obeys $R\le7/8-(7/8-\beta(4)/\zeta(3))\sin^2(\pi\lambda)$ in the mixed planar family, with $\beta$ the Dirichlet beta function. For one supersymmetric chiral multiplet it decreases strictly up to the self-dual point, then increases by duality. At weak coupling the deficit from $7/8$ is asymptotic to $\lambda^2\log^3(1/\lambda)/(3\zeta(3))$.
+Kusuki and Tang, Supplement S4, (S57)–(S62) and the several-flavor remark, already imply R ≤ 7/8 for the paired leading planar coefficients by addition. My refinements are the explicit coupling loss, monotonicity on the supersymmetric half-interval and the endpoint asymptotic. The scalar-normalized ratio $R=c_S/(16\pi\zeta(3) C_T)$ obeys $R\le7/8-(7/8-\beta(4)/\zeta(3))\sin^2(\pi\lambda)$ in the mixed planar family, with $\beta$ the Dirichlet beta function. For one supersymmetric chiral multiplet it decreases strictly up to the self-dual point, then increases by duality. At weak coupling the deficit from $7/8$ is asymptotic to $\lambda^2\log^3(1/\lambda)/(3\zeta(3))$.
 
 Both species share one holonomy. The bound allows different self-consistent thermal masses away from the supersymmetric point. The scalar-normalized factor 7/8 is realized at the free paired endpoint.
 
@@ -26,6 +26,8 @@ $$
 For clarity, (7.13) is the on-shell sum of the two thermal functions evaluated with the **coupled** masses. The fermionic angle is $\pi-\phi$. With $s=-\partial_T(F/V)$, (7.1) gives $c_S=3N(\sin\phi/\phi)(K_B+K_F)/\pi$. At separated points $C_T=4N(\sin\phi/\phi)\,3/(32\pi^2)$, since each fundamental contributes twice the real scalar normalization times $N\sin\phi/\phi$. In planar counting a diagram with two independent matter boundaries connected by gauge lines is down by a power of $N$ compared with one boundary. Multi-trace vertices can connect boundaries at leading order only as trees after the usual inverse powers of $N$ per extra trace. Vacuum one-point functions of the constituent bilinears vanish. With two external stress insertions a nontrivial surviving tree would therefore require a terminal two-point function of a transverse traceless stress tensor with a scalar bilinear, zero by conformal symmetry. Direct trace terms and improvements vanish in this projection. This explains the addition of the two current normalizations, consistent with the integer-spin planar correlators discussed after Eq. (7.16). The Chern–Simons term is metric independent. These factors give (1).
 
 ## A paired bound with explicit loss at finite coupling
+
+The uniform constant is already implicit in the several-flavor statement after (S62) of Kusuki and Tang. In (S61) the bosonic and fermionic weights are interchanged, so adding equal multiplicities cancels the cosine and gives equal scalar and fermion weights. Relative to the free scalar normalization the two thermal weights are 1 and $3/4$, giving $(1+3/4)/2=7/8$. The argument below retains a coupling-dependent deficit that is lost by replacing both contributions by that envelope.
 
 The kernel decreases with $m$ by positivity of the integrand after differentiating the numerator. Therefore $R$ is at most its massless kernel value. Define $u=c^2$ and
 $$
@@ -76,6 +78,8 @@ $$
 The dual endpoint follows by reflection. The unrestricted conjecture, finite-$N$ corrections and possible phases outside the assumed thermodynamics are not addressed.
 
 ## Sources
+
+- [Kusuki and Tang, Entanglement Bounds on Cardy Growth in Higher Dimensions, Supplement S4, (S57)–(S62)](https://arxiv.org/abs/2610.37449)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-091520/) · [Original proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/15278)
 

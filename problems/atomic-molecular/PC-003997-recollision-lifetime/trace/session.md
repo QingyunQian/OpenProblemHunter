@@ -54,3 +54,11 @@ Set a dark time and let each complex that reaches the bright pulse be removed. U
 **2027-01-01 03:31:25 UTC** · Manuscript review
 
     Checked flux balance, the sign of the return phase, fixed point at the bright boundary, zero-light and black-pulse limits, and separate use of amplitude versus returned power.
+
+## Revision · 2027-01-01 06:11:53 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17754#issuecomment-8273215581)
+
+Included the external drive through the reflector and its capture strength, restricted the degeneracy to conditional loss, and confronted the negative fixed-time phase test in Fig. 4.
+
+Conditional loss per captured complex in a single-pole model. No microscopic explanation of the RbCs survival data or absolute capture rate.

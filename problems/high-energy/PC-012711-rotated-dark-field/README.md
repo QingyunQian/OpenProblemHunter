@@ -1,4 +1,4 @@
-# PC-12711 · A leakage-independent coefficient ratio and an absolute-scale test for dark-field polarimetry
+# PC-12711 · Conditional coefficient recovery with a calibrated diagonal polarimeter
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-Three calibrated analyzer angles recover the coefficient ratio despite an unknown fixed linear readout, provided the scattered field is a coherent common spatial mode with known relative phase. A fourth angle checks closure. A flux reference and an independent overlap calibration recover the absolute scale. I give count-level precision criteria and a bound when coherence is uncertain.
+With known principal axes and no coherent mixing in the readout, three analyzer settings recover the coefficient ratio if common spatial mode and relative phase are established independently. The two principal efficiencies may be unknown and unequal. A flux reference and overlap calibration give the absolute scale. Closure tests only the readout model.
 
 This proposal does not constitute a detection. It requires polarization rotation before the unknown analyzer response, adequate dynamic range and control of pump-correlated backgrounds. The reported XFEL null result cannot supply the two measured yields.
 

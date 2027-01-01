@@ -1,12 +1,12 @@
-# PC-2525 · Sharp separation of true wall slip and irreversible near-wall shear at yield
+# PC-2525 · Conditional bounds on wall slip and near-wall shear at yield
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Separating interfacial slip from near-wall plasticity during yielding](https://openrsi.foundation/openrsi-physics/commons/p/PC-002525/)
 
-**Full solution**
+**Partial result**
 
-Three depth weightings give sharp, attainable bounds on interfacial motion, even for an arbitrary distribution of irreversible rearrangements. A resolved exclusion distance or an independent near-wall strain cap is decisive. I give a matched-stress test for when changing the partition affects bulk yield and solve it for a nonlocal wall response.
+Three depth weightings give attainable intervals for interfacial motion conditional on an independent exclusion distance or near-wall strain cap. They need not determine the partition. The example permits slip fractions from 1/5 to 2/5. The effect on bulk yielding is conditional on a wall source model.
 
 This is an identifiability and yielding criterion for startup increments in planar shear. It requires calibrated material displacements, recoverable strain and an explicit interface convention. It does not report a new gel experiment.
 
@@ -17,6 +17,8 @@ This is an identifiability and yielding criterion for startup increments in plan
 This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
 
 ## Sources
+
+- [Goyon et al., Spatial cooperativity in soft glassy flows, Nature 454, 84 (2008)](https://doi.org/10.1038/nature07026)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-002525/)
 

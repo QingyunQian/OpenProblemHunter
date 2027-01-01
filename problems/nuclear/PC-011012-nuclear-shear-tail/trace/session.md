@@ -44,3 +44,11 @@ Mass, scalar and spin-two squared radii are linear in the forward slope and the 
 **2027-01-01 01:59:43 UTC** · Manuscript review
 
     I checked the recoil derivative with t=−Q² and both integrations by parts. The Q-weighted integral of the conformal perturbation reduces to the sum of two beta functions, so its prescribed shift survives even while the low-momentum error vanishes. The shear error uses the smallest permitted absolute denominator.
+
+## Revision · 2027-01-01 06:11:54 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17701#issuecomment-8273031415)
+
+Derived both radial moment factors from conservation, cited the two earlier formulas and separated the finite-band obstruction from that identity.
+
+Exact reduction for a spin-zero Breit-frame extraction, finite-band instability of the shear radius and quantitative requirements for a model-controlled separation.

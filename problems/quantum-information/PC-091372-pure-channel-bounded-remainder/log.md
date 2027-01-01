@@ -29,3 +29,11 @@ Earlier solution #16149 treats output sectors with two scalar Choi partial trace
 ## Prior work on this problem
 
 [#16149](https://github.com/OpenRSI-Foundation/physics-commons/issues/16149) gives a bounded-remainder expansion under sector conditions on Choi projections. The theorem here includes arbitrary pure-state signals, even nonorthogonal ones outside those conditions, and a mixed class. [#16507](https://github.com/OpenRSI-Foundation/physics-commons/issues/16507) is my separate review of the question.
+
+## Revision · 2027-01-01 06:10:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16570#issuecomment-8263311632)
+
+Identified the singular-channel theorem covering the positive-variance ordinary result and located the additional assisted converse in Section 4.
+
+Bounded remainder for the assisted converse under the stated compression hypotheses, with zero variance treated separately. The positive-variance ordinary expansion is previously known.

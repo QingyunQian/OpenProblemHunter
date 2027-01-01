@@ -46,3 +46,11 @@ Treat summed and difference amplitudes as the coordinates. A common unknown scal
 **2027-01-01 03:10:07 UTC** · Manuscript review
 
     Checked the signs of both projections, the factor four in the absolute scale, Poisson background counting and the singular limits of a gray detector and a fully incoherent beam.
+
+## Revision · 2027-01-01 06:10:52 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17735#issuecomment-8273197143)
+
+Separated readout identities from a field-coherence test, required calibrated axes and no uncorrected mixing, and checked the 52,441 pump-off shots against the data description.
+
+Identifiability, calibration, precision and falsification tests for a proposed variant of the two-channel measurement.

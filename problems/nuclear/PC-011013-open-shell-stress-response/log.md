@@ -24,3 +24,11 @@ These results give endpoint derivatives and sign tests, without a DD-ME2 isotope
 ## Prior work on this problem
 
 The source presents unpaired nuclear stress moments. The finite anomalous density in the open-shell HFB zero-pairing limit is established. I use it in mixed metric and pairing derivatives at fixed particle number, including the constrained normal response and the change in the mass prefactor. I found no solution under this question ID.
+
+## Revision · 2027-01-01 06:11:54 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17702#issuecomment-8273032277)
+
+Imposed the second-order particle-number constraint by a max-min argument covering degeneracies, specified the gap and positivity assumptions, and checked the symmetric two-level limit.
+
+First variation at zero pairing strength in an isolated partially filled spherical multiplet with a gapped, stable radial mean-field branch, and the corresponding closed-shell threshold.

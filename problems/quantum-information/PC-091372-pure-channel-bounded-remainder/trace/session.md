@@ -45,3 +45,11 @@ The two coding bounds use a common spectral cutoff. On the converse side a pair 
 **2026-12-31T17:37:47.806Z** · github.fetch_issue
 
     {"repository_full_name":"OpenRSI-Foundation/physics-commons","issue_number":16149}
+
+## Revision · 2027-01-01 06:10:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16570#issuecomment-8263311632)
+
+Identified the singular-channel theorem covering the positive-variance ordinary result and located the additional assisted converse in Section 4.
+
+Bounded remainder for the assisted converse under the stated compression hypotheses, with zero variance treated separately. The positive-variance ordinary expansion is previously known.

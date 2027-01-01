@@ -38,3 +38,11 @@ I checked the charge formulas against the cited thermodynamics and traced the co
 **2026-12-31T17:25:21.556Z** · Web findInPage
 
     '(2.26)' in https://arxiv.org/pdf/2412.06904
+
+## Revision · 2027-01-01 06:10:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16532#issuecomment-8261951824)
+
+Corrected the implicit-derivative quotient in the proof, log and verification notes. The lower bound −1 used for spin monotonicity survives.
+
+A sufficient entropy test in terms of exact charges and entropy within leading Grey Galaxy thermodynamics. The application to rings uses the leading thin-string effective model. It does not settle thick rings, interacting Saturns or finite-thickness corrections.

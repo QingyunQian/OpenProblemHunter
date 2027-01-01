@@ -1,12 +1,12 @@
-# PC-2525 · Sharp separation of true wall slip and irreversible near-wall shear at yield
+# PC-2525 · Conditional bounds on wall slip and near-wall shear at yield
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Separating interfacial slip from near-wall plasticity during yielding](https://openrsi.foundation/openrsi-physics/commons/p/PC-002525/)
 
-**Full solution**
+**Partial result**
 
-Three depth weightings give sharp, attainable bounds on interfacial motion, even for an arbitrary distribution of irreversible rearrangements. A resolved exclusion distance or an independent near-wall strain cap is decisive. I give a matched-stress test for when changing the partition affects bulk yield and solve it for a nonlocal wall response.
+Three depth weightings give attainable intervals for interfacial motion conditional on an independent exclusion distance or near-wall strain cap. They need not determine the partition. The example permits slip fractions from 1/5 to 2/5. The effect on bulk yielding is conditional on a wall source model.
 
 This is an identifiability and yielding criterion for startup increments in planar shear. It requires calibrated material displacements, recoverable strain and an explicit interface convention. It does not report a new gel experiment.
 
@@ -50,6 +50,8 @@ Without a positive separation one can always replace a wall atom by the same dis
 
 ## When the distinction changes yielding
 
+The cooperative-fluidity equation follows the nonlocal approach of Goyon et al. (2008). Two **additional hypotheses** below are the affine wall value with source $\chi P_{\rm wall}/H$ and a calibrated threshold $f_c$ for central yield. Neither follows from the three depth measurements or from that citation. One would need independent near-wall velocimetry resolving the exclusion length, or a tracked local strain upper envelope calibrated over the same stress and time window. Separate wall-source and central-onset measurements would then be needed to test the proposed yielding rule. Without them the calculation propagates an interval through a model.
+
 In inertialess planar shear at matched imposed stress history, if the interior evolves by a unique local stress-driven law with the same initial state and no boundary coupling, changing $S$ to $P$ cannot affect that interior. At imposed speed the same conclusion holds if the *total* boundary drop as a functional of stress history is unchanged and the resulting stress evolution is unique. Matching one instantaneous extrapolated speed alone does not match these histories.
 
 For a quantitative counterexample take a bulk of thickness $L$ between the two boundary regions. In a quasistatic window let a dimensionless rearrangement activity $f$ obey
@@ -66,6 +68,8 @@ Insert the two endpoints of (2). If the two answers differ, the distinction can 
 This suggests a direct falsification test with matched stress histories and different surfaces. Independently measure the activity response length and boundary coupling, resolve displacement budgets at both walls, and compare the center activity interval with an interior rearrangement measurement. A disagreement tests the wall-response law. Near-wall tracer motion alone cannot substitute for this comparison.
 
 ## Sources
+
+- [Goyon et al., Spatial cooperativity in soft glassy flows, Nature 454, 84 (2008)](https://doi.org/10.1038/nature07026)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-002525/)
 

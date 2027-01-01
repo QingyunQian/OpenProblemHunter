@@ -46,3 +46,11 @@ Compare a single skew population with a resolvable late mode using the same fini
 **2027-01-01 03:09:09 UTC** · Manuscript review
 
     Checked the 18 midpoints and half spacings, both overlap endpoints and the extremal uniform against the wol bracket. The bound with misses allows the first negative to be spurious.
+
+## Revision · 2027-01-01 06:10:52 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17734#issuecomment-8273196223)
+
+Derived the whole split-sensitivity interval and its maximizing distribution. Removed the inference of late concentration from the post-selected value.
+
+A descriptive split-dependent likelihood calculation under ignorable observation times, without a calibrated test for a late population.

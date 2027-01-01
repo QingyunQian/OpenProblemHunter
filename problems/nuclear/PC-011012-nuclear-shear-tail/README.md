@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-A forward slope and a D-term fix three squared radii. The shear radius additionally needs a recoil-weighted spacelike integral. I construct analytic perturbations preserving the other radii and arbitrarily small on every fixed measured band, yet shifting that integral by a prescribed amount. I give separate conditioning tests for the Compton inversion, common slope, splittings and tail uncertainty.
+The shear squared radius is 5/3 of the mechanical squared radius by stress conservation. The normal-force identity is prior work. My contribution is an explicit analytic instability for its spacelike integral while the other three radii are fixed, and conditioning tests for the measurement chain.
 
 A design and obstruction, without an experimental precision claim. The instability is over analytic form factors with unconstrained tail constants, not a claim that each deformation comes from a physical nucleus. A QCD-constrained model and calibrated data must still establish the required accuracy.
 
@@ -17,6 +17,9 @@ A design and obstruction, without an experimental precision claim. The instabili
 This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
 
 ## Sources
+
+- [Polyakov and Schweitzer, Eq. (41)](https://arxiv.org/abs/1805.06596)
+- [Nuclear radii, remark following Eq. (38)](https://arxiv.org/abs/2605.12023)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-011012/)
 

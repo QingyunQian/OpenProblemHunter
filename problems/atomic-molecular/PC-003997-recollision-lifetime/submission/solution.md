@@ -1,4 +1,4 @@
-# PC-3997 · Coherent return can exactly mimic a longer dark sticking time at every chopping frequency
+# PC-3997 · Conditional optical loss after capture with a free prompt return amplitude
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-With a prompt coherent return, the intrinsic width is multiplied by a Poisson kernel. In the random-capture-phase regime identical loaded widths give identical chopping curves even at finite optical loss. The nominal 0.253 ms and 0.53 ms scales can be reconciled by a return amplitude of at least 277/783 (about 0.354) in this model. I give a detuning test for the alternative to an increased state count.
+A free, untested reflector amplitude r ≥ 277/783 can produce the nominal lifetime ratio in a one-pole calculation. The degeneracy applies only to loss per captured complex. Capture strength changes as well. I have not shown this amplitude follows from the van der Waals tail or survives thermal averaging, and establish no reconciliation with the RbCs measurements.
 
-This is a compatibility and identifiability result. I have not fitted a thermal multiresonance scattering model to the raw molecular counts. The inferred bound is conditional on the single-pole, negligible-delay model and on identifying the measured rate parameter with its loaded lifetime.
+The discussion of Fig. 4 in arXiv:2610.41075 rules out phase tuning alone at the fixed RRKM time in that scattering calculation for the 2020 data. The illustrative pole calculation must not be substituted for that test.
 
 ## A pole with an external reflector
 
@@ -24,6 +24,12 @@ $$
 \delta\omega=\frac{\gamma r\sin\phi}{1-2r\cos\phi+r^2}.
 $$
 A single visit has population time $\tau_0=1/\gamma$. The observed dark pole has $\tau=1/\Gamma$, ranging from $\tau_0(1-r)/(1+r)$ to $\tau_0(1+r)/(1-r)$. A unit-modulus reflector is excluded. The return transit time and the variation of $z$ across the pole must be negligible. The formula adds amplitudes before squaring, not an incoherent geometric count of visits.
+
+For external drive $b_{\rm ext}$ the boundary relation is instead $b_{\rm in}=z b_{\rm out}+\sqrt{1-r^2}b_{\rm ext}$ up to a reference phase. The coefficient in the pole equation has squared modulus
+$$
+ \left|\frac{\sqrt{1-r^2}\sqrt\gamma}{1-z}\right|^2=\Gamma .
+$$
+Thus the same load changes capture. It cannot be treated as a pure shift of the post-capture clock in a prediction of absolute loss.
 
 ## From captures to a chopping curve
 
@@ -56,7 +62,7 @@ r\ge\frac{0.53-0.253}{0.53+0.253}=\frac{277}{783},
 $$
 attained at $\phi=\pi$, corresponding to about 12.5 percent returned **power**. More generally any chosen ratio $R=\tau/\tau_0$ fixes $\cos\phi=[1+r^2-R(1-r^2)]/(2r)$ when $r>0$. For a conservative sensitivity exercise replacing 0.53 by 0.36 or 0.70 gives minimum amplitudes $107/613$ and $447/953$ respectively. This uses linear error endpoints, not a confidence interval.
 
-A statistical state-density multiplier $s$ at fixed channel number multiplies the bare RRKM time by $s$. The entire curve then depends on $s,\phi,r$ through $s(1-2r\cos\phi+r^2)/(1-r^2)$ at fixed capture coefficient. Thus the unreflected density-only interpretation needs $s=530/253$, whereas the prompt-return interpretation allows $s=1$. This explicitly demonstrates the degeneracy, including the finite-light formula. Extra spin-dependent exit channels would change the bare rate as well.
+A statistical state-density multiplier $s$ at fixed channel number multiplies the bare RRKM time by $s$. The conditional optical-removal curve then depends on $s,\phi,r$ through $s(1-2r\cos\phi+r^2)/(1-r^2)$ at fixed capture coefficient. Thus the unreflected density-only interpretation needs $s=530/253$, whereas the prompt-return interpretation allows $s=1$. At the minimal return with phase π the squared coupling per pole falls to 253/530 of its reference value. Increasing the density alone by 530/253 instead leaves density times width unchanged. This destroys any general inference of equal control loss rates. Only the finite-light probability per captured complex is degenerate. In particular the Fig. 4 discussion of arXiv:2610.41075 finds no short-range phase matching the measured excess survival at the RRKM time. No 2.2 μK scattering calculation supports the freely tuned return used here. Extra spin-dependent exit channels would change the bare rate as well.
 
 A useful discriminant is to tune the return phase at fixed short-range spectrum and measure both linewidth and line shift. The complex number $(\Gamma+2i\delta\omega)/\gamma$ traces a circle of center $(1+r^2)/(1-r^2)$ and radius $2r/(1-r^2)$, so the extreme widths multiply to $\gamma^2$. Resolving this requires a controlled phase sweep rather than more chopping frequencies alone. Thermal averaging at 2.2 microkelvin, many overlapping poles and nonuniform formation phases can destroy this circle. Establishing the physical lifetime needs those inputs.
 

@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-A forward slope and a D-term fix three squared radii. The shear radius additionally needs a recoil-weighted spacelike integral. I construct analytic perturbations preserving the other radii and arbitrarily small on every fixed measured band, yet shifting that integral by a prescribed amount. I give separate conditioning tests for the Compton inversion, common slope, splittings and tail uncertainty.
+The shear squared radius is 5/3 of the mechanical squared radius by stress conservation. The normal-force identity is prior work. My contribution is an explicit analytic instability for its spacelike integral while the other three radii are fixed, and conditioning tests for the measurement chain.
 
 A design and obstruction, without an experimental precision claim. The instability is over analytic form factors with unconstrained tail constants, not a claim that each deformation comes from a physical nucleus. A QCD-constrained model and calibrated data must still establish the required accuracy.
 
@@ -26,7 +26,7 @@ $$\int d^3r\,s(r)=-\frac{3\pi}{M}\int_0^\infty s_0(r)dr
 =-\frac{3}{4M}\int_0^\infty Q S(Q)\,dQ.$$
 Indeed $\int_0^\infty j_0(Qr)dr=\pi/(2Q)$, with Abel damping if needed. The analogous integral with $r^2$ inserted gives $-15D_0/(4M)$ because $\int r^4(s_0''-s_0'/r)dr=15\int r^2s_0dr$. Thus the fourth squared radius is
 $$u_{\rm shear}=\frac{5D_0}{I},\qquad I=\int_0^\infty Q S(Q)\,dQ.$$
-This functional differs from either a derivative at zero or the radial normal-force moment. It requires a nonzero denominator.
+This is the mechanical moment up to a fixed factor, not an independent shear-versus-normal-force observable. Let $N=p+2s/3$. Conservation gives $N'=-2s/r$. Integrate $(r^{3+k}N)'$ for $k=0,2$ with the stated vanishing boundary terms. Then $\int r^k N\,d^3r=2\int r^k s\,d^3r/(3+k)$. Thus $u_{\rm mech}=3u_{\rm shear}/5$ whenever the denominators are nonzero. See Polyakov and Schweitzer, Eq. (41), and the remark after Eq. (38) in arXiv:2605.12023, with consistent recoil conventions. The contribution here is the instability construction below for this already known integral, not the integral identity.
 
 ## An instability even after perfect moment separation
 
@@ -56,6 +56,9 @@ $$\frac{5}{|\widehat I|-e_I}\left(e_D+\frac{|\widehat D_0|e_I}{|\widehat I|}\rig
 The analytic construction explains why specifying a power $b$ without its uniform constant $C$ is inadequate. The inequality provides a practical sensitivity target for an independent tail calculation, with $\eta=0.01$ for one percent. Neither that calculation nor an experimental demonstration of the required moment precision follows from the measurement of a single Compton form factor.
 
 ## Sources
+
+- [Polyakov and Schweitzer, Eq. (41)](https://arxiv.org/abs/1805.06596)
+- [Nuclear radii, remark following Eq. (38)](https://arxiv.org/abs/2605.12023)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-011012/)
 

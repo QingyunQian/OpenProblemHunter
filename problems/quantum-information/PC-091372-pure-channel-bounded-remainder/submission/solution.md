@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-For all channels in this class the entanglement-assisted and unassisted logarithmic message counts both equal n(S(σ)−ln r) + √(n V(σ)) Φ⁻¹(ε) + O(1). Here σ is the entropy-maximizing average output, r the common output rank and V the entropy variance. Both the cube-root and logarithmic terms vanish. The result includes arbitrary finite families of noncommuting pure signals, with no symmetry condition, and holds even at ε = 1/2.
+For the specified class the assisted logarithmic message count has the same bounded-remainder expansion as the ordinary one. Theorem 2.11(a) of Baghali Khanian, Hayashi, Leung, Salek and Smith already gives the unassisted positive-variance result. The new converse controls codes with unrestricted prior entanglement. For all channels in this class the entanglement-assisted and unassisted logarithmic message counts both equal n(S(σ)−ln r) + √(n V(σ)) Φ⁻¹(ε) + O(1). Here σ is the entropy-maximizing average output, r the common output rank and V the entropy variance. Both the cube-root and logarithmic terms vanish. The result includes arbitrary finite families of noncommuting pure signals, with no symmetry condition, and holds even at ε = 1/2.
 
 Earlier solution #16149 treats output sectors with two scalar Choi partial traces, including discrete memoryless channels. Two distinct nonorthogonal pure output signals already escape that class. This proof uses a spectral cutoff, two tilted output states and separate control of spectral intervals under the tilted states and under the signals. #16507 concerns the problem formulation.
 
@@ -79,6 +79,8 @@ $$
 Apply Esseen smoothing [4] after dividing the spectral variable by $\sqrt n$, with frequency cutoff $c_0\sqrt n$. The comparison mixture has uniformly bounded density because its rescaled variances are at least $V/3$. The integral of the last bound divided by $|t|$ over $[-c_0,c_0]$ is $O(n^{-1/2})$ by substitution. This proves the estimate, including either convention at endpoints by continuity of the normals.
 
 ## 3. Achievability without assistance
+
+For $V>0$ the ordinary coding expansion here is a special case of Theorem 2.11(a) of Baghali Khanian, Hayashi, Leung, Salek and Smith. Indeed every output $P_x/r$ is the restriction of the same positive operator $I/r$ to its support, which is exactly their singular case. This includes all pure-state families by $r=1$. Their result is more general in its unassisted scope. The direct proof below supplies the lower bound also for assisted coding by discarding the shared resource. Their ordinary converse cannot give the upper bound in that larger operational class by inclusion. Section 4 allows the input word to be correlated with a steered receiver system, retaining the common receiver marginal across messages and bounding the joint decoder. No assertion for arbitrary singular channels with assistance is made.
 
 Set $a_n=nh+z\sqrt{nV}$ and $\ell=a_n-b$ for a fixed large constant $b>0$. Put $M=\lfloor e^\ell/R\rfloor$ and $Q=\mathbf1_{[\ell,\infty)}(H_n)$, using $H'=H$. Draw $M$ independent words from $\pi^{\otimes n}$. In each $U_w$ retain just its high columns, obtaining $V_w$. On this subspace
 $$
@@ -161,6 +163,8 @@ For $V=0$ the state $\sigma$ is uniform on its support of dimension $d$. By (3) 
 For an example where the second compressed moment is nonscalar, take orthogonal sectors of dimensions two and three. In the first use unit vectors with equal amplitudes and independent signs. In the second use amplitudes $\sqrt{t},\sqrt{(1-t)/2},\sqrt{(1-t)/2}$ with independent signs, choosing $1/3<t<1$ so the squared-amplitude law has entropy $\ln2$ by continuity. Each letter emits half the projector onto the span of its two selected vectors. Uniformly averaging the signs makes the mean diagonal, and every letter has this same diagonal, so the mean maximizes entropy by dephasing. The compressed $H$ is scalar with value $2\ln2$ in the two-column basis, yet its compressed centered square has one zero and one strictly positive eigenvalue. Thus (1) really allows fluctuating internal variances. General channels without this structure are left open.
 
 ## Sources
+
+- [Baghali Khanian, Hayashi, Leung, Salek and Smith, arXiv:2612.47863v1, Theorem 2.11(a)](https://arxiv.org/abs/2612.47863v1)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-091372/) · [Original proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/13444)
 

@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-The scalar-normalized ratio $R=c_S/(16\pi\zeta(3) C_T)$ obeys $R\le7/8-(7/8-\beta(4)/\zeta(3))\sin^2(\pi\lambda)$ in the mixed planar family, with $\beta$ the Dirichlet beta function. For one supersymmetric chiral multiplet it decreases strictly up to the self-dual point, then increases by duality. At weak coupling the deficit from $7/8$ is asymptotic to $\lambda^2\log^3(1/\lambda)/(3\zeta(3))$.
+Kusuki and Tang, Supplement S4, (S57)–(S62) and the several-flavor remark, already imply R ≤ 7/8 for the paired leading planar coefficients by addition. My refinements are the explicit coupling loss, monotonicity on the supersymmetric half-interval and the endpoint asymptotic. The scalar-normalized ratio $R=c_S/(16\pi\zeta(3) C_T)$ obeys $R\le7/8-(7/8-\beta(4)/\zeta(3))\sin^2(\pi\lambda)$ in the mixed planar family, with $\beta$ the Dirichlet beta function. For one supersymmetric chiral multiplet it decreases strictly up to the self-dual point, then increases by duality. At weak coupling the deficit from $7/8$ is asymptotic to $\lambda^2\log^3(1/\lambda)/(3\zeta(3))$.
 
 Both species share one holonomy. The bound allows different self-consistent thermal masses away from the supersymmetric point. The scalar-normalized factor 7/8 is realized at the free paired endpoint.
 
@@ -17,6 +17,8 @@ Both species share one holonomy. The bound allows different self-consistent ther
 This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
 
 ## Sources
+
+- [Kusuki and Tang, Entanglement Bounds on Cardy Growth in Higher Dimensions, Supplement S4, (S57)–(S62)](https://arxiv.org/abs/2610.37449)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-091520/) · [Original proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/15278)
 

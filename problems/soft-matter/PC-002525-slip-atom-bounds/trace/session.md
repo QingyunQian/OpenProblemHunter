@@ -46,3 +46,11 @@ With a mechanically calibrated elastic strain, integrate an unload-referenced sh
 **2027-01-01 02:57:27 UTC** · Manuscript review
 
     The trial with equal material weights gave a first moment of 3/5 and failed the data check. The corrected lower witness has masses 1/5, 1/5 and 3/5 at 1, 1/4 and 3/4. This gives 7/10 and 11/20, exactly the moments of the upper witness. I checked the zero denominator, the sign of the localization inequality and the matched-history condition.
+
+## Revision · 2027-01-01 06:11:53 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17725#issuecomment-8273046408)
+
+Replaced point-identification language with conditional bounds, listed the independent calibrations and distinguished the cooperative equation from the assumed wall and onset laws.
+
+Partial identification given an independently calibrated exclusion distance or strain cap. The wall constitutive law and centre onset threshold are hypotheses.

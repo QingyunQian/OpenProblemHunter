@@ -1,4 +1,4 @@
-# PC-3997 · Coherent return can exactly mimic a longer dark sticking time at every chopping frequency
+# PC-3997 · Conditional optical loss after capture with a free prompt return amplitude
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-With a prompt coherent return, the intrinsic width is multiplied by a Poisson kernel. In the random-capture-phase regime identical loaded widths give identical chopping curves even at finite optical loss. The nominal 0.253 ms and 0.53 ms scales can be reconciled by a return amplitude of at least 277/783 (about 0.354) in this model. I give a detuning test for the alternative to an increased state count.
+A free, untested reflector amplitude r ≥ 277/783 can produce the nominal lifetime ratio in a one-pole calculation. The degeneracy applies only to loss per captured complex. Capture strength changes as well. I have not shown this amplitude follows from the van der Waals tail or survives thermal averaging, and establish no reconciliation with the RbCs measurements.
 
-This is a compatibility and identifiability result. I have not fitted a thermal multiresonance scattering model to the raw molecular counts. The inferred bound is conditional on the single-pole, negligible-delay model and on identifying the measured rate parameter with its loaded lifetime.
+The discussion of Fig. 4 in arXiv:2610.41075 rules out phase tuning alone at the fixed RRKM time in that scattering calculation for the 2020 data. The illustrative pole calculation must not be substituted for that test.
 
 ## Reading and checking the result
 

@@ -1,4 +1,4 @@
-# PC-11260 · A sharp 15.48 profile likelihood ratio for a late concentration in the printed He II brackets
+# PC-11260 · Split sensitivity of the profile ratio for late He II brackets
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-Conditional on nominal explosion dates and noninformative cadence, profiling the late shape above 10.28 days gives a likelihood ratio of 15.48 for a free late concentration against a nonincreasing tail. An explicit monotone maximizer and an explicit second peak attain the two optima. The ratio is descriptive and depends strongly on two SNe.
+The profile ratio is 4(14.15−b) over splits from 10.28 through 13.15 d, moving from 15.48 to 4.00 without changing the 15 head-only factors. Only the split and the 2019qch and 2019lkw brackets set this number. It is not evidence for a second concentration.
 
 No calibrated significance or population classification is claimed. The table is not necessarily identical to the paper’s selected sample. I give a miss-probability bound and identify where follow-up would change this comparison.
 
@@ -34,7 +34,9 @@ The sample fraction beyond 10 d is therefore sharply bracketed by 2/18 and 4/18 
 
 Assume independent draws for this selected sample and ignorable observation times. A last positive at $l$ and first negative at $u$ contribute $F(u)-F(l)$. Fix the split $b=10.28$ at the upper edge of the short brackets. Keep any common head law on $[0,b]$ and tail mass $m$ free. Compare a nonincreasing conditional tail density with an unrestricted tail. This relaxes the single early mode null by dropping even the matching constraint at the split. The head can also be restricted to a common family in both fits.
 
-Fifteen factors are head-only. The two late factors are $mp,mq$ where $p,q$ are conditional probabilities of the qch and lkw brackets. The wol factor is at most its head contribution plus $m$. In the free family a triangular late peak supported on $[14.15,15.14]$ attains all three upper bounds.
+**Sensitivity to the split.** For $10.28\le b\le13.15$ put $D=14.15-b\in[1,3.87]$. The same fifteen factors are head-only. The conditional windows are $[D-0.01,D+0.99]$ and $[D,D+6]$. Uniform tails of length $h$ have $Dp+q\le1$: for $h\le D$ use $q=0$ and $p\le0.01/(D-0.01)$, otherwise bound the two intersection lengths by 1 and $h-D$. Mixtures inherit the inequality. Equality in $pq\le1/(4D)$ is attained at $h=2D$ since $D\ge1$ and $D<6$. The endpoint $28.30-b$ stays below the wol upper bound. The free peak still fits the intersection. Thus the ratio is $4D$, equal to 15.48, 8.60 and 4.00 at $b=10.28,12,13.15$. This is a sensitivity calculation driven by the split and two brackets alone.
+
+For clarity specialize again to $b=10.28$. Fifteen factors are head-only. The two late factors are $mp,mq$ where $p,q$ are conditional probabilities of the qch and lkw brackets. The wol factor is at most its head contribution plus $m$. In the free family a triangular late peak supported on $[14.15,15.14]$ attains all three upper bounds.
 
 For a decreasing tail, in coordinates relative to $b$, the two windows are $[3.86,4.86]$ and $[3.87,9.87]$. Every such density is a mixture of uniforms on $[0,h]$ (integrate the measure $-h\,df(h)$). For every uniform,
 $$
@@ -56,7 +58,7 @@ The lower bound uses the same weighted product inequality, the upper bound uses 
 
 ## What is and is not resolved
 
-This is evidence for late concentration under specific sampling assumptions. The split and the restricted windows were seen in the data, and the alternative can pack all late mass into the intersection of just two records. Removing qch leaves a wide late window. Removing lkw leaves no replication. Even the monotone optimum can be altered inside $(10.28,14.14)$ into a valley and another peak of equal integrated mass without changing any factor, including the miss terms. A compensated smooth bump and dip within this interval suffices. Thus shape is not uniquely recovered.
+I withdraw the interpretation as evidence for late concentration. The split was chosen after seeing the brackets. The split and the restricted windows were seen in the data, and the alternative can pack all late mass into the intersection of just two records. Removing qch leaves a wide late window. Removing lkw leaves no replication. Even the monotone optimum can be altered inside $(10.28,14.14)$ into a valley and another peak of equal integrated mass without changing any factor, including the miss terms. A compensated smooth bump and dip within this interval suffices. Thus shape is not uniquely recovered.
 
 For population inference one needs selection probabilities, actual visit histories, injected-line recovery curves versus flux and SNR, and explosion-date likelihoods. With those, integrate the product of visit detection probabilities over duration and the common date shift per SN, dividing by selection probability. The table alone cannot enforce those corrections. High-completeness visits between days 11 and 14 and just after day 15 would test the region where the fitted tails diverge.
 

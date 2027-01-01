@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-The leading open-shell stress shift is a radial metric derivative of the diagonal pairing matrix element evaluated along the unpaired self-consistent branch. I give the pressure, shear, mass, D-term and radius derivatives and the change of the discrete shell kink. For density-independent pairing in a frozen orbital model the off-shell occupations start quadratically, so occupation smearing alone can miss the leading order.
+The leading open-shell stress shift is a radial metric derivative of the diagonal pairing matrix element evaluated along the unpaired self-consistent branch. I give the pressure, shear, mass, D-term and radius derivatives and the change of the discrete shell kink. For density-independent pairing in a frozen orbital model the off-shell occupations start quadratically, so occupation smearing alone can miss the leading order. The closed-shell curvature threshold is optimized over the chemical potential to impose the second-order number constraint.
 
 These results give endpoint derivatives and sign tests, without a DD-ME2 isotope-chain run at physical pairing strength. They require an isolated spherical multiplet, a specified stress coupling of the pairing functional and smooth constrained response. Near crossing shells and shape changes require a larger active space.
 

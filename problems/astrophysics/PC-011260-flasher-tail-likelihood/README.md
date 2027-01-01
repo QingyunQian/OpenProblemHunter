@@ -1,4 +1,4 @@
-# PC-11260 · A sharp 15.48 profile likelihood ratio for a late concentration in the printed He II brackets
+# PC-11260 · Split sensitivity of the profile ratio for late He II brackets
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-Conditional on nominal explosion dates and noninformative cadence, profiling the late shape above 10.28 days gives a likelihood ratio of 15.48 for a free late concentration against a nonincreasing tail. An explicit monotone maximizer and an explicit second peak attain the two optima. The ratio is descriptive and depends strongly on two SNe.
+The profile ratio is 4(14.15−b) over splits from 10.28 through 13.15 d, moving from 15.48 to 4.00 without changing the 15 head-only factors. Only the split and the 2019qch and 2019lkw brackets set this number. It is not evidence for a second concentration.
 
 No calibrated significance or population classification is claimed. The table is not necessarily identical to the paper’s selected sample. I give a miss-probability bound and identify where follow-up would change this comparison.
 

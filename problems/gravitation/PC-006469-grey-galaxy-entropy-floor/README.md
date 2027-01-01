@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-Write $D=E-J_1-J_2>0$ for the scaled excess with nonnegative spins. For $J_1\ge4D^2/\pi$, a rank-two or rank-four Grey Galaxy at the same charges has scaled entropy at least $4\pi D\sqrt{a_0}/(3+a_0)$, where $8D/\pi=a_0(3+a_0)/(1-a_0)$. This bound is attained on the singly spinning edge of this construction. The leading thin-ring branch lies strictly below it at every ring radius for the explicit thinness range below. The comparison allows co-rotating null radiation and the transverse spin of a local Kerr string.
+Write $D=E-J_1-J_2>0$ for the scaled excess with nonnegative spins. For $J_1\ge4D^2/\pi$, a rank-two or rank-four Grey Galaxy at the same charges has scaled entropy at least $4\pi D\sqrt{a_0}/(3+a_0)$, where $8D/\pi=a_0(3+a_0)/(1-a_0)$. This bound is attained on the singly spinning edge of this construction. The leading thin-ring branch lies strictly below it at every ring radius for the explicit thinness range below. The comparison allows co-rotating null radiation and the transverse spin of a local Kerr string. The core comparison uses the corrected slope bound a′ ≥ −2b/(1+b²).
 
 The limit of small transverse thickness is distinct from small total charges. The comparison includes arbitrarily large radii in the model. The finite inequality can separately test exact or numerical ring data with controlled errors.
 

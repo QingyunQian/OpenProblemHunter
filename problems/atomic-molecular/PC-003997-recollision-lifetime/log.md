@@ -21,3 +21,11 @@ This is a compatibility and identifiability result. I have not fitted a thermal 
 - [Modulated RbCs data and systematics](https://arxiv.org/abs/2002.04431)
 - [Statistical model limitations](https://arxiv.org/abs/2604.12063)
 - [Coherent scattering and reflection](https://arxiv.org/abs/2610.41075)
+
+## Revision · 2027-01-01 06:11:53 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17754#issuecomment-8273215581)
+
+Included the external drive through the reflector and its capture strength, restricted the degeneracy to conditional loss, and confronted the negative fixed-time phase test in Fig. 4.
+
+Conditional loss per captured complex in a single-pole model. No microscopic explanation of the RbCs survival data or absolute capture rate.

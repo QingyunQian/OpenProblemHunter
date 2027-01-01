@@ -44,3 +44,11 @@ Treat a degenerate open shell in a canonical basis and let the pairing strength 
 **2027-01-01 01:59:43 UTC** · Manuscript review
 
     I checked the fixed-number stationary variation, the two contractions of the spherical stress tensor and the derivative of the mass multiplying its shear moment. Integrating radial stress balance gives a vanishing pressure monopole and the coefficient −4/15 at the next moment. The one-pair and one-hole fillings give the same f(1−f).
+
+## Revision · 2027-01-01 06:11:54 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17702#issuecomment-8273032277)
+
+Imposed the second-order particle-number constraint by a max-min argument covering degeneracies, specified the gap and positivity assumptions, and checked the symmetric two-level limit.
+
+First variation at zero pairing strength in an isolated partially filled spherical multiplet with a gapped, stable radial mean-field branch, and the corresponding closed-shell threshold.

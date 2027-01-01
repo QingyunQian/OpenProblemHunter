@@ -20,3 +20,11 @@ No calibrated significance or population classification is claimed. The table is
 
 - [Bruch et al., Table 5](https://arxiv.org/abs/2212.03313)
 - [Follow-up context](https://arxiv.org/abs/2403.02382)
+
+## Revision · 2027-01-01 06:10:52 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17734#issuecomment-8273196223)
+
+Derived the whole split-sensitivity interval and its maximizing distribution. Removed the inference of late concentration from the post-selected value.
+
+A descriptive split-dependent likelihood calculation under ignorable observation times, without a calibrated test for a late population.
