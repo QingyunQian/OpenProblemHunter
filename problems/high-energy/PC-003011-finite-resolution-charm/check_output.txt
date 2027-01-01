@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The Jacobian for pair fraction and splitting gives independent Beta(4,3) and Beta(3,3) laws. The charm pair carries 4/7 of the five-body sector momentum. I compared the heavy-leg plus prescription and reflected gluon entry to the matching appendix, including the finite term at the mass threshold. The second-moment test gives −17 C_F/9 for K_cc there. The two inverse conversions cancel the model cloud and hard overlap in different places.
