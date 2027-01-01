@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The quark and antiquark each give the same angular charge moment, accounting for the factor of two. Real minus virtual branching gives zero at N = 1 and −25 C_F/12 at N = 3. Integrating the running coupling gives the exponent 2p_N/β₀. The common resolution cancels between the forward and inverse operators, even for a signed or zero moment. This is an inclusive observable test.

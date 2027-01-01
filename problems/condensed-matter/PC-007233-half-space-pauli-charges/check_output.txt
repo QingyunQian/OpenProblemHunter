@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the finite-prefix lifting argument for the resolution, localization before taking products and the incoming arrow at degree zero. Proposition 3.9 gives codimension j+1 for the Lagrangian bulk with one more translation. At height i−1 the remaining finite-length subfactor is killed by passage to Laurent series. No flatness of the quotient is assumed.

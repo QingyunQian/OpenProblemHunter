@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the action derivatives of the secular Hamiltonian at fixed G and fixed Λ and the subtraction of the frame rotation in the pericentre and mode frequencies. The k = 2 weight column sums to one. Expanding the Newtonian anomaly gives coefficients 7e/2 and −e/2. The finite-time mode integral preserves phases, and the strain varies both the orbital and material quadrupoles. The internal heat model does not count gravitational radiation as internal damping.
