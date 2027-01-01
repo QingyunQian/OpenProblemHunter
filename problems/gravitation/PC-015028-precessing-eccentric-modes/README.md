@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-I compute the leading dynamical tidal perturbation of the waveform by quadratures for equal-mass effective neutron stars with one tilted spin and two quadrupolar multiplets each. In a common precessing frame the mode response separates into five chirped amplitudes. Both the second and eccentric third harmonic cross the lower primary multiplet in the specified interval. At 60 degrees the five squared projection weights are 81, 108, 54, 12 and 1 divided by 256. The strain includes direct mode radiation and the changes to the entire orbit and spin motion.
+For the specified eccentric, precessing effective stars, both principal harmonics excite all five projections of the primary lower multiplet. The isolated m = 1 amplitudes at x = 0.09 are 0.002179 and 0.00004652 for N = 2 and 3. At equal time the endpoint twice-orbital phase derivative is +1.07296 rad and the strain phase derivative is −1.07391 rad for the chosen observer. These are weak-tide first variations, not a finite-strength merger forecast.
 
 A leading weak-tide post-Newtonian prediction with specified effective stellar parameters, secular point dynamics and damping. No claim is made about nonlinear locking, detector significance or merger precision. The finite-time waveform integrals retain overlapping components. The simpler stationary-phase energy estimate only applies to isolated crossings.
 
@@ -14,7 +14,7 @@ A leading weak-tide post-Newtonian prediction with specified effective stellar p
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
+The derivation is supplemented by a [reproduction program](tidal.py 0, then python3 tidal.py 1 and python3 isolate.py) and remote CPU output.
 
 ## Sources
 

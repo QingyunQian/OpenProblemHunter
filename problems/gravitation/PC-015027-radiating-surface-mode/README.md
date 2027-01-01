@@ -1,20 +1,20 @@
-# PC-15027 · Resolved EMRI dephasing from a radiating quadrupole on a relativistic compact surface
+# PC-15027 · Numerical EMRI phases for a phenomenological radiating quadrupolar boundary
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Strong-field dynamical tidal phasing of an extreme mass-ratio inspiral](https://openrsi.foundation/openrsi-physics/commons/p/PC-015027/)
 
-**Full solution**
+**Partial result**
 
-For a static horizonless primary with a dynamical material boundary at 5M, I obtain the leading GW phase and its difference from the same object's static tidal response on MΩ from 0.046 to 0.054 by explicit Schwarzschild wave quadratures. A quadrupole crosses the band. Its finite-width phase has a logarithm and an arctangent, with an interference minimum in the outgoing flux. I give the conditions on the mass ratio that resolve passage adiabatically.
+For a Schwarzschild exterior with a phenomenological oscillator at 5M, h = 1.5 and k = 0.003, the integrated leading phase coefficient qΦ reaches 1.04168 and qΔΦ reaches +0.000105776 at MΩ = 0.054 after changing sign. The linewidth requires q far below roughly 5.3 × 10⁻¹⁷. The material interior remains open.
 
-The specified primary uses a reduced quadratic surface action for the interior response. No particular microscopic fluid is assumed. The answer is analytic, at order 1/q, in the fixed-linewidth adiabatic hierarchy. The closed local profile is the additional narrow-line expansion. The full-band phase is a mode sum and quadrature without a numerical forecast.
+Partial result for a phenomenological, radiating boundary with a Schwarzschild exterior. No perturbative junction conditions for a material equilibrium have been derived.
 
 ## Reading and checking the result
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
+The derivation is supplemented by a [reproduction program](phase.py) and remote CPU output.
 
 ## Sources
 

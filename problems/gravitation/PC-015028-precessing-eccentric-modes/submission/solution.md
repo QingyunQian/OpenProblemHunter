@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-I compute the leading dynamical tidal perturbation of the waveform by quadratures for equal-mass effective neutron stars with one tilted spin and two quadrupolar multiplets each. In a common precessing frame the mode response separates into five chirped amplitudes. Both the second and eccentric third harmonic cross the lower primary multiplet in the specified interval. At 60 degrees the five squared projection weights are 81, 108, 54, 12 and 1 divided by 256. The strain includes direct mode radiation and the changes to the entire orbit and spin motion.
+For the specified eccentric, precessing effective stars, both principal harmonics excite all five projections of the primary lower multiplet. The isolated m = 1 amplitudes at x = 0.09 are 0.002179 and 0.00004652 for N = 2 and 3. At equal time the endpoint twice-orbital phase derivative is +1.07296 rad and the strain phase derivative is −1.07391 rad for the chosen observer. These are weak-tide first variations, not a finite-strength merger forecast.
 
 A leading weak-tide post-Newtonian prediction with specified effective stellar parameters, secular point dynamics and damping. No claim is made about nonlinear locking, detector significance or merger precision. The finite-time waveform integrals retain overlapping components. The simpler stationary-phase energy estimate only applies to isolated crossings.
 
@@ -47,11 +47,16 @@ All derivatives here may equivalently be taken as leading orbital derivatives fo
 
 ## Excitation with simultaneous eccentricity and precession
 
-Take zero initial modes for a finite-start experiment. A steady start is implemented by extending the lower limit into the prior inspiral. At zeroth tidal order both $\mathbf S_1$ and the orbital plane are carried by a rotating frame $P(t)$ with instantaneous angular velocity $K(\mathbf L+\mathbf S_1)$, even while its direction slowly changes. This follows from $\dot{\mathbf S}_1=K\mathbf L\times\mathbf S_1$ and $\dot{\hat l}=K\mathbf S_1\times\hat l$. In this frame $\hat l$ and the spin axis are fixed. Use normalized tensor harmonics $T_m$ referred to this fixed spin axis with $\mathcal R_{\hat S}T_m=-im T_m$, $m=-2,\ldots,2$ (in this section the harmonic label is distinguished from the stellar mass by its index position). The tensor rotation on the second star also uses the first spin as reference. The mode frequency in this frame is
+Use a frozen-orbit **forced initial state** at $x_0=0.03$, with the stated spin, eccentricity and angles. On the two-angle torus of the conservative point orbit expand $T_m^*:(P^T E_{\rm eff}P)=\sum_{N,k}D_{Nkm}e^{-i(Nl+k\psi)}$. At the initial angles zero set
+$$
+a_{bm,0}=\frac{i\sqrt{\lambda_b\omega_b}}2\sum_{N,k}
+\frac{D_{Nkm}}{\gamma_b+i(\nu_{bm}-N\dot l-k\dot\psi)} .
+$$
+This is the unique bounded solution obtained by forcing the frozen system from the infinite past with positive damping. It is an adiabatic initial condition for the evolving problem. It removes the switch-on transient of zero data, without asserting the absence of prior free oscillations in an actual binary. At zeroth tidal order both $\mathbf S_1$ and the orbital plane are carried by a rotating frame $P(t)$ with instantaneous angular velocity $K(\mathbf L+\mathbf S_1)$, even while its direction slowly changes. This follows from $\dot{\mathbf S}_1=K\mathbf L\times\mathbf S_1$ and $\dot{\hat l}=K\mathbf S_1\times\hat l$. In this frame $\hat l$ and the spin axis are fixed. Use normalized tensor harmonics $T_m$ referred to this fixed spin axis with $\mathcal R_{\hat S}T_m=-im T_m$, $m=-2,\ldots,2$ (in this section the harmonic label is distinguished from the stellar mass by its index position). The tensor rotation on the second star also uses the first spin as reference. The mode frequency in this frame is
 $$\nu_{bm}=z\omega_b+m\sigma_b,\qquad
 \sigma_b=(\delta_{{\rm star},1}c_b/I_1-K)|\mathbf S_1|.$$
 Indeed $V-\Omega_P$ is exactly axial. For $a_{bm}=T_m^*:(P^T A P)/\sqrt\varepsilon$ the explicit excitation is
-$$a_{bm}(t)=\frac{i\sqrt{\lambda_b\omega_b}}2\int_{t_0}^t
+$$a_{bm}(t)=a_{bm,0}e^{-\gamma_b(t-t_0)-i\int_{t_0}^t\nu_{bm}(s)ds}+\frac{i\sqrt{\lambda_b\omega_b}}2\int_{t_0}^t
 e^{-\gamma_b(t-t')-i\int_{t'}^t\nu_{bm}(s)ds}
 T_m^*:(P^T E_{\rm eff}P)(t')dt'.\tag{3}$$
 The unperturbed modal action is $\varepsilon|a_{bm}|^2$, with free rotating-frame modal energy $\varepsilon\nu_{bm}|a_{bm}|^2$. This is a finite chirp calculation and allows coherent interference, including overlap of lines. No stationary resonance approximation is necessary.
@@ -92,6 +97,44 @@ $$\delta h_{ij}^{TT}(t)=\frac{2\varepsilon}{D}\mathcal P_{ij,kl}^{TT}(\hat N)
 P\left(\sum_m a_{bm}T_m+\text{complex conjugate}\right)P^T\right]_{kl}
 +O(\varepsilon^2).$$
 Here $\mathcal P^{TT}$ projects on the screen and removes the two-dimensional trace. With $h=h_+-i h_\times$ the change of its argument is $\operatorname{Im}(\delta h/h_0)$ away from zeros of the point strain. The derivatives act also on $P$. For nearly uniform simple precession the inertial rotation consequently produces rank-two sidebands indexed by $-2,\ldots,2$, with some absent in special viewing directions. This separates persistence of excitation in the star from visibility in any one polarization. At zero tilt only the matching azimuth survives per orbital component. At zero eccentricity the $N=3,k=2$ feature disappears. Dropping the $Y_1$ term loses the tidal dephasing and the changes in the polarization frame even when direct mode radiation is small.
+
+## Numerical evaluation for the specified binary
+
+Use [tide.cpp](../tide.cpp), [tidal.py](../tidal.py) and [isolate.py](../isolate.py). From the enclosing problem directory with NumPy and SciPy run
+
+```sh
+g++ -O3 -std=c++17 -shared -fPIC tide.cpp -o tide.so
+python3 tidal.py 0
+python3 tidal.py 1
+python3 isolate.py
+```
+
+The code sets $M=1$. Cartesian Kepler variables are a canonical change of the Delaunay elements, with $x=2/r-p^2/\mu^2$, $\mathbf L=\mathbf r\times\mathbf p$. For the point flow the radial Hamiltonian part is the Kepler vector field multiplied by $-2\partial_x H_0/\mu$ at fixed angular momentum, plus rigid rotation by $\partial_{\mathbf L}H_0$ at fixed $x$. The loss terms change $a,e$ at fixed mean anomaly and axes. The oscillator arrays are $2\sqrt{\lambda\omega}$ times the real and imaginary parts of $A/\sqrt{\varepsilon}$. A pair of time Taylor series for the point variables and the tidal variation is advanced recursively through degree five using conservative rates. The fifth derivative is $5!$ times the last coefficient. With zero incoming variation for this operation the order-one tidal term contains exactly the change at fixed current point elements required in the subtracted radiation force. The actual incoming variation is restored in the secular evolution. Damping and the fixed radiation terms are applied outside that recursion.
+
+**Which features survive?** The [full output](../check_output.txt) gives $|a|$ at each principal crossing and two sweep times on either side ($\tau=|\dot\Delta|^{-1/2}$) for both stars. To distinguish a line from the coherent sum, the separate integration in isolate.py retains just $(N,k=2)$ in the forcing and uses the corresponding forced start. It evaluates the fifth derivative of that harmonic with the frozen conservative operator $\mathcal R_{\Omega_P}-i(N\dot l+2\dot\psi)$ applied five times to its orbital quadrupole. This includes the rotation back to the inertial frame. The primary lower-multiplet results are
+
+| $m$ | $x_3$ | isolated $\lvert a_3\rvert$ at 0.09 | $x_2$ | isolated $\lvert a_2\rvert$ at 0.09 |
+|---:|---:|---:|---:|---:|
+| 2 | .057513 | .00003728 | .071330 | .001708 |
+| 1 | .053907 | .00004652 | .067003 | .002179 |
+| 0 | .050122 | .00003660 | .062443 | .001449 |
+| −1 | .046127 | .00001954 | .057610 | .000645 |
+| −2 | .041882 | .00000629 | .052449 | .000184 |
+
+Both harmonics persist in all five projections, with the eccentric contribution much smaller. The total $m=1$ amplitude at its second-harmonic crossing rises from $0.000360$ at $-2\tau$ to $0.001081$ at the centre and $0.002553$ at $+2\tau$. The third-harmonic $m=0$ **total** instead goes through $0.0000405,0.0000193,0.0000365$. A nonzero excitation need not give a peak against the other amplitudes. The second star's $N=2$ centres span only $x=0.062419$ to 0.062467. These are superposed projections on the primary spin axis, not five resolved material lines. The reported decomposition targets the two principal crossings. The direct integration keeps all harmonics.
+
+**Dephasing.** Use the fixed initial normal as the viewing direction and the initial pericentre as the plus axis. The orbital column measures twice the in-plane displacement $\hat l\cdot(\mathbf r\times\mathbf r_1)/r^2$. Strain columns give the complex fractional change and the absolute direct contribution alone, all per unit $\varepsilon$ at the time the *point* orbit reaches $x$.
+
+| $x$ | orbital radians | real | imaginary | direct magnitude |
+|---:|---:|---:|---:|---:|
+| .04 | .02327 | .000076 | −.02325 | .0000129 |
+| .05 | .07732 | .000186 | −.07741 | .0000359 |
+| .06 | .17891 | .000926 | −.17914 | .0000932 |
+| .07 | .35847 | .002389 | −.35892 | .0002103 |
+| .08 | .64482 | .005106 | −.64543 | .0004504 |
+| .09 | 1.07296 | .012479 | −1.07391 | .0009005 |
+
+The strong phase response is primarily orbital. At the end the first variation is order unity for unit strength. The last rows are derivatives at zero coupling, and should not be read as a controlled waveform at unit strength. The integrated interval is $95119.13962 M$, within $2\,10^{-7}M$ of an independent Peters integration. The two DOP853 runs use maximum steps 12 and 6, relative tolerances $2\,10^{-8}$ and $10^{-9}$, and initial anomaly transforms of 32 and 64 points. The final orbital phase coefficients agree to six decimals. Five-point second derivatives with spacing $0.4 M$ and $0.2 M$ differ in the endpoint complex ratio by about $8.3\,10^{-7}$ using a backward stencil. The final output column gives this check. The isolated-line calculation doubles both the angular and interpolation resolution. The numerical checks assess discretization within the stated truncation.
 
 ## Sources
 

@@ -43,3 +43,11 @@ Use two equal masses and one tilted spin. In a frame following the simple preces
 **2027-01-01 00:12:20 UTC** · Manuscript review
 
     I checked the action derivatives of the secular Hamiltonian at fixed G and fixed Λ and the subtraction of the frame rotation in the pericentre and mode frequencies. The k = 2 weight column sums to one. Expanding the Newtonian anomaly gives coefficients 7e/2 and −e/2. The finite-time mode integral preserves phases, and the strain varies both the orbital and material quadrupoles. The internal heat model does not count gravitational radiation as internal damping.
+
+## Revision · 2027-01-01 07:00:24 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17293#issuecomment-8271556839)
+
+Replaced zero data with a forced start. Integrated the conservative Taylor coefficients for order reduction and the full tidal variation. A precession check exposed a missing power of n in the first test implementation. Corrected K and reran both resolutions, then independently isolated N = 2 and 3. Compared against the point inspiral time and checked waveform differences.
+
+Whole problem in the specified first-variation, secular post-Newtonian model. The reported phase and strain changes are coefficients of the tidal strength, evaluated at equal time.

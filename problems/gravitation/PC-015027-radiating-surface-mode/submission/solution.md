@@ -1,18 +1,18 @@
-# PC-15027 · Resolved EMRI dephasing from a radiating quadrupole on a relativistic compact surface
+# PC-15027 · Numerical EMRI phases for a phenomenological radiating quadrupolar boundary
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Strong-field dynamical tidal phasing of an extreme mass-ratio inspiral](https://openrsi.foundation/openrsi-physics/commons/p/PC-015027/)
 
-**Full solution**
+**Partial result**
 
-For a static horizonless primary with a dynamical material boundary at 5M, I obtain the leading GW phase and its difference from the same object's static tidal response on MΩ from 0.046 to 0.054 by explicit Schwarzschild wave quadratures. A quadrupole crosses the band. Its finite-width phase has a logarithm and an arctangent, with an interference minimum in the outgoing flux. I give the conditions on the mass ratio that resolve passage adiabatically.
+For a Schwarzschild exterior with a phenomenological oscillator at 5M, h = 1.5 and k = 0.003, the integrated leading phase coefficient qΦ reaches 1.04168 and qΔΦ reaches +0.000105776 at MΩ = 0.054 after changing sign. The linewidth requires q far below roughly 5.3 × 10⁻¹⁷. The material interior remains open.
 
-The specified primary uses a reduced quadratic surface action for the interior response. No particular microscopic fluid is assumed. The answer is analytic, at order 1/q, in the fixed-linewidth adiabatic hierarchy. The closed local profile is the additional narrow-line expansion. The full-band phase is a mode sum and quadrature without a numerical forecast.
+Partial result for a phenomenological, radiating boundary with a Schwarzschild exterior. No perturbative junction conditions for a material equilibrium have been derived.
 
 ## A compact primary with a radiating internal mode
 
-Here is a solution by convergent wave quadratures, with a closed analytic expression for the resolved phase change through the resonance. I choose a horizonless effective surface model. A material interior is represented by its quadratic action for the gauge-invariant boundary amplitudes and an internal quadrupole. This is an assumption about the object. No fluid equation of state is inferred.
+Here is a phenomenological benchmark by wave quadratures, with a closed analytic expression for the resolved phase change through the resonance. I choose a horizonless effective surface model. A material interior is represented by its quadratic action for the gauge-invariant boundary amplitudes and an internal quadrupole. This is an assumption about the object. No fluid equation of state is inferred.
 
 Use $G=c=M=1$, Schwarzschild exterior ending at the timelike areal surface $R=5$, and static spherical equilibrium. A static massive shell with redshifted flat core can supply this background. Its Israel density and pressure are $(1-\sqrt{f_R})/(4\pi R)$ and $[(1-1/R)/\sqrt{f_R}-1]/(8\pi R)$, respectively, where $f=1-2/r$. For the perturbations specify the effective interior directly on the surface after reduction to the two physical gravitational polarizations. It replaces all inner propagation. No matching to a particular microscopic shell perturbation law is assumed. The model is a GR exterior with a material timelike boundary.
 
@@ -33,6 +33,24 @@ $$\frac{T^{\mu\nu}}q=
 \frac{u^\mu u^\nu}{u^t r^2}\delta(r-r_p)\delta(\cos\theta)\delta_{2\pi}(\varphi-\Omega t),\qquad
 u^\mu=(1,0,0,\Omega)/\sqrt{1-3/r_p}.$$
 There is no Fourier normalization factor in the coefficient of the single harmonic exponential. Use spherical harmonics of unit norm. Defining $\mathcal I(y)=\int yS\,dx$ means simply testing those delta and first-derivative distributions, with $dx=dr/f$. In the even 22 sector the source is real up to an overall phase with a nonzero derivative term from the radial derivative of the orbit's projected stress trace.
+
+### Explicit circular source
+
+For clarity the following distributions specify the source in (1) without a projection routine. Use $\delta_p=\delta(x-x_p)$ and write $S=A\delta_p-B\delta'_p$, hence $\mathcal I(y)=Ay_p+By'_p$ with a tortoise derivative. In the coefficients below $r=r_p$, $U=u^t$, $Y=\bar Y_{\ell m}(\pi/2,0)$, $Y_\theta=\partial_\theta\bar Y_{\ell m}(\pi/2,0)$, $L=\ell(\ell+1)$, $\mu=L-2$, $\Lambda=\mu+6/r$. The even coefficients are obtained from
+$$
+Q=-8\pi f U Y/r^2,\quad Q^\flat=8\pi U\Omega^2Y,\quad
+Q^\sharp=\frac{32\pi r^2 U\Omega^2}{L\mu}(L/2-m^2)Y,\quad
+H=\mu(\mu-2)+12(\mu-3)/r+84/r^2.
+$$
+In this notation the projections are the coefficients of $\delta(r-r_p)$ before differentiating. Equation (4.27) of Martel and Poisson gives
+$$
+A_e=-Q^\sharp/r+\frac{2}{L\Lambda}(2rfQ^\flat+rH Q/\Lambda)
++\frac{4Q}{L\Lambda}(2r-2+6 f/\Lambda),
+\qquad B_e=\frac{4r^2Q}{L\Lambda}.
+$$
+In particular the trace derivative acts on the delta distribution. Integrating by parts differentiates $4r^2 f y/(L\Lambda)$, including $y_r=y'/f$. With the odd sign convention $\epsilon^{rt}=1$ and $X_\phi=\sin\theta\,\partial_\theta Y_{\ell m}$, (5.16) gives $P_t=-16\pi f U\Omega Y_\theta/L$ and
+$$A_o=2P_t/\mu,\qquad B_o=2rP_t/(\mu f).$$
+An overall odd sign change has no effect on (2). At the equator only even parity for $\ell+m$ even and odd parity otherwise survive.
 
 Let $v,w$ solve the homogeneous equation with surface data $(1,0),(0,1)$ respectively. For the outgoing solution use
 $$u(x)=e^{i\omega x}+\int_x^\infty\frac{\sin[\omega(t-x)]}{\omega}V(t)u(t)\,dt,\qquad \beta=u'_R/u_R.$$
@@ -70,6 +88,29 @@ $$\frac{k^2 y W_*}{4q\omega_0 F_0}
 Indeed $\mathcal P'=(1+z^2)/[(z-d)^2+s^2]-1$. The static phase on this segment to the same order is the prefactor times $z_i-z_f$. The elapsed dynamical time is the dynamical phase divided by $2\Omega_*$ to leading narrow-line order. The derivative in (4) is positive at $z=a$, and negative wherever $(z-a)^2>1+z^2$. This gives a resolved dephasing curve and an explicit sign test. Endpoints in (4) must lie in the stated scaled regime. The dispersive wings are included by (3), avoiding any arbitrary infinite-time step.
 
 The adiabatic ordering is important. Hold $k$ fixed and take $q$ sufficiently small that $2|\dot\Omega|\ll\Gamma^2$ across the line, where $\Gamma=k^2y/(2\omega_0)+O(k^4)$, with no freely excited mode at entry. This inequality is possible since $|\dot\Omega|=qF_d/(-e')$ on the compact band. A causal pole convolution has memory $O(1/\Gamma)$. Replacing its chirped source phase over delay $\tau$ by the instantaneous linear phase has error bounded by $\sup|\dot\omega|\tau^2/2$. Integrating against $e^{-\Gamma\tau}$ gives an error relative to the resonant amplitude scale of order $\sup|\dot\omega|/\Gamma^2$, with a further small fractional change of the forcing over a damping time. Hence the finite-width passage above is the leading two-timescale result, including radiation reaction on the sweep. The narrow-line formula is an expansion of that leading coefficient after the adiabatic limit. A simultaneous limit violating this hierarchy would require evolving the retarded mode with its full memory.
+
+## Evaluation and hierarchy
+
+Set every spring to $h=1.5$, and $k=0.003$ for the even quadrupoles only. The static spring in those channels is $1.4991$. For example take $q=10^{-21}$ and no incoming free mode. These are deliberately formal parameters to resolve the adiabatic limit. The quoted background shell only illustrates the static geometry. Its stress perturbations have **not** been shown to yield this action. An equilibrium interior calculation is still needed for the original question.
+
+[Run phase.py](../phase.py) with NumPy and SciPy. It integrates the inner wave pair and the outgoing wave with its exponential factored off, using 20 asymptotic coefficients at $\omega(r-5)=230$. It interpolates the smooth background, the uncoupled 22 flux, $b,y,C/J$ on 19 Chebyshev nodes, **before** inserting the resonance. The rational frequency dependence of (1) is retained in the quadrature. Panels grow by powers of two around the shifted centre on the orbital half-width scale. The [output](../check_output.txt) contains three resolutions, the fluxes and the local comparison. All phases below have the common initial phase removed and are given as coefficients of $1/q$, in radians.
+
+| $M\Omega$ | $q(\Phi_d-\Phi_1)$ | $q\Delta\Phi_{\rm dyn}$ |
+|---:|---:|---:|
+| 0.046 | 0 | 0 |
+| 0.048 | 0.3412234 | $-2.70652\,10^{-5}$ |
+| 0.04998724889 | 0.62081670 | $-3.81265\,10^{-4}$ |
+| 0.04998727384 | 0.62081672 | $-3.84429\,10^{-4}$ |
+| 0.04998729879 | 0.62081675 | $-3.87583\,10^{-4}$ |
+| 0.050 | 0.6227005 | $-1.23665\,10^{-4}$ |
+| 0.052 | 0.8538730 | $7.86074\,10^{-5}$ |
+| 0.054 | 1.0416796 | $1.05776\,10^{-4}$ |
+
+The sign change is a full-band effect. With the angular cutoff raised from 10 to 13, simultaneously increasing the outer radius and the interpolation and panel orders, the endpoint changes by $1.2\,10^{-6}$ in the first coefficient and under $9\,10^{-10}$ in the second. The last-shell maximum flux on the grid is $3.37\,10^{-11}$ and the 22 Wronskian residual below $3\,10^{-13}$. These are refinement diagnostics.
+
+At the nominal centre $b=-0.5655351$, $y=0.0002217323$, $C/J=0.5570870$ and $a=-38.1003$. The frequency width $\Gamma$ in wave frequency is about $9.98\,10^{-9}$ at $k=0.003$. From $z=5$ to $-5$, direct integration gives $q\Delta\Phi=-6.31715\,10^{-6}$, versus $-6.30763\,10^{-6}$ from (4). Testing the same segment at $k=0.001,0.0003$ gives relative discrepancies $1.68\,10^{-4},1.51\,10^{-5}$ after $1.51\,10^{-3}$ at 0.003. This checks the small-$k$ approximation at bounded $z$, without extending it across the dispersive wings.
+
+The sampled maximum of $4\Omega F_d/W=2|\dot\Omega|/q$ is about 1.87. Thus the mass ratio must be **much smaller** than approximately $5.32\,10^{-17}$, $6.57\,10^{-19}$ and $5.32\,10^{-21}$ at the three decreasing couplings, respectively. These are scale estimates using the leading width, not thresholds of validity. The first example has a sweep parameter about $1.9\,10^{-5}$. The hierarchy tightens as $q\ll O(k^4)$ with the coefficient fixed by the radiative width. No claim that an astrophysical mass ratio satisfies it is intended.
 
 ## Sources
 

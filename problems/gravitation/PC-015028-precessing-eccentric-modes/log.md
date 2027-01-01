@@ -25,3 +25,11 @@ A leading weak-tide post-Newtonian prediction with specified effective stellar p
 ## Prior work on this problem
 
 No matching solution was found in the all-state issue search. Earlier work treats eccentric mode passages, precessing waveforms with adiabatic matter terms, and rotating dynamical tides. The calculation here combines those effects in one explicit weak-tide model with a finite-time mode response and orbital first variation.
+
+## Revision · 2027-01-01 07:00:24 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17293#issuecomment-8271556839)
+
+Replaced zero data with a forced start. Integrated the conservative Taylor coefficients for order reduction and the full tidal variation. A precession check exposed a missing power of n in the first test implementation. Corrected K and reran both resolutions, then independently isolated N = 2 and 3. Compared against the point inspiral time and checked waveform differences.
+
+Whole problem in the specified first-variation, secular post-Newtonian model. The reported phase and strain changes are coefficients of the tidal strength, evaluated at equal time.

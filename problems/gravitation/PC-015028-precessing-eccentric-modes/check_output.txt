@@ -1,6 +1,89 @@
-No checking program for this problem (expert review).
-No executable verification or numerical output is claimed.
+No official checker. Supplementary remote CPU reproduction with python3 tidal.py 0, then python3 tidal.py 1 and python3 isolate.py
+First compile tide.cpp as documented. Wave entries end with the finite-difference check.
 
-Proof checks
+Peters reference and difference 95119.13962459005 -1.2099917512387037e-07
+step rtol initial_fft t1 nfev 12.0 2e-08 32 95119.13962446905 299249
+N star m x width |a| (before center after) 3 1 2 0.05751288 592.13 5.817979e-05 6.565891e-05 8.516079e-05
+N star m x width |a| (before center after) 3 1 1 0.05390713 712.32 7.381255e-05 8.879676e-05 9.478714e-05
+N star m x width |a| (before center after) 3 1 0 0.05012176 876.43 4.049747e-05 1.9306e-05 3.649707e-05
+N star m x width |a| (before center after) 3 1 -1 0.04612666 1109.6 2.003483e-05 2.333667e-05 1.830266e-05
+N star m x width |a| (before center after) 3 1 -2 0.04188153 1458.6 3.721597e-06 1.532081e-06 1.114526e-05
+N star m x width |a| (before center after) 3 2 2 0.05011148 876.67 5.545005e-05 3.867755e-05 4.058832e-05
+N star m x width |a| (before center after) 3 2 1 0.05011662 876.55 3.711882e-05 3.388842e-05 7.057197e-05
+N star m x width |a| (before center after) 3 2 0 0.05012176 876.43 4.049747e-05 1.9306e-05 3.649707e-05
+N star m x width |a| (before center after) 3 2 -1 0.0501269 876.31 1.776891e-05 2.599355e-05 3.172051e-05
+N star m x width |a| (before center after) 3 2 -2 0.05013205 876.19 2.410949e-05 1.550915e-05 2.191041e-05
+N star m x width |a| (before center after) 2 1 2 0.07132978 378.64 0.0003213407 0.000867407 0.002144798
+N star m x width |a| (before center after) 2 1 1 0.06700339 453.85 0.0003597683 0.001080922 0.002552644
+N star m x width |a| (before center after) 2 1 0 0.06244331 556.26 0.0002418425 0.0007396849 0.001752494
+N star m x width |a| (before center after) 2 1 -1 0.05760973 701.41 0.0001495363 0.0003463197 0.0007959969
+N star m x width |a| (before center after) 2 1 -2 0.05244933 918.02 6.338825e-05 0.0001036367 0.000192908
+N star m x width |a| (before center after) 2 2 2 0.06241929 556.55 0.0002824635 0.0009435327 0.002178408
+N star m x width |a| (before center after) 2 2 1 0.06243129 556.41 0.0003642356 0.001045371 0.002471535
+N star m x width |a| (before center after) 2 2 0 0.06244331 556.26 0.0002418425 0.0007396849 0.001752494
+N star m x width |a| (before center after) 2 2 -1 0.06245533 556.11 0.0001277057 0.0003870071 0.0008736759
+N star m x width |a| (before center after) 2 2 -2 0.06246737 555.96 2.164008e-05 0.0001007443 0.0002504499
+x amplitudes (norms: lower upper for each star) phase2 dtide_h/h complex, direct abs ratio
+0.040 3.19162e-05 0.000333211 3.548285e-05 0.0003352849 0.02327152 7.552599e-05 -0.02324688 1.287281e-05 8.53111e-13
+0.050 7.399103e-05 0.000627674 0.0001008264 0.0006351233 0.07731866 0.0001861276 -0.07740983 3.586474e-05 1.885162e-12
+0.055 0.0002955745 0.000847624 0.0001744714 0.0008598715 0.120895 0.0005604961 -0.1210519 5.86465e-05 3.813589e-11
+0.060 0.0008354724 0.001127105 0.0007049176 0.001143449 0.1789084 0.0009264562 -0.1791412 9.316268e-05 8.75865e-12
+0.065 0.00181108 0.001527194 0.003328832 0.001555687 0.2588687 0.001339101 -0.2585676 0.0001515009 9.741547e-11
+0.070 0.002830396 0.001891194 0.003256063 0.001933826 0.3584686 0.002389175 -0.3589177 0.0002102507 1.94908e-11
+0.080 0.003051653 0.003080663 0.003186812 0.003177318 0.6448245 0.005105997 -0.6454263 0.000450447 9.056327e-11
+0.090 0.003203409 0.004919895 0.003256564 0.005159666 1.072956 0.01247856 -1.073908 0.00090048 8.252114e-07
+final first order primary spin correction norm 0.0005099284997647271
+Peters reference and difference 95119.13962459005 -1.0637450031936169e-08
+step rtol initial_fft t1 nfev 6.0 1e-09 64 95119.13962457942 445241
+N star m x width |a| (before center after) 3 1 2 0.05751288 592.13 5.817979e-05 6.565891e-05 8.516079e-05
+N star m x width |a| (before center after) 3 1 1 0.05390713 712.32 7.381255e-05 8.879676e-05 9.478714e-05
+N star m x width |a| (before center after) 3 1 0 0.05012176 876.43 4.049747e-05 1.9306e-05 3.649707e-05
+N star m x width |a| (before center after) 3 1 -1 0.04612666 1109.6 2.003483e-05 2.333667e-05 1.830266e-05
+N star m x width |a| (before center after) 3 1 -2 0.04188153 1458.6 3.721597e-06 1.532081e-06 1.114526e-05
+N star m x width |a| (before center after) 3 2 2 0.05011148 876.67 5.545005e-05 3.867755e-05 4.058832e-05
+N star m x width |a| (before center after) 3 2 1 0.05011662 876.55 3.711882e-05 3.388842e-05 7.057197e-05
+N star m x width |a| (before center after) 3 2 0 0.05012176 876.43 4.049747e-05 1.9306e-05 3.649707e-05
+N star m x width |a| (before center after) 3 2 -1 0.0501269 876.31 1.776891e-05 2.599355e-05 3.172051e-05
+N star m x width |a| (before center after) 3 2 -2 0.05013205 876.19 2.410949e-05 1.550915e-05 2.191041e-05
+N star m x width |a| (before center after) 2 1 2 0.07132978 378.64 0.0003213407 0.000867407 0.002144798
+N star m x width |a| (before center after) 2 1 1 0.06700339 453.85 0.0003597683 0.001080922 0.002552644
+N star m x width |a| (before center after) 2 1 0 0.06244331 556.26 0.0002418425 0.0007396849 0.001752494
+N star m x width |a| (before center after) 2 1 -1 0.05760973 701.41 0.0001495363 0.0003463197 0.0007959969
+N star m x width |a| (before center after) 2 1 -2 0.05244933 918.02 6.338825e-05 0.0001036367 0.000192908
+N star m x width |a| (before center after) 2 2 2 0.06241929 556.55 0.0002824635 0.0009435327 0.002178408
+N star m x width |a| (before center after) 2 2 1 0.06243129 556.41 0.0003642356 0.001045371 0.002471535
+N star m x width |a| (before center after) 2 2 0 0.06244331 556.26 0.0002418425 0.0007396849 0.001752494
+N star m x width |a| (before center after) 2 2 -1 0.06245533 556.11 0.0001277057 0.0003870071 0.0008736759
+N star m x width |a| (before center after) 2 2 -2 0.06246737 555.96 2.164008e-05 0.0001007443 0.0002504499
+x amplitudes (norms: lower upper for each star) phase2 dtide_h/h complex, direct abs ratio
+0.040 3.19162e-05 0.000333211 3.548285e-05 0.0003352849 0.02327152 7.552612e-05 -0.02324688 1.287292e-05 3.639325e-13
+0.050 7.399103e-05 0.000627674 0.0001008264 0.0006351233 0.07731866 0.0001861276 -0.07740983 3.586473e-05 1.930794e-12
+0.055 0.0002955745 0.000847624 0.0001744714 0.0008598715 0.120895 0.0005604961 -0.1210519 5.864648e-05 1.525309e-12
+0.060 0.0008354724 0.001127105 0.0007049176 0.001143449 0.1789084 0.0009264564 -0.1791412 9.31629e-05 3.61735e-12
+0.065 0.00181108 0.001527194 0.003328832 0.001555687 0.2588687 0.001339101 -0.2585676 0.0001515009 8.478429e-12
+0.070 0.002830396 0.001891194 0.003256063 0.001933826 0.3584686 0.002389174 -0.3589177 0.0002102501 1.755583e-11
+0.080 0.003051653 0.003080663 0.003186812 0.003177318 0.6448245 0.005105994 -0.6454262 0.000450445 7.344788e-11
+0.090 0.003203409 0.004919895 0.003256564 0.005159666 1.072956 0.01247853 -1.073908 0.0009004642 8.294188e-07
+final first order primary spin correction norm 0.000509928498899086
 
-I checked the action derivatives of the secular Hamiltonian at fixed G and fixed Λ and the subtraction of the frame rotation in the pericentre and mode frequencies. The k = 2 weight column sums to one. Expanding the Newtonian anomaly gives coefficients 7e/2 and −e/2. The finite-time mode integral preserves phases, and the strain varies both the orbital and material quadrupoles. The internal heat model does not count gravitational radiation as internal damping.
+Line decomposition
+grid N m x contribution center endpoint 201 3 2 0.05751288 1.8700905e-05 3.7283261e-05
+grid N m x contribution center endpoint 201 3 1 0.05390713 2.3688849e-05 4.6516265e-05
+grid N m x contribution center endpoint 201 3 0 0.05012176 1.8579361e-05 3.6599268e-05
+grid N m x contribution center endpoint 201 3 -1 0.04612666 9.8513313e-06 1.9543537e-05
+grid N m x contribution center endpoint 201 3 -2 0.04188153 3.2577059e-06 6.2858561e-06
+grid N m x contribution center endpoint 201 2 2 0.07132978 0.00089045737 0.0017077115
+grid N m x contribution center endpoint 201 2 1 0.06700339 0.0010227944 0.0021788796
+grid N m x contribution center endpoint 201 2 0 0.06244331 0.00071840968 0.0014490903
+grid N m x contribution center endpoint 201 2 -1 0.05760973 0.00033578641 0.00064506883
+grid N m x contribution center endpoint 201 2 -2 0.05244933 9.5867821e-05 0.00018419581
+grid N m x contribution center endpoint 401 3 2 0.05751288 1.8700905e-05 3.7283261e-05
+grid N m x contribution center endpoint 401 3 1 0.05390713 2.3688849e-05 4.6516265e-05
+grid N m x contribution center endpoint 401 3 0 0.05012176 1.8579361e-05 3.6599268e-05
+grid N m x contribution center endpoint 401 3 -1 0.04612666 9.8513313e-06 1.9543537e-05
+grid N m x contribution center endpoint 401 3 -2 0.04188153 3.2577059e-06 6.2858561e-06
+grid N m x contribution center endpoint 401 2 2 0.07132978 0.00089045737 0.0017077115
+grid N m x contribution center endpoint 401 2 1 0.06700339 0.0010227944 0.0021788796
+grid N m x contribution center endpoint 401 2 0 0.06244331 0.00071840968 0.0014490903
+grid N m x contribution center endpoint 401 2 -1 0.05760973 0.00033578641 0.00064506883
+grid N m x contribution center endpoint 401 2 -2 0.05244933 9.5867821e-05 0.00018419581

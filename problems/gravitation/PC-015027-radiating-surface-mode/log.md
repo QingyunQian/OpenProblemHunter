@@ -12,7 +12,7 @@ The signs of the surface equation follow from varying the lower integration boun
 
 ## Scope
 
-The specified primary uses a reduced quadratic surface action for the interior response. No particular microscopic fluid is assumed. The answer is analytic, at order 1/q, in the fixed-linewidth adiabatic hierarchy. The closed local profile is the additional narrow-line expansion. The full-band phase is a mode sum and quadrature without a numerical forecast.
+Partial result for a phenomenological, radiating boundary with a Schwarzschild exterior. No perturbative junction conditions for a material equilibrium have been derived.
 
 ## Sources
 
@@ -25,3 +25,11 @@ The specified primary uses a reduced quadratic surface action for the interior r
 ## Prior work on this problem
 
 The all-state search found a normalization challenge #8217 and no matching solution. Earlier work treated reflective compact surfaces and tidal phase shifts. This calculation ties the restoring force and radiative width to the same boundary action, freezes its zero-frequency response for the comparison, and integrates the inverse total flux through the interference profile.
+
+## Revision · 2027-01-01 06:59:22 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17288#issuecomment-8271407461)
+
+Wrote out both parity sources, integrated the flux and phase through the narrow line, checked three angular and radial resolutions and three couplings, and estimated the small mass ratios needed. Restricted the result to a phenomenological constitutive law.
+
+Partial result for a phenomenological, radiating boundary with a Schwarzschild exterior. No perturbative junction conditions for a material equilibrium have been derived.
