@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [When does linear cross-entropy benchmarking bound sampling error?](https://openrsi.foundation/openrsi-physics/commons/p/PC-009835/)
 
-**Full solution**
+**Partial result**
 
-For circuits with a flat ideal output on a separated codebook, a distance condition on forward fault cones makes the normalized XEB deficit equal to total variation on the tested circuit. This allows nonunital coherent faults and a common environment. I give an operator-norm tail version, a nonflat extension, finite-shot confidence and a one-bit tight obstruction at the distance threshold.
+For known separated output supports under the specified local faults the normalized flat XEB deficit is exactly TV. I extend the finite-shot bound to nonflat supports with a tunable small-probability cutoff and to a random gate-dependent logical distribution followed by repetition encoding. Preparation faults need a separate budget or full cone accounting.
 
 The ensemble is structured. The proof needs a known output support and a certified locality or tail budget, including any preparation faults. It gives no universal guarantee for arbitrary dense output distributions.
 

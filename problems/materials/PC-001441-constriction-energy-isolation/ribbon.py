@@ -11,12 +11,15 @@ def J(c):
     return quad(f,0,end,epsabs=1.e-13,epsrel=1.e-12)[0]
 def ratio(c):
     return 1.25*J(.8*c)/J(c)
-for c in [0.,.05,.1,.2,.25,.3,.4,.5]:
-    r=ratio(c)
-    print('core %.2f multiplier %.7f H rates / reference for 1.7,2.0 eV'% (c,r), *(format(exp(-e*(r-1)/kt),'.5g') for e in (1.7,2.)))
-for t in [3.5,4.2]:
-    for e in [2.,1.7]:
-        x=brentq(lambda c:ratio(c)-t/e,0,.9)
-        print('target %.1f from %.1f needs c=%.7f. activation rate ratio %.4g'%(t,e,x,exp(-(t-e)/kt)))
-        assert abs(e*ratio(x)-t)<1.e-9
-print('J(0)',J(0))
+for T,e,h in [(10,1.7,3.5),(10,1.7,4.2),(600,2.07,3.)]:
+    c=brentq(lambda c:ratio(c)-h/e,0,.9)
+    print('T',T,'initial',e,'target',h,'threshold %.8f'%c)
+    assert abs(ratio(c)*e-h)<1e-9
+    if T==10: print('inferred equilibrium width',6.7/c)
+for w in [15.,14.,13.,12.5,12.]:
+    c=6.7/w
+    print('w0 %.1f c %.5f E10(counterfactual) %.6f'%(w,c,1.7*ratio(c)))
+for c in [.45,.50,.55]:
+    print('hypothetical at 300 K, E0=1.90 eV, c',c,'R %.7f rate ratio %.6g'%(ratio(c),exp(-1.9*(ratio(c)-1)/kt)))
+for c in [5./13.,5.8/10.]:
+    print('illustrative E600 %.5f'% (2.07*ratio(c)))

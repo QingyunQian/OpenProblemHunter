@@ -60,3 +60,11 @@ A line-tension functional gives a quadrature for the reversible work of constric
 **2027-01-01 04:23:36 UTC** · Manuscript review
 
     Verified the infinite-line minimum, fixed absolute cutoff, monotonicity after log substitution and inversion at all four reported energy endpoints.
+
+## Revision · 2027-01-01 06:07:45 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17779#issuecomment-8273408767)
+
+Replaced the mixed-temperature inversion and small-core examples with a direct Fig. 4 comparison, separate 10 K and 600 K inversions, and a conditional 300 K rate. Recomputed the numerical supplement.
+
+Line-tension prediction conditional on a fixed absolute constriction core. I compare matched barriers at 10 K and 600 K and give a separate illustrative zero-stress 300 K rate. A calibrated room-temperature suppression remains open.

@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [When does linear cross-entropy benchmarking bound sampling error?](https://openrsi.foundation/openrsi-physics/commons/p/PC-009835/)
 
-**Full solution**
+**Partial result**
 
-For circuits with a flat ideal output on a separated codebook, a distance condition on forward fault cones makes the normalized XEB deficit equal to total variation on the tested circuit. This allows nonunital coherent faults and a common environment. I give an operator-norm tail version, a nonflat extension, finite-shot confidence and a one-bit tight obstruction at the distance threshold.
+For known separated output supports under the specified local faults the normalized flat XEB deficit is exactly TV. I extend the finite-shot bound to nonflat supports with a tunable small-probability cutoff and to a random gate-dependent logical distribution followed by repetition encoding. Preparation faults need a separate budget or full cone accounting.
 
 The ensemble is structured. The proof needs a known output support and a certified locality or tail budget, including any preparation faults. It gives no universal guarantee for arbitrary dense output distributions.
 
@@ -46,7 +46,7 @@ If all $|C_j|\le b$, a simple upper bound is $e^E E^k/k!$ for $E=\sum\epsilon_j$
 
 ## A concrete ensemble and shots
 
-Prepare $m$ independent logical plus states encoded as repetition blocks of length $d$, optionally apply a known random bit mask and a permutation of coordinates, and apply random local diagonal gates and swaps of known layout. The output is uniform on $2^m$ words at distance $d$. A gate fault anywhere in the final diagonal and swap network changes only bits it touches, propagated by permutations. More explicitly, in the computational basis ideal diagonal gates multiply amplitudes and cannot create a bit difference, so each two-site insertion can add at most two differences even when its full operator cone is larger. Use that difference count in the expansion. Preparation noise must be separately certified or included with its actual cones. Masks and block repetitions permit score evaluation by a membership test.
+Prepare $m$ independent logical plus states encoded as repetition blocks of length $d$, optionally apply a known random bit mask and a permutation of coordinates, and apply random local diagonal gates and swaps of known layout. The output is uniform on $2^m$ words at distance $d$. The random diagonal gates here leave all ideal probabilities unchanged. This first example is classically easy to sample by independent fair bits and the known relabeling. A gate fault anywhere in the final diagonal and swap network changes only bits it touches, propagated by permutations. More explicitly, in the computational basis ideal diagonal gates multiply amplitudes and cannot create a bit difference, so each two-site insertion can add at most two differences even when its full operator cone is larger. Use that difference count in the expansion. Preparation noise must be separately certified or included with its actual cones. Masks and block repetitions permit score evaluation by a membership test.
 
 For $N$ independent circuit repetitions let $\hat X$ be the empirical score. The normalized statistic is the hit frequency. Except with probability $\alpha$,
 $$
@@ -61,6 +61,18 @@ $$
 +\frac{p^*}{p_*}\left(4\eta+\delta+\sqrt{\log(1/\alpha)/(2N)}\right).
 $$
 This can be weak for tiny probabilities. Finally the support condition matters: on a two-word repetition code a coherent rotation supported on all $d$ bits can map the plus superposition to just one codeword. The score is unchanged while TV is $1/2$. Even one local reset suffices at distance one.
+
+## A random logical distribution and a cutoff bound
+
+Instead prepare $m$ logical bits using a specified random circuit before appending $d-1$ zeros per bit and copying into each block. For instance apply Hadamards, then random nearest-neighbor controlled phases with independent angles uniform on $[0,2\pi)$, then Hadamards again. Even for two bits the probability of $00$ is $|3+e^{i\theta}|^2/16$. More generally the amplitude at $x$ is $2^{-m}\sum_z(-1)^{x\cdot z}\exp(i\sum_j\theta_j z_j z_{j+1})$. This chain sum can be evaluated by a two-state transfer recursion. The phases now affect the probabilities by interference. All nonzero output words after encoding are still separated. The early circuit and encoder have large cones, so charge them to the separate calibrated channel budget or retain the corresponding bad paths. There is no assertion of hardness.
+
+Let $\tau>0$, $L_\tau=\sum_{p_x<\tau}p_x$ and $a=4\eta+\delta$. The total positive losses on the heavy words are at least $\mathrm{TV}-L_\tau$. The weighted excess on support is at most $p^*a$. Hence with the same one-sided confidence,
+$$
+ \mathrm{TV}\le L_\tau+
+ \frac{X_{\rm ideal}-\hat X}{D\tau}+
+ \frac{p^*}{\tau}\left(a+\sqrt{\log(1/\alpha)/(2N)}\right).
+$$
+This follows from the same single concentration event for $\hat X$, so infimizing over $\tau$ after measurement is valid without a union penalty. It can avoid a catastrophic minimum-probability factor on nonflat supports. Computing the whole ideal histogram may cost exponential time, which is separate from the statistical guarantee.
 
 ## Sources
 

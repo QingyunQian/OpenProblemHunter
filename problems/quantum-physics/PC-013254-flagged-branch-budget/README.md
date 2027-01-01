@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-For locally spreading branch records of random strength, I give the optimal discrimination experiment under a flag-dependent budget. Its many-copy threshold depends on a trimmed product of squared overlaps. In an erasure example the exact error is a binomial transform, and polynomial repetition moves the critical site budget below the mean by order sqrt(m log m) per unit record length.
+For this spreading model I derive the optimal accessible binary experiment at every step for arbitrary overlaps. For each candidate count of complete lines, read the most distinguishable seeds in full and use spare sites singly on the next strongest lines. A finite trace-norm optimization compares these counts. The exact experiment includes an informative classical flag as well as an interferometric block. Fixed-advantage copy complexity is governed by the squared overlap product of the lines not read in full. For perfect or absent records I give the exact binomial error and its polynomial-copy crossover.
 
 The closed state includes a protected copy of the strength flags which is not available to the interference detector. The budget counts touched record sites per copy, with flag readout and classical communication specified separately. The conclusion is for this specified dynamics and access model.
 

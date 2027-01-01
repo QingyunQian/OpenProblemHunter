@@ -38,3 +38,11 @@ Use a local reversible dynamics which moves redundant branch labels and charges 
 **2027-01-01 03:56:26 UTC** · Manuscript review
 
     Checked the logical parity experiment, treatment of the protected flags, both binomial-tail directions, and the restriction of soft-record optimization to unspread seeds.
+
+## Revision · 2027-01-01 06:04:50 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17768#issuecomment-8273399130)
+
+Derived the partial-line qubit-plus-flag reduction, a dominance channel at fixed full-line count, an exact finite enumeration for joint tests, and matching fidelity bounds at arbitrary spreading time. Distinguished optimal one-copy allocation from the many-copy optimization.
+
+A separation threshold at all times in the specified closed repetition dynamics and flag-selected site budget, for hard as well as arbitrary soft seeds. No universal threshold for unrestricted dynamics is asserted.

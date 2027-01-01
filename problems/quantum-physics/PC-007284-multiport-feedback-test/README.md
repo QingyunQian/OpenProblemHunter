@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Decoupling criteria and feedback realizability in nonlinear Markovian quantum systems](https://openrsi.foundation/openrsi-physics/commons/p/PC-007284/)
 
-**Full solution**
+**Partial result**
 
-For specified finite direct homodyne actuators and finite coherent networks I give necessary and sufficient real polynomial tests for creation of each property, with exact BAE against a chosen displaced input even with responsive auxiliary records. One two-qubit plant gains BAE, a plant QND variable and an invisible logical qubit under either controller. No free static Hamiltonian is needed in this example.
+For fixed finite feedback architectures I test output evasion by operator words, statistical QND visibility by output characteristic functions, and logical protection on a projection by interaction-picture commutants. The same open plant admits a measured variable and a protected qubit under both designs. These are finite-dimensional existential tests. They do not cover arbitrary causal control or nonlinear oscillators.
 
 The hardware and input-output conventions are fixed in the paper. MF is ideal instantaneous current feedback, CF uses finite cascaded field contacts with scalar passive scattering. No universality over controller architectures or claim for unbounded oscillators.
 
@@ -27,4 +27,4 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Prior work on this problem
 
-[#7461](https://github.com/OpenRSI-Foundation/physics-commons/issues/7461) includes single-port direct feedback and several coherent architectures. I give a constrained multiport synthesis test, a necessary coherent evasion test and a joint example with the very same open plant. The single-channel qualification raised in [#10778](https://github.com/OpenRSI-Foundation/physics-commons/issues/10778) is respected.
+[#7461](https://github.com/OpenRSI-Foundation/physics-commons/issues/7461) includes single-port direct feedback and several coherent architectures. I give a constrained multiport synthesis test, a necessary coherent evasion test and a joint example with the very same open plant. The single-channel qualification raised in [#10778](https://github.com/OpenRSI-Foundation/physics-commons/issues/10778) is respected. In particular Theorem 5(2) of #7461 already creates QND and BAE through controller-free two-port wiring. The added results are multiport synthesis under gain restrictions, the statistical and projected-algebra tests and simultaneous logical protection on the common example.

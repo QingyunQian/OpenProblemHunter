@@ -1,4 +1,4 @@
-# PC-1441 · How large a constriction core would let a 20 percent fault-energy drop explain hydrogen suppression?
+# PC-1441 · Temperature-matched tests of stacking-fault control of constriction in Fe70Ni11Cr19
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,13 +6,13 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-At 300 K and zero applied stress a calibrated line model with a core one tenth of the original ribbon width predicts rate ratios 1.03×10⁻¹¹ to 4.58×10⁻¹⁰. Matching the reported hydrogen barrier of 3.5 eV by this mechanism alone would require a core at least 44.89% as wide as the original ribbon. I prove monotonicity and give thresholds for both hydrogen contents.
+Using the 10 K hydrogen-free barrier 1.7 eV and initial critical spacing 6.7 Å, the approximate 12.5–15 Å width range gives 2.97–3.34 eV after a 20% fault-energy drop. Reaching 3.5 eV requires core fraction 0.5644, close to the uncertain upper end. At 600 K the matched 2.07 to 3.0 eV pair instead needs 0.2397. Neither is a measured 300 K threshold.
 
-This compares activation barriers on the same scale under a fixed-prefactor, fixed-elasticity hypothesis. The atomistic reference is used for calibration and comparison, not as a measurement of a zero-stress 300 K rate. Core structure, solute binding and post-constriction success remain independent uncertainties.
+The spacing estimate is graphical. A match would test energetic sufficiency only. Hydrogen segregation, a changed critical spacing and temperature-dependent attempt rates are outside the counterfactual.
 
 ## A fixed-stress counterfactual
 
-Consider Fe$_{0.70}$Ni$_{0.11}$Cr$_{0.19}$ at 300 K, with both applied Escaig and glide stresses zero. Count stochastic cross-slip transfers in either direction, not a net drift. Take an isolated long screw and suppose that reaching separation $w_c$ at one point is rate limiting. Hold the subsequent success probability, attempt frequency, elastic constants and **absolute** core separation fixed. Only the stacking-fault energy $\gamma$ is reduced to $0.8\gamma$. The 2025 atomistic study listed below reports approximately 1.7–2.0 eV for constriction without hydrogen and 3.5 and 4.2 eV at 0.5 and 1 atomic percent H. I use the first interval as a sensitivity calibration, leaving both hydrogen results out of the fit.
+Consider Fe$_{0.70}$Ni$_{0.11}$Cr$_{0.19}$ at 300 K, with both applied Escaig and glide stresses zero. Count stochastic cross-slip transfers in either direction, not a net drift. Take an isolated long screw and suppose that reaching separation $w_c$ at one point is rate limiting. Hold the subsequent success probability, attempt frequency, elastic constants and **absolute** core separation fixed. Only the stacking-fault energy $\gamma$ is reduced to $0.8\gamma$. Below I use the two temperature-specific controls separately. The zero-stress 300 K example is purely illustrative.
 
 Use the separation field $w(s)$ with effective gradient stiffness $B$ and repulsive coefficient $K$, both positive. Its excess energy is
 $$
@@ -33,18 +33,17 @@ $$
 $$
 This sensitivity has no ambiguity in which branch to invert. Set $u=-\log c$, $F(u)=J(e^{-u})$. Its derivative $e^{-u}\sqrt{u-1+e^{-u}}$ is strictly log concave because $(1+u)e^{-u}<1$. Consequently $F/F'$ increases, as seen by integrating $F'(u-v)/F'(u)$ over $0<v<u$. Hence $F(u+\log 1.25)/F(u)$ decreases. The multiplier increases from 1.25 to infinity as $c$ increases from zero to one.
 
-| Initial core fraction | Barrier multiplier | Rate ratio at 1.7 eV | Rate ratio at 2.0 eV |
-|---|---|---|---|
-| 0 (limit) | 1.25000 | $7.25\,10^{-8}$ | $3.98\,10^{-9}$ |
-| 0.10 | 1.32702 | $4.58\,10^{-10}$ | $1.03\,10^{-11}$ |
-| 0.25 | 1.45999 | $7.30\,10^{-14}$ | $3.51\,10^{-16}$ |
-| 0.50 | 1.86645 | $1.80\,10^{-25}$ | $7.73\,10^{-30}$ |
+## Matched calibrations
 
-Solving $R(c)=E_H/E$ gives $c=0.44893$–$0.56438$ for 3.5 eV and $0.57577$–$0.65377$ for 4.2 eV. Thus even a very strong kinetic suppression need not account for the reported **size** of the barrier increase. For example if microscopy or a core calculation bounds $c\le1/4$, the model reaches at most 2.920 eV. At least 0.580 or 1.280 eV respectively remains. A single common 20% drop and unchanged core also cannot reproduce both distinct barriers at fixed baseline.
+Use the open manuscript, Fig. 4 and pp. 9–10. At **10 K**, the hydrogen-free critical spacing is 6.7 Å. I use roughly 12.5–15 Å as a sensitivity bracket for the equilibrium separation from the near-zero-energy region of panel (a). This is a graphical proxy, not a measured confidence interval or an identification of the line model with the atomistic reaction coordinate. It gives $c=0.447$–$0.536$. The baseline is **1.7 eV**. The resulting 2.967–3.343 eV falls just short of 3.5 eV at 0.5 atomic percent H. Solving the inverse problem gives $c=0.56438$, or $w_0=11.87$ Å. At 12 Å one already obtains 3.465 eV. A modest change in the graphical proxy could therefore bring the 0.5% result into reach. For 1% H the reported 4.2 eV requires $c=0.65377$, or 10.25 Å, substantially farther from the bracket. Moreover the reported critical separations with H are 5.1 and 6.6 Å. The calculation deliberately freezes this quantity at 6.7 Å to isolate one mechanism.
 
-The actual zero-stress core fraction and free-energy calibration need to be determined in the same alloy at the same temperature. Dissolved hydrogen can modify core binding, entropy and nucleation of a segment of finite length. A stress-induced change in effective ribbon tension would also change the fractional drop. The numbers quantify the one-parameter intervention and cannot be identified directly with slip-band counts under load.
+At **600 K**, use the authors' peak-based estimates 2.07 eV without hydrogen and 3.0 eV at 0.5%. These require $c=0.23966$. The scatter between the apparent critical spacing of 5.0 Å and the higher energy near 5.8 Å matters. For orientation, using either 5.0/13 or 5.8/10 as a hypothetical core fraction gives 3.38 or 4.38 eV respectively. Both exceed 3.0 eV. The one-parameter mechanism can thus be large enough at this temperature, without constituting a quantitative fit. The paper does not resolve the 1% barrier there. Hydrogen redistribution at the higher temperature also limits comparison.
+
+At **300 K**, neither calibration applies directly. To display the rate sensitivity at zero stress take a hypothetical $E=1.90$ eV and $c=0.45,0.50,0.55$. The ratios are $9.80\,10^{-25},2.21\,10^{-28},5.66\,10^{-33}$ respectively. These are sensitivity scenarios, not an interpolation of barriers or an inferred room-temperature rate. A material prediction needs same-temperature free energies and spacings, the prefactor and a check of post-constriction success.
 
 ## Sources
+
+- [Open manuscript of the 2025 study, Fig. 4 and pp. 9–10](https://www.osti.gov/pages/servlets/purl/3403529)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-001441/)
 

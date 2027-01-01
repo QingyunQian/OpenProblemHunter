@@ -46,3 +46,11 @@ Study a coherent long-lived sector invisible after time averaging. A frequency-s
 **2027-01-01 04:00:17 UTC** · Manuscript review
 
     Checked the two parities of the last coordinate and the sign of the ancilla self-energy. Direct recurrences for 1 through 128 spins verify the taper residual across three couplings.
+
+## Revision · 2027-01-01 06:04:50 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17769#issuecomment-8273400005)
+
+Extended the certificate from the uniform example to a bounded-transfer family, proved the inverse and relaxation obstructions and the physical-ancilla rate, and corrected the account of #6462.
+
+A sufficient structural condition for uniform time-sampled estimation in a class without uniform pointwise relaxation. The condition uses bounded zero-energy transfer products, not a uniform dissipative gap.

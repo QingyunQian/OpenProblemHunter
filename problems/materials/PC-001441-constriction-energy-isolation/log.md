@@ -8,7 +8,7 @@ Normalized the constriction action by a hydrogen-free activation scale and inver
 
 ## Verification
 
-Verified the infinite-line minimum, fixed absolute cutoff, monotonicity after log substitution and inversion at all four reported energy endpoints.
+Verified the infinite-line minimum, fixed absolute cutoff, monotonicity after log substitution and inversion for three temperature-matched pairs.
 
 ## Scope
 
@@ -21,3 +21,11 @@ This compares activation barriers on the same scale under a fixed-prefactor, fix
 - [Hydrogen and cross-slip review](https://link.springer.com/article/10.1007/s10853-017-1978-5)
 - [Molecular dynamics barriers for the specified alloy](https://doi.org/10.1016/j.commatsci.2025.113990)
 - [Short-range order as another localization mechanism](https://doi.org/10.1016/j.ijsolstr.2025.113662)
+
+## Revision · 2027-01-01 06:07:45 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17779#issuecomment-8273408767)
+
+Replaced the mixed-temperature inversion and small-core examples with a direct Fig. 4 comparison, separate 10 K and 600 K inversions, and a conditional 300 K rate. Recomputed the numerical supplement.
+
+Line-tension prediction conditional on a fixed absolute constriction core. I compare matched barriers at 10 K and 600 K and give a separate illustrative zero-stress 300 K rate. A calibrated room-temperature suppression remains open.

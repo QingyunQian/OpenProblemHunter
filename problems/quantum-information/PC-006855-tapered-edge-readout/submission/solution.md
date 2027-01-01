@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-For a boundary-damped XX chain I give a uniform O(δ^1/4) bias at a randomized preassigned deadline under arbitrary local Lindbladian errors on the physical system and its damped ancilla. The observable has no size-independent worst-case relaxation envelope, and every exact adjoint Poisson solution has norm at least sqrt(n)/2. A tapered approximate solution suffices.
+For the class of boundary-damped, nonuniform Jacobi spin chains with bounded zero-energy transfer products, I prove a preassigned randomized-time estimate with uniform O(δ^1/4) bias for fixed edge quadratures and arbitrary bounded-strength local Lindbladian errors, including on the physical auxiliary. For the first quadrature exact Poisson inverses grow at least as √n and worst-case pointwise relaxation has no uniform envelope. The class includes disordered bounded-variation hoppings in the stated regime and multiple transparent defects.
 
 Readout time is drawn uniformly in a specified finite interval before each run. This is a certificate for the time-sampled estimate. It does not warrant reading at the right endpoint alone. No fast-ancilla limit is needed.
 
@@ -49,6 +49,26 @@ $$
 $$
 Use $T=R=\max(2,\lceil\delta^{-1/2}\rceil)$ for $0<\delta\le1$. This proves the claimed uniform rate, including noisy ancilla errors. Independent repeated outputs in $[-1,1]$ add statistical uncertainty at most $\sqrt{2\log(2/\alpha)/M}$ with failure probability $\alpha$ for $M$ shots. More generally the same argument works for residual $\epsilon_R$, observable norm $B_R$ and support size $s_R$ whenever $\epsilon_R+B_R/T+\delta s_R B_R\to0$. No pointwise mixing estimate is part of this test.
 
+## Transfer criterion for a family of local generators
+
+The uniform hopping example is one member of the following class. Replace the one-particle Hamiltonian by a real Jacobi matrix with on-site fields $h_j$ and hoppings $0<c\le J_j\le C$ (use the corresponding on-site number and XX terms). Set $J_0=J_n=1$ as endpoint conventions. Assume bounded fields and a known bound $K$ on every prefix product $P_j=T_j\cdots T_1$ in operator norm, where
+$$
+ T_j=\begin{pmatrix}-h_j/J_j&-1/J_j\\J_j&0\end{pmatrix}.
+$$
+All these real matrices have determinant one, so the inverse products have the same bound. Require the constants uniformly along the family. This is a Hamiltonian condition only, at one energy. Both dissipative endpoints and the noisy implementation are as above.
+
+For example $J=1$ and any fixed $|h|<2$ work by diagonalization, also with any absolutely summable bounded field deviations with uniformly bounded sum, by factoring out the constant matrix powers and using $\prod(1+x_j)\le e^{\sum x_j}$. More generally assume $|h_j/J_j|\le2-\epsilon$ and uniformly bounded total variation of $(h_j,J_j)$. Diagonalize $T_j=S_j D_j S_j^{-1}$ with columns $(e^{\pm i\theta_j},J_j)^t$, $2\cos\theta_j=-h_j/J_j$. These bases and inverses are bounded and Lipschitz on this compact set. The changes $S_j^{-1}S_{j-1}$ have norms bounded by one plus a constant times the successive variation, giving the same product estimate. Even arbitrary sequences of **pairs** of sites with zero field and equal hopping parameter in each pair are allowed since $T_j^2=-I$ there. An unmatched final convention changes the bound only by a constant.
+
+Solve $Av=e_1$ with fictitious boundary values $v_0=-i$, $v_{n+1}=-iv_n$ (the latter is a transfer coordinate, not yet the auxiliary). Then
+$$
+ (v_{j+1},J_jv_j)^t=P_j(v_1,v_0)^t.
+$$
+If $P_n$ has rows $(a,b),(c',d)$ the boundary equation is $(a+i c')v_1=i(b+i d)$. The denominator has magnitude at least $1/K$ by the inverse bound, hence $|v_1|\le K^2$. All the pairs have norm between $1/K$ and $K(1+K^2)$. Summing over the chain yields $\|v\|_2=\Theta(\sqrt n)$, with uniqueness of the invariant state and the inverse modulo constants as above since no hop vanishes. The banded exponential proof also applies with the new uniform bound on $\|A\|$. Thus this entire class fails both uniform tests.
+
+For a fixed source vector supported through site $s$, the recurrence only acquires bounded additive terms in its first $s$ steps. Explicitly start at $v_0=0$ and add $(i f_j/J_j,0)^t$ at step $j$ for $Av=f$. Each contribution propagated to step $k$ is bounded by $K^2|f_j|/c$ after reducing $c$ to at most one. The same final denominator bounds $v_1$. Hence every fixed edge string quadrature has bounded inverse **entries** with a constant depending on $s,\|f\|_1,c,K$.
+
+Extend by $-iv_n/g$ on the actual auxiliary. In long chains keep the taper one through $s+1$, then decrease by $1/R$ per site to zero, using the exact extended vector instead when $n\le s+R+1$. The residual is the commutator with the diagonal taper applied to the extended vector. Fields and damping commute with it. Each nonzero entry is at most twice the hopping bound times the entry bound divided by $R$, on at most $R+2$ sites. There is no contribution from the possibly large auxiliary link. The certificate norm is $O_s(\sqrt R)$, support $O_s(R)$, and residual $O_s(R^{-1/2})$. Integration at $T=R$ proves the same uniform rate. The limiting signal for these odd observables is indeed zero. The content is stability of an actual noisy measurement for arbitrary inputs and symmetry-breaking errors, not a method of discovering an unknown order parameter.
+
 ## Sources
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-006855/)
@@ -58,4 +78,4 @@ Use $T=R=\max(2,\lceil\delta^{-1/2}\rceil)$ for $0<\delta\le1$. This proves the 
 
 ## Prior work on this problem
 
-[#6462](https://github.com/OpenRSI-Foundation/physics-commons/issues/6462) assumes a bounded local inverse. [#10497](https://github.com/OpenRSI-Foundation/physics-commons/issues/10497) and [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16960) study exchange/reset obstructions. In this example the exact inverse diverges even in operator norm. The certificate works on the physical expanded simulator by truncating the zero-frequency response.
+[#6462](https://github.com/OpenRSI-Foundation/physics-commons/issues/6462) already allows residuals and growing constants in a sequence of local inverse certificates. The new input here is an explicit sufficient condition in terms of zero-energy transfer products, the associated tapered string construction and a rate for the physical dilation without a fast-ancilla limit. [#10497](https://github.com/OpenRSI-Foundation/physics-commons/issues/10497) and [review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16960) study exchange/reset obstructions. In this example the exact inverse diverges even in operator norm. The certificate works on the physical expanded simulator by truncating the zero-frequency response.

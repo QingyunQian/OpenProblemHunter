@@ -26,3 +26,11 @@ The hardware and input-output conventions are fixed in the paper. MF is ideal in
 ## Prior work on this problem
 
 [#7461](https://github.com/OpenRSI-Foundation/physics-commons/issues/7461) includes single-port direct feedback and several coherent architectures. I give a constrained multiport synthesis test, a necessary coherent evasion test and a joint example with the very same open plant. The single-channel qualification raised in [#10778](https://github.com/OpenRSI-Foundation/physics-commons/issues/10778) is respected.
+
+## Revision · 2027-01-01 06:05:31 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17775#issuecomment-8273405041)
+
+Allowed nonunital matrix-unit embeddings, proved the strict operator criterion on a corner, and fixed a single statistical visibility test including the direct-sum counterexample. Clarified prior controller-free wiring and finite hardware scope.
+
+Existential criteria for finite-level plants with specified instantaneous homodyne gains or fixed finite coherent network and controller dimension. The unrestricted controller problem and nonlinear bosonic plants, including Kerr cavities, are open.

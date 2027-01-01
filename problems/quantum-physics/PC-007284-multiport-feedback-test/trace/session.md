@@ -38,3 +38,11 @@ Specify finite feedback networks and a finite record controller. For each closed
 **2027-01-01 04:13:31 UTC** · Manuscript review
 
     Checked the order of the series product, the real displacement sign, nonzero cross-port response before wiring, cancellation of both plant Hamiltonian terms, and the distinction between a tensor algebra and a subspace.
+
+## Revision · 2027-01-01 06:05:31 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17775#issuecomment-8273405041)
+
+Allowed nonunital matrix-unit embeddings, proved the strict operator criterion on a corner, and fixed a single statistical visibility test including the direct-sum counterexample. Clarified prior controller-free wiring and finite hardware scope.
+
+Existential criteria for finite-level plants with specified instantaneous homodyne gains or fixed finite coherent network and controller dimension. The unrestricted controller problem and nonlinear bosonic plants, including Kerr cavities, are open.
