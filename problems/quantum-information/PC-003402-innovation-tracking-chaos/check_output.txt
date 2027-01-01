@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Verified the independent-innovation cross term, torque sign and missing self term. Checked off-diagonal fluctuation products by commuting the two different-site projections. Conditional and path-supremum claims are separated.

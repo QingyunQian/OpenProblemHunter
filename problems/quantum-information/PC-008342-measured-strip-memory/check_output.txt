@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the two distinct permutations over composite q, the adjoint coefficient argument including fixed rotations, and the local control section and eigenvalue multiplicities. The obstruction concerns continuous prefix states.
