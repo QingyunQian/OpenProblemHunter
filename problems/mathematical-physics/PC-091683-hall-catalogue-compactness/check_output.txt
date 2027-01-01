@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the ordinary and reciprocal trial inequalities, separate exact fraction and conductivity repairs, trace averaging versus full tensor matching, and why countable branching needs pruning through limit stages. The argument uses no finite tail-rate assumption.

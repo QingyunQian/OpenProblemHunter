@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the units of the overlap-side density including the Jacobian p^(-1), the exact supremum via a monotone integrand ratio, and the exponent identity ab=b−a at marginal stability.

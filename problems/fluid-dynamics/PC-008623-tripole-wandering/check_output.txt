@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked cancellation of circulation, the first-zero derivative, alignment before averaging the Hessian and the forcing amplitude ratio. The radius of the angular mean differs from the average of individual zeros. Their monotonicity has separate derivations.
