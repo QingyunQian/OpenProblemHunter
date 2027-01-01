@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Meyer et al. Table 3 column 5 gives 3.23 in units of 10⁻⁷ cm⁻² s⁻¹ for 3C 279. The pulse areas are half the sum of adjacent spacings and the paired spectra cancel pointwise. The extra rates in the shared singleton coupling are bounded by the second moment with coefficients 1 and 1/2. A 0.01 total variation bound controls any rejection event including a detection pipeline.

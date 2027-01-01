@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The correction phases leave only a common port phase. Six orthogonal remote labels and 27 port records give probability 2/9. The symmetric-minus-alternating identity cancels both three-cycles. The two-dimensional label family saturates the lower bound around the witness threshold. The equal-label effect has eigenvalues 1 and 1/4, giving 11/12 for the ideal swap and at most 3/4 for the null.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The color overlap is 3/9. Summing the three pulled-back Gram matrices gives the identity. At fixed sector the squared couplings sum to the same total, while the PP kernel has dimension three. Counting two pseudoscalars in PP and one in PV gives the numerator 5 + 3x after cancellation. The one-flavor probabilities sum to 1 − x⁴. The finite-time estimate uses a two-site perturbation norm at most 3|J|/2 on an interval of length 2T.
