@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The rate matrix has determinant P₁(A+P₂)+WP₂. Summing the population equations gives net balance with the bare nucleus. The image transfer uses the cubic energy-intensity factor and the emission cosine in the comoving frame. Integration of a step at a regular radial boundary with a quadratic angular extremum yields a three-halves power. The log ratio at one radius eliminates the local binding energy, while the two log products have independent profile derivatives if the radii differ. The finite-width and absorbing-substrate assumptions are stated explicitly.

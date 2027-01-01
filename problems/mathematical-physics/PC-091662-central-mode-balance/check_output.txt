@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+A two-leg path averaged at radius d/p gives an additive error of order (log p)/p for each sign normalized separately. Near saturation of the two Cartesian separation bounds puts every pair near opposite corners of the inner square. To recover relative normalization, a lower quadratic test in a box of width proportional to the slope jump leaves a quadratic gap on its boundary and has a strictly positive longitudinal second derivative. The polynomial upper bound for the scaled eigenvalue cannot offset the exponentially small source at contact. Both strict signs used for crossings come from the inner balls.
