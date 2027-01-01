@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The trial with equal material weights gave a first moment of 3/5 and failed the data check. The corrected lower witness has masses 1/5, 1/5 and 3/5 at 1, 1/4 and 3/4. This gives 7/10 and 11/20, exactly the moments of the upper witness. I checked the zero denominator, the sign of the localization inequality and the matched-history condition.

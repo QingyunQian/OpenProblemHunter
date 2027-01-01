@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The paired derivative has Radon multiplier ξ²−ξⱼ². I checked parity, the vanishing moments, fixed-skewness evolution, and the different assumptions for transfer-integrated data. The two-sided equal-yield construction keeps the pair identical to each other. Preserving the baseline exactly requires the separate rank hypothesis.
