@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the order of the series product, the real displacement sign, nonzero cross-port response before wiring, cancellation of both plant Hamiltonian terms, and the distinction between a tensor algebra and a subspace.
