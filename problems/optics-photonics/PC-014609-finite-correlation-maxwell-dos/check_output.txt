@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Using the inverse permittivities gives contrast parameter 299/349. The two transverse modes give the factor 1/(4π) in the trace of A². Bounding two factors in trace-square norm removes any need for a trace of A itself. The polynomial coefficient sum grows at most as 3B times 7^m, and the weighted series with total order 200n dominates this growth. The result requires actual multipoint statistics as input.

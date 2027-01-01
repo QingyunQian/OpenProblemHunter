@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The positive derivative pairing has multiplier |ξ|^(2−2s). Since s<1 the low frequencies of compactly supported rearrangement increments are integrable in the stated energy norm. Disjoint cutoffs keep the local quadratic terms diagonal while the smoothing terms vanish. Weak lower semicontinuity and invariance under every rigid motion preclude subsequential return without any uniform higher-norm bound at large time.

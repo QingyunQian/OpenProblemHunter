@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The two pulse phases are 3π/2 and π/2. Reversing the orientation swaps the diagonal axes, so the smaller input witness is bounded using the full covariance trace alone. The two diffusion integrals give T/6 and T/2. I checked the frequencies, occupations and rates against the 35 V column of the supplement to 2409.04863. Post-selection and changed recoil both matter.
