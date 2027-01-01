@@ -908,7 +908,8 @@ int main(int argc, char** argv) {
             auto x0 = s.ux, y0 = s.uy, z0 = s.uz;
             for (int b = 0; b < blocks_ref; ++b)
                 s.hybrid_block(n_md, dt, T0, gamma, N / 2, rng, 0, 0, 0, asw, atsw);
-            // Ensure MSD >= 10 at T0=0.06
+            // Historical run rule. The extra loop targets only 0.5 and is capped.
+            // This neither enforces MSD > 10 nor certifies equilibration.
             int extra = 0;
             while (s.compute_msd(x0, y0, z0) < 0.5 && extra < 1200) {
                 for (int b = 0; b < 400; ++b)

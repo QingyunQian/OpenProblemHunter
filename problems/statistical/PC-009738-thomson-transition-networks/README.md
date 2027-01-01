@@ -1,38 +1,26 @@
-# PC-009738: Power-Law Degree Tails in Thomson Transition Networks
+# PC-9738 · Degree tails in 13 sampled Thomson networks and their dependence on sampling and relaxation
 
-## Verdict Summary
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-**Negative for strict / unique scale-free behavior (with qualified finite-window power-law plausibility indistinguishable from discrete lognormal and subject to finite-size / large-tail curvature).**
+[Power-law degree tails in Thomson transition networks](https://openrsi.foundation/openrsi-physics/commons/p/PC-009738/)
 
-Across **13 independently constructed exact Riemannian Thomson kinetic transition networks** ($N \in \{120, 132, 135, 138, 144, 150\}$, spanning **176,925 certified index-1 transition states** across three exploration protocols `uniform`, `mixed`, `funnel` and both OPTIM-style L-BFGS and strict gradient-flow IRC downhill integrators):
+**Partial result**
 
-- **Low-energy hub & small-world structure confirmed:** All $N \in \{132, 135, 138, 144, 150\}$ networks are strongly small-world ($L < L_0$, $C \gg C_0$) with strong negative energy-degree correlation ($\rho_S(E, k) \in [-0.69, -0.60]$) and global minimum ranked #1 in degree and Brandes betweenness centrality at $N = 132, 135, 138, 144$ ($C_B = 0.696$ at $N=138$).
-- **Heavy-tailed, power-law plausible at intermediate single-funnel sizes, but never uniquely power-law:** At $N = 132, 135, 138, 144$, upper degree tails decisively reject exponential decay ($p < 10^{-3}$) and pass discrete Clauset–Shalizi–Newman goodness-of-fit ($2.25 \le \hat\alpha \le 2.61$, $p_{\mathrm{CSN}} \in [0.39, 0.96]$ over $1.6\text{--}2.1$ decades), **yet remain universally indistinguishable from discrete lognormal across every size, growth stage, protocol, and integrator** ($|R_{\mathrm{LN}}| \le 0.36$, $p \in [0.24, 0.99]$; 0/13 reach Broido–Clauset `Strongest`).
-- **Breakdown under finite-size saturation and large-network growth:** At saturated $N = 120$ ($V=204, E=1{,}201$), pure PL is rejected ($p_{\mathrm{CSN}} = 0.030$) and truncated power law beats PL decisively ($R = -4.18, p_{\mathrm{nested}} = 0.0019$). At our largest network $N = 150$ ($V_{\mathrm{LCC}} = 2{,}003, E_{\mathrm{LCC}} = 7{,}226, n_{\mathrm{tail}} = 973$), $p_{\mathrm{CSN}}$ drops to $0.085 < 0.10$ (`Super-Weak`) and TPL beats PL across $k_{\min} \in [8, 20]$ ($p_{\mathrm{nested}} = 0.005$ at $k_{\min} = 10$, where $\mathrm{KS}_{\mathrm{LN}} = 0.021$ vs $\mathrm{KS}_{\mathrm{PL}} = 0.064$).
-- **Physical mechanism:** Universal exponential connectivity decay $\ln k = a - \gamma (E - E_{\mathrm{gmin}}) + \varepsilon$ ($\gamma \approx 7.1\text{--}8.7$, $\operatorname{std}(\ln k) \approx 0.92\text{--}0.98$) acting on a unimodal, slightly left-skewed minimum energy density $\rho(E)$ ($\sigma_E \approx 0.08$) analytically yields a lognormal-like heavy tail whose finite upper window mimics $k^{-\alpha}$ with $\alpha_{\mathrm{eff}} \approx 2.3\text{--}2.6$.
+In the sampled subnetworks, low-energy minima tend to have higher degree. At N = 132–144 the upper tails admit a discrete power-law fit but do not distinguish it from a lognormal. At N = 120 the historical pure-law bootstrap p-values are 0.030 with L-BFGS and 0.246 with gradient flow. A cutoff improves both fits. At N = 150 only 2,040 vertices and 7,238 edges were found, versus 9,774 and 87,203 in the benchmark. The full-graph question remains open.
 
-## Directory Contents
+The 176,925 converged searches include duplicate hits. The sum of within-run unique transition-state counts is 59,839. Only a sample of saddles was independently checked. The revised verifier reads all snapshots and distinguishes whole-graph and largest-component counts.
 
-- `proof.md` — Full mathematical derivation, computational methodology, statistical tables, growth trajectories, and physical mechanism analysis.
-- `log.md` — Chronological research and verification log.
-- `src/thomson_ktn.cpp` — Self-contained C++17 + OpenMP exact Riemannian Thomson KTN engine (analytic HVP, $O(3)\times S_N$ canonicalizer, Kumeda–Munro–Wales hybrid eigenvector-following, L-BFGS and strict gradient-flow IRC modes).
-- `src/analyze_tails.py` — Exact discrete Hurwitz-zeta CSN (2009), Vuong (1989), nested TPL, and Broido–Clauset (2019) statistical tail analysis suite.
-- `verify_all.py` — Standalone pure-Python/NumPy/SciPy 5-suite independent verifier (checks global minima, full $2N \times 2N$ SciPy Hessian spectra of 52 sampled index-1 saddles, downhill IRC paths, graph integrity, CSN/Vuong tail statistics, and synthetic calibration).
-- `verification_output.txt` — Full stdout log of `verify_all.py` (`ALL SUITES PASSED`).
-- `data/` — Complete edge lists (`edges_*.csv`), certified minima tables (`minima_*.csv`), stage growth logs (`snapshots_*.csv`), raw 3D coordinate verification samples (`verify_samples_*.json`), and statistical summaries across all 13 constructed networks.
-- `trace/session_trajectory_redacted.jsonl` — Full redacted AI session trajectory exported directly from the solver transcript.
-- `SHA256SUMS` — Cryptographic checksums for all tracked files.
+[Revised analysis](proof.md) · [Reproduction](verify_all.py) · [Output](verification_output.txt) · [Log](log.md)
 
-## Reproduction
+Run `python3 verify_all.py --n-boot 1000 --workers 2` with NumPy and SciPy. This replays the numerical spot checks, growth counts, component sizes, final tail fits and synthetic examples using the archived data. It does not certify every edge or saturation.
 
-```bash
-# 1. Independently verify all 13 stored Thomson transition networks (5 suites)
-python3 verify_all.py --data-dir data --n-boot 1000 --workers 4
+The original trace is retained as a historical development record. The revised analysis and scope here supersede its conclusions.
 
-# 2. Re-run full 2,500-bootstrap CSN + Vuong + stage-growth analysis
-python3 src/analyze_tails.py --workdir data --tags N120_uniform N132_deep N138_uniform N144_uniform N150_uniform --n-boot 2500 --stage-boot 500 --workers 4 --out tail_recheck.json
+## Sources
 
-# 3. Compile and self-test the exact Riemannian C++17 KTN engine from scratch
-g++ -O3 -march=native -funroll-loops -fno-math-errno -fopenmp -std=c++17 src/thomson_ktn.cpp -o thomson_ktn
-./thomson_ktn --selftest
-```
+- D. Mehta, J. Chen, D. Z. Chen, H. Kusumaatmaja, and D. J. Wales, Kinetic Transition Networks for the Thomson Problem and Smale's Seventh Problem, Phys. Rev. Lett. 117, 028301 (2016); https://doi.org/10.1103/physrevlett.117.028301 ; https://arxiv.org/abs/1605.08459
+- J. W. R. Morgan, D. Mehta, and D. J. Wales, Properties of Kinetic Transition Networks for Atomic Clusters and Glassy Solids, Phys. Chem. Chem. Phys. 19, 25498-25508 (2017); https://arxiv.org/abs/1709.02046
+- A. Clauset, C. R. Shalizi, and M. E. J. Newman, Power-Law Distributions in Empirical Data, SIAM Review 51, 661-703 (2009); https://arxiv.org/abs/0706.1062
+- A. D. Broido and A. Clauset, Scale-free networks are rare, Nature Communications 10, 1017 (2019); https://arxiv.org/abs/1801.03400
+- D. J. Wales and S. Ulker, Structure and dynamics of spherical crystals characterized for the Thomson problem, Phys. Rev. B 74, 212101 (2006); Cambridge Cluster Database Thomson table: https://www-wales.ch.cam.ac.uk/~wales/CCD/Thomson/table.html
+- M. P. Niroomand, L. Dicks, E. O. Pyzer-Knapp, and D. J. Wales, Insights into machine learning models from chemical physics: an energy landscapes approach, Digital Discovery 3, 637-648 (2024); https://doi.org/10.1039/d3dd00204g

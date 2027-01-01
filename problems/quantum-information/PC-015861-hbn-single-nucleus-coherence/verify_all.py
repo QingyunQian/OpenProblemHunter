@@ -9,9 +9,8 @@ Verifies:
      checked against full 4x4 exact numerical diagonalization of the S=1/2 x I=1/2 central Hamiltonian.
   3. Compilation and execution of the self-contained C++17/OpenMP spin-bath engine (src/hbn_nuclear_cce.cpp).
   4. Independent SciPy expm cross-verification (to < 1e-8 (double-precision phase limit)) of the 64x64 4-level gCCE-2 echo propagator.
-  5. Quantitative validation against VB- hBN benchmarks (Ye-Seo-Galli 2019, Lee-Park-Seo 2022),
-     S=0 MC-CCE-2 vs 3D conserved-magnetization spin-diffusion cross-agreement,
-     2x2 tilt-mechanism factorial ablation, 1/B0 field suppression, and room-temperature T_{1,e} reconciliation.
+  5. Model comparisons, single-bath ablations, and analysis of stored multi-bath traces.
+These are regression checks of selected calculations. They do not bound model error.
 """
 
 import math
@@ -179,7 +178,7 @@ def main():
             ["g++", "-O2", "-fopenmp", "-std=c++17", str(cpp_src), "-o", str(bin_path)],
             check=True,
         )
-        nthr = os.environ.get("PC015861_THREADS", "28")
+        nthr = os.environ.get("PC015861_THREADS", "3")
         lines_out = []
         with subprocess.Popen(
             [str(bin_path), nthr, str(exp_path)],
@@ -221,7 +220,7 @@ def main():
         assert cpp_gcce64 is not None and len(cpp_gcce64) == 5
         check_scipy_expm_64x64(exp_path, cpp_gcce64)
 
-    print("\n=== [5] Physics & Quantitative Cross-Consistency Assertions ===")
+    print("\n=== [5] Model comparisons and numerical regression tests ===")
     # 1. VB- monolayer benchmarks (Ye-Seo-Galli 2019: 36 us no-Q; Lee-Park-Seo 2022: 35 us no-Q, 45.9 us with-Q)
     vb_noq = vals["VB_Mono_nat_NOQ"]["T2_us"]
     vb_q = vals["VB_Mono_nat_WITHQ"]["T2_us"]
@@ -243,7 +242,7 @@ def main():
           f"CBCN0 nat MC-CCE2={s0_cbcn_mc:.3f} ms vs Diff={s0_cbcn_df:.3f} ms; "
           f"CBON0 10B14N MC-CCE2={s0_10b_mc:.3f} ms vs Diff={s0_10b_df:.3f} ms [PASS]")
 
-    # 3. High-field frozen-core universality (CBON+ vs CBCN+ identical within 2%!), quadrupole boost, isotopic boost!
+    # 3. High-field frozen-core site comparison in this closure (CBON+ vs CBCN+ identical within 2%!), quadrupole boost, isotopic boost!
     fc_cbon = vals["CBON_mS05_nat_3T_Q"]["T2_ms"]
     fc_cbcn = vals["CBCN_mS05_nat_3T_Q"]["T2_ms"]
     fc_noq = vals["CBON_mS05_nat_3T_NOQ"]["T2_ms"]
@@ -252,16 +251,16 @@ def main():
     fc_10b_mono = vals["CBON_mS05_10B_MONO_3T_Q"]["T2_ms"]
     fc_71 = vals["CBON_mS05_nat_71mT_Q"]["T2_ms"]
     assert 6.0 <= fc_cbon <= 8.5
-    assert abs(fc_cbon - fc_cbcn) / fc_cbon < 0.02, f"Frozen-core universality failed: {fc_cbon} vs {fc_cbcn}"
+    assert abs(fc_cbon - fc_cbcn) / fc_cbon < 0.02, f"Frozen-core site comparison in this closure failed: {fc_cbon} vs {fc_cbcn}"
     assert vals["CBON_mS05_nat_3T_Q"]["share11B"] > 99.0
     assert fc_cbon > 1.3 * fc_noq
     assert fc_10b > 2.8 * fc_cbon
     assert fc_mono > 1.9 * fc_cbon
     assert fc_71 > 1.3 * fc_cbon  # nuclear clock destructive interference at 71.8 mT
     print(f"  High-field frozen-core S=1/2 (3T, nat bulk): CBON+ = {fc_cbon:.2f} ms, CBCN+ = {fc_cbcn:.2f} ms "
-          f"(universal to {100*abs(fc_cbon-fc_cbcn)/fc_cbon:.2f}%, 11B share = {vals['CBON_mS05_nat_3T_Q']['share11B']:.1f}%) [PASS]")
+          f"(difference within model {100*abs(fc_cbon-fc_cbcn)/fc_cbon:.2f}%, 11B share = {vals['CBON_mS05_nat_3T_Q']['share11B']:.1f}%) [PASS]")
     print(f"  Enhancements: Q-suppression {fc_cbon/fc_noq:.2f}x, 10B14N bulk = {fc_10b:.2f} ms ({fc_10b/fc_cbon:.2f}x), "
-          f"nat monolayer = {fc_mono:.2f} ms, 10B14N monolayer = {fc_10b_mono:.2f} ms, 71.8 mT clock boost = {fc_71:.2f} ms [PASS]")
+          f"nat monolayer = {fc_mono:.2f} ms, 10B14N monolayer = {fc_10b_mono:.2f} ms, 71.8 mT model = {fc_71:.2f} ms [PASS]")
 
     # 4. Tilt mechanism ablation & 1/B0 suppression
     t_th0_L = vals["CBON_71mT_th0_FULL"]["L_end"]
@@ -275,13 +274,14 @@ def main():
     assert 300.0 <= t_th5 <= 700.0
     assert t_th5_noq < t_th5  # Q is still protective even when tilted
     assert (t_th5_iso < 0) or (t_th5_iso > 10.0 * t_th5)  # removing A0 anisotropy suppresses decay by >10x
-    assert t_th45 < t_th5 and t_th90_L > 0.60  # sin(2*theta) signature!
-    assert t_3T_th5_L > 0.98  # 1/B0 suppression completely quenches electron-tilt channel at 3 T!
-    print(f"  Tilt 2x2 ablation (71.8 mT, 5 deg): FULL={t_th5:.1f} us, NO-Q={t_th5_noq:.1f} us, "
-          f"ISO-A0={t_th5_iso:.1f} us; sin(2th) min at 45 deg={t_th45:.1f} us, recovery at 90 deg L={t_th90_L:.3f}; "
-          f"3 T quench L={t_3T_th5_L:.4f} [PASS]")
+    assert t_th45 < t_th5 and t_th90_L > 0.60  # angular contrast in this sample
+    assert t_3T_th5_L > 0.98  # 1/B0 suppression in this sample at 3 T
+    print(f"  Tilt single-sample ablation (71.8 mT, 5 deg): FULL={t_th5:.1f} us, NO-Q={t_th5_noq:.1f} us, "
+          f"ISO-A0={t_th5_iso:.1f} us; value at 45 deg={t_th45:.1f} us, recovery at 90 deg L={t_th90_L:.3f}; "
+          f"3 T, last echo L={t_3T_th5_L:.4f} [PASS]")
 
-    check_rt_reconciliation(t_th5)
+    from ensemble import run as read_cases
+    read_cases()
     print("\nALL VERIFICATION CHECKS PASSED.")
 
 

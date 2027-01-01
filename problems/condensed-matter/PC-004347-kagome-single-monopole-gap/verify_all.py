@@ -472,6 +472,12 @@ def main():
             bl, el, cl, dl, al, _ = wls_fit(Ls, ys, ses, lambda L: [1.0, 1.0 / L])
             bq0, eq0, cq0, dq0, aq0, _ = wls_fit(Ls, ys, ses, lambda L: [1.0 / L, 1.0 / (L * L)])
             bq1, eq1, cq1, dq1, aq1, _ = wls_fit(Ls, ys, ses, lambda L: [1.0, 1.0 / L, 1.0 / (L * L)])
+            if idx_v==1:
+                print("    Literal-minimum intercept sensitivity, with the same formal errors")
+                for cut,degree in [(0,2),(1,2),(2,2),(0,3)]:
+                    beta,se,chi,dof,_,_=wls_fit(Ls[cut:],ys[cut:],ses[cut:],
+                                             lambda L:[L**(-i) for i in range(degree+1)])
+                    print(f"      L>={Ls[cut]} order={degree} intercept={beta[0]:+.5f} se={se[0]:.5f} chi2={chi:.4f} dof={dof}")
             rs = [r[idx_v] / (Nf**2) - r[5] for r in rows]
             rses = [r[idx_s] / (Nf**2) for r in rows]
             br0, er0, cr0, dr0, _, _ = wls_fit(Ls, rs, rses, lambda L: [1.0])
@@ -488,7 +494,7 @@ def main():
 
     print(f"\n  Combined zero-parameter 1-loop chi2 across all 18 points: sym={tot_chi2_sym:.2f}/18, min={tot_chi2_min:.2f}/18")
 
-    print("\n[6] EXACT GAPLESS 1-LOOP CURVE: LINEAR-FIT ARTIFACT DIAGNOSTIC (L = 6, 8, 10, 12, 16)")
+    print("\n[6] FINITE-SIZE ONE-LOOP CURVE: FIT SENSITIVITY (L = 6, 8, 10, 12, 16)")
     Ls_diag = [6, 8, 10, 12, 16]
     for Nf in [8, 10, 12]:
         ys = [(Nf**2) * (ana_table[L]["dEstar"] + ana_table[L]["de1"] / Nf) for L in Ls_diag]
@@ -498,7 +504,7 @@ def main():
         b_q0, *_ = np.linalg.lstsq(X_q0, np.array(ys), rcond=None)
         max_lin = float(np.max(np.abs(np.array(ys) - X_lin @ b_lin)))
         max_q0 = float(np.max(np.abs(np.array(ys) - X_q0 @ b_q0)))
-        print(f"  Nf={Nf:2d}: Linear fake dE_inf={b_lin[0]:+.4f} (max|res|={max_lin:.4f}) vs Quad-zero c1/Nf2={b_q0[0]/Nf**2:.5f}, c2/Nf2={b_q0[1]/Nf**2:+.5f} (max|res|={max_q0:.5f})")
+        print(f"  Nf={Nf:2d}: Linear fitted dE_inf={b_lin[0]:+.4f} (max|res|={max_lin:.4f}) vs Quad-zero c1/Nf2={b_q0[0]/Nf**2:.5f}, c2/Nf2={b_q0[1]/Nf**2:+.5f} (max|res|={max_q0:.5f})")
 
     print("\nALL VERIFICATION CHECKS PASSED.")
 

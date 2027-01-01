@@ -1,17 +1,4 @@
-// Self-contained C++17/OpenMP microscopic quantum spin-bath engine for PC-015861:
-// Single 13C nuclear spin Hahn-echo coherence in hBN carbon-related defects (CBON+ and CBCN+).
-//
-// Implements four cross-validated quantum many-body methods with zero external dependencies:
-//   1. Exact complex Hermitian Householder + implicit QL eigensolver (verified to < 1e-12 residual).
-//   2. Exact 4-level gCCE-1 / gCCE-2 (full electron S=1/2 x 13C I=1/2 + bath cluster Hamiltonian,
-//      thermal trace & pure-bath-state MC-gCCE-2) capturing non-secular hyperfine, anisotropic
-//      electron-tilt coupling, Suhl-Nakamura coupling, and nuclear quadrupole mixing exactly.
-//   3. Exact M-block secular CCE-2, CCE-3, and pure-bath-state mean-field MC-CCE-2 (with static
-//      Ising dipolar spectator fields) for S=0 decoupled storage and VB- literature benchmarks.
-//   4. Exact 7-spin CSR Chebyshev ED spin-diffusion autocorrelation C(t) + exact 3D lattice
-//      conserved-magnetization spin-diffusion master equation (du/dt = -L_diff u) integrated
-//      against the exact Hahn-echo filter kernel K_echo(tau; T) for R_bath up to 50 A (>40,000 spins).
-
+// PC-15861. Thermally traced four-level gCCE pair approximation, secular echo and diffusion models.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -710,7 +697,7 @@ void run_s0_verif(const std::string& tag, const std::string& defect, const std::
               << "S0_VERIF " << tag << " CCE2_us=" << t2f2 << " MC_CCE2_us=" << t2fm << std::endl;
 }
 
-// 4. Exact 3D lattice conserved-magnetization spin-diffusion solver (frozen-core & S=0 cross-check)
+// 4. Model of 3D lattice conserved-magnetization spin-diffusion solver (frozen-core & S=0 cross-check)
 struct LatticeM2 { double M2_11B_Q, M2_11B_noQ, M2_10B_Q, M2_14N_Q; };
 LatticeM2 compute_m2(const std::string& isot, bool monolayer) {
     double f11 = (isot == "nat") ? 0.801 : ((isot == "11B14N" || isot == "11B15N") ? 1.0 : 0.0);
@@ -777,7 +764,7 @@ void run_spindiff_verif(const std::string& tag, const std::string& defect, const
             wk[i] = 2.0*PI*(d0 + alpha_par*ae)*1e3; hk[i] = mS*ae*1e3;
         }
         double M2_zq = 2.0 * M2k * (2.0*PI)*(2.0*PI), sig = std::sqrt(std::max(M2_zq, 1e-9));
-        double pref = rate_scale * prob * (4.0/3.0) * Isp*(Isp+1.0) * qf * std::sqrt(0.5*PI) / sig;
+        double pref = (rate_scale<0 ? 1. : rate_scale * prob * (4.0/3.0) * Isp*(Isp+1.0)) * qf * std::sqrt(0.5*PI) / sig;
         std::vector<std::vector<std::pair<int, double>>> adj(ns);
         std::map<std::tuple<int,int,int>, std::vector<int>> grid;
         for (int i=0;i<ns;++i) grid[{(int)std::floor(pos[i].x/r_hop),(int)std::floor(pos[i].y/r_hop),(int)std::floor(pos[i].z/r_hop)}].push_back(i);
@@ -899,7 +886,80 @@ void run_tilt_verif(const std::string& tag, double B0_T, double th_deg, bool iso
               << "TILT_VERIF " << tag << " T2_1e_us=" << t1e << " L_end=" << std::setprecision(4) << labs.back() << std::endl;
 }
 
+void sample(int seed, int th_deg) {
+    double B0_T=.0718,tmax_us=18000; bool iso_A0=false,with_Q=true;
+    std::vector<double> times = {0.0};
+    for (int i = 1; i <= 25; ++i) times.push_back(25.0 * std::pow(tmax_us / 25.0, (double)(i - 1) / 24.0));
+    double th = th_deg * PI / 180.0;
+    Vec3 Bvec(B0_T * std::sin(th), 0.0, B0_T * std::cos(th));
+    Mat3 A0 = iso_A0 ? diag3(313.82, 313.82, 313.82) : diag3(53.38, 53.07, 313.82);
+    auto cqm = build_cq4(Bvec, A0);
+    SpinOps op_half(0.5);
+    std::map<int, SpinOps> ops;
+    ops.emplace(2, SpinOps(0.5)); ops.emplace(3, SpinOps(1.0)); ops.emplace(4, SpinOps(1.5)); ops.emplace(7, SpinOps(3.0));
+    auto bath = build_hbn_defect("CBON", 12.0, false, "nat", seed, with_Q?3.004:0.0, with_Q?6.260:0.0, with_Q?0.230:0.0);
+    int nb = static_cast<int>(bath.size());
+    std::vector<std::vector<cplx>> L1(nb);
+    #pragma omp parallel for schedule(dynamic, 4)
+    for (int i = 0; i < nb; ++i) {
+        const auto& si = bath[i]; std::vector<int> dims = {2, 2, si.dim}; CMat H(4 * si.dim);
+        for(int r=0;r<4;++r) for(int c=0;c<4;++c) for(int k=0;k<si.dim;++k) H(r*si.dim+k, c*si.dim+k) += cqm.Hc(r,c);
+        add_single_op(H, dims, 2, build_single_bath_H(si, Bvec, ops.at(si.dim)));
+        add_two_spin_op(H, dims, 0, op_half, 2, ops.at(si.dim), si.A_e);
+        add_two_spin_op(H, dims, 1, op_half, 2, ops.at(si.dim), si.D_0);
+        L1[i] = cluster_gcce4(H, si.dim, cqm, times);
+    }
+    std::vector<std::pair<int, int>> pairs;
+    for (int i = 0; i < nb; ++i) for (int j = i + 1; j < nb; ++j) {
+        if ((bath[i].pos - bath[j].pos).norm() > 4.5) continue;
+        bool inner = (bath[i].pos.norm() < 4.8 && bath[j].pos.norm() < 4.8);
+        if (!inner && bath[i].species != bath[j].species) continue;
+        if (bath[i].dim == 7 && bath[j].dim == 7) continue;
+        pairs.emplace_back(i, j);
+    }
+    std::vector<std::vector<cplx>> logs(pairs.size(),std::vector<cplx>(times.size()));
+    #pragma omp parallel for schedule(dynamic, 4)
+    for (size_t pi = 0; pi < pairs.size(); ++pi) {
+            int i = pairs[pi].first, j = pairs[pi].second;
+            const auto& si = bath[i]; const auto& sj = bath[j];
+            int db = si.dim * sj.dim; std::vector<int> dims = {2, 2, si.dim, sj.dim}; CMat H(4 * db);
+            for(int r=0;r<4;++r) for(int c=0;c<4;++c) for(int k=0;k<db;++k) H(r*db+k, c*db+k) += cqm.Hc(r,c);
+            add_single_op(H, dims, 2, build_single_bath_H(si, Bvec, ops.at(si.dim)));
+            add_single_op(H, dims, 3, build_single_bath_H(sj, Bvec, ops.at(sj.dim)));
+            add_two_spin_op(H, dims, 0, op_half, 2, ops.at(si.dim), si.A_e);
+            add_two_spin_op(H, dims, 0, op_half, 3, ops.at(sj.dim), sj.A_e);
+            add_two_spin_op(H, dims, 1, op_half, 2, ops.at(si.dim), si.D_0);
+            add_two_spin_op(H, dims, 1, op_half, 3, ops.at(sj.dim), sj.D_0);
+            add_two_spin_op(H, dims, 2, ops.at(si.dim), 3, ops.at(sj.dim), dipolar_tensor(sj.pos - si.pos, si.gamma, sj.gamma, +1.0));
+            auto L12 = cluster_gcce4(H, db, cqm, times);
+            for (size_t ti = 0; ti < times.size(); ++ti) logs[pi][ti] = std::log(L12[ti] / (L1[i][ti] * L1[j][ti]));
+        }
+
+    for(int R : {8,10,12}){
+        std::vector<cplx> sum(times.size());
+        for(int i=0;i<nb;i++) if (bath[i].pos.norm()<=R)
+            for(size_t t=0;t<times.size();t++) sum[t]+=std::log(L1[i][t]);
+        for(size_t k=0;k<pairs.size();k++) {
+            auto [i,j]=pairs[k];
+            if (bath[i].pos.norm()>R || bath[j].pos.norm()>R) continue;
+            for(size_t t=0;t<times.size();t++)sum[t]+=logs[k][t];
+        }
+        std::cout<<seed<<" "<<th_deg<<" "<<R;
+        for(auto z:sum)std::cout<<" "<<std::setprecision(11)<<std::abs(std::exp(z));
+        std::cout<<std::endl;
+    }
+}
+
 int main(int argc, char** argv) {
+    if (argc>1 && std::string(argv[1])=="--ensemble"){
+        for (int seed=5000;seed<5008;seed++) for(int theta:{2,5})sample(seed,theta);
+        return 0;
+    }
+    if (argc>1 && std::string(argv[1])=="--rates"){
+        for(auto defect:{"CBON","CBCN"})for(double rate:{-1.,.5,1.,2.})
+            run_spindiff_verif(std::string(defect)+"_"+std::to_string(rate),defect,"nat",false,-.5,3.,defect[1]=='B' && defect[2]=='O'?53.2:-6.1,true,35.,25.,rate);
+        return 0;
+    }
     int nthr = 28;
     if (argc >= 2) nthr = std::max(1, std::min(28, std::atoi(argv[1])));
     std::string export_path = (argc >= 3) ? argv[2] : "gcce64_H.txt";

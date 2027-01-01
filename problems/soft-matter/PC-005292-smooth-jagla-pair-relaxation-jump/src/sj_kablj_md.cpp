@@ -1,14 +1,4 @@
-// Self-contained 3D Molecular Dynamics engine for the continuous Smooth Jagla (SJ)
-// liquid and the Kob-Andersen 80:20 binary Lennard-Jones (KA-BLJ) benchmark.
-//
-// Build (standard C++17, OpenMP optional):
-//   g++ -O3 -std=c++17 src/sj_kablj_md.cpp -o sj_kablj_md
-//   g++ -O3 -fopenmp -std=c++17 src/sj_kablj_md.cpp -o sj_kablj_md
-//
-// Modes:
-//   ./sj_kablj_md --selftest   : Force/virial FD check, C1 cutoff check, NVE
-//                                O(dt^2) drift check, live LDL/HDL pair check.
-//   ./sj_kablj_md --repro-point T P N seed nprod : Reproduce a single SJ state.
+// Independent SJ and KA 80:20 fixed-density checks. Usage in proof.md.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -84,6 +74,7 @@ struct SJTable {
 };
 
 struct SJSys {
+    bool ka=false;
     const SJTable* tb = nullptr;
     double skin = 0.40;
     int N = 0;
@@ -200,7 +191,14 @@ struct SJSys {
                 double r2 = dx*dx + dy*dy + dz*dz;
                 if (r2 < tb->r2_max) {
                     double u = 0.0, fr = 0.0;
-                    if (exact) {
+                    if(ka){
+                        int kind=(i%5==0)+(j%5==0);
+                        double sig=kind==0?1:(kind==1?.8:.88), eps=kind==0?1:(kind==1?1.5:.5);
+                        if(r2>=6.25*sig*sig) continue;
+                        double y=sig*sig/r2,s=y*y*y;
+                        u=4*eps*(s*(s-1)+.004096*(1-.004096));
+                        fr=24*eps*s*(2*s-1)/r2;
+                    } else if (exact) {
                         double r = sqrt(r2), du = 0.0;
                         tb->P.eval(r, u, du);
                         fr = -du / r;
@@ -374,10 +372,109 @@ int run_selftest() {
     return ok ? 0 : 1;
 }
 
-int main(int argc, char** argv) {
-    if (argc >= 2 && string(argv[1]) == "--selftest") {
-        return run_selftest();
+
+#include <fstream>
+#include <cassert>
+struct Frame {vector<double>x,y,z;};
+static double sinc(double u){return u<1.e-12?1:sin(u)/u;}
+void run(string mode,int seed,double T,double rho){
+    bool ka=mode=="KA";
+    SJTable tb;tb.build();
+    SJSys s;s.ka=ka;
+    int n=ka?215:216;
+    double dt=ka?.003:.005;
+    mt19937_64 rng(seed+1728);
+    s.init(&tb,n,rho,seed);
+    assert(s.L>2*(ka?2.5:3.25));
+    double hot=ka?1.2:.55;
+    s.init_vel(hot,seed+37);s.forces();
+    for(int i=0;i<9000;i++)s.step_csvr(dt,i<2000?hot:(i<4000?hot+(T-hot)*(i-2000)/2000.:T),.3,rng);
+    vector<Frame> Y;
+    vector<double> hist(240);
+    double temp=0,orient=0;
+    for(int i=0;i<3200;i++){
+        for(int h=0;h<10;h++)s.step_csvr(dt,T,.5,rng);
+        temp+=2*s.ke()/(3*n-3)/3200;
+        Y.push_back({s.rx,s.ry,s.rz});
+        if(i%25==0){
+            orient+=s.compute_Q6(ka?1.42:2.12)/128;
+            for(int p=0;p<n;p++)for(int q=0;q<p;q++){
+                double x=s.mic(s.rx[p]-s.rx[q]),y=s.mic(s.ry[p]-s.ry[q]),z=s.mic(s.rz[p]-s.rz[q]);
+                double r=sqrt(x*x+y*y+z*z);
+                if(r<2.4)hist[int(100*r)]+=1/(r*r);
+            }
+        }
     }
-    cerr << "Usage: " << argv[0] << " --selftest\n";
-    return 1;
+    vector<double> smooth(240);
+    for(int i=5;i<235;i++)for(int j=-5;j<=5;j++)smooth[i]+=(6-abs(j))*hist[i+j];
+    int b=ka?122:118,a=ka?164:157;
+    int cut=min_element(smooth.begin()+b,smooth.begin()+a+1)-smooth.begin();
+    double rmin=.01*(cut+.5);
+    // Reciprocal lattice average. Gaussian smoothing across nearby shells.
+    vector<double> Q(101),S(101);
+    for(int i=0;i<=10;i++)for(int j=-10;j<=10;j++)for(int k=-10;k<=10;k++){
+        int l=i*i+j*j+k*k;
+        if(!l||l>100)continue;
+        double q=2*PI*sqrt(l)/s.L;
+        if(q<(ka?4.:2.)||q>(ka?9.8:6.8))continue;
+        double sum=0;
+        for(int t=0;t<3200;t+=100){
+            double r=0,u=0;
+            for(int p=0;p<n;p++){
+                double arg=2*PI/s.L*(i*Y[t].x[p]+j*Y[t].y[p]+k*Y[t].z[p]);
+                r+=cos(arg);u+=sin(arg);
+            }
+            sum+=(r*r+u*u)/n/32.;
+        }
+        double weight=i?2.:1.;
+        S[l]+=weight*sum;Q[l]+=weight;
+    }
+    double qmax=0,sm=-1;
+    for(int i=ka?540:310;i<=(ka?860:565);i++){
+        double r=.01*i,den=0,sum=0;
+        for(int l=1;l<=100;l++){
+            double w=exp(-.5*pow((2*PI*sqrt(l)/s.L-r)/.16,2));
+            sum+=S[l]*w;den+=Q[l]*w;
+        }
+        if(sum/den>sm){sm=sum/den;qmax=r;}
+    }
+    vector<int> lag{0};
+    for(int k=1;k<=2400;k+=max(1,k/28))lag.push_back(k);
+    vector<double> F(lag.size()),G(lag.size());
+    int count=0;
+    for(int t=0;t<800;t+=20)for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+        auto& f=Y[t];
+        double x=s.mic(f.x[i]-f.x[j]),y=s.mic(f.y[i]-f.y[j]),z=s.mic(f.z[i]-f.z[j]);
+        if(x*x+y*y+z*z>=rmin*rmin)continue;
+        count++;
+        for(int d=0;d<(int)lag.size();d++){
+            auto& b=Y[t+lag[d]];
+            double X=b.x[i]-f.x[i],Y1=b.y[i]-f.y[i],Z=b.z[i]-f.z[i];
+            double u=b.x[j]-f.x[j],v=b.y[j]-f.y[j],w=b.z[j]-f.z[j];
+            double A=X*X+Y1*Y1+Z*Z+u*u+v*v+w*w,B=2*(X*u+Y1*v+Z*w);
+            F[d]+=sinc(.5*qmax*sqrt(max(0.,A+B)));
+            G[d]+=sinc(.5*qmax*sqrt(max(0.,A-B)));
+        }
+    }
+    assert(count>0 && isfinite(temp));
+    auto crossing=[&](vector<double>& f){
+        for(int d=1;d<(int)lag.size();d++)if(f[d]<count*INV_E)
+            return 10*dt*(lag[d-1]+(lag[d]-lag[d-1])*(f[d-1]-count*INV_E)/(f[d-1]-f[d]));
+        return -1.;
+    };
+    double tp=crossing(F),tm=crossing(G);
+    int peak=max_element(smooth.begin()+95,smooth.begin()+cut)-smooth.begin();
+    string file="rep/"+mode+"_"+to_string(seed)+"_"+to_string(int(round(1000*T)))+".txt";
+    ofstream out(file);
+    out<<setprecision(10)<<mode<<" "<<seed<<" "<<T<<" "<<rho<<" "<<temp<<" "<<rmin<<" "<<qmax<<" "<<count<<" "<<tp<<" "<<tm<<" "<<(tp>0&&tm>0?tp/tm:-1.)<<" "<<orient<<" "<<(cut>b&&cut<a&&smooth[cut]<.96*smooth[peak])<<"\n";
+    for(int i=0;i<(int)lag.size();i++)out<<lag[i]*10*dt<<" "<<F[i]/count<<" "<<G[i]/count<<"\n";
+    out.close();
+}
+int main(int argc,char** argv){
+    if(argc>1 && string(argv[1])=="--selftest")return run_selftest();
+    vector<string> tag;vector<double> ts,rs;vector<int> seeds;
+    string m;double t,r;int s;
+    while(cin>>m>>s>>t>>r){tag.push_back(m);seeds.push_back(s);ts.push_back(t);rs.push_back(r);}
+    #pragma omp parallel for schedule(dynamic)
+    for(int i=0;i<(int)tag.size();i++)run(tag[i],seeds[i],ts[i],rs[i]);
 }

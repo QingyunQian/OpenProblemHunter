@@ -3,16 +3,9 @@
 Standalone independent verification suite for PC-009738:
   Power-law degree tails in Thomson transition networks.
 
-Performs 5 independent verification suites from raw stored coordinates and edge lists:
-  1. Independent exact Riemannian energy, gradient, and full 2N x 2N SciPy Hessian
-     verification of global minima across all studied Thomson sizes N.
-  2. Independent exact index-1 saddle spectrum (3 rotational zeros, 1 negative mode,
-     2N-4 positive modes) and independent downhill relaxation along +-v1 for sample TS triplets.
-  3. Graph integrity, small-world metrics (L, L0, C, C0, T, diameter), and low-energy hub
-     correlations (Spearman rho(E, k), k_gmin rank).
-  4. Independent Clauset-Shalizi-Newman (2009), Vuong (1989), and Broido-Clauset (2019)
-     discrete degree-tail analysis across all system sizes, sampling protocols, and growth stages.
-  5. Synthetic positive/negative calibration test confirming zero bias in the CSN/Vuong pipeline.
+Checks archived samples numerically, replays final LCC tail fits and shows
+whole-graph growth from the snapshot tables. Index and endpoint checks apply
+only to the stored sample. The two synthetic cases are smoke tests.
 
 Usage:
   python3 verify_all.py [--data-dir data] [--n-boot 1000] [--workers 4] [--out verification_summary.json]
@@ -506,6 +499,23 @@ def main():
     args = ap.parse_args()
 
     ddir = Path(args.data_dir)
+    import csv
+    ref={132:(1183,8700),135:(1585,11285),138:(3226,20150),144:(4534,33113),150:(9774,87203)}
+    rows=[]
+    print("Final sampling counts versus Mehta et al. Table I (whole graph)")
+    for file in sorted(ddir.glob('snapshots_*.csv')):
+        data=list(csv.DictReader(file.open()))
+        r=data[-1]
+        rows.append(r)
+        label=file.stem[10:]
+        n=int(label.split('_')[0][1:])
+        V,E=int(r['n_min']),int(r['n_edges'])
+        print(label,V,E,"delta since preceding stage",V-int(data[-2]['n_min']),E-int(data[-2]['n_edges']),
+              "last unique",r["unique_ts"],"fractions",
+              ("%0.4f %0.4f"%(V/ref[n][0],E/ref[n][1])) if n in ref else "NA")
+    totals=[sum(int(r[k]) for r in rows) for k in ['attempts','saddle_conv','unique_ts']]
+    print('searches/converged/sum of unique within each run',totals)
+    assert len(rows)==13 and totals==[179786,176925,59839]
     sample_files = sorted(ddir.glob("verify_samples_*.json"))
     if not sample_files:
         print(f"ERROR: No verify_samples_*.json found in {ddir}", file=sys.stderr)
@@ -590,7 +600,7 @@ def main():
             "checked": len(triplets), "index1_geom_passed": geom_ok_cnt, "endpoint_exact_match": irc_match_cnt, "strict_irc": is_irc,
         }
         mode_str = "STRICT-IRC" if is_irc else "L-BFGS"
-        print(f"  {tag:16s} SADDLES ({mode_str:10s}): {geom_ok_cnt}/{len(triplets)} exact index-1, {irc_match_cnt}/{len(triplets)} exact endpoint match")
+        print(f"  {tag:16s} SADDLES ({mode_str:10s}): {geom_ok_cnt}/{len(triplets)} numerical index-1, {irc_match_cnt}/{len(triplets)} endpoint match")
 
     # Suite 3 & 4: Graph topology + independent CSN/Vuong tail analysis
     print("\n[Suite 3 & 4] Graph Integrity, Small-World Hubs, and Independent CSN/Vuong Tail Audit")
@@ -668,7 +678,7 @@ def main():
             "p_csn": p_csn, "alts": alts,
         }
         print(
-            f"  {tag:16s} LCC={len(lcc):4d} E={len(edges):5d} k_gmin={k_gmin:4d} rho(E,k)={rho_Ek:+.3f} "
+            f"  {tag:16s} LCC={len(lcc):4d} E_all={len(edges):5d} E_lcc={int(degs.sum())//2:5d} kmax={max(degs):4d} k_gmin={k_gmin:4d} rho(E,k)={rho_Ek:+.3f} "
             f"| kmin={fit['kmin']:2d} a={fit['alpha']:.2f} n_t={fit['n_tail']:3d} p_CSN={p_csn:.3f} "
             f"| TPL(R={alts['tpl']['R']:+.2f},p={alts['tpl']['p_nested']:.3g}) "
             f"LN(R={alts['ln']['R']:+.2f},p={alts['ln']['p']:.3g}) "

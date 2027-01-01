@@ -1,61 +1,41 @@
-========================================================================================
-[CHECK 1] Exact Model Pair Potential, Polydispersity, and Overlap Window Identities
-========================================================================================
-  v(x_c=1.25) = -2.220e-16, v'(x_c) = 0.000e+00, v''(x_c) = 0.000e+00  [PASS]
-  sigma_min = 0.725530, sigma_max = 1.608500, <sigma> = 1.000000000000, delta = 22.86%  [PASS]
-  Overlap window: a = 0.22, w(a) = 0.500000000000, w(r=0.50) = 9.299e-09  [PASS]
-  Exact RFIM mapping identity check (s=+/-1, pure Ising test): ratio = 1.750000 == h/J = 1.750000  [PASS]
-
-========================================================================================
-[CHECK 2] Independent Methodological & Equilibration Audits
-========================================================================================
-  Hybrid MD (dt=0.01) vs Exact Pure Swap MC (N=300, T=0.15, Qref=0.453):
-    <Q>: MD=0.44406, MC=0.44391 (|diff|=0.00015)
-    V':  MD=0.17963, MC=0.18267 (|diff|=0.00304)
-    E/N: MD=0.44588, MC=0.44421 (|diff|=0.00167)  [PASS]
-  T=0.08 Equilibration Audit (N=343, s=0..1): short=0.01307, long=0.01324 (rel diff=1.28%)  [PASS]
-  T=0.06 Equilibration Audit (N=343, s=0..1): std=0.01099, long=0.01264 (diff=+0.00165)  [PASS]
-  Diameter Realization Audit (N=343, T=0.10): sqrt(N*Var(eps*)) stratified=0.0873 vs iid=0.2505, dF/(2A)=0.01059 vs 0.01056  [PASS]
-
-========================================================================================
-[CHECK 3] Full Replay of All 27 Clean Half-Frozen Slab Datasets & Macroscopic FSS
-========================================================================================
-  Verified all 27 datasets: T_kin within 1% of target T, Gaussian window unimodality, PCHIP vs CubicSpline agreement  [PASS]
-
-========================================================================================
-[CHECK 4] Live 3D Gaussian RFIM T=0 Exact Min-Cut Verification & Archived L=8..20 FSS
-========================================================================================
-  Live min-cut L=8 replay h/J=0.00: f=1.000000 == archived 1.000000  [EXACT MATCH]
-  Live min-cut L=8 replay h/J=1.50: f=0.689843 == archived 0.689843  [EXACT MATCH]
-  Live min-cut L=8 replay h/J=2.00: f=0.529543 == archived 0.529543  [EXACT MATCH]
-  Live min-cut L=8 replay h/J=2.27: f=0.403228 == archived 0.403228  [EXACT MATCH]
-  Critical threshold check: f_inf(h/J=2.27) = 0.0348 +/- 0.0510 (consistent with 0)  [PASS]
-  Fitted f_inf(x) = (1 - (x/2.27205)^3.514)^1.242  [PASS]
-
-========================================================================================
-[CHECK 5] Macroscopic Tension Upsilon(T, T0=0.06) & Compatible RFIM Mapping Table
-========================================================================================
-  T=0.15 (L=6..9): Ups(lnL/L2)=0.00360+/-0.00241 (chi2/dof=3.23), Ups(1/L2)=0.00506+/-0.00182, dQ=0.530, sqrt(Delta_eps)=0.1007, w10-90=3.30
-  T=0.12 (L=6..9): Ups(lnL/L2)=0.00490+/-0.00272 (chi2/dof=0.02), Ups(1/L2)=0.00629+/-0.00210, dQ=0.583, sqrt(Delta_eps)=0.0984, w10-90=3.01
-  T=0.10 (L=6..10): Ups(lnL/L2)=0.00395+/-0.00217 (chi2/dof=1.37), Ups(1/L2)=0.00531+/-0.00167, dQ=0.609, sqrt(Delta_eps)=0.1277, w10-90=2.95
-  T=0.08 (L=6..10): Ups(lnL/L2)=0.00351+/-0.00191 (chi2/dof=0.54), Ups(1/L2)=0.00528+/-0.00149, dQ=0.668, sqrt(Delta_eps)=0.1054, w10-90=2.50
-  T=0.06 (L=6..10): Ups(lnL/L2)=0.00706+/-0.00246 (chi2/dof=0.52), Ups(1/L2)=0.00822+/-0.00185, dQ=0.715, sqrt(Delta_eps)=0.1322, w10-90=2.12
-
-  GBT (2022) Calibration at T=0.15: Upsilon = 0.00360 +/- 0.00241 vs GBT 0.0041 (|diff|=0.21 sigma)  [PASS]
-  Global pooled sqrt(Delta_eps) (147 dof) = 0.1150 (vs GBT 0.097)  [PASS]
-
-  RFIM Mapping at T=0.06 (T/Tc=0.35, Upsilon_lnL=0.00706+/-0.00246, Upsilon_1/L2=0.00822+/-0.00185, w10-90=2.12 sigma):
-    [Pooled sqrt(Delta_eps)=0.1150]
-      ell=1.00: R_bare=11.64 (1/L2:  9.99) [>2.3] | J_bare=0.0035 (Tc_pure=0.016) | Exact RFIM inv: h/J=2.092 (1/L2: 2.068) [<2.272], J_eff=0.0196 (Tc_pure=0.089)
-      ell=2.12: R_bare= 8.00 (1/L2:  6.87) [>2.3] | J_bare=0.0158 (Tc_pure=0.071) | Exact RFIM inv: h/J=2.026 (1/L2: 1.993) [<2.272], J_eff=0.0624 (Tc_pure=0.282)
-      ell=2.50: R_bare= 7.36 (1/L2:  6.32) [>2.3] | J_bare=0.0221 (Tc_pure=0.100) | Exact RFIM inv: h/J=2.008 (1/L2: 1.972) [<2.272], J_eff=0.0808 (Tc_pure=0.365)
-    [GBT sqrt(Delta_eps)=0.0970]
-      ell=1.00: R_bare= 9.82 (1/L2:  8.43) [>2.3] | J_bare=0.0035 (Tc_pure=0.016) | Exact RFIM inv: h/J=2.065 (1/L2: 2.037) [<2.272], J_eff=0.0168 (Tc_pure=0.076)
-      ell=2.12: R_bare= 6.75 (1/L2:  5.79) [>2.3] | J_bare=0.0158 (Tc_pure=0.071) | Exact RFIM inv: h/J=1.989 (1/L2: 1.949) [<2.272], J_eff=0.0537 (Tc_pure=0.242)
-      ell=2.50: R_bare= 6.21 (1/L2:  5.33) [>2.3] | J_bare=0.0221 (Tc_pure=0.100) | Exact RFIM inv: h/J=1.968 (1/L2: 1.926) [<2.272], J_eff=0.0696 (Tc_pure=0.314)
-
-  Exact match against archived final_master_summary.json (< 1e-6)  [PASS]
-
-========================================================================================
-ALL VERIFICATION CHECKS PASSED
-========================================================================================
+file, production MSD over Qref<=0.4, largest window mean, low-Q energy (Qref<=0.1)
+cs_E432_T008.tsv 0.194754 0.262814 0.3195472
+cs_E432_T010.tsv 0.417414 0.589512 0.3629277
+cs_E686_T008.tsv 0.189432 0.267437 0.3187111
+cs_N1000_T006.tsv 0.087621 0.114353 0.2785118
+cs_N1000_T008.tsv 0.176745 0.228078 0.3189507
+cs_N1000_T010.tsv 0.385461 0.506372 0.3634342
+cs_N216_T006.tsv 0.110980 0.191765 0.2785022
+cs_N216_T008.tsv 0.211231 0.347019 0.3183536
+cs_N216_T010.tsv 0.416642 0.704862 0.3614524
+cs_N216_T012.tsv 0.752186 1.121610 0.4054770
+cs_N216_T015.tsv 1.521739 2.382732 0.4647291
+cs_N343_T006.tsv 0.098807 0.136655 0.2774541
+   first 2 samples, low E, barrier/2A 0.27749146765 0.010989295238445877
+cs_N343_T006_longeq.tsv 0.089101 0.142674 0.2735076
+   first 2 samples, low E, barrier/2A 0.27350760175 0.012639226753784757
+cs_N343_T008.tsv 0.197869 0.332296 0.3183763
+cs_N343_T010.tsv 0.409924 0.609648 0.3622461
+cs_N343_T012.tsv 0.748613 1.049476 0.4060422
+cs_N343_T015.tsv 1.494255 2.125842 0.4645475
+cs_N512_T006.tsv 0.096930 0.147100 0.2776411
+cs_N512_T008.tsv 0.186131 0.260064 0.3178838
+cs_N512_T010.tsv 0.403544 0.566495 0.3623730
+cs_N512_T012.tsv 0.738428 1.057013 0.4063473
+cs_N512_T015.tsv 1.508334 2.045519 0.4652494
+cs_N729_T006.tsv 0.092760 0.139791 0.2782236
+cs_N729_T008.tsv 0.184815 0.291860 0.3186637
+cs_N729_T010.tsv 0.407495 0.595583 0.3628108
+cs_N729_T012.tsv 0.711181 0.970803 0.4050193
+cs_N729_T015.tsv 1.521492 2.045110 0.4652699
+27 files, 0 with even one window mean above 10
+Mapping diagnostic only
+R, x 0.1 0.09999787364487009
+R, x 1.0 0.9436683261125117
+R, x 8.0 2.0264510187102855
+R, x 100.0 2.241152059899747
+R, x 1000.0 2.2672355858718563
+illustration only: 6-neighbour uniqueness lower scale for J 0.0286001401128031
+ell, h, critical h for exclusion at 2.3 1 0.047261500000000005 0.06578032225944712
+ell, h, critical h for exclusion at 2.3 2.12 0.14588521933766607 0.06578032225944712
+ell, h, critical h for exclusion at 2.3 2.5 0.18681748204505982 0.06578032225944712

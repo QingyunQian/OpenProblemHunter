@@ -52,6 +52,11 @@ Thermodynamic variational gap of a projected kagome single monopole (Nf = 8, 10,
     L=10: dE_min= 1.899+/-0.266 | dE_sym= 2.019+/-0.235 | dE_sym/Nf^2=0.03154(0.00368) | 1-loop=0.03027
     L=12: dE_min= 1.490+/-0.548 | dE_sym= 1.927+/-0.468 | dE_sym/Nf^2=0.03011(0.00730) | 1-loop=0.02574
     L=14: dE_min=-0.065+/-1.130 | dE_sym= 0.660+/-0.996 | dE_sym/Nf^2=0.01031(0.01557) | 1-loop=0.02240
+    Literal-minimum intercept sensitivity, with the same formal errors
+      L>=4 order=2 intercept=+0.14224 se=0.77808 chi2=1.9203 dof=3
+      L>=6 order=2 intercept=-1.89382 se=2.44803 chi2=1.1508 dof=2
+      L>=8 order=2 intercept=-8.32664 se=8.27879 chi2=0.4892 dof=1
+      L>=4 order=3 intercept=-3.63343 se=4.01569 chi2=1.0017 dof=2
     [literal min(M0,M1)]
       Linear    : dE_inf=+0.5467+/-0.1557 | chi2/dof=2.20/4 | AIC=6.20
       Quad-zero : c1/Nf2=0.3096+/-0.0166, c2/Nf2=-0.2428+/-0.0685 | chi2/dof=1.95/4 | AIC=5.95
@@ -70,6 +75,11 @@ Thermodynamic variational gap of a projected kagome single monopole (Nf = 8, 10,
     L=10: dE_min= 2.065+/-0.357 | dE_sym= 2.241+/-0.300 | dE_sym/Nf^2=0.02241(0.00300) | 1-loop=0.02974
     L=12: dE_min= 1.988+/-0.593 | dE_sym= 2.236+/-0.525 | dE_sym/Nf^2=0.02236(0.00525) | 1-loop=0.02532
     L=14: dE_min= 0.773+/-1.894 | dE_sym= 2.326+/-1.707 | dE_sym/Nf^2=0.02326(0.01707) | 1-loop=0.02205
+    Literal-minimum intercept sensitivity, with the same formal errors
+      L>=4 order=2 intercept=-2.64681 se=0.99996 chi2=1.3214 dof=3
+      L>=6 order=2 intercept=-3.64047 se=3.06980 chi2=1.2042 dof=2
+      L>=8 order=2 intercept=+6.04915 se=11.45508 chi2=0.4333 dof=1
+      L>=4 order=3 intercept=-3.99783 se=5.07583 chi2=1.2477 dof=2
     [literal min(M0,M1)]
       Linear    : dE_inf=+0.8976+/-0.2031 | chi2/dof=14.43/4 | AIC=18.43
       Quad-zero : c1/Nf2=0.3163+/-0.0140, c2/Nf2=-0.2923+/-0.0577 | chi2/dof=8.33/4 | AIC=12.33
@@ -88,6 +98,11 @@ Thermodynamic variational gap of a projected kagome single monopole (Nf = 8, 10,
     L=10: dE_min= 4.016+/-0.524 | dE_sym= 4.203+/-0.419 | dE_sym/Nf^2=0.02919(0.00291) | 1-loop=0.02939
     L=12: dE_min= 4.227+/-0.873 | dE_sym= 4.663+/-0.726 | dE_sym/Nf^2=0.03238(0.00504) | 1-loop=0.02503
     L=14: dE_min= 4.662+/-2.026 | dE_sym= 5.578+/-1.829 | dE_sym/Nf^2=0.03874(0.01270) | 1-loop=0.02181
+    Literal-minimum intercept sensitivity, with the same formal errors
+      L>=4 order=2 intercept=+0.43342 se=1.35819 chi2=1.1462 dof=3
+      L>=6 order=2 intercept=+2.15711 se=4.19871 chi2=0.9580 dof=2
+      L>=8 order=2 intercept=+16.17835 se=14.96210 chi2=0.0048 dof=1
+      L>=4 order=3 intercept=+3.88841 se=6.82019 chi2=0.8790 dof=2
     [literal min(M0,M1)]
       Linear    : dE_inf=+2.0437+/-0.2662 | chi2/dof=2.61/4 | AIC=6.61
       Quad-zero : c1/Nf2=0.3369+/-0.0125, c2/Nf2=-0.4011+/-0.0516 | chi2/dof=1.25/4 | AIC=5.25
@@ -101,9 +116,9 @@ Thermodynamic variational gap of a projected kagome single monopole (Nf = 8, 10,
 
   Combined zero-parameter 1-loop chi2 across all 18 points: sym=20.78/18, min=19.90/18
 
-[6] EXACT GAPLESS 1-LOOP CURVE: LINEAR-FIT ARTIFACT DIAGNOSTIC (L = 6, 8, 10, 12, 16)
-  Nf= 8: Linear fake dE_inf=+0.2600 (max|res|=0.0266) vs Quad-zero c1/Nf2=0.33642, c2/Nf2=-0.33232 (max|res|=0.00665)
-  Nf=10: Linear fake dE_inf=+0.4174 (max|res|=0.0426) vs Quad-zero c1/Nf2=0.33206, c2/Nf2=-0.34141 (max|res|=0.01078)
-  Nf=12: Linear fake dE_inf=+0.6118 (max|res|=0.0624) vs Quad-zero c1/Nf2=0.32914, c2/Nf2=-0.34747 (max|res|=0.01590)
+[6] FINITE-SIZE ONE-LOOP CURVE: FIT SENSITIVITY (L = 6, 8, 10, 12, 16)
+  Nf= 8: Linear fitted dE_inf=+0.2600 (max|res|=0.0266) vs Quad-zero c1/Nf2=0.33642, c2/Nf2=-0.33232 (max|res|=0.00665)
+  Nf=10: Linear fitted dE_inf=+0.4174 (max|res|=0.0426) vs Quad-zero c1/Nf2=0.33206, c2/Nf2=-0.34141 (max|res|=0.01078)
+  Nf=12: Linear fitted dE_inf=+0.6118 (max|res|=0.0624) vs Quad-zero c1/Nf2=0.32914, c2/Nf2=-0.34747 (max|res|=0.01590)
 
 ALL VERIFICATION CHECKS PASSED.

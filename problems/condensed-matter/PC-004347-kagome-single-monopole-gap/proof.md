@@ -1,4 +1,9 @@
-# Thermodynamic Variational Gap of a Projected Kagome Single Monopole (`PC-004347`)
+# PC-4347 · Kagome monopole gap at finite size and sensitivity of the thermodynamic extrapolation
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+**Partial result**
+
 
 ## 1. Problem Formulation and Exact Conventions
 
@@ -36,7 +41,9 @@ Verified numerically to $|E(+H_0) - E(-H_0)| = 0.00 \times 10^0$ by exact enumer
 
 ---
 
-## 2. Exact Continuum Dirac Limit and Algebraic Origin of Negative $1/L^2$ Concavity
+## 2. Continuum estimate and a finite-lattice algebraic identity
+
+The following regularized continuum calculation motivates a lattice scaling ansatz. It does not control the lattice remainder when $L$ increases.
 
 Before incorporating Gutzwiller projection, consider the unprojected bond-exchange difference (Eq. (S6) of arXiv:2307.01149):
 $$\Delta e_0(L) \equiv \frac{\Delta E_0(L, N_f)}{N_f^2} = -\sum_{\langle ij\rangle}\left(|P^{\rm mono}_{ij}|^2 - |P^{\rm Dirac}_{ij}|^2\right),$$
@@ -54,17 +61,18 @@ For two massless 2D Dirac cones of velocity $v_F = 1/\sqrt{2}$ on a $60^\circ$ t
 2. **Zero-flux $(P, AP)$ torus Casimir energy** (evaluated via Ewald-split Epstein zeta function $Z_\triangle(s; \mathbf{a}) = \sum_{\mathbf{n} \in \mathbb{Z}^2} |\mathbf{G}(\mathbf{n}+\mathbf{a})|^{-2s}$ at $s = -1/2$, verified $\alpha$-independent to $< 10^{-13}$):
    $$L \, E_{\rm Cas}^{(P,AP)} = -2 v_F \, Z_\triangle\!\left(-\frac{1}{2}; \Big(0, \frac{1}{2}\Big)\right) = -2\cdot\frac{1}{\sqrt{2}} \cdot 0.253477496659\ldots = -0.358471313532\ldots$$
 Hence the exact continuum single-particle monopole energy shift is
-$$\lim_{L\to\infty} L \, \Delta E_{\rm sp}(L) = L\,(E_{\rm LL} - E_{\rm Cas}^{(P,AP)}) = 1.478374104363\ldots$$
+$$ L\,(E_{\rm LL} - E_{\rm Cas}^{(P,AP)}) = 1.478374104363\ldots .$$
+Identifying this with the large-$L$ coefficient of the microscopic single-particle energy is a continuum matching assumption.
 
 ### 2.2 Exact Microscopic Algebraic Identity Explaining the Strong Negative $1/L^2$ Curvature
 
 Let $\chi_{ij} = \chi^0_{ij} e^{i\alpha_{ij}}$ ($|\chi_{ij}| = 1$) be the Peierls link phase, and let $\bar{\chi}(L) = \sqrt{S_D(L)/N_b}$ be the RMS nearest-neighbor bond amplitude of the Dirac state ($\bar{\chi}_\infty = \lim_{L\to\infty} \bar{\chi}(L) = 0.2213842820\ldots$). Because $E_{\rm sp} = \operatorname{Tr}(\mathcal{H}_0 P) = -2\sum_{\langle ij\rangle}\operatorname{Re}(\chi_{ij} P_{ji})$, expanding $|P_{ji}|^2 = |\bar{\chi}\chi_{ij}^* + (P_{ji} - \bar{\chi}\chi_{ij}^*)|^2$ on every bond yields the **exact algebraic identity**:
 $$\Delta e_0(L) = \bar{\chi}(L)\,\Delta E_{\rm sp}(L) - \sum_{\langle ij\rangle}\left( \big|P^{\rm mono}_{ji} - \bar{\chi}\chi^{\rm mono*}_{ij}\big|^2 - \big|P^{\rm Dirac}_{ji} - \bar{\chi}\chi^{\rm Dirac*}_{ij}\big|^2 \right).$$
-- The first term scales as $\bar{\chi}_\infty \cdot 1.4783741044 / L = c_1^{(0)} / L$ with exact leading coefficient
+- The first term would have leading coefficient $\bar{\chi}_\infty\cdot 1.4783741044$ under this matching.
   $$c_1^{(0)} = \mathbf{0.3272887897\ldots}$$
   (matching our lattice fit over $L = 8\text{--}20$, $L\Delta e_0(L) = 0.32690 - 0.793/L + 1.07/L^2$, to $0.12\%$, and matching all $L = 6\text{--}60$ unprojected points of Fig. S2 of arXiv:2307.01149).
-- The second term (negative bond-amplitude variance difference $-\Delta \mathrm{Var}_P$) is **strictly negative** for all $L$ and scales as $\sim -0.57/L^2$ (since $|\delta P_{ij}| \sim O(1/L^2)$ summed over $6L^2$ bonds gives $O(1/L^2)$). Together with the $-0.23/L^2$ lattice dispersion correction to $\bar{\chi}\Delta E_{\rm sp}$, this produces the strong negative $1/L^2$ concavity $c_2^{(0)} \approx -0.80$:
-  $$\Delta e_0(L) = \frac{0.327289}{L} - \frac{0.80}{L^2} + O(L^{-3}).$$
+- The variance difference is observed to contribute a negative term of approximate size $-0.57/L^2$ on the sampled systems. Bond deviations of order $L^{-2}$ over order $L^2$ bonds motivate this scaling. No uniform estimate on all bonds or proof of the sign for arbitrary $L$ is given. Including the fitted dispersion correction gives the empirical representation
+  $$\Delta e_0(L) \simeq 0.327289/L-0.80/L^2.$$
 
 ---
 
@@ -75,23 +83,23 @@ $$\mathcal{P}_G = \prod_{i=1}^N \int_{-\pi}^{\pi} \frac{d\lambda_i}{2\pi}\, e^{i
 
 ### 3.1 Theorem 1: Exact $N_f \to \infty$ Limit of the Gutzwiller-Projected Gap
 
-**Theorem 1 (Density-Balanced Saddle-Point Theorem).** *For any finite even $L$ and any half-filled Slater state $|\Phi_0\rangle$ whose Gutzwiller projection $\mathcal{P}_G |\Phi_0\rangle \neq 0$ (and whose site-occupancy polytope contains $(1/2,\dots,1/2)$ in its relative interior):*
+**Theorem 1 (Density-Balanced Saddle-Point Theorem).** *For any finite even $L$ and any half-filled Slater state $|\Phi_0\rangle$ whose Gutzwiller projection $\mathcal{P}_G |\Phi_0\rangle \neq 0$ (and whose site-occupancy polytope contains $(1/2,\dots,1/2)$ in its interior relative to the entire fixed-particle hyperplane, with differences of occupied configuration vectors generating the integer zero-sum lattice):*
 1. *For every site chemical-potential vector $\mu \in \mathbb{R}^N$, the reweighted Slater state $|\Phi_0(\mu)\rangle \equiv e^{\frac{1}{2}\sum_i \mu_i n_i}|\Phi_0\rangle$ has the exact same Gutzwiller projection up to a positive scalar, $\mathcal{P}_G |\Phi_0(\mu)\rangle = e^{\frac{N_f}{4}\sum_i \mu_i} \mathcal{P}_G |\Phi_0\rangle$.*
-2. *The strictly convex functional $f(\mu) = \ln\det(U_{\rm occ}^\dagger e^{\operatorname{diag}(\mu)} U_{\rm occ}) - \frac{1}{2}\sum_{i=1}^N \mu_i$ has a unique global minimizer $\mu^* \in \mathbb{R}^N$ satisfying $\sum_i \mu^*_i = 0$. The associated Hermitian projector*
+2. *The functional, strictly convex on the zero-sum subspace, $f(\mu) = \ln\det(U_{\rm occ}^\dagger e^{\operatorname{diag}(\mu)} U_{\rm occ}) - \frac{1}{2}\sum_{i=1}^N \mu_i$ has a unique global minimizer $\mu^* \in \mathbb{R}^N$ satisfying $\sum_i \mu^*_i = 0$. The associated Hermitian projector*
    $$P^* = e^{\mu^*/2} U_{\rm occ} \left(U_{\rm occ}^\dagger e^{\mu^*} U_{\rm occ}\right)^{-1} U_{\rm occ}^\dagger e^{\mu^*/2}$$
    *satisfies exact uniform half-filling $P^*_{ii} = \frac{1}{2}$ on every site $i = 1, \dots, N$.*
-3. *In the normalized reweighted basis, $\lambda = 0$ is an exact non-degenerate saddle point of the Gutzwiller action $S^*_{\rm eff}[\lambda] = -\frac{i}{2}\sum_i \lambda_i + \operatorname{Tr}\ln(I - P^* + P^* e^{i\Lambda})$ with strictly positive-definite Hessian $K^*_{ij} = \frac{1}{2}\delta_{ij} - |P^*_{ij}|^2$ on $\{\sum_i \lambda_i = 0\}$. Consequently, the exact $N_f \to \infty$ limit of the projected exchange energy at fixed $L$ is*
+3. *In the normalized reweighted basis, $\lambda = 0$ is an exact non-degenerate saddle point of the Gutzwiller action $S^*_{\rm eff}[\lambda] = -\frac{i}{2}\sum_i \lambda_i + \operatorname{Tr}\ln(I - P^* + P^* e^{i\Lambda})$ with strictly positive-definite negative Hessian $K^*_{ij} = \frac{1}{2}\delta_{ij} - |P^*_{ij}|^2$ on $\{\sum_i \lambda_i = 0\}$. Consequently, the exact $N_f \to \infty$ limit of the projected exchange energy at fixed $L$ is*
    $$\lim_{N_f \to \infty} \frac{E_{\rm proj}(L, N_f)}{N_f^2} = -\sum_{\langle ij\rangle} |P^*_{ij}|^2, \qquad \lim_{N_f \to \infty} \frac{\Delta E(L, N_f)}{N_f^2} = \Delta e^*(L) \equiv -\sum_{\langle ij\rangle}\!\left(|P^{*,\rm mono}_{ij}|^2 - |P^{*,\rm Dirac}_{ij}|^2\right).$$
 
-*Proof.* Since $n_i = N_f/2$ on every projected Fock state and $H_{ij}$ commutes with every $n_k$, inserting $e^{\frac{1}{2}\sum_k \mu_k n_k}$ cancels identically from $\langle \Phi_0 | \mathcal{P}_G H \mathcal{P}_G | \Phi_0 \rangle / \langle \Phi_0 | \mathcal{P}_G | \Phi_0 \rangle$. Differentiating $f(\mu)$ gives $\partial_{\mu_i} f(\mu) = P(\mu)_{ii} - \frac{1}{2}$ and Hessian $\partial_{\mu_i}\partial_{\mu_j} f(\mu) = P(\mu)_{ii}\delta_{ij} - |P(\mu)_{ij}|^2 = K(\mu)_{ij}$, which satisfies $v^T K(\mu) v = \|P(\mu)\operatorname{diag}(v)(I-P(\mu))\|_F^2 > 0$ for every non-constant $v$ whenever the hopping graph is connected. Because $(1/2,\dots,1/2)$ lies in the interior of the Birkhoff-type occupancy hull of non-vanishing minors, $f(\mu) \to +\infty$ along every non-constant ray, guaranteeing a unique minimizer $\mu^*$. In the orthonormalized basis $V = e^{\mu^*/2} U_{\rm occ}(U_{\rm occ}^\dagger e^{\mu^*} U_{\rm occ})^{-1/2}$ (so $V V^\dagger = P^*$), the exact projected expectation value is
+*Proof.* Since $n_i = N_f/2$ on every projected Fock state and $H_{ij}$ commutes with every $n_k$, inserting $e^{\frac{1}{2}\sum_k \mu_k n_k}$ cancels identically from $\langle \Phi_0 | \mathcal{P}_G H \mathcal{P}_G | \Phi_0 \rangle / \langle \Phi_0 | \mathcal{P}_G | \Phi_0 \rangle$. Differentiating $f(\mu)$ gives $\partial_{\mu_i} f(\mu) = P(\mu)_{ii} - \frac{1}{2}$ and Hessian $\partial_{\mu_i}\partial_{\mu_j} f(\mu) = P(\mu)_{ii}\delta_{ij} - |P(\mu)_{ij}|^2 = K(\mu)_{ij}$, which satisfies $v^T K(\mu) v = \|P(\mu)\operatorname{diag}(v)(I-P(\mu))\|_F^2 > 0$ for every non-constant $v$ under the stated support condition, since the Hessian is also the covariance of a site occupation vector under the strictly positive exponential tilt of the nonzero minors. Because $(1/2,\dots,1/2)$ lies in the interior of the Birkhoff-type occupancy hull of non-vanishing minors, $f(\mu) \to +\infty$ along every non-constant ray, guaranteeing a unique minimizer $\mu^*$. In the orthonormalized basis $V = e^{\mu^*/2} U_{\rm occ}(U_{\rm occ}^\dagger e^{\mu^*} U_{\rm occ})^{-1/2}$ (so $V V^\dagger = P^*$), the exact projected expectation value is
 $$\frac{\langle \Phi_0 | \mathcal{P}_G H \mathcal{P}_G | \Phi_0 \rangle}{\langle \Phi_0 | \mathcal{P}_G | \Phi_0 \rangle} = \frac{\int_{[-\pi,\pi]^N} \mathcal{D}\lambda \, e^{N_f S^*_{\rm eff}[\lambda]} \sum_{\langle ij\rangle} \mathcal{H}_{ij}(\lambda)}{\int_{[-\pi,\pi]^N} \mathcal{D}\lambda \, e^{N_f S^*_{\rm eff}[\lambda]}},$$
-where, because flavors decouple inside the $\lambda$-integral and $M(\lambda) = D V (V^\dagger D V)^{-1} V^\dagger$ ($D = e^{i\Lambda}$) satisfies $\langle c^\dagger_{i,a} c_{j,a} \rangle_\lambda = M_{ji}(\lambda)$, Wick's theorem gives the **exact** identity for all $N_f$ and $\lambda$:
+where, because flavors decouple inside the $\lambda$-integral and $M(\lambda) = D V (V^\dagger D V)^{-1} V^\dagger$ ($D = e^{i\Lambda}$) satisfies $\langle c^\dagger_{i,a} c_{j,a} \rangle_\lambda = M_{ji}(\lambda)$, Wick's theorem gives the **exact** identity where the overlap determinant is nonzero:
 $$\mathcal{H}_{ij}(\lambda) = -N_f^2 \, M_{ji}(\lambda) M_{ij}(\lambda) + N_f \, M_{ii}(\lambda) M_{jj}(\lambda).$$
-At $\lambda = 0$, $\nabla S^*_{\rm eff}(0) = i(P^*_{ii} - 1/2) = 0$, $\operatorname{Re} S^*_{\rm eff}[\lambda] \le 0$ with strict global maximum at $\lambda_i \equiv \text{const} \pmod{2\pi}$ (since $|\det(V^\dagger D V)| \le 1$ by Cauchy-Binet with equality iff $D$ is scalar on every connected component), and Hessian $K^* \succ 0$ on $\sum_i \lambda_i = 0$. Laplace's method therefore yields $\lim_{N_f\to\infty} E_{\rm proj}/N_f^2 = -\sum_{\langle ij\rangle} M_{ji}(0) M_{ij}(0) = -\sum_{\langle ij\rangle} |P^*_{ij}|^2$. $\square$
+At $\lambda = 0$, $\nabla S^*_{\rm eff}(0) = i(P^*_{ii} - 1/2) = 0$, $\operatorname{Re} S^*_{\rm eff}[\lambda] \le 0$ with strict global maximum at $\lambda_i \equiv \text{const} \pmod{2\pi}$ (equality in the triangle inequality forces identical phases for all supported configurations and hence a common phase on all sites by the lattice assumption), and negative Hessian $K^* \succ 0$ on $\sum_i \lambda_i = 0$. Outside a neighborhood of the maximum modulo the common phase, the numerator is exponentially suppressed as well. The insertion involves at most two flavors, leaving at least $N_f-2$ factors of the characteristic function. The other two factors are bounded finite matrix elements even at determinant zeros. Laplace's method on the phase quotient therefore yields $\lim_{N_f\to\infty} E_{\rm proj}/N_f^2 = -\sum_{\langle ij\rangle} M_{ji}(0) M_{ij}(0) = -\sum_{\langle ij\rangle} |P^*_{ij}|^2$. $\square$
 
-**Physical Consequence (Explaining Fig. S2 of arXiv:2307.01149).** In the monopole state, occupying a single zero-mode orbital $|\psi_0\rangle$ for all $N_f$ flavors induces a non-uniform unprojected density $\delta n_i = P^{\rm mono}_{ii} - \frac{1}{2} = O(1/L^2)$ (and under $(P, AP)$ twists, sublattice anisotropy induces $\delta n_i^{\rm Dirac} = O(1/L^3)$). Solving $f(\mu^*)$ by exact Newton's method (3 iterations to $\max_i |P^*_{ii} - \frac{1}{2}| < 10^{-15}$) across $L = 4\text{--}18$ reveals a strictly positive shift:
-$$\Delta e^*(L) - \Delta e_0(L) = \frac{0.1846}{L^2} - \frac{0.50}{L^4} + O(L^{-6}) \longrightarrow 0 \quad (L \to \infty).$$
-This explains why all large-$N_f$ Gutzwiller-projected curves ($N_f = 6, 8, 10, 12$) in Fig. S2 of arXiv:2307.01149 collapse **systematically above** the naive unprojected curve $\Delta e_0(L)$, while still converging to the exact same continuum $1/L$ slope $c_1^{(0)} = 0.327289$ and zero thermodynamic intercept!
+**Finite-size comparison.** Reweighting the orbitals by the balancing tilt changes the finite-size values. Newton iteration on the sampled sizes gives a positive difference described by the fit
+$$\Delta e^*(L) - \Delta e_0(L) \simeq 0.1846/L^2-0.50/L^4.$$
+This describes the computed range. Neither the fitted coefficient nor the absence of a constant at infinite size follows from Theorem 1.
 
 ### 3.2 Exact One-Loop $O(1/N_f)$ Gutzwiller Fluctuation and Cubic-Tadpole Expansion
 
@@ -106,12 +114,12 @@ At order $O(N_f)$ in $E_{\rm proj}(L, N_f)$ (i.e., $O(1/N_f)$ in $E_{\rm proj}/N
    $$v_a = -\frac{1}{2} P^*_{aa} C_{aa} + \frac{1}{2}\sum_b |P^*_{ab}|^2 C_{bb} + \sum_b |P^*_{ba}|^2 C_{ba} - \operatorname{Re}\big(P^*(P^*\odot C)P^*\big)_{aa}.$$
    Contracting $\langle \lambda \rangle$ with $M^{(1)}(\lambda) = i Q^*\Lambda P^*$ yields $\langle M^{(1)} \rangle_{\rm tad} = -\frac{1}{N_f} Q^*\operatorname{diag}(Cv) P^*$, giving a real $O(N_f)$ energy contribution $e_{1,\rm tad} = -\sum_{\langle ij\rangle} \big(\langle M^{(1)}_{ji}\rangle_{\rm tad} P^*_{ij} + P^*_{ji}\langle M^{(1)}_{ij}\rangle_{\rm tad}\big)$.
 
-Thus we obtain the exact asymptotic expansion through $O(1/N_f)$:
+The resulting fixed-size saddle expansion through first relative order is
 $$\frac{\Delta E(L, N_f)}{N_f^2} = \Delta e^*(L) + \frac{\Delta e_1^*(L)}{N_f} + O\!\left(\frac{1}{N_f^2}\right), \qquad \Delta e_1^*(L) = e_1^{*,\rm mono}(L) - e_1^{*,\rm Dirac}(L).$$
 
 ### 3.3 Deterministic Evaluation Across $L = 4\text{--}18$
 
-Table 1 reports the exact deterministic values (zero Monte Carlo noise, verified against finite-difference derivatives of $f(\lambda)$ and $S^*_{\rm eff}(\lambda)$ to $< 10^{-7}$ in `verify_all.py`):
+Table 1 reports the deterministic numerical approximations (zero Monte Carlo noise, verified against finite-difference derivatives of $f(\lambda)$ and $S^*_{\rm eff}(\lambda)$ to $< 10^{-7}$ in `verify_all.py`):
 
 | $L$ | $\Delta e_0(L)$ | $\bar{\chi}\Delta E_{\rm sp}$ | $-\Delta\mathrm{Var}_P$ | $\Delta e^*(L)$ | $L^2(\Delta e^*-\Delta e_0)$ | $\Delta e_1^*(L)$ | $L\,\Delta e_1^*(L)$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -126,20 +134,20 @@ Table 1 reports the exact deterministic values (zero Monte Carlo noise, verified
 | 20 | 0.014497 | — | — | — | — | — | — |
 
 Key features of Table 1:
-- **Exact cancellation of bulk $O(L^2)$ 1-loop energy**: Individually, $e_1^{*,\rm Dirac}(L) \simeq -0.4388 L^2$ (e.g. $-63.178$ at $L=12$), yet the difference $\Delta e_1^*(L) = e_1^{*,\rm mono} - e_1^{*,\rm Dirac}$ cancels the $O(L^2)$ bulk energy identically and decays cleanly as $O(1/L)$: fitting $L = 8\text{--}16$ gives
-  $$\Delta e_1^*(L) = \frac{0.1602}{L} + \frac{0.624}{L^2} - \frac{1.08}{L^3} \quad (\text{unconstrained intercept } -0.00078, \text{ max residual } 4.6\times 10^{-6}).$$
-- **Exact degeneracy of `M0` and `M1` for $L \ge 8$**: For $L \ge 8$, both $\Delta e^*(L)$ and $\Delta e_1^*(L)$ agree between choices `M0` and `M1` to $\ge 6$ significant digits (at $L = 4$, `M0` is strictly lower: $\Delta e^*(\text{M0}) = 0.054642$ vs $\Delta e^*(\text{M1}) = 0.057506$).
-- **Exact explanation of the spurious linear-fit gap in Fig. S1 of arXiv:2307.01149**: Combining the exact continuum $O(1/L)$ and $O(1/L^2)$ coefficients through 1-loop gives
-  $$\frac{\Delta E_{\rm 1\text{-}loop}(L, N_f)}{N_f^2} \simeq \frac{0.3273 + 0.160/N_f}{L} + \frac{-0.615 + 0.624/N_f}{L^2} + O(L^{-3}).$$
-  For $N_f = 8, 10, 12$, the $1/L^2$ coefficient is **strongly negative** ($\approx -0.54$ to $-0.56$), rendering the curve concave downward in $1/L$. Fitting a straight line $\Delta E_{\rm lin} + c_1/L$ to our **exact gapless** 1-loop curve over $L \in \{6, 8, 10, 12, 16\}$ yields **spurious positive intercepts**:
+- **Numerical cancellation.** The bulk terms are large in both sectors, while their difference is small in the table. A finite-size fit suggests the shape
+  $$\Delta e_1^*(L) \simeq \frac{0.1602}{L} + \frac{0.624}{L^2} - \frac{1.08}{L^3} \quad (\text{unconstrained intercept } -0.00078, \text{ max residual } 4.6\times 10^{-6}).$$
+- **Numerical agreement of `M0` and `M1` for $L \ge 8$**: For the tabulated sizes $L \ge 8$, both $\Delta e^*(L)$ and $\Delta e_1^*(L)$ agree between choices `M0` and `M1` to $\ge 6$ significant digits (at $L = 4$, `M0` is strictly lower: $\Delta e^*(\text{M0}) = 0.054642$ vs $\Delta e^*(\text{M1}) = 0.057506$).
+- **Linear-fit sensitivity.** Combining these estimated coefficients gives a zero-intercept ansatz
+  $$\frac{\Delta E_{\rm 1\text{-}loop}(L, N_f)}{N_f^2} \simeq \frac{0.3273 + 0.160/N_f}{L} + \frac{-0.615 + 0.624/N_f}{L^2}.$$
+  For $N_f = 8, 10, 12$, the $1/L^2$ coefficient is **strongly negative** ($\approx -0.54$ to $-0.56$), rendering the curve concave downward in $1/L$. Fitting a straight line $\Delta E_{\rm lin} + c_1/L$ to our finite-size 1-loop curve over $L \in \{6, 8, 10, 12, 16\}$ yields positive intercepts:
   - $N_f = 8$: $\Delta E_{\rm lin}^{\rm fake} = +0.260$ (cf. published Fig. S2 linear fit $+0.272 \pm 0.041$),
   - $N_f = 10$: $\Delta E_{\rm lin}^{\rm fake} = +0.417$ (cf. published Fig. S2 linear fit $+0.489 \pm 0.056$),
   - $N_f = 12$: $\Delta E_{\rm lin}^{\rm fake} = +0.612$ (cf. published Fig. S2 linear fit $+0.675 \pm 0.066$).
-  Conversely, at $N_f = 2$, the positive $O(1/N_f)$ and higher-order Gutzwiller $1/L^2$ shifts nearly cancel the $-0.615/L^2$ concavity, explaining why $N_f = 2$ appeared nearly linear down to $L = 6$ in Fig. 4 of arXiv:2307.01149 while $N_f = 8, 10, 12$ displayed apparent positive linear intercepts.
+These examples show how a linear approximation can produce a nonzero intercept from curved data.
 
 ---
 
-## 4. Exact Gutzwiller Variational Monte Carlo
+## 4. Gutzwiller Variational Monte Carlo
 
 ### 4.1 Algorithm, Local Energy Factorization, and Exact Benchmarks
 
@@ -153,7 +161,7 @@ Our C++17/OpenMP implementation (`vmc_sun_turbo.cpp`) stores each flavor's trans
    - Monopole `M0`: Exact $= 1.812905$, VMC $= 1.80896 \pm 0.00602$ ($-0.65\sigma$);
    - Monopole `M1`: Exact $= 3.245356$, VMC $= 3.24828 \pm 0.01298$ ($+0.23\sigma$).
 2. **$S=1/2$ ($N_f = 2$) Dirac Ground-State Energy at $L = 4$**: $E_{\rm perm} = 6.7751 \pm 0.0081$, corresponding to Heisenberg energy per site $e_{\rm Heis} = \frac{\frac{1}{2}E_{\rm perm} - \frac{1}{4}(96)}{48} = -0.42943 \pm 0.00008$ (matching $e \approx -0.429$ in arXiv:2307.01149).
-3. **Direct Verification of the Exact $1/N_f$ Expansion up to $N_f = 40$ at $L = 4$**:
+3. **Comparison with the first-order expansion at fixed $L=4$**
    - $N_f = 8$: VMC $\Delta E/N_f^2 = 0.06223 \pm 0.00051$ vs exact 1-loop $0.06224$ ($-0.01\sigma$);
    - $N_f = 10$: VMC $0.06074 \pm 0.00045$ vs exact 1-loop $0.06072$ ($+0.05\sigma$);
    - $N_f = 12$: VMC $0.05917 \pm 0.00039$ vs exact 1-loop $0.05971$ ($-1.38\sigma$);
@@ -161,7 +169,7 @@ Our C++17/OpenMP implementation (`vmc_sun_turbo.cpp`) stores each flavor's trans
    - $N_f = 40$: VMC $0.05580 \pm 0.00064$ vs exact 1-loop $0.05616$ ($-0.57\sigma$; converging smoothly to the exact saddle-point limit $\Delta e^*(4) = 0.054642$).
    - Individually at $L=4, N_f=40$, the Dirac energy satisfies $(E_D + 40^2 S^*_D - 40 \cdot 24)/40 = -7.095 \pm 0.018$, converging at $O(1/N_f)$ to the exact 1-loop prediction $e_1^{*,\rm Dirac}(4) = -7.0266$.
 
-### 4.2 Production Exact Gutzwiller VMC Results for $N_f = 8, 10, 12$ ($L = 4\text{--}14$)
+### 4.2 Production Gutzwiller VMC Results for $N_f = 8, 10, 12$ ($L = 4\text{--}14$)
 
 Across 117 independent VMC runs (archived in `vmc_results.json`), we evaluate `D`, `M0`, and `M1` at $L = 4, 6, 8, 10, 12, 14$ for $N_f = 8, 10, 12$. Both the literal minimum $\Delta E_{\min} = \min(E_{M0}, E_{M1}) - E_D$ and the symmetry-pooled value $\Delta E_{\rm sym}$ (pooling `M0` and `M1` for $L \ge 6$ where the Fermi-level splitting is $\le 3.5 \times 10^{-7}$ and $\Delta e^*(M0) = \Delta e^*(M1)$ to $< 10^{-5}$) are reported in Table 2, alongside our zero-parameter 1-loop prediction $\Delta e_{\rm 1\text{-}loop} = \Delta e^* + \Delta e_1^*/N_f$ and the published Fig. S2 reference values from arXiv:2307.01149.
 
@@ -190,37 +198,21 @@ $^*$*Note on $L = 4$ convention*: For all $L \in \{6, 8, 10, 12, 16, 20\}$, our 
 
 ### 4.3 Weighted Finite-Size Scaling and Zero-Parameter 1-Loop Residual Tests
 
-Table 3 compares three weighted least-squares (WLS) models—Linear ($\Delta E_\infty + c_1/L$), Quad-zero ($c_1/L + c_2/L^2$, $\Delta E_\infty = 0$ fixed), and Quad-free ($\Delta E_\infty + c_1/L + c_2/L^2$)—together with the **zero-parameter 1-loop residual** $R(L, N_f) = \Delta E(L, N_f)/N_f^2 - [\Delta e^*(L) + \Delta e_1^*(L)/N_f]$:
+For the requested literal minimum, fit the total energy difference with the archived per-point standard errors. The linear model includes an intercept, the constrained quadratic has no intercept and the unrestricted quadratic has three parameters. The final column tests a constant correction to the normalized one-loop curve. The pooled estimator is only an auxiliary diagnostic. Selecting the smaller of two noisy estimates can itself bias the answer downward.
 
 | Dataset & $N_f$ | Linear $\Delta E_\infty$ ($\chi^2/\text{dof}$, AIC) | Quad-zero $c_1/N_f^2$, $c_2/N_f^2$ ($\chi^2/\text{dof}$, AIC) | Quad-free $\Delta E_\infty$ ($\chi^2/\text{dof}$, AIC) | 1-loop residual const ($\chi^2/\text{dof}$) |
 |---|---|---|---|---|
 | **Literal min**, $N_f=8$ ($L=4\text{--}14$) | $+0.55 \pm 0.16$ ($2.20/4$, 6.20) | $0.310(17)$, $-0.243(69)$ ($1.95/4$, **5.95**) | $+0.14 \pm 0.78$ ($0.18\sigma$, $1.92/3$, 7.92) | $-0.00047(45)$ ($5.56/5$) |
 | **Literal min**, $N_f=10$ ($L=4\text{--}14$) | $+0.90 \pm 0.20$ ($14.43/4$, 18.43) | $0.316(14)$, $-0.292(58)$ ($8.33/4$, **12.33**) | $-2.65 \pm 1.00$ ($1.32/3$, 7.32) | $-0.00027(39)$ ($9.39/5$) |
 | **Literal min**, $N_f=12$ ($L=4\text{--}14$) | $+2.04 \pm 0.27$ ($2.61/4$, 6.61) | $0.337(13)$, $-0.401(52)$ ($1.25/4$, **5.25**) | $+0.43 \pm 1.36$ ($0.32\sigma$, $1.15/3$, 7.15) | $-0.00044(34)$ ($1.72/5$) |
-| **Sym-pooled**, $N_f=8$ ($L=6\text{--}14$) | $+0.63 \pm 0.35$ ($1.06/3$, 5.06) | $0.357(48)$, $-0.532(298)$ ($1.11/3$, 5.11) | $+0.49 \pm 2.14$ ($0.23\sigma$, $1.06/2$, 7.06) | $-0.00160(83)$ ($2.18/4$) |
-| **Sym-pooled**, $N_f=10$ ($L=6\text{--}14$) | $-0.48 \pm 0.44$ ($1.77/3$, 5.77) | $0.236(38)$, $+0.241(239)$ ($1.95/3$, 5.95) | $-1.57 \pm 2.69$ ($0.58\sigma$, $1.61/2$, 7.61) | $-0.00089(68)$ ($6.74/4$) |
-| **Sym-pooled**, $N_f=12$ ($L=6\text{--}14$) | $+1.65 \pm 0.59$ ($2.39/3$, 6.39) | $0.367(36)$, $-0.582(222)$ ($3.24/3$, 7.24) | $+4.14 \pm 3.57$ ($1.16\sigma$, $1.89/2$, 7.89) | $+0.00011(61)$ ($4.44/4$) |
-| **Published Fig. S2**, $N_f=8$ ($L=6\text{--}16$) | $+0.27 \pm 0.04$ ($8.21/3$) | $0.325(6)$, $-0.287(41)$ ($3.69/3$) | $-0.11 \pm 0.18$ ($0.62\sigma$, $3.31/2$) | $-0.051\to -0.013$ (shrinking) |
-| **Published Fig. S2**, $N_f=10$ ($L=6\text{--}16$) | $+0.49 \pm 0.06$ ($1.78/3$) | $0.324(5)$, $-0.311(36)$ ($2.42/3$) | $+0.28 \pm 0.24$ ($1.19\sigma$, $0.99/2$) | $-0.045\to +0.043$ |
-| **Published Fig. S2**, $N_f=12$ ($L=6\text{--}16$) | $+0.67 \pm 0.07$ ($5.24/3$) | $0.319(4)$, $-0.297(28)$ ($1.47/3$) | $+0.08 \pm 0.31$ ($0.27\sigma$, $1.40/2$) | $-0.057\to -0.102$ |
 
-**Every diagnostic converges to the exact same conclusion:**
-1. Across all 18 production points ($L = 4\text{--}14$, $N_f = 8, 10, 12$), our **zero-parameter** exact saddle-point + 1-loop prediction $\Delta e^*(L) + \Delta e_1^*(L)/N_f$—which vanishes rigorously as $L \to \infty$—fits the exact Gutzwiller VMC data with combined zero-parameter $\chi^2 = 20.78$ on 18 points ($\chi^2/\text{dof} = 1.15$, symmetry-pooled) and $19.90$ on 18 points ($\chi^2/\text{dof} = 1.11$, literal $\min(\text{M0}, \text{M1})$). Allowing a constant per-$N_f$ two-loop offset yields residual $\chi^2 = 18.09/15$ (sym) and $16.67/15$ (min), with every constant offset consistent with **zero** within $\pm 0.0005$ per $N_f^2$ (for all three $N_f = 8, 10, 12$, the fitted offset is slightly *negative*, $-0.00025$ to $-0.00047$ per $N_f^2$, ruling out a positive thermodynamic gap of the magnitude suggested by linear fits).
-2. In direct VMC scaling fits on literal $\min(\text{M0}, \text{M1})$ ($L = 4\text{--}14$), the gapless quadratic model $\Delta E(L) = c_1/L + c_2/L^2$ achieves lower AIC and BIC than the linear model for **all three** flavor numbers ($N_f = 8$: AIC $5.95$ vs $6.20$; $N_f = 10$: AIC $12.33$ vs $18.43$; $N_f = 12$: AIC $5.25$ vs $6.61$), with $c_1/N_f^2 = 0.310(17), 0.316(14), 0.337(13)$ matching the theoretical leading slope $0.327 + 0.160/N_f \approx 0.341\text{--}0.347$, and unconstrained quadratic intercepts consistent with zero ($+0.14 \pm 0.78$, $-2.65 \pm 1.00$, $+0.43 \pm 1.36$).
-3. The same quadratic analysis on the published $L = 6\text{--}16$ Fig. S2 data independently gives unconstrained intercepts consistent with zero at $0.62\sigma$ ($N_f=8$), $1.19\sigma$ ($N_f=10$), and $0.27\sigma$ ($N_f=12$), with gapless $\chi^2/\text{dof} \le 1.23$ for all three $N_f$.
+1. The unadjusted fixed-size saddle plus one-loop prediction has $\chi^2=19.90$ on 18 literal-minimum values. This is a consistency check for these sizes only. It cannot bound the remaining terms uniformly in size.
+2. For $N_f=10$ the free quadratic gives **$-2.64681\pm0.99996$, or 2.65 standard errors below zero**. The constrained fit improves on a straight line, but freeing the intercept lowers AIC from 12.33 to 7.32 and lowers $\chi^2$ by about seven for one parameter. The constrained quadratic is therefore under tension within this fit family. The other two literal-minimum intercepts are $+0.142\pm0.778$ and $+0.433\pm1.358$. Their errors allow either sign.
+3. The [replay](verification_output.txt) now repeats the fits after dropping small sizes or changing the degree. At ten flavors dropping $L=4$ gives $-3.640\pm3.070$. Starting at 8 gives $+6.049\pm11.455$. Keeping all sizes but including a cubic gives $-3.998\pm5.076$. Thus the significance depends sharply on extrapolation and leverage. The negative intercept does not establish a negative thermodynamic gap either. The errors are formal WLS errors conditional on the chosen model and reported Monte Carlo errors.
 
----
+## 5. What remains open
 
-## 5. Conclusion and Honest Scope Assessment
-
-- **Answer to PC-004347**: **Yes** — $\Delta E(L, N_f) \to 0$ as $L \to \infty$ for each of $N_f = 8, 10, 12$.
-- **What is rigorously proved**:
-  1. Exact hopping-sign / particle-hole invariance of the projected energy for all even $N_f$ (Proposition 1).
-  2. Exact $N_f \to \infty$ Gutzwiller saddle-point limit $\lim_{N_f\to\infty}\Delta E(L,N_f)/N_f^2 = \Delta e^*(L)$ (Theorem 1), with $\Delta e^*(L) - \Delta e_0(L) = 0.1846/L^2 + O(L^{-4}) \to 0$.
-  3. Exact continuum Dirac monopole limit $\lim_{L\to\infty} L\Delta e_0(L) = \lim_{L\to\infty} L\Delta e^*(L) = c_1^{(0)} = 0.32728879\ldots$ and the exact bond-variance algebraic identity explaining the negative $O(1/L^2)$ concavity.
-  4. Exact 1-loop $O(1/N_f)$ Gutzwiller Gaussian + cubic-tadpole formula $\Delta e_1^*(L)$, verified deterministically across $L = 4\text{--}16$ to decay as $\Delta e_1^*(L) \simeq 0.160/L + 0.62/L^2 \to 0$, quantitatively reproducing the spurious positive linear-fit intercepts over $L \in [6, 16]$.
-- **What is established numerically + asymptotically (explicit caveat)**:
-  At fixed finite $N_f \in \{8, 10, 12\}$, the thermodynamic limit $L \to \infty$ is established via converging exact $1/N_f$ theory (validated up to $N_f = 40$) and 117 independent exact Gutzwiller VMC runs across $L = 4\text{--}14$ (plus cross-validation with published $L = 6\text{--}16$ data). A purely analytical non-perturbative bound controlling all $O(1/N_f^2)$ and instanton Gutzwiller fluctuations uniformly as $L \to \infty$ at fixed finite $N_f$ remains an open mathematical-physics problem.
+The finite-volume particle-hole identity, bond algebra and fixed-$L$ large-flavor expansion under the support hypotheses are distinct from the continuum approximation in §2 and the fits in §§3–4. In particular the lattice limits $L\Delta e_0\to c_1$ and $\Delta e_1^*\to0$ and the proposed $0.1846/L^2$ saddle shift have not been proved here. Even if those scalings hold, fixed-flavor limits require information beyond this expansion. Whether the projected total gap vanishes at 8, 10 or 12 flavors remains open.
 
 ## References
 

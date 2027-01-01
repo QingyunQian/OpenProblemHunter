@@ -1,55 +1,68 @@
+Final sampling counts versus Mehta et al. Table I (whole graph)
+N120_irc 202 1202 delta since preceding stage 5 106 last unique 1752 fractions NA
+N120_uniform 204 1201 delta since preceding stage 8 89 last unique 1748 fractions NA
+N132_deep 722 4585 delta since preceding stage 28 242 last unique 8321 fractions 0.6103 0.5270
+N132_funnel 522 2442 delta since preceding stage 41 416 last unique 3943 fractions 0.4413 0.2807
+N132_irc 470 2187 delta since preceding stage 48 489 last unique 3331 fractions 0.3973 0.2514
+N132_mixed 476 2026 delta since preceding stage 43 495 last unique 3237 fractions 0.4024 0.2329
+N132_uniform 548 2918 delta since preceding stage 31 319 last unique 4835 fractions 0.4632 0.3354
+N135_uniform 400 1546 delta since preceding stage 43 354 last unique 2409 fractions 0.2524 0.1370
+N138_funnel 718 2428 delta since preceding stage 93 609 last unique 4220 fractions 0.2226 0.1205
+N138_irc 687 2326 delta since preceding stage 91 609 last unique 3833 fractions 0.2130 0.1154
+N138_uniform 937 4105 delta since preceding stage 77 535 last unique 7678 fractions 0.2905 0.2037
+N144_uniform 865 3911 delta since preceding stage 78 569 last unique 6112 fractions 0.1908 0.1181
+N150_uniform 2040 7238 delta since preceding stage 252 1905 last unique 8420 fractions 0.2087 0.0830
+searches/converged/sum of unique within each run [179786, 176925, 59839]
 ========================================================================
 PC-009738 INDEPENDENT VERIFICATION SUITE
 ========================================================================
 
 [Suite 1 & 2] Independent Riemannian Geometry, Full SciPy 2Nx2N Hessian & Downhill IRC
   N120_irc         GMIN: N=120 E=6474.7563250 ||g||=9.98e-12 l1=0.6271 rot=9.85e-15 PASS=True
-  N120_irc         SADDLES (STRICT-IRC): 4/4 exact index-1, 3/4 exact endpoint match
+  N120_irc         SADDLES (STRICT-IRC): 4/4 numerical index-1, 3/4 endpoint match
   N120_uniform     GMIN: N=120 E=6474.7563250 ||g||=9.98e-12 l1=0.6271 rot=9.85e-15 PASS=True
-  N120_uniform     SADDLES (L-BFGS    ): 4/4 exact index-1, 3/4 exact endpoint match
+  N120_uniform     SADDLES (L-BFGS    ): 4/4 numerical index-1, 3/4 endpoint match
   N132_deep        GMIN: N=132 E=7875.0453428 ||g||=9.92e-12 l1=2.1941 rot=1.64e-14 PASS=True
-  N132_deep        SADDLES (L-BFGS    ): 4/4 exact index-1, 4/4 exact endpoint match
+  N132_deep        SADDLES (L-BFGS    ): 4/4 numerical index-1, 4/4 endpoint match
   N132_funnel      GMIN: N=132 E=7875.0453428 ||g||=9.97e-12 l1=2.1941 rot=3.99e-15 PASS=True
-  N132_funnel      SADDLES (L-BFGS    ): 4/4 exact index-1, 3/4 exact endpoint match
+  N132_funnel      SADDLES (L-BFGS    ): 4/4 numerical index-1, 3/4 endpoint match
   N132_irc         GMIN: N=132 E=7875.0453428 ||g||=9.98e-12 l1=2.1941 rot=7.83e-15 PASS=True
-  N132_irc         SADDLES (STRICT-IRC): 4/4 exact index-1, 4/4 exact endpoint match
+  N132_irc         SADDLES (STRICT-IRC): 4/4 numerical index-1, 4/4 endpoint match
   N132_mixed       GMIN: N=132 E=7875.0453428 ||g||=1.00e-11 l1=2.1941 rot=4.02e-15 PASS=True
-  N132_mixed       SADDLES (L-BFGS    ): 4/4 exact index-1, 4/4 exact endpoint match
+  N132_mixed       SADDLES (L-BFGS    ): 4/4 numerical index-1, 4/4 endpoint match
   N132_uniform     GMIN: N=132 E=7875.0453428 ||g||=9.98e-12 l1=2.1941 rot=7.83e-15 PASS=True
-  N132_uniform     SADDLES (L-BFGS    ): 4/4 exact index-1, 3/4 exact endpoint match
+  N132_uniform     SADDLES (L-BFGS    ): 4/4 numerical index-1, 3/4 endpoint match
   N135_uniform     GMIN: N=135 E=8246.9094870 ||g||=9.86e-12 l1=1.8886 rot=7.23e-15 PASS=True
-  N135_uniform     SADDLES (L-BFGS    ): 4/4 exact index-1, 4/4 exact endpoint match
+  N135_uniform     SADDLES (L-BFGS    ): 4/4 numerical index-1, 4/4 endpoint match
   N138_funnel      GMIN: N=138 E=8627.4063899 ||g||=9.98e-12 l1=1.5813 rot=6.34e-15 PASS=True
-  N138_funnel      SADDLES (L-BFGS    ): 4/4 exact index-1, 4/4 exact endpoint match
+  N138_funnel      SADDLES (L-BFGS    ): 4/4 numerical index-1, 4/4 endpoint match
   N138_irc         GMIN: N=138 E=8627.4063899 ||g||=9.97e-12 l1=1.5813 rot=1.15e-14 PASS=True
-  N138_irc         SADDLES (STRICT-IRC): 4/4 exact index-1, 4/4 exact endpoint match
+  N138_irc         SADDLES (STRICT-IRC): 4/4 numerical index-1, 4/4 endpoint match
   N138_uniform     GMIN: N=138 E=8627.4063899 ||g||=9.97e-12 l1=1.5813 rot=1.15e-14 PASS=True
-  N138_uniform     SADDLES (L-BFGS    ): 4/4 exact index-1, 3/4 exact endpoint match
+  N138_uniform     SADDLES (L-BFGS    ): 4/4 numerical index-1, 3/4 endpoint match
   N144_uniform     GMIN: N=144 E=9414.3717945 ||g||=9.92e-12 l1=1.6398 rot=8.21e-15 PASS=True
-  N144_uniform     SADDLES (L-BFGS    ): 4/4 exact index-1, 4/4 exact endpoint match
+  N144_uniform     SADDLES (L-BFGS    ): 4/4 numerical index-1, 4/4 endpoint match
   N150_uniform     GMIN: N=150 E=10236.1964367 ||g||=9.99e-12 l1=0.4152 rot=1.25e-14 PASS=True
-  N150_uniform     SADDLES (L-BFGS    ): 4/4 exact index-1, 4/4 exact endpoint match
+  N150_uniform     SADDLES (L-BFGS    ): 4/4 numerical index-1, 4/4 endpoint match
 
 [Suite 3 & 4] Graph Integrity, Small-World Hubs, and Independent CSN/Vuong Tail Audit
-  N120_irc         LCC= 202 E= 1202 k_gmin=  80 rho(E,k)=-0.634 | kmin= 5 a=2.12 n_t=146 p_CSN=0.250 | TPL(R=-4.09,p=0.00212) LN(R=-3.19,p=0.09) SE(R=-3.52,p=0.0765) AIC=TPL
-  N120_uniform     LCC= 204 E= 1201 k_gmin=  81 rho(E,k)=-0.686 | kmin= 5 a=2.08 n_t=137 p_CSN=0.030 | TPL(R=-4.18,p=0.00191) LN(R=-3.36,p=0.0774) SE(R=-3.66,p=0.0643) AIC=TPL
-  N132_deep        LCC= 722 E= 4585 k_gmin= 497 rho(E,k)=-0.633 | kmin=11 a=2.32 n_t=182 p_CSN=0.820 | TPL(R=-0.20,p=0.265) LN(R=-0.00,p=0.993) SE(R=+2.44,p=0.259) AIC=PL
-  N132_funnel      LCC= 518 E= 2442 k_gmin= 325 rho(E,k)=-0.657 | kmin= 5 a=2.33 n_t=284 p_CSN=0.854 | TPL(R=-0.17,p=0.277) LN(R=-0.06,p=0.842) SE(R=+4.09,p=0.212) AIC=PL
-  N132_irc         LCC= 470 E= 2187 k_gmin= 265 rho(E,k)=-0.661 | kmin= 7 a=2.43 n_t=174 p_CSN=0.952 | TPL(R=-0.07,p=0.355) LN(R=+0.06,p=0.769) SE(R=+3.11,p=0.165) AIC=PL
-  N132_mixed       LCC= 474 E= 2026 k_gmin= 264 rho(E,k)=-0.659 | kmin= 6 a=2.40 n_t=183 p_CSN=0.656 | TPL(R=-0.05,p=0.38) LN(R=+0.12,p=0.559) SE(R=+4.16,p=0.0861) AIC=PL
-  N132_uniform     LCC= 548 E= 2918 k_gmin= 362 rho(E,k)=-0.634 | kmin= 6 a=2.35 n_t=278 p_CSN=0.581 | TPL(R=-0.15,p=0.291) LN(R=-0.05,p=0.86) SE(R=+3.88,p=0.218) AIC=PL
-  N135_uniform     LCC= 398 E= 1546 k_gmin= 259 rho(E,k)=-0.633 | kmin= 5 a=2.49 n_t=192 p_CSN=0.414 | TPL(R=-0.00,p=0.485) LN(R=+0.25,p=0.239) SE(R=+6.10,p=0.0267) AIC=PL
-  N138_funnel      LCC= 716 E= 2428 k_gmin= 527 rho(E,k)=-0.607 | kmin= 6 a=2.61 n_t=221 p_CSN=0.360 | TPL(R=-0.00,p=0.499) LN(R=+0.36,p=0.246) SE(R=+7.82,p=0.0569) AIC=PL
-  N138_irc         LCC= 685 E= 2326 k_gmin= 517 rho(E,k)=-0.620 | kmin= 5 a=2.53 n_t=276 p_CSN=0.645 | TPL(R=-0.00,p=0.497) LN(R=+0.13,p=0.68) SE(R=+6.24,p=0.169) AIC=PL
-  N138_uniform     LCC= 931 E= 4105 k_gmin= 765 rho(E,k)=-0.632 | kmin= 6 a=2.52 n_t=394 p_CSN=0.583 | TPL(R=-0.00,p=0.496) LN(R=+0.31,p=0.437) SE(R=+10.00,p=0.0601) AIC=PL
-  N144_uniform     LCC= 865 E= 3911 k_gmin= 473 rho(E,k)=-0.602 | kmin=12 a=2.25 n_t=105 p_CSN=0.897 | TPL(R=-0.14,p=0.299) LN(R=+0.01,p=0.973) SE(R=+1.52,p=0.321) AIC=PL
-  N150_uniform     LCC=2003 E= 7238 k_gmin= 230 rho(E,k)=-0.628 | kmin= 4 a=2.26 n_t=973 p_CSN=0.073 | TPL(R=-0.80,p=0.103) LN(R=-0.15,p=0.743) SE(R=+15.54,p=0.0116) AIC=PL
+  N120_irc         LCC= 202 E_all= 1202 E_lcc= 1202 kmax= 107 k_gmin=  80 rho(E,k)=-0.634 | kmin= 5 a=2.12 n_t=146 p_CSN=0.257 | TPL(R=-4.09,p=0.00212) LN(R=-3.19,p=0.09) SE(R=-3.52,p=0.0765) AIC=TPL
+  N120_uniform     LCC= 204 E_all= 1201 E_lcc= 1201 kmax= 109 k_gmin=  81 rho(E,k)=-0.686 | kmin= 5 a=2.08 n_t=137 p_CSN=0.027 | TPL(R=-4.18,p=0.00191) LN(R=-3.36,p=0.0774) SE(R=-3.66,p=0.0643) AIC=TPL
+  N132_deep        LCC= 722 E_all= 4585 E_lcc= 4585 kmax= 497 k_gmin= 497 rho(E,k)=-0.633 | kmin=11 a=2.32 n_t=182 p_CSN=0.806 | TPL(R=-0.20,p=0.265) LN(R=-0.00,p=0.993) SE(R=+2.44,p=0.259) AIC=PL
+  N132_funnel      LCC= 518 E_all= 2442 E_lcc= 2440 kmax= 325 k_gmin= 325 rho(E,k)=-0.657 | kmin= 5 a=2.33 n_t=284 p_CSN=0.847 | TPL(R=-0.17,p=0.277) LN(R=-0.06,p=0.842) SE(R=+4.09,p=0.212) AIC=PL
+  N132_irc         LCC= 470 E_all= 2187 E_lcc= 2187 kmax= 265 k_gmin= 265 rho(E,k)=-0.661 | kmin= 7 a=2.43 n_t=174 p_CSN=0.957 | TPL(R=-0.07,p=0.355) LN(R=+0.06,p=0.769) SE(R=+3.11,p=0.165) AIC=PL
+  N132_mixed       LCC= 474 E_all= 2026 E_lcc= 2025 kmax= 264 k_gmin= 264 rho(E,k)=-0.659 | kmin= 6 a=2.40 n_t=183 p_CSN=0.646 | TPL(R=-0.05,p=0.38) LN(R=+0.12,p=0.559) SE(R=+4.16,p=0.0861) AIC=PL
+  N132_uniform     LCC= 548 E_all= 2918 E_lcc= 2918 kmax= 362 k_gmin= 362 rho(E,k)=-0.634 | kmin= 6 a=2.35 n_t=278 p_CSN=0.583 | TPL(R=-0.15,p=0.291) LN(R=-0.05,p=0.86) SE(R=+3.88,p=0.218) AIC=PL
+  N135_uniform     LCC= 398 E_all= 1546 E_lcc= 1545 kmax= 259 k_gmin= 259 rho(E,k)=-0.633 | kmin= 5 a=2.49 n_t=192 p_CSN=0.437 | TPL(R=-0.00,p=0.485) LN(R=+0.25,p=0.239) SE(R=+6.10,p=0.0267) AIC=PL
+  N138_funnel      LCC= 716 E_all= 2428 E_lcc= 2427 kmax= 527 k_gmin= 527 rho(E,k)=-0.607 | kmin= 6 a=2.61 n_t=221 p_CSN=0.384 | TPL(R=-0.00,p=0.499) LN(R=+0.36,p=0.246) SE(R=+7.82,p=0.0569) AIC=PL
+  N138_irc         LCC= 685 E_all= 2326 E_lcc= 2326 kmax= 517 k_gmin= 517 rho(E,k)=-0.620 | kmin= 5 a=2.53 n_t=276 p_CSN=0.665 | TPL(R=-0.00,p=0.497) LN(R=+0.13,p=0.68) SE(R=+6.24,p=0.169) AIC=PL
+  N138_uniform     LCC= 931 E_all= 4105 E_lcc= 4102 kmax= 765 k_gmin= 765 rho(E,k)=-0.632 | kmin= 6 a=2.52 n_t=394 p_CSN=0.575 | TPL(R=-0.00,p=0.496) LN(R=+0.31,p=0.437) SE(R=+10.00,p=0.0601) AIC=PL
+  N144_uniform     LCC= 865 E_all= 3911 E_lcc= 3911 kmax= 473 k_gmin= 473 rho(E,k)=-0.602 | kmin=12 a=2.25 n_t=105 p_CSN=0.889 | TPL(R=-0.14,p=0.299) LN(R=+0.01,p=0.973) SE(R=+1.52,p=0.321) AIC=PL
+  N150_uniform     LCC=2003 E_all= 7238 E_lcc= 7226 kmax= 491 k_gmin= 230 rho(E,k)=-0.628 | kmin= 4 a=2.26 n_t=973 p_CSN=0.081 | TPL(R=-0.80,p=0.103) LN(R=-0.15,p=0.743) SE(R=+15.54,p=0.0116) AIC=PL
 
 [Suite 5] Synthetic Calibration Test (True PL vs Curved Lognormal)
-  True PL(a=2.35, n=800): a_hat=2.320 p_CSN=0.630 best_AIC=PL PASS=True
+  True PL(a=2.35, n=800): a_hat=2.320 p_CSN=0.652 best_AIC=PL PASS=True
   True LN(n=800):         LN_R=-8.53 p=0.00923 best_AIC=TPL PASS=True
-
-Wrote verification summary to all_data/verification_summary.json
 
 ========================================================================
 VERIFICATION RESULT: ALL SUITES PASSED
