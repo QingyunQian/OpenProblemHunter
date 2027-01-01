@@ -1,0 +1,16 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 check_readout.py using the Python standard library with assertions enabled. These exact bounds use designed probabilities.
+
+baseline 3/5 drift 0 gain interval -1/20 13/100
+baseline 83/130 drift 0 gain interval 0 36/325
+baseline 17/25 drift 0 gain interval 27/500 9/100
+baseline 17/25 drift 1/20 gain interval 13/500 1/10
+baseline 17/25 drift 27/280 gain interval 0 1/10
+baseline 17/25 drift 1/10 gain interval -1/500 1/10
+exact primal and dual agree
+
+Proof checks
+
+I checked the multiplier sign against the fixed-score equality and the polygon extrema against the two decision kernels. An exact rational program independently compares the primal and dual endpoints for six baseline and tolerance pairs. I checked the simultaneous penalty on both signed laws and differentiated the finite-latency signal-to-noise ratio using stationary prestimulus variance.

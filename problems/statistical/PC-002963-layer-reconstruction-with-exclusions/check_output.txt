@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the lower-triangular change of basis and the transverse collar at its boundary. The safe patch must be possible under every exterior. At the second step the reflected slab of width two is what removes the unknown negative layer. In the singular case the conditional projection uses squared vertical weights so that the extra forward neighbor contributes a visible ratio. The contraction uses a supremum over all finite products.
