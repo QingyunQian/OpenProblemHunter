@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked complemented masks, SU(2) commutator order, unit-norm rounding and phase optimization. The fixed-input lower bound is summed only over disjoint address pairs.
