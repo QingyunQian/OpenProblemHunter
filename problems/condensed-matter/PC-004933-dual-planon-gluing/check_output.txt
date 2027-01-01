@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked translation annihilators over composite coefficient rings, finite-index gluing, both directions of the planar image equality and the reversal in the excitation presentation.

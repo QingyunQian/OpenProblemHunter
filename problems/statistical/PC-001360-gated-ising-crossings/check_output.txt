@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the slow-environment cubic, absolute error for non-frozen cells, the finite-temperature redraw error, and the balance preimage count including parity.
