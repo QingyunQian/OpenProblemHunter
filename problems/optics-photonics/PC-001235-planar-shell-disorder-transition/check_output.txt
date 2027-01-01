@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the splitter isometry, the C(k) transfer identity with a positive shear and the angular average 1/8. The harmonics avoid resonance throughout the interval. The angular sums give an error negligible compared with cumulative variance even at equality. Rank-one averaging uses a tail independent of the first detuning. The most contracting lines converge with stretched-exponentially small tails on the growing side. The transition location is conditional on the shell law.

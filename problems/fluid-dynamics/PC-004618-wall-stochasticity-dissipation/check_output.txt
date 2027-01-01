@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For δ=ν the two collar costs in the relative energy inequality are proportional to √Dν and Dν. For δ=ν^{4/5}, dissipation o(ν^{3/5}) makes both o(ν^{2/5}), contradicting the nonzero Euler trace. The odd sine grid has spacing 2√ν and the height-averaged derivative norm has the Parseval factor 1/2. The shear force is independent of viscosity.

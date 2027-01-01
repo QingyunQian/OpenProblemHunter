@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+After conditioning on an accepted row, shared absent edges survive resampling with probability (1−p/2)^m. A second estimate uses both exclusive sets and gives a geometric tail in their total size. The two noise steps compose at 2p−p². The substituted p bounds both the perturbation cost and the smoothed overlap by the displayed order without applying a degree bound after thresholding.
