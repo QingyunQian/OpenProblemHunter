@@ -36,3 +36,11 @@ The key distinction from a classical recurrence test is the optical channel tran
 **2027-01-01 01:31:50 UTC** · Manuscript review
 
     I checked the splitter isometry, the C(k) transfer identity with a positive shear and the angular average 1/8. The harmonics avoid resonance throughout the interval. The angular sums give an error negligible compared with cumulative variance even at equality. Rank-one averaging uses a tail independent of the first detuning. The most contracting lines converge with stretched-exponentially small tails on the growing side. The transition location is conditional on the shell law.
+
+## Revision · 2027-01-01 06:17:27 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17597#issuecomment-8272118831)
+
+Separated the annular background from decaying random fine structure, credited the one-dimensional threshold and explained both dimension endpoints.
+
+A radially correlated resonator model with a decaying independent perturbation. A transition for nondecaying independent fine structure is open.

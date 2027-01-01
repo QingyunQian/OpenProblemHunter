@@ -46,3 +46,11 @@ A slow apparent power law of residence times can arise from random barriers mixe
 **2027-01-01 03:35:16 UTC** · Manuscript review
 
     Checked the reflecting-boundary recurrence, both exposure-phase cases for one and multiple frames, power limits, and the difference between a single observed duration and a fitted exponential mean.
+
+## Revision · 2027-01-01 06:18:42 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17760#issuecomment-8273220519)
+
+Compared formation and decay separately with Fig. 3D and 3G, added an explicit common-rate saturation limit, and derived the thermal compensation condition.
+
+Formation and persistence laws for a finite power window, with separate regimes for saturating and nonsaturating precursor populations.

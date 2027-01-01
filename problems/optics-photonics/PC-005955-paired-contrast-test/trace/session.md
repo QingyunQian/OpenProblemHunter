@@ -42,3 +42,11 @@ For the four spectral intensities, log odds split into an even emitter factor an
 **2027-01-01 03:19:29 UTC** · Manuscript review
 
     Checked which opposite end contaminates each spectrum, the round-trip denominator, monotonicity at fixed contrast, and the zero-return mirror limit. No unreported line intensities were used.
+
+## Revision · 2027-01-01 06:18:43 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17741#issuecomment-8273203151)
+
+Read both panels of Fig. S5, propagated explicit resolution brackets and added a coherent amplitude fit violating the incoherent minimum. Distinguished the histogram information from signed dot pairs.
+
+Graphical four-peak and histogram comparison for W1, with coherent and incoherent alternatives and explicitly conditional uncertainty bounds.

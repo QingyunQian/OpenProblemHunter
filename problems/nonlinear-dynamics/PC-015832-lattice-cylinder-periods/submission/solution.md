@@ -1,4 +1,4 @@
-# PC-15832 · Disjoint directions on every lattice surface and its finite translation covers
+# PC-15832 · Mutually singular directional spectral types on lattice surfaces and their finite translation covers
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,11 +6,15 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-The paired flow is uniquely ergodic for almost every pair on each of these surfaces. The separate mean-zero maximal spectral types are mutually singular and each is singular to Lebesgue measure. The result uses a mean square bound for unit-width counts of cylinder periods on an individual lattice orbit.
+I prove mutual singularity of directional maximal spectral types on the mean-zero subspace for almost every pair, and singularity against Lebesgue measure, for a lattice surface and its finite translation covers. Disjointness and product unique ergodicity on lattice surfaces were already addressed by Burrin and Fairchild with Chaika. I make no priority claim for these consequences.
 
 The posted second question concerns Lebesgue singularity for observables on the product. Mutual singularity between the factors alone does not settle that question. I do not settle arbitrary surfaces.
 
-## A fixed-surface disjointness theorem
+## Spectral formulation and relation to the earlier disjointness criterion
+
+For the non-arithmetic lattice base, Theorem A.7 and Corollary A.8 already apply. Remark A.14 explains how to remove the weak-mixing requirement and explicitly discusses arbitrary branched covers of a torus. For an arbitrary finite cover of a non-arithmetic base, A.7 also needs its cylinder-holonomy isolation hypothesis. It is not enough to cite weak mixing of a base flow. A lifted cylinder has waist vector an integer multiple, bounded by the covering degree, of a base waist: cut the base cylinder along leaves through the branch values, then use the finite sheet permutation on each remaining strip. The isolation assertion for one set of lengths by itself need not control near coincidences between **different multiples**. Thus A.7 plus the remark alone do not automatically check every hypothesis for this larger class. I give a direct argument using simultaneous multiples below and claim the spectral conclusion, without claiming priority for disjointness of such covers.
+
+In fact the additional input can be obtained **from the same paper**. Use the finite-union argument of Theorem 11.2 (its proof applies to fixed rescalings of finitely many parabolic orbits). Waists on the base form such a union by the finite cusp and cylinder decompositions. Include all multipliers through the degree. The number of distinct close pairs up to radius R is bounded in upper density after division by R squared by a constant times the squared closeness parameter. Passing to the subset of actual lifted waists cannot increase this count. Its size still grows at least quadratically, since a generic leaf of each base cylinder avoids the finitely many branch points, closes upstairs in at most the degree many turns, and the multiplicity of base vectors producing one lifted vector is bounded by the degree. This verifies the isolation hypothesis. Hence A.7 with the Section 11 estimate supplies the disjointness route when almost-everywhere weak mixing holds, and A.14 describes the modification without that hypothesis. This route does not by itself prove the maximal spectral-type conclusion.
 
 Suppose $X$ is a lattice translation surface or a finite translation cover of one. Arbitrary finite branching over regular points is allowed. Then for Lebesgue-a.e. pair $(\theta,\phi)$ the simultaneous unit-speed flow on $X^2$ has only product area as invariant probability on the regular phase space. Moreover the two single-flow spectral types on $L^2_0$ are mutually singular, and each is singular relative to Lebesgue measure.
 
@@ -83,10 +87,12 @@ The conclusion concerns both directional spectra, as suggested by the disjointne
 
 ## Sources
 
+- [Burrin and Fairchild with Chaika, Theorem 1.4, Theorem A.7, Corollary A.8 and Remark A.14](https://arxiv.org/abs/2211.14621)
+
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-015832/)
 
 [Official PC-015832](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/6aaef94184e3d24930ca7bfbc33a21c2889f1af2/data/commons/p/791.json) · [Chaika and Forni, Question 1.5 and Theorem 1.3](https://arxiv.org/pdf/2003.00890) · [Chaika and Hubert](https://arxiv.org/pdf/1510.05955) · [Burrin, Nevo, Rühr and Weiss, §§2–5](https://arxiv.org/pdf/1905.01493) · [Smillie and Weiss](https://www.math.tau.ac.il/~barakw/papers/nst.pdf)
 
 ## Prior work on this problem
 
-Chaika and Hubert obtain disjointness with a typical-surface quantifier, and note the torus cover case. Chaika and Forni exclude common eigenvalues for almost every pair on every fixed surface. I use the Eisenstein estimates of Burrin, Nevo, Rühr and Weiss to handle arbitrary fixed lattice surfaces without averaging their shapes. The simultaneous-multiples argument also treats common continuous spectrum. No matching Commons submission was found.
+[Burrin and Fairchild, appendix by Chaika](https://arxiv.org/abs/2211.14621), Theorem 1.4 and Corollary A.8, give almost-every-pair disjointness and the product conclusion on non-arithmetic Veech surfaces. Remark A.14 discusses arithmetic surfaces and all branched torus covers. The strengthening sought here concerns maximal spectral types including continuous spectrum. A joining obstruction by itself need not give their mutual singularity.

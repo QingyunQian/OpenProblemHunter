@@ -1,6 +1,7 @@
-No checking program for this problem (expert review).
-No executable verification or numerical output is claimed.
+Supplementary remote CPU output from python3 digitized.py. Columns are left and right contrasts, magnitude difference, source ratio, D, incoherent minimum and example coherent power. Rows give center, lower and upper envelopes. No official checker.
 
-Proof checks
-
-Checked which opposite end contaminates each spectrum, the round-trip denominator, monotonicity at fixed contrast, and the zero-return mirror limit. No unreported line intensities were used.
+0.923077 -0.562500 0.360577 2.645751 0.808596 0.242718 0.135503
+0.886792 -0.587302 0.299491 2.081666 0.763413 0.203169 0.091669
+0.960784 -0.538462 0.422323 3.872983 0.865478 0.281690 0.193966
+total; above 0.2, 0.3 and 0.5 (lower edge inclusive) 102 36 15 6
+bin envelope for mean 0.15147058823529413 0.20147058823529412

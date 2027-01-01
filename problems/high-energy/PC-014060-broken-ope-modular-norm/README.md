@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-I identify a sufficient condition involving only local distinguishability of the broken and symmetric vacua. Vacuum modular half-period reflection converts the order-two dual norm into the CFT radial norm. This gives a summed bound on all scalar condensates including degeneracies, rules out a flat remainder, and supplies a uniform interchange test for approximating states.
+The finite-norm criterion for all-distance OPE convergence, including the free scalar check, is already in arXiv:2406.02679, Sections 1 and 2.2. On the tested words my order-two bound is its Hilbert-space dual. I give a local algebra formulation, a degeneracy-summed bound, and a quantitative test for exchanging limits of preparations with the expansion.
 
 Local normality and finite stress normalization do not by this argument imply finite sandwiched order-two divergence. I do not prove that extra hypothesis for general interacting moduli vacua, or use divergence of the norm as a counterexample.
 
@@ -18,6 +18,8 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Sources
 
+- [State at infinity and OPE convergence, Eqs. (2.15)–(2.18)](https://arxiv.org/abs/2406.02679)
+
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-014060/)
 
 - [Official PC-014060 record](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/6aaef94184e3d24930ca7bfbc33a21c2889f1af2/data/commons/p/703.json), [moduli-space example](https://arxiv.org/abs/2406.02679), [Coulomb branch, Sec. 7](https://arxiv.org/abs/2405.19043).
@@ -25,4 +27,4 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Prior work on this problem
 
-Perturbative examples and planar Coulomb-branch calculations establish particular checks. The modular geometry, ordinary vacuum OPE theorem and order-two duality are established separately. I connect them to control both absolute convergence and identification with the broken-state answer, with an explicit error for the limit of preparations. I found no earlier PC-14060 issue solution.
+[Moduli Spaces in CFT, §§1, 2.2](https://arxiv.org/abs/2406.02679) gives the state-at-infinity criterion in (2.15)–(2.18) and checks the free scalar. My order-two formulation on the word span is equivalent to a bounded representing vector there. The added results are the local algebra extension test and the control of the preparation limit described above.

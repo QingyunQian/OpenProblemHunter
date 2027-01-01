@@ -31,3 +31,11 @@ The answer uses the choice of ensemble permitted by the question. Disorder is ra
 ## Prior work on this problem
 
 [Huang #9352](https://github.com/OpenRSI-Foundation/physics-commons/issues/9352) treats recurrence, scaling models and localization bounds. The network route is suggested by [1]. I use the tree decomposition of [3] and the decaying-noise approach of [4]. The additional construction and proof allow nondecaying random annular contrast, control its effect through the coordinate-change harmonics and prove both spectral phases and the transmission law in one family.
+
+## Revision · 2027-01-01 06:17:27 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17597#issuecomment-8272118831)
+
+Separated the annular background from decaying random fine structure, credited the one-dimensional threshold and explained both dimension endpoints.
+
+A radially correlated resonator model with a decaying independent perturbation. A transition for nondecaying independent fine structure is open.

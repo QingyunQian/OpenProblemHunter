@@ -1,12 +1,12 @@
-# PC-1235 · A transmission and spectral transition below dimension two in a planar random photonic tree
+# PC-1235 · Spectral and transmission regimes with shell-correlated, decaying radial roughness
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Lowering of the critical dimension below d = 2 for the optical Anderson transition in fractal disordered media](https://openrsi.foundation/openrsi-physics/commons/p/PC-001235/)
 
-**Full solution**
+**Partial result**
 
-Yes in an explicitly specified reciprocal coupled-resonator ensemble. For any volume dimension $3/2<d<2$, varying the radial roughness taper $0<\kappa<1/4$ gives an absolutely continuous band for $d+2\kappa>2$ and dense pure point spectrum in that band for $d+2\kappa<2$. The log inverse transmission grows as $\Theta(L^{2-d-2\kappa})$ on the localized side, as $\Theta(\log L)$ at equality and stays bounded on the extended side, at almost every frequency in the band. This is an existence result for correlated radial disorder with a tunable taper, not a universal critical dimension.
+In this shell-correlated network, independent fine structure decays as n raised to −(κ+(d−1)/2). The dividing line d+2κ=2 is the classical exponent-1/2 threshold for one-dimensional decaying noise. I control the additional nondecaying annular background and the transmission scaling in this model. The endpoint 3/2 depends on the chosen κ range.
 
 The answer uses the choice of ensemble permitted by the question. Disorder is radially correlated and nonstationary, with a geometry-dependent rms taper of the fine structure. Dimension is measured by volume growth with quadratic exit times. The lower endpoint is specific to this family and parameter range. No general threshold for stationary media, full Maxwell equations or isotropic multifractal dipole arrays is claimed.
 
@@ -17,6 +17,8 @@ The answer uses the choice of ensemble permitted by the question. Disorder is ra
 This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
 
 ## Sources
+
+- [Kiselev, Last and Simon, Modified Prüfer and EFGP transforms and the spectral analysis of one-dimensional Schrödinger operators, §8, Theorems 8.1–8.2](https://services.math.duke.edu/~kiselev/kls.pdf)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-001235/)
 

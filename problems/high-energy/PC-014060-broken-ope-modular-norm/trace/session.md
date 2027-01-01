@@ -48,3 +48,11 @@ On the time-zero section of a vacuum double cone the modular reflection acts by 
 **2027-01-01 01:49:11 UTC** · Manuscript review
 
     The type-I norm uses the quarter powers on both sides and its dual uses the opposite powers. Multiplying the scalar insertion by R to its dimension normalizes it against the radial conjugate. The full radial tail contracts by (S/R)^D before applying the broken-state functional. Truncation precedes the large-charge limit. The indispensable domain and boundedness assumptions remain explicit.
+
+## Revision · 2027-01-01 06:17:26 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17684#issuecomment-8272521104)
+
+Attributed all-distance convergence and the free scalar test, proved the equivalence on the word span, and distinguished the full-algebra requirement.
+
+Local modular formulation and quantitative bounds for preparation limits under the required domain and dual-norm assumptions.

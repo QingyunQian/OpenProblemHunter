@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-A reversible precursor ladder explains why the power slope can be multiplied without a single four-electronvolt thermal jump. A light-stabilized mixture gives an exact thresholded-frame duration law. Under comparable excitation, the short and long events rule out a single common 50 ms exponential as an explanation of frequent multi-second events. I derive a cross-cadence test and distinguish brightness response from lifetime.
+A reversible precursor ladder can multiply a formation slope at low occupancy. To accommodate Lin et al. Fig. 3D and 3G a shared saturated initiation step or exhaustion of available sites is needed if the elementary activation law keeps rising. Strong unsaturated light stabilization at fixed temperature would predict a decrease in decay rate contrary to their trend. I derive the conditions for distinct formation and escape responses.
 
 The reported time scales come from different acquisitions. The proposed state rates are conditional estimates and falsifiable scales, not fitted microscopic barriers. I do not infer a unique material mechanism or a common lifetime distribution across the experiments.
 
@@ -27,7 +27,15 @@ k(E,P)=\nu_0 e^{-E/(k_BT(P))}
 $$
 This is averaging of **rates** in the fast-exchange limit. At constant temperature the mean rises and saturates by a factor $e^{B/(k_BT)}$. If heating continues indefinitely no such saturation follows. A power interruption should remove the stabilization on the exchange time and then expose the bare decay. The optical intensity can have its own first-order response to switching. For instance a 10–90 percent edge of 70 microseconds would correspond to a response time $70/\log 9$ microseconds under that convention. The published rise statistic need not use that convention. Do not assign that edge directly to the escape barrier.
 
-## Quantitative scales and broad durations
+## Which power range can support these rates?
+
+Lin et al., Fig. 3D and 3G, show flare formation tracking the saturating picocavity rate, with decay roughly flat or rising weakly. The unsaturated exponential ladder with power-independent reverse rate cannot have a high-power plateau: it crosses over to $u/m$. One consistent limit uses a shared fluctuating site that creates candidates at a saturating rate $J(P)$. A power-independent fraction $f_0$ of completed attempts become flares and the rest picocavities. Then the measured start rates are $f_0 J$ and $(1-f_0)J$ after a common dead-time correction, with fixed ratio $f_0/(1-f_0)$. For instance a ladder followed by an unavailable time with approximately constant mean $\tau$ gives $J=(T_0+\tau)^{-1}$. A distinct bottleneck is not identified by proportionality alone. The multiplied apparent slope proposed for the Carnegie regime requires $u/v\ll1$ and $T_0\gg\tau$ within its fit range. That slope cannot be extrapolated across the Lin plateau.
+
+For escape write $A=e^{-B/(k_BT)}$, $H=1-f+fA$. The derivative is
+$$
+ \partial_P\log k=\frac{T'}{k_BT^2}\left(E+\frac{fAB}{H}\right)-\frac{f'(1-A)}{H}.
+$$
+The negative term must be unresolved or offset by the first term in Lin's regime. This permits weak binding, saturation well beyond the binding crossover with $1-f\ll A$, or independently measurable heating. A large decrease of decay rate at constant temperature requires an appreciable change in $H$ over the observation range. Hence a strong stabilization interpretation of longer events elsewhere requires a different parameter window and cannot be read from the Lin data.
 
 For illustration at 300 K, $\nu_0=10^{12}$ per second, the effective barrier $k_BT\log(\nu_0\tau)$ at mean times 0.2 ms, 50 ms and 5 s is approximately 0.49, 0.64 and 0.76 eV respectively. These are inverse rate scales. Treating a single observed span as a population mean would be unjustified. A 250-fold stabilization at fixed temperature would require $B=k_BT\log250$, about 0.14 eV. At a common rate of 20 per second a duration above 5 s has probability $e^{-100}$. Even a million independent starts would give probability at most $10^6 e^{-100}$ of one such event. Different optical conditions or heterogeneous rates matter.
 
@@ -54,6 +62,8 @@ For a rate mixture integrate these tails **before** dividing by detection probab
 A direct test is to infer parameters from fast data at several powers, then rebin those same photon streams to 10 ms using the measured threshold and predict both missing starts and the full run-length histogram. Compare with independent cavities, separating within-cavity rate mixtures from between-cavity variation. The 50 ms trend in [Carnegie et al., Fig. 4](https://doi.org/10.1038/s41467-019-14150-w) and the [fast observations](https://doi.org/10.1073/pnas.1920091117) motivate the different scales. They are not matched rebinning data.
 
 ## Sources
+
+- [Lin et al., Science Advances 8, eabp9285 (2022), Fig. 3D and 3G](https://doi.org/10.1126/sciadv.abp9285)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-009689/)
 

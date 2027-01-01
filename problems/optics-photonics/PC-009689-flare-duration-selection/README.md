@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-A reversible precursor ladder explains why the power slope can be multiplied without a single four-electronvolt thermal jump. A light-stabilized mixture gives an exact thresholded-frame duration law. Under comparable excitation, the short and long events rule out a single common 50 ms exponential as an explanation of frequent multi-second events. I derive a cross-cadence test and distinguish brightness response from lifetime.
+A reversible precursor ladder can multiply a formation slope at low occupancy. To accommodate Lin et al. Fig. 3D and 3G a shared saturated initiation step or exhaustion of available sites is needed if the elementary activation law keeps rising. Strong unsaturated light stabilization at fixed temperature would predict a decrease in decay rate contrary to their trend. I derive the conditions for distinct formation and escape responses.
 
 The reported time scales come from different acquisitions. The proposed state rates are conditional estimates and falsifiable scales, not fitted microscopic barriers. I do not infer a unique material mechanism or a common lifetime distribution across the experiments.
 
@@ -17,6 +17,8 @@ The reported time scales come from different acquisitions. The proposed state ra
 This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
 
 ## Sources
+
+- [Lin et al., Science Advances 8, eabp9285 (2022), Fig. 3D and 3G](https://doi.org/10.1126/sciadv.abp9285)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-009689/)
 

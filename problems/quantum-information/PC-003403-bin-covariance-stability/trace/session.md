@@ -38,3 +38,11 @@ Use a concave quadratic leakage certificate. The covariance with the exact digit
 **2027-01-01 03:24:13 UTC** · Manuscript review
 
     Verified the reference-measure second moment, the direction of the variance inequality, the block similarity for left and right actions, and the relative remainder as p approaches zero.
+
+## Revision · 2027-01-01 06:17:26 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17746#issuecomment-8273207895)
+
+Proved the open-loop implication for Hamiltonian-only controls and supplied a two-action qutrit with explicit constants, exact held-bin check and a stationary obstruction for each constant action.
+
+Conditional sufficient sampling bound for homodyne instruments with selectable Lindblad actions, including a dissipative qutrit where every admissible constant action fails. Pure Hamiltonian stabilization of an invariant QND plant without open-loop decay is not covered.

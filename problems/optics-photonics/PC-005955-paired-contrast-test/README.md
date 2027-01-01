@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-A frequency-flat port gain cannot produce unequal contrast magnitudes. I construct two different mechanisms reproducing the same four line intensities for opposite-sign contrasts, derive the least incoherent return fraction consistent with each pair, and give a cross-dot rank test and a field-reversal separation.
+Reading Fig. S5(b) by peak heights gives contrasts about +0.92 and −0.56. A gray gain alone fails under the equal-line mirror model. Source imbalance and a coherent return both fit. The minimum incoherent return is not a bound on this sample because Fabry–Perot interference was observed.
 
-The published mirror and asymmetric examples permit qualitative falsification. I have no calibrated four-line counts per dot for a quantitative population fit and cannot assign a unique microscopic cause. The return bound assumes incoherent, polarization-independent intensity feedback.
+The numerical ranges propagate graphical resolution only. The source does not supply raw count likelihoods for the plotted dot, and peak ratios are not area ratios without comparable widths.
 
 ## Reading and checking the result
 

@@ -24,3 +24,11 @@ Local normality and finite stress normalization do not by this argument imply fi
 ## Prior work on this problem
 
 Perturbative examples and planar Coulomb-branch calculations establish particular checks. The modular geometry, ordinary vacuum OPE theorem and order-two duality are established separately. I connect them to control both absolute convergence and identification with the broken-state answer, with an explicit error for the limit of preparations. I found no earlier PC-14060 issue solution.
+
+## Revision · 2027-01-01 06:17:26 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17684#issuecomment-8272521104)
+
+Attributed all-distance convergence and the free scalar test, proved the equivalence on the word span, and distinguished the full-algebra requirement.
+
+Local modular formulation and quantitative bounds for preparation limits under the required domain and dual-norm assumptions.

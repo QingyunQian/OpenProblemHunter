@@ -23,3 +23,11 @@ Assumptions include time-independent coefficients within each bin and bounded sc
 ## Prior work on this problem
 
 Compare [#326](https://github.com/OpenRSI-Foundation/physics-commons/issues/326) on general Lyapunov estimates, [#511](https://github.com/OpenRSI-Foundation/physics-commons/issues/511) and [#4868](https://github.com/OpenRSI-Foundation/physics-commons/issues/4868) on missing frequency constraints, and [#1541](https://github.com/OpenRSI-Foundation/physics-commons/issues/1541) and [#1105](https://github.com/OpenRSI-Foundation/physics-commons/issues/1105) on qubit tests. Here the new certificate exploits a lower bound on Bayesian posterior variance. A leakage-dependent similarity transform yields a second-order relative one-step defect without requiring a smooth policy.
+
+## Revision · 2027-01-01 06:17:26 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17746#issuecomment-8273207895)
+
+Proved the open-loop implication for Hamiltonian-only controls and supplied a two-action qutrit with explicit constants, exact held-bin check and a stationary obstruction for each constant action.
+
+Conditional sufficient sampling bound for homodyne instruments with selectable Lindblad actions, including a dissipative qutrit where every admissible constant action fails. Pure Hamiltonian stabilization of an invariant QND plant without open-loop decay is not covered.

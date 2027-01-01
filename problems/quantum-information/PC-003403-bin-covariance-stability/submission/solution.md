@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Sampled-data closed-loop stability bounds for finite-bin quantum instrument feedback](https://openrsi.foundation/openrsi-physics/commons/p/PC-003403/)
 
-**Full solution**
+**Partial result**
 
-For finite-dimensional homodyne instruments with zero-order hold and a concave quadratic leakage Lyapunov function, I give a deterministic two-moment test and an explicit maximum period with O(Δ) rate loss. A block scaling makes the error relative all the way to the target subspace. The method allows measurable, discontinuous policy selection and accounts for information retained in integrated currents.
+A two-moment certificate for a concave leakage function gives an explicit sampling period with linear rate loss under the relative scaling hypotheses. A switched qutrit has two allowed decay actions, neither of which stabilizes all inputs on its own. It satisfies the bound with K=4, J=2 and λ=1/6.
 
 Assumptions include time-independent coefficients within each bin and bounded scaled generators for the relative guarantee. Without target compatibility the same method yields a practical bound. The constants are sufficient and conservative.
 
@@ -75,6 +75,14 @@ $$
 E p_n\le e^{-(\lambda-Ch)nh}V(p_0)\qquad(0<h<h_{\max}).
 $$
 Markov and summability also give almost sure convergence at sample times. The between-sample mean is bounded by the last sample mean times $1+2eKh$ by the held semigroup estimate. This controls physical mean leakage even when only digitized data are available.
+
+## Scope and a switched example
+
+There is an important limitation for Hamiltonian actuation alone. On states supported in $Q$, $b_i=0$ and the Hamiltonian part of $a$ vanishes. The certificate therefore implies $a\le-\lambda/(1-c)$ on those states even with control off. If the uncontrolled target subspace is invariant, $L_0^\dagger Q$ has zero $PP$ and cross blocks: $0\le S_t^\dagger Q\le I$ and its compression to $P$ is zero, so its cross blocks vanish before differentiation. Consequently $L_0^\dagger Q\le-\lambda Q/(1-c)$. This excludes stabilization created solely by a Hamiltonian on a nonattracting invariant QND plant.
+
+For an explicit different actuator take a qutrit with target $|0\rangle$, homodyne coupling $C_1=P=|0\rangle\langle0|$ and no Hamiltonian. The **only** two actions add one unmonitored jump $R_j=|0\rangle\langle j|$ for $j=1$ or 2 at unit rate. No simultaneous drive is available. Each constant action leaves the other excited eigenstate stationary. Choose the larger current posterior population, breaking ties toward 1. Then $a=-\rho_{jj}\le-p/2$. With $c=1/2$ we have $V'\ge1/2$ and $V\le3p/2$, giving $\lambda=1/6$ even without the covariance improvement. The two loss anticommutators are unchanged by the scaling and the selected jump term is multiplied by $p$ since $D R_jD^{-1}=\sqrt p R_j$. Thus each dissipator has induced norm at most 2 and $K=4,J=2$ suffice. Both actions preserve $P$. The formula gives $C=264e+72$ and $h_{\max}=1/[6(264e+72)]$.
+
+In fact the selected level drains by $1-e^{-h}$ in conditional mean during a hold, so $E[p'\mid\rho]\le(1+e^{-h})p/2$ at every finite $h$. This stronger independent check also illustrates conservatism. It proves failure of each fixed action, not necessity of measurement compared with all time-dependent open-loop schedules.
 
 ## Disturbance and applicability
 

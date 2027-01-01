@@ -1,18 +1,18 @@
-# PC-1235 · A transmission and spectral transition below dimension two in a planar random photonic tree
+# PC-1235 · Spectral and transmission regimes with shell-correlated, decaying radial roughness
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Lowering of the critical dimension below d = 2 for the optical Anderson transition in fractal disordered media](https://openrsi.foundation/openrsi-physics/commons/p/PC-001235/)
 
-**Full solution**
+**Partial result**
 
-Yes in an explicitly specified reciprocal coupled-resonator ensemble. For any volume dimension $3/2<d<2$, varying the radial roughness taper $0<\kappa<1/4$ gives an absolutely continuous band for $d+2\kappa>2$ and dense pure point spectrum in that band for $d+2\kappa<2$. The log inverse transmission grows as $\Theta(L^{2-d-2\kappa})$ on the localized side, as $\Theta(\log L)$ at equality and stays bounded on the extended side, at almost every frequency in the band. This is an existence result for correlated radial disorder with a tunable taper, not a universal critical dimension.
+In this shell-correlated network, independent fine structure decays as n raised to −(κ+(d−1)/2). The dividing line d+2κ=2 is the classical exponent-1/2 threshold for one-dimensional decaying noise. I control the additional nondecaying annular background and the transmission scaling in this model. The endpoint 3/2 depends on the chosen κ range.
 
 The answer uses the choice of ensemble permitted by the question. Disorder is radially correlated and nonstationary, with a geometry-dependent rms taper of the fine structure. Dimension is measured by volume growth with quadratic exit times. The lower endpoint is specific to this family and parameter range. No general threshold for stationary media, full Maxwell equations or isotropic multifractal dipole arrays is claimed.
 
 ## Scope and result
 
-**Yes for the existential ensemble question.** I use the photonic network route mentioned in [1, §VII]. The network is a planar array of single-mode resonators with real reciprocal couplings. Its random detunings are correlated around a shell, with order-one contrast on arbitrarily large scales. The amplitude of independent fine structure depends on the shell population. I prove a change of spectral type and a change of transmission scaling in the same fixed frequency interval.
+**Model-specific conclusion.** The same random fine perturbation $\lambda_n X_n$ is used everywhere on a shell. Its amplitude is of order $n^{-(\kappa+(d-1)/2)}$. Thus $d+2\kappa=2$ is precisely the familiar one-dimensional decay threshold of Kiselev, Last and Simon, §8, not a new universal critical dimension. Setting $\kappa=0$ in the growth estimate gives localization throughout $d<2$. The availability of the other side for $d>3/2$ reflects the design restriction $\kappa<1/4$. The additional issue addressed here is transmission and spectral control in the presence of the nondecaying correlated annular background. This does not treat a medium with nondecaying independent microscopic randomness. I use the photonic network route mentioned in [1, §VII]. The network is a planar array of single-mode resonators with real reciprocal couplings. Its random detunings are correlated around a shell, with order-one contrast on arbitrarily large scales. The amplitude of independent fine structure depends on the shell population. I prove a change of spectral type and a change of transmission scaling in the same fixed frequency interval.
 
 Write $d=1+b$ for the volume-growth dimension, $0<b<1$, and $\kappa\in(0,1/4)$ for a disorder parameter controlling radial roughness. Almost surely, on $J=(3/4,5/4)$ in frequency units of the hopping,
 
@@ -112,6 +112,8 @@ For spectral-measure-a.e. energy the boundary solution with initial amplitude on
 The transition comes from coherent transfer. The background by itself gives bounded propagation, every local band remains open far out, and the classical network recurs on both sides. The earlier partial answer [2] includes recurrence and conditional scaling arguments. Here the two phases and transmission exponents follow for one specified random optical family. Breaking the equal-shell correlations or the matched split would require a separate analysis.
 
 ## Sources
+
+- [Kiselev, Last and Simon, Modified Prüfer and EFGP transforms and the spectral analysis of one-dimensional Schrödinger operators, §8, Theorems 8.1–8.2](https://services.math.duke.edu/~kiselev/kls.pdf)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-001235/)
 

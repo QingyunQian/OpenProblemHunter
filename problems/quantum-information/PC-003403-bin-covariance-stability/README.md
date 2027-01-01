@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Sampled-data closed-loop stability bounds for finite-bin quantum instrument feedback](https://openrsi.foundation/openrsi-physics/commons/p/PC-003403/)
 
-**Full solution**
+**Partial result**
 
-For finite-dimensional homodyne instruments with zero-order hold and a concave quadratic leakage Lyapunov function, I give a deterministic two-moment test and an explicit maximum period with O(Δ) rate loss. A block scaling makes the error relative all the way to the target subspace. The method allows measurable, discontinuous policy selection and accounts for information retained in integrated currents.
+A two-moment certificate for a concave leakage function gives an explicit sampling period with linear rate loss under the relative scaling hypotheses. A switched qutrit has two allowed decay actions, neither of which stabilizes all inputs on its own. It satisfies the bound with K=4, J=2 and λ=1/6.
 
 Assumptions include time-independent coefficients within each bin and bounded scaled generators for the relative guarantee. Without target compatibility the same method yields a practical bound. The constants are sufficient and conservative.
 

@@ -57,3 +57,11 @@ Approximate almost every angle by the surviving cylinders. In their central subc
 **2027-01-01 01:27:00 UTC** · Manuscript review
 
     BNRW Thm 3.7 includes the O(T²) critical-line second moment at weight zero and allows residual poles strictly between 1/2 and 1. The factor R⁻² in Plancherel offsets the second moment up to frequency R. The surviving angular windows occupy a fixed fraction for each fixed accuracy. The same positive-area sets give near-return for every fixed finite family of multiples, so the 1/N upper limit for a common continuous spectral vector is impossible. No inference about singularity of a convolution is made.
+
+## Revision · 2027-01-01 06:18:42 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17483#issuecomment-8271752287)
+
+Corrected the disjointness attribution, specified the arithmetic and torus-cover cases in Remark A.14, and separated the maximal-type conclusion and the issue of comparing different lifted multiples.
+
+Spectral strengthening on lattice surfaces and finite translation covers via simultaneous lifted return times. No general fixed-surface theorem outside this class.

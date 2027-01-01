@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-I identify a sufficient condition involving only local distinguishability of the broken and symmetric vacua. Vacuum modular half-period reflection converts the order-two dual norm into the CFT radial norm. This gives a summed bound on all scalar condensates including degeneracies, rules out a flat remainder, and supplies a uniform interchange test for approximating states.
+The finite-norm criterion for all-distance OPE convergence, including the free scalar check, is already in arXiv:2406.02679, Sections 1 and 2.2. On the tested words my order-two bound is its Hilbert-space dual. I give a local algebra formulation, a degeneracy-summed bound, and a quantitative test for exchanging limits of preparations with the expansion.
 
 Local normality and finite stress normalization do not by this argument imply finite sandwiched order-two divergence. I do not prove that extra hypothesis for general interacting moduli vacua, or use divergence of the norm as a counterexample.
 
@@ -32,6 +32,10 @@ In particular $R^{\Delta_k}O_k(0)$ are orthonormal in this pairing. The function
 $$\sum_{k\ {\rm scalar}} R^{2\Delta_k}|\langle O_k\rangle_v|^2\le C_R^2.$$
 The identity consumes one unit of this bound. Every degeneracy is counted.
 
+## Relation to the finite state at infinity
+
+On the linear span of the words used in the expansion, quotient by the zero-norm subspace and complete in the radial norm just identified. The inequality says exactly that evaluation by the broken state extends continuously to this Hilbert space. Riesz representation supplies a vector of minimal norm equal to the optimal constant. In any orthonormal basis the sum of squared word coefficients is its squared norm by Parseval. Conversely a finite-norm state at infinity restricts to such a functional by Cauchy–Schwarz, with representing vector its projection onto the closed word span. Thus there is no weakening of (2.15)–(2.18) of arXiv:2406.02679 on these words. Requiring the bound on the entire local algebra is additional unless the relevant density and domain statements have been established. The formulation is useful precisely when one controls local preparations before passing to a limiting state.
+
 ## Absolute sum and equality are separate conclusions
 
 Put $r=|x|$, $W=r^{\Delta_i+\Delta_j}O_i(x)O_j(0)$ and choose $r<S<R$. In the conformal vacuum denote its radial norm at $S$ by $B_{ij}(r,S)$. This is the square root of a known, finite, normalized four-point function. The radial primary projection has coefficients $g_{ij}^{k}(r/S)^{\Delta_k}$ on the normalized scalar states. Thus Cauchy–Schwarz with the larger-ball estimate gives
@@ -54,6 +58,8 @@ The unproved step is existence of the required large-ball norms or an adequate b
 
 ## Sources
 
+- [State at infinity and OPE convergence, Eqs. (2.15)–(2.18)](https://arxiv.org/abs/2406.02679)
+
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-014060/)
 
 - [Official PC-014060 record](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/6aaef94184e3d24930ca7bfbc33a21c2889f1af2/data/commons/p/703.json), [moduli-space example](https://arxiv.org/abs/2406.02679), [Coulomb branch, Sec. 7](https://arxiv.org/abs/2405.19043).
@@ -61,4 +67,4 @@ The unproved step is existence of the required large-ball norms or an adequate b
 
 ## Prior work on this problem
 
-Perturbative examples and planar Coulomb-branch calculations establish particular checks. The modular geometry, ordinary vacuum OPE theorem and order-two duality are established separately. I connect them to control both absolute convergence and identification with the broken-state answer, with an explicit error for the limit of preparations. I found no earlier PC-14060 issue solution.
+[Moduli Spaces in CFT, §§1, 2.2](https://arxiv.org/abs/2406.02679) gives the state-at-infinity criterion in (2.15)–(2.18) and checks the free scalar. My order-two formulation on the word span is equivalent to a bounded representing vector there. The added results are the local algebra extension test and the control of the preparation limit described above.

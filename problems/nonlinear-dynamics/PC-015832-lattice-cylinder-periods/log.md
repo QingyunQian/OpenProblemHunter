@@ -23,3 +23,11 @@ The posted second question concerns Lebesgue singularity for observables on the 
 ## Prior work on this problem
 
 Chaika and Hubert obtain disjointness with a typical-surface quantifier, and note the torus cover case. Chaika and Forni exclude common eigenvalues for almost every pair on every fixed surface. I use the Eisenstein estimates of Burrin, Nevo, Rühr and Weiss to handle arbitrary fixed lattice surfaces without averaging their shapes. The simultaneous-multiples argument also treats common continuous spectrum. No matching Commons submission was found.
+
+## Revision · 2027-01-01 06:18:42 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17483#issuecomment-8271752287)
+
+Corrected the disjointness attribution, specified the arithmetic and torus-cover cases in Remark A.14, and separated the maximal-type conclusion and the issue of comparing different lifted multiples.
+
+Spectral strengthening on lattice surfaces and finite translation covers via simultaneous lifted return times. No general fixed-surface theorem outside this class.
