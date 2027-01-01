@@ -10,7 +10,7 @@ The excerpts retain task-specific searches and manuscript events. Search text re
 
 ## Development
 
-The comparison holds the whole compact disturbance fixed while replacing its distant extension. The curvature constraint is balanced first by Cotton–York shear and scalar velocity, then by a radial mass equation in the field collar. A strict causal margin protects the homogeneous computation of both threshold crossings.
+The comparison holds the whole compact disturbance fixed while replacing its distant extension. The curvature constraint is balanced first by Cotton–York shear and scalar velocity, then by a radial mass equation in the field collar. A strict causal margin protects the homogeneous computation of both threshold crossings. The comparison leaves open the effect of contact with the collar or periodic exterior. The result is partial.
 
 ## Contributing session
 
@@ -35,3 +35,7 @@ The comparison holds the whole compact disturbance fixed while replacing its dis
 **2026-12-31 22:35:55 UTC** · Manuscript review
 
     Checked the expanding-sign momentum constraint on the scalar ramp and the mass equation with the radial inverse metric factor. At the smallest initial H the maximal ramp drop is 0.0175 H₀, leaving H_b above 1.03 H₀. At zero anisotropy the scalar velocity is positive even after the finite 60-fold interval. The reparameterized exit has a simple root and the round causal integral is strictly below π/4. The threshold transfers to an entire small congruence of central geodesics in both geometries. None of these arguments asserts a global threshold for an arbitrary profile.
+
+**2027-01-01 00:02:39 UTC** · Review correction
+
+    The compact cell including the compensating collar agrees in both constructions. At fixed curvature the homogeneous equations have no cap angle dependence up to the causally protected exit. Equation (5) therefore describes a curvature threshold only when amplitude is held fixed.

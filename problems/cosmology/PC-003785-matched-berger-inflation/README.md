@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Do periodic boundaries bias simulations of inflation from strongly inhomogeneous data?](https://openrsi.foundation/openrsi-physics/commons/p/PC-003785/)
 
-**Full solution**
+**Partial result**
 
-For a specified smooth plateau with an exit, I construct a two-parameter family of exact Einstein–scalar data on a torus and on an asymptotically expanding homogeneous slice. The matched high-curvature cap is nonspherical and has nonzero shear. Its central volume reaches 60 accelerated e-folds across a genuine amplitude and proper-size threshold. Both boundary shifts are exactly zero. The entire initial causal past of that inflating volume lies in the positive-curvature cap, while the homogeneous exterior by itself fails to inflate for even one e-fold.
+For a specified smooth plateau with an exit, I construct a two-parameter family of exact Einstein–scalar data on a torus and on an asymptotically expanding homogeneous slice. The matched high-curvature cap is nonspherical and has nonzero shear. Its central volume reaches 60 accelerated e-folds across a local amplitude and curvature threshold. The two thresholds agree by finite propagation speed. The entire initial causal past of that inflating volume lies in the positive-curvature cap, while the homogeneous exterior by itself fails to inflate for even one e-fold.
 
-This answers the matched-data question for the stated family and region. The threshold is local in the two control parameters and given by a quadrature and a regular finite-dimensional initial value problem. The result uses causal isolation, a small nonzero anisotropy and a sufficiently narrow smooth end of the plateau. It does not predict the bias for generic small lumps reached by their periodic images or for a whole-slice volume statistic.
+The data coincide on an entire cell including the compensating region. The measured ball remains causally isolated even from this region. The result leaves open a size threshold at fixed curvature and the boundary bias once the exterior can influence inflation. It uses small nonzero anisotropy and a sufficiently narrow smooth end of the plateau.
 
 ## Reading and checking the result
 
@@ -26,4 +26,4 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Prior work on this problem
 
-[Earlier numerical comparison #8440](https://github.com/OpenRSI-Foundation/physics-commons/issues/8440) has an accepted zero-momentum flat-versus-expanding result. Here the comparison is directly between periodic and nonperiodic expanding data, with nonzero momentum and shear. For a different explicit matched family the two threshold shifts and the causal past of the successful region follow analytically. The proposed broader numerical comparisons in that issue are not assumed.
+[Earlier numerical comparison #8440](https://github.com/OpenRSI-Foundation/physics-commons/issues/8440) has an accepted zero-momentum flat-versus-expanding result. Here the comparison is directly between periodic and nonperiodic expanding data, with nonzero momentum and shear. For a different explicit matched family the agreement of the local amplitude and curvature thresholds and the causal past of the successful region follow analytically. The proposed broader numerical comparisons in that issue are not assumed.
