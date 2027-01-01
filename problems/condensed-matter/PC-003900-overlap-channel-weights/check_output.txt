@@ -1,0 +1,13 @@
+No checking program for this problem. Expert review.
+
+The executable inverts both reported skewnesses using polygamma functions, checks positivity of the two-component intensities and produces all shape, skewness and excess predictions. These inputs are published approximate central values.
+
+Remote CPU output from python3 shape.py
+
+nominal alpha skew and excess 0.916998013537057 1.612499539908381
+inferred shapes, effective growth power 0.9992193637265189 2.1965520148761213 1.136367323091696
+floor, bulk coefficient, independent quadrupling skew 0.6001084800099847 0.3991108837165342 0.5295670204579251
+R,shape,skew,excess 2 0.999219363726519 1.1399999999999832 2.401704331857067
+R,shape,skew,excess 4 2.1965520148761213 0.7399999999999987 1.07258284322945
+R,shape,skew,excess 8 6.985882619474532 0.39151019429879347 0.30597174486505957
+R,shape,skew,excess 16 26.143205037868174 0.1974382839050583 0.07795389189589078

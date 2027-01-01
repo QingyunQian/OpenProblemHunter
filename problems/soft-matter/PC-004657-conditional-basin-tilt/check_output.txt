@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Direct summation within each score pattern gives the same total volume at fixed count, so further conditioning on the interacting terminal value does not bias type choices.

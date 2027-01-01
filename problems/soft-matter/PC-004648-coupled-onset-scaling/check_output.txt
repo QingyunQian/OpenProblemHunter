@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the projection by least squares, the derivative cancellation and both endpoint expansions of the matching integral. The constant-ratio comparison verifies that the extra closure carries information beyond the modulus decomposition.
