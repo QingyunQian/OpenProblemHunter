@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Tensoring the two spin lines with the specified half-flux cancels one weight at each pole and leaves O(−n) and O(m). Converting the homogeneous weights to tangent units gives −1 and +1 at the obstructed charts. Each winding pair has the claimed rational degree, including n=1. The proof needs a definite boost weight and a homogeneous transport equation on the covering charts.

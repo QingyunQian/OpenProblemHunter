@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For the two pentagon separations the surviving row products are a permutation of 1, ω and its conjugate divided by four. The hole superposition has squared weights summing to one. Factoring out the global phase leaves row j, column i multiplied by ω^(r_i−r_j), and the proposed correction is its adjoint on the ideal resource. The successful Choi norm uses the maximally mixed input and the pooled match test allows state-dependent acceptance.

@@ -1,0 +1,11 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 anomalies.py. Rational substitutions check the bulk expansion, including nonzero linear anomaly. The separate cyclic sums use complex floating point with absolute tolerance 1e-10.
+
+bulk coefficients and cubic extremum: exact
+charge-resolved cancellation tests 144 maximum absolute residual 4.6271966002906966e-15
+
+Proof checks
+
+The first expansion in the archived input had the B terms one power too low. In the final formula x z² j² and z³ j³/2 are each divided by j, hence the powers of z are two and three. Independent rational substitution checks both coefficients and the pure cubic extremum. Character sums at both poles cancel the identity part separately for each charge in the acyclic examples.
