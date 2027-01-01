@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The uniform sign constraint leaves any three signs independent. Centroid subtraction yields the rank-one term in Q. Two negative signs give squared displacement factor 16/3, and one gives 4. The two CDFs differ by 3/4 between the last two support points. A small continuous positional scatter preserves the gap. The counterexample keeps the matter data and finder fixed.

@@ -1,0 +1,10 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 endwindows.py. This checks the rational estimates used in the contradiction. The operator inequalities and the standard bound pi > 3.14 are inputs.
+
+upper = 230721493/147580000 < 1.565 < 1.57
+
+Proof checks
+
+The two cut bonds give trace speed 8 times the trace norm of D. The four equal leakage probabilities therefore each cost 16 times their common value in the excess trace distance. The momentum pair involution changes sign under reflection about the odd displacement. The onsite frame preserves the leakage bound, and the diagonal frame derivative cancels the diagonal total derivative. The endpoint integral actually gives a slightly smaller secant coefficient than required. Rational arithmetic checks the final estimates independently.

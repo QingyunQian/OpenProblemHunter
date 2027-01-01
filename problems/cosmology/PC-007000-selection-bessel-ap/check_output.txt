@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The top-hat weight has positive sign on both spectral components. The spherical Bessel values at 5π/2 and 3π have opposite quadrupole signs even after the bounded continuum perturbation. In the fit, both mapped endpoints stay inside the continuum, and the two linear angular factors must have the same slope. The true factor is squared because galaxies and selection each contribute one velocity factor.

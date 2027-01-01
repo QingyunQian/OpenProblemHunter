@@ -1,0 +1,18 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Compile and run as indicated at the top of transient.cpp. F0 is one by linearity at the order tested. The last column is the largest absolute deviation from one of the four signed exit-field ratios to (7) at the first grid point at or beyond t_*. The peak uses sampled times in the fast layer only. These numbers are convergence checks and do not certify the asymptotic estimates.
+
+g step peak/(52 A^2/e^2) max_abs_exit_ratio_error
+0.1000 0.040 1.00426972 0.00944552973
+0.1000 0.020 1.00466575 0.00944553059
+0.0500 0.040 1.00060533 0.00246555362
+0.0500 0.020 1.00060535 0.00246555445
+0.0250 0.040 0.999876676 0.000622849507
+0.0250 0.020 0.999876716 0.000622850482
+0.0125 0.040 0.999886863 0.000156113745
+0.0125 0.020 0.999886943 0.000156113803
+
+Proof checks
+
+The electric work cancels against current, fluid and axial work, with the remaining pressure term accounted for by Gauss and continuity. The helicity projections of the convective current have the same coefficient. The slow coordinate cancels both fast derivatives exactly. The crossover follows from comparing exponents 36 and 1. The auxiliary ODE calculation tests the generated second-order coefficient only. The all-orders argument takes the amplitude limit before the collision limit.
