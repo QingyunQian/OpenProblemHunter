@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Applying the operators to a power gives the three roots and the mixed quadratic factor independently. The inverse kernel integrates a monomial of positive exponent q to 1/[q(q+2)(q+4)] before the factor −12. Radial integration and T4 supply the factors 1/16 and 1/2 in the direct correction.

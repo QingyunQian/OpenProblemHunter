@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Verified the sign of the curl using dg=−2πq, the two flux derivatives, global neutrality and normalization at y=1, and the zero-activity limit. No continuum exchange of Fourier sums is needed.

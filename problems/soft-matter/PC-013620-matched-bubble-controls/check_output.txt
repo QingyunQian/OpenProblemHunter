@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the two-dimensional noise rescaling, the radius-power convention in the reduced dynamics, the sign reversal at ζ=K and equality of both bare tensions in the passive limit. The matrix criterion concerns measured observables and uses no bare approximation.

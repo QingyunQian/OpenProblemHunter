@@ -1,0 +1,22 @@
+No checking program for this problem. Expert review.
+
+Numerical quadrature evaluates two independent spectra, computes the local exponent by an extra radial moment and solves for the half-correlation distance. The height secants and limiting factor two in polarization give separate checks.
+
+Remote CPU output from python3 compare.py
+
+broad
+height relative_power local_exponent lateral_half_width
+50 5.875556 2.52761 59.647
+100 1.0 2.57506 117.19
+150 0.350842 2.59092 174.771
+200 0.166237 2.60206 232.099
+300 0.057642 2.62439 345.369
+secant 2.5808749573314334
+single
+height relative_power local_exponent lateral_half_width
+50 4.375371 1.90209 80.273
+100 1.0 2.37697 126.906
+150 0.357463 2.70103 166.808
+200 0.158836 2.93816 204.035
+300 0.045178 3.25832 275.449
+secant 2.552316150509968
