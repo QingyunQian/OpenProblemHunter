@@ -1,0 +1,13 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 gap_chain.py for an exact four-particle, eight-site stationary balance audit.
+
+holes True theta 1/50 states 1120 max residual 0 capacity 163/542
+holes True theta 1/5 states 1120 max residual 0 capacity 163/92
+holes False theta 1/50 states 1120 max residual 0 capacity 163/542
+holes False theta 1/5 states 1120 max residual 0 capacity 163/92
+
+Proof checks
+
+Checked the gap and occupied-run reverse rates separately. Exact rational balance is also verified for all 1120 states at each of the four test settings. The thermodynamic result uses the tail argument.
