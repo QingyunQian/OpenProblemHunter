@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+In the two-cut reduction I checked the reflection sign of the right current, cancellation of the pure words, and the endpoint terms in the second-difference identity. Summing the second differences first gives H(j) = D(j−1) − D(j), so the infinite sum equals −D(infinity). In the example the Poisson cumulant uses the raw one-pair moment. A square-root fourth-moment tail is integrable after dividing the displacement by 1+T.

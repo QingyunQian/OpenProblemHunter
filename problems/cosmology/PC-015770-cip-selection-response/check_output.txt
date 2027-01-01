@@ -1,0 +1,13 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 15770_check.py with the standard library. This propagates the cited four bias priors with decimal arithmetic.
+
+NGC z3: center=0.11160, sigma=0.08250, includes_zero=False
+SGC z3: center=0.02305, sigma=0.07975, includes_zero=True
+NGC z1: center=0.17540, sigma=0.07150, includes_zero=False
+SGC z1: center=0.15505, sigma=0.07700, includes_zero=False
+
+Proof checks
+
+The conditional scores have zero mean at fixed halo. Orthogonal projection gives both the minimum score for a requested response and the remaining Gram matrix after calibration. The four numbers agree with Eq. (2.8) propagated through the stated halo line. Only SGC z3 crosses zero at one prior standard deviation.

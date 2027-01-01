@@ -1,0 +1,12 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 11320_check.py with the standard library. This checks the kinematic endpoints and the uniform inequalities in rational arithmetic, not the size of the actual detector uncertainties.
+
+Line energies and recoil endpoints passed.
+All linear-fractional rectangle extrema passed.
+Reference and distorted asymmetry gaps passed.
+
+Proof checks
+
+The mass-dependent cross term is retained. Both physical windows are below both line endpoints. The coupling denominator stays positive, so the linear-fractional extrema lie at vertices. At 1.5% relative shape error the two worst asymmetries lie on opposite sides of the decision cut with at least the stated margin.
