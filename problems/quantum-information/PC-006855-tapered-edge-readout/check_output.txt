@@ -1,0 +1,12 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 edge_inverse.py. This checks the finite-vector residual, independently of any time averaging.
+
+1 max sqrt(R) times residual 1.984313
+2 max sqrt(R) times residual 1.984313
+10 max sqrt(R) times residual 1.984313
+
+Proof checks
+
+Checked the two parities of the last coordinate and the sign of the ancilla self-energy. Direct recurrences for 1 through 128 spins verify the taper residual across three couplings.
