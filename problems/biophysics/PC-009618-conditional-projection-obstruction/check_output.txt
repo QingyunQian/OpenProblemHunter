@@ -1,0 +1,14 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 views.py. This standard-library check uses an axis cubature and exact rational probabilities.
+
+conditional mean volume 2/9
+conditional mean volume -2/9
+conditional mean volume 0
+three single views coincide; paired views separate all 216 configurations
+observed P(1,1) 161/500 recovered contrast 3/5
+
+Proof checks
+
+Simultaneous reflection changes the determinant sign while preserving projected labels. Expanding the squared determinant leaves six diagonal terms of weight 1/27. Any two Fourier vectors share a plane. The finite inversion uses class-normalized variables with positive total. Exact fractions check the three coordinate projections and the 0.6 class contrast.

@@ -1,0 +1,13 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 populations.py with the standard library. Exact rational arithmetic checks both indistinguishable laws, the inverse and all joint error corners.
+
+nonzero states 4 target 0 triple -1
+nonzero states 5 target 1/20 triple -3/5
+mixed moments 1 -4/5 -4/5 4/5 -4/5 4/5 4/5 -17/25
+corners 128 bounds 73/2000 87/2000
+
+Proof checks
+
+The support-function interpolation uses the maximum over all structures for the free fraction. On a supporting face equality of an expectation forces almost-sure equality. The two refresh models project to the same clock and mark law for each pair. All 128 error corners invert to nonnegative distributions with extreme target populations 73/2000 and 87/2000.

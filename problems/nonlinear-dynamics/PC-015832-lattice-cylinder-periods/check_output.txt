@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+BNRW Thm 3.7 includes the O(T²) critical-line second moment at weight zero and allows residual poles strictly between 1/2 and 1. The factor R⁻² in Plancherel offsets the second moment up to frequency R. The surviving angular windows occupy a fixed fraction for each fixed accuracy. The same positive-area sets give near-return for every fixed finite family of multiples, so the 1/N upper limit for a common continuous spectral vector is impossible. No inference about singularity of a convolution is made.
