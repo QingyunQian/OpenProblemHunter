@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the recoil derivative with t=−Q² and both integrations by parts. The Q-weighted integral of the conformal perturbation reduces to the sum of two beta functions, so its prescribed shift survives even while the low-momentum error vanishes. The shear error uses the smallest permitted absolute denominator.

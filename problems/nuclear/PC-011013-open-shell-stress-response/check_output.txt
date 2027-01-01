@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the fixed-number stationary variation, the two contractions of the spherical stress tensor and the derivative of the mass multiplying its shear moment. Integrating radial stress balance gives a vanishing pressure monopole and the coefficient −4/15 at the next moment. The one-pair and one-hole fillings give the same f(1−f).

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the two rapidity-triangle weights, the conversion from the amputated kernel, the sign of the virtual difference and the shift from p to q. The angular logarithm vanishes above the measured radius and has a fixed negative sign below it. The leading-power projection is applied after subtraction on compact target support.
