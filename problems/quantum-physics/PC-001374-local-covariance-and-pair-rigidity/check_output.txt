@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The real covariance kernel captures Hermitian parents, after which complex spans are appropriate. Centered strings on distinct pair sets have orthogonal images. Two possible lifts must be complementary. Holding all but one nonflat site fixed yields the stronger fraction bound 1−1/q. The last product criterion explicitly uses #6438.

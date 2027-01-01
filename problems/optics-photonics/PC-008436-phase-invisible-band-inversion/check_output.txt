@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the north-pole degree, both gap-closing momenta and the active versus fixed blocks. Differentiating the reflection reverses only transverse velocity. I checked the real Fourier integral of the dimer transient and that only finitely many multiplicities need to be excluded.
