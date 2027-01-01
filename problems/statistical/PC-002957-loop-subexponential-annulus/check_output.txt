@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Recentring is applied inside a smaller induced domain with the outside fixed. A finite detection radius is taken to the limit before increasing it. The two editing rings are fixed by the exterior before the random input is drawn. Each obstruction uses an unaltered path segment up to the first middle crossing. Counting inverse maps requires only a subset of a linear number of sites. The amplification uses conditioning and not independence.

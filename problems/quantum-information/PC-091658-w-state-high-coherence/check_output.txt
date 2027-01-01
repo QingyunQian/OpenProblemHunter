@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The directional tree is compact after ordering the two children. Slopes at indices two apart are separated on the finite tree. Expanding the two child squares gives exactly the nonnegative difference in (4). Connectivity to a terminal reference zero controls positive terminal deviations. I checked the small-radius parity cases of the return induction and the domain of the concave continuation at first exit. The Laplace comparison and large-exponent estimate are inputs from Titov, sections 2 and 3.

@@ -1,0 +1,11 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 exposure.py. This checks the arithmetic of (1)–(4) using the assumed screen and sensitivity. It does not estimate retention from observed lenses.
+
+q, times, size, good, power, TV
+1e-05 0.13333333333333333 0.41311822359545786 0.032800855069346 31.793828913580246 0.9431836347959303 0.054187986
+
+Proof checks
+
+The retention probability is at most one throughout the detector window. Multiplying the detected strip rate by this probability removes the relative speed. The same-parent factorial term includes two events from one lens. Counting interior parents protects the lower bound against edge losses. The low-exposure coupling uses all raw angular positions, a separate rate match and no time marks. See the auxiliary calculation for numerical substitutions.
