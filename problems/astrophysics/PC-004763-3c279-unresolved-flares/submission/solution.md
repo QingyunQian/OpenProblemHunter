@@ -1,14 +1,14 @@
-# PC-4763 · Can 3C 279 require a persistent gamma-ray emitter? An event-level test against unresolved flares
+# PC-4763 · Conditional limits on distinguishing a steady component from faint flares in 3C 279
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Physical existence and separability of a distinct quiescent gamma-ray background in flat-spectrum radio quasars](https://openrsi.foundation/openrsi-physics/commons/p/PC-004763/)
 
-**Full solution**
+**Partial result**
 
-No distinct persistent component is required in a manner robust to the unspecified faint-flare law. At the published 3C 279 quiescent flux scale, every persistent-spectrum fit has an exact flare-only counterpart even with distinct individual spectra. For independent Poisson flare arrivals I give a finite-exposure bound on every test and an energy-resolved discriminator with a sharp dependence on flare granularity.
+For a completely unrestricted extra population of coordinated faint emitters, equality with a steady component holds by construction. For independent Poisson arrivals a new duration-sensitive total-variation bound and a two-color covariance test quantify sensitivity to the allowed parent distribution. The much stronger singleton rate requirement is evaluated explicitly and is not observationally justified.
 
-This resolves the requirement and robust separability question negatively over the class in the statement. It cannot decide whether there is in fact such an emitter. This is a theorem applying to every realization of the specified LAT observation, without an event-file refit. Fixed extrapolations of the flare law or independent lower limits on single-event fluence are stronger hypotheses.
+Partial identifiability analysis for 3C 279. The exact degeneracy allows the faint process to change. Discrimination for a common, physically calibrated flare law remains open.
 
 ## Target and comparison
 
@@ -22,7 +22,7 @@ with common sky and instrument backgrounds $D$. Ancillary nuisance variables can
 
 At fixed flare law the new count mean in any cell $C$ increases by $F Q_C$, where $Q_C=\int R(C\mid t,E)q(E)\,dt\,dE$. A soft and a hard cell in a common time interval give a simple spectral contrast. If the common flare mean after background removal has soft-to-hard ratio $r$, then $N_S-rN_H$, corrected for background, shifts in mean by $F(Q_S-rQ_H)$. For a distinct folded color this is nonzero. Using the full event likelihood can do better than this contrast. Here is the result of varying the faint distribution even for that strongest comparison.
 
-## An exact test at the measured flux scale
+## Reparametrization in an unrestricted nuisance class
 
 Use a stationary renewal sequence of times $T_i$ with random spacings in $[d,2d]$, for example with a uniform spacing law and the equilibrium origin. Let $u_i$ be the triangular pulse of height one at $T_i$ and zero outside $[T_{i-1},T_{i+1}]$, linear on both halves. At every time the two adjacent pulses sum to one. Smooth all pulses by convolution with a common nonnegative unit-integral causal decay profile, for instance an exponential. Write the result as $h_i$. They still sum to one, have peak at most one and area at most $2d$, and now have overlapping tails. Equivalently, at each step one schedules the next interval length before transferring the power between two zones.
 
@@ -42,6 +42,25 @@ Poisson marking splits parents into independent groups by their detected multipl
 $$d_{\rm TV}\le \tfrac32\int m_u^2d\nu\le\tfrac32 N\sup_u m_u.$$
 The inequalities use $1-e^{-m}\le m$ and the Poisson second factorial moment. The common photons can be shared conditionally throughout. For a maximal accepted effective area $a_{\max}$ the last supremum is bounded by $a_{\max}F/\lambda$. Thus for the specified observation any test of size 5% against all flare-only alternatives has power at most 6% against the persistent model as soon as the allowed nuisance class includes a rate with $\lambda\ge150 N a_{\max}F$. This is a sufficient rate bound, not an inferred rate for 3C 279. A flux threshold $b$ can simultaneously be respected by requiring $\lambda>F\|h\|_\infty/b$. Actual detections can fluctuate above a nominal cutoff. Running the identical detection algorithm, including Bayesian blocks, masking, upper limits or a scan over colors, cannot enlarge total variation. This last statement concerns the joint output including selection flags, not a conditional distribution given a rare selected subsample.
 
+## Rates and a duration-sensitive bound for 3C 279
+
+Treat a spectrum-weighted accepted exposure of $10^{11}$ to $3\,10^{11}$ cm$^2$ s and a maximum area of 9000 cm$^2$ as **illustrative inputs**, not a reconstruction of the spacecraft history. At $F_*$ they give $N=32300$ to $96900$. The singleton criterion would require 14,084 to 42,254 new parents **per second**. I have no evidence for such rates in this source. The 6% power statement alone has little astrophysical force.
+
+For a sharper comparison, fix the added parents' common spectrum to $q$ and let their temporal profile be $h(t)=\mathbf1_{t\ge0}e^{-t/\tau}/\tau$. Conditional on the parents the added photons have fluctuating intensity multiplier $Z(t)=\lambda^{-1}\sum h(t-u)$ relative to a steady source. Poisson independence gives $\mathbb EZ=1$ and $\mathbb E(Z-1)^2=\|h\|_2^2/\lambda$. Retain true emission time and energy with the accepted photons before projecting to measured events. Relative entropy of the conditional Poisson law against the steady law integrates $Z\log Z-Z+1\le(Z-1)^2$ against the steady accepted intensity. Convexity under parent mixing, data processing under the instrument response and Pinsker give
+$$
+ d_{\rm TV}\le\min\left(1,\sqrt{\frac{N\|h\|_2^2}{2\lambda}}\right)
+ =\min\left(1,\sqrt{\frac{N}{4\lambda\tau}}\right).
+$$
+This integrates over gaps in exposure automatically. Adding common conditionally independent photons cannot increase the distance. An individual parent peaks at $F_*/(\lambda\tau)$.
+
+| Hypothetical rate | Decay time | Peak in cm$^{-2}$ s$^{-1}$ | TV ceiling, low to high exposure |
+|---|---:|---:|---:|
+| One per second | 7 days | $5.34\,10^{-13}$ | 0.116 to 0.201 |
+| One per minute | 60 days | $3.74\,10^{-12}$ | 0.306 to 0.530 |
+| One per day | 30 days | $1.08\,10^{-8}$ | 1 at both |
+
+These are sensitivity examples ([program](../rates.py)). On the daily example the bound is uninformative. Even the minute example requires 86,400 overlapping parent time scales. None of these rows is an empirical claim about a continuation of the resolved distribution. The gain over singleton coupling comes from smoothing fluctuations over time, not from eliminating the physical need for a constraint on the faint population.
+
 ## What the two colors can still test
 
 With matched mean, disjoint soft and hard cells have extra covariance
@@ -50,7 +69,7 @@ This follows by conditioning on the parents. It is zero for an independent stead
 $$\eta(1-\eta)(M(S)+M(H))^2/K$$
 by Cauchy–Schwarz. Equality is possible with identical detected fluences and endpoint colors. For infinite tails one needs an effective exposure window and a bound on the mean omitted, using the retained mean in the inequality. A calibrated upper limit on excess covariance below this floor would reject that restricted flare explanation. Common-process covariance, exposure variation and background have to be accounted for before interpreting such a limit.
 
-With no such restriction the infimum is zero, and the exact correlated construction defeats even full spectral timing. The same construction extends to any additional band if the allowed transient spectra and lags can replicate the joint mean profile. External constraints excluding those marks could restore discrimination. Thus 3C 279 does not require a **distinct physical** quiescent component robustly over the flare laws left open here. A preference under fixed priors, or the actual physical existence of a steady emitter, is a different inference.
+With no such restriction the infimum is zero, and the exact correlated construction defeats even full spectral timing. The same construction extends to any additional band if the allowed transient spectra and lags can replicate the joint mean profile. External constraints excluding those marks could restore discrimination. The coordinated construction changes the process by adding a population tailored to the proposed persistent emission. It is therefore a non-identifiability example only for that unrestricted class. With an identical, externally calibrated flare process the contrast in the first section remains. Whether it is detected for 3C 279 remains unresolved.
 
 ## Sources
 

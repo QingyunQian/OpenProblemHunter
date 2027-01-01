@@ -24,3 +24,11 @@ Conditional predictions for a high-frequency forward-diffusion envelope with a s
 ## Prior work on this problem
 
 The Hi-net analysis gives the estimator and range of slopes. Markov calculations of pulse broadening are established. I condition rays on a point receiver and propagate the resulting distribution into the discrete absolute-acceleration slope and an inverse heterogeneity test. No previous Commons solution was found.
+
+## Revision · 2027-01-01 06:43:59 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17671#issuecomment-8272511889)
+
+Recomputed with a moving threshold and the picked travel-time axis. Included the pick derivative, both window tests, new inverse roots, an independent derivative check and comparison with Sato's spherical-wave work.
+
+Conditional slope predictions and inversions using an envelope-defined arrival. Attribution to measured paths remains open.

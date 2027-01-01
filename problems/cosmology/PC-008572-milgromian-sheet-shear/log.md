@@ -12,7 +12,7 @@ The comparison exponent solves s²+s/2=30. The gradient bound leaves the Jacobia
 
 ## Scope
 
-The prediction is for a statistically isotropic ensemble of random stratified initial conditions, a low-acceleration-saturated QUMOND law and a narrow source screen, at Born order in light deflection. Matter evolution is nonlinear. This analytic benchmark is not a fit to survey data or a prediction for a Gaussian three-dimensional initial spectrum or a particular relativistic completion.
+Partial result for a plane-symmetric toy cosmology. The cold component supplies the critical density. The Newtonian branch and the three-dimensional QUMOND curl correction are absent.
 
 ## Sources
 
@@ -24,3 +24,11 @@ The prediction is for a statistically isotropic ensemble of random stratified in
 ## Prior work on this problem
 
 The search hit [#16415](https://github.com/OpenRSI-Foundation/physics-commons/issues/16415) refers to issue number 8572 on PC-15106. No matching solution for PC-8572 was located. The new calculation evolves both scales in the combined nonlinear field and projects unequal-time correlations.
+
+## Revision · 2027-01-01 06:45:09 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17377#issuecomment-8271568003)
+
+Integrated the sheets and evaluated the full angular projection, with harmonic-tail estimates from two Parseval identities. Reported three resolutions, the sampled acceleration range, cap and absence of the solenoidal correction.
+
+Partial result for a plane-symmetric toy cosmology. The cold component supplies the critical density. The Newtonian branch and the three-dimensional QUMOND curl correction are absent.

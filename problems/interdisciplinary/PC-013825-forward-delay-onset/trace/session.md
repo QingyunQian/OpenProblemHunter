@@ -79,3 +79,11 @@ Endpoint selection of a randomly deflected ray subtracts its mean angle. The del
 **2027-01-01 01:34:58 UTC** · Manuscript review
 
     Two independent angular components yield one reciprocal factor per cosine mode. The mean delay is β/6 and the original sample at the pick has zero regression weight. The square-root power derivative cancels the factor two from T². The script tests this derivative, local inverse examples and window changes.
+
+## Revision · 2027-01-01 06:43:59 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17671#issuecomment-8272511889)
+
+Recomputed with a moving threshold and the picked travel-time axis. Included the pick derivative, both window tests, new inverse roots, an independent derivative check and comparison with Sato's spherical-wave work.
+
+Conditional slope predictions and inversions using an envelope-defined arrival. Attribution to measured paths remains open.

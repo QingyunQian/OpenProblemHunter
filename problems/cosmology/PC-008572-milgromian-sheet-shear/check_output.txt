@@ -1,6 +1,46 @@
-No checking program for this problem (expert review).
-No executable verification or numerical output is claimed.
+No official checker. Supplementary remote CPU reproduction with python3 shear.py
+See the solution for definitions and separate error estimates.
 
-Proof checks
-
-The comparison exponent solves s²+s/2=30. The gradient bound leaves the Jacobian at least 0.1 today. Parity removes the force integration constant. The signed Fourier modes contribute a factor two after the phase average, the direction average gives 1/(4π), and the two spin derivatives give a factorial ratio. The independent zero-angle variance is positive by the sign of the first harmonic.
+k chi_s, A0 40.975469117398774 2.0755578263415256e-06
+N L M Ht j G 48 1000 8192 450 64 2186
+variance, ell tail, n coarse, n estimated bound 1.538614611662454e-06 2.7471552736450558e-11 2.2625470785815832e-06 7.799624062889835e-10
+Cl 2 5.27144421e-09
+Cl 10 1.93713358e-08
+Cl 30 6.7921482e-09
+Cl 100 1.16086976e-10
+Cl 300 3.17966987e-12
+Cl 600 1.76539327e-13
+deg xi+ xi- 0 1.53858714e-06 0
+deg xi+ xi- 0.2 1.51463445e-06 3.81032175e-10
+deg xi+ xi- 1.0 1.29783584e-06 1.80419949e-08
+deg xi+ xi- 5.0 3.9820228e-07 8.69979535e-08
+deg xi+ xi- 20.0 -1.75287312e-08 1.05153177e-07
+variance by cutoff [(300, 1.5179949870496391e-06), (600, 1.5368074365742785e-06), (1000, 1.5385871401097176e-06)]
+N L M Ht j G 96 2000 16384 900 128 4153
+variance, ell tail, n coarse, n estimated bound 1.539498744439179e-06 1.4171349264560521e-11 1.1429361530979128e-06 1.1475010623541347e-10
+Cl 2 5.28067629e-09
+Cl 10 1.93781512e-08
+Cl 30 6.7940881e-09
+Cl 100 1.16128903e-10
+Cl 300 3.18640647e-12
+Cl 600 1.79268183e-13
+deg xi+ xi- 0 1.53948457e-06 0
+deg xi+ xi- 0.2 1.51513693e-06 4.59295605e-10
+deg xi+ xi- 1.0 1.29824046e-06 1.80629687e-08
+deg xi+ xi- 5.0 3.98335618e-07 8.70253847e-08
+deg xi+ xi- 20.0 -1.75288954e-08 1.05188471e-07
+variance by cutoff [(300, 1.5185069522673992e-06), (600, 1.5374114429881631e-06), (2000, 1.5394845730899145e-06)]
+N L M Ht j G 128 3000 32768 1500 256 5464
+variance, ell tail, n coarse, n estimated bound 1.5396644730515335e-06 3.2336657164143954e-12 8.594171073681982e-07 4.75094731064494e-11
+Cl 2 5.28298603e-09
+Cl 10 1.9379855e-08
+Cl 30 6.79457275e-09
+Cl 100 1.16138215e-10
+Cl 300 3.18689074e-12
+Cl 600 1.7961432e-13
+deg xi+ xi- 0 1.53966124e-06 0
+deg xi+ xi- 0.2 1.51525411e-06 4.66022976e-10
+deg xi+ xi- 1.0 1.29834137e-06 1.80644764e-08
+deg xi+ xi- 5.0 3.98368948e-07 8.70321824e-08
+deg xi+ xi- 20.0 -1.75289378e-08 1.05197291e-07
+variance by cutoff [(300, 1.5186260216215557e-06), (600, 1.537538518527382e-06), (3000, 1.5396612393858171e-06)]

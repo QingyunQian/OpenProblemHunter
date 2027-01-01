@@ -12,47 +12,50 @@ def F(x):
     a = [2*sqrt(x/pi)*exp(-t) for t in y]
     return fsum(a), fsum(ai*(.5-t) for ai,t in zip(a,y))
 
-def screen(T,eps,fq=.01,N=10,lag=0.,V=6.,a=3.):
-    q = 2*sqrt(pi)*eps**2/a
-    beta = q*V*T*T
-    val = deriv = 0.
-    for i in range(1,N):
-        u = i*.01+lag
-        if u <= 0: continue
-        v,d = F(beta/u)
-        val += i*sqrt(v)
-        if v: deriv += i*d/sqrt(v)
-    return (exp(-pi*fq*T)*val/T,1+pi*fq*T-deriv/val)
+# Independent checks at the series switch.
+for x in (1.,2.,4.,5.,10.,20.):
+    u=fsum(2*sqrt(x/pi)*exp(-(2*j+1)**2*x/4) for j in range(25))
+    assert abs(F(x)[0]-u)<1e-13
 
-for T in [5,10,15,20,25]:
-    row = []
-    for e in [.01,.02,.03]:
-        v,p = screen(T,e)
-        h=1e-5
-        num = (log(screen(T*exp(-h),e)[0])-log(screen(T*exp(h),e)[0]))/(2*h)
-        assert abs(num-p) < 1e-6
-        row.append(round(p,3))
-    print("T",T,"exponents at 1,2,3 percent",row)
-for N,lag in [(10,0),(10,.02),(40,0)]:
-    print("N",N,"lag",lag,"exponent at 10s, 3%",screen(10,.03,N=N,lag=lag)[1])
-for T in [5,10,15,20,25]:
-    row = []
-    for fq in [.01,.05]:
-        for goal in [2,3,4]:
-            if 1+pi*fq*T >= goal:
-                row.append("-")
-                continue
-            lo,hi = 0,.1
-            assert screen(T,hi,fq)[1] > goal
-            for _ in range(50):
-                mid = (lo+hi)/2
-                if screen(T,mid,fq)[1] >= goal: hi=mid
-                else: lo=mid
-            assert abs(screen(T,hi,fq)[1]-goal)<1e-8
-            row.append(round(hi*100,3))
-    print("T",T,"matching rms (%) at f/Q .01 and .05 for 2,3,4",row)
-for fq in [.01,.05]:
+def solve(f,lo,hi):
+    assert f(lo)*f(hi)<=0
+    v=f(lo)
+    for _ in range(60):
+        m=.5*(lo+hi)
+        if f(m)*v>0: lo=m
+        else: hi=m
+    return .5*(lo+hi)
+
+def screen(T,e,z,fq=.01,N=10,lag=0.):
+    beta=2*sqrt(pi)*e**2*2*T*T
+    ell=beta/z
+    acc=der=0.
+    for i in range(1,N):
+        u=.01*i+ell+lag
+        v,d=F(beta/u)
+        acc+=i*sqrt(v)
+        der+=i*d/sqrt(v)*(1-ell/u)
+    return T+ell,exp(-pi*fq*T)*acc/T,(1+pi*fq*T-der/acc)*(T+ell)/(T+2*ell)
+
+for level in [.01,.03,.1]:
+    z=solve(lambda x:F(x)[0]-level**2,1.,100.)
+    print("level, z",level,z)
     for e in [0,.01,.02,.03]:
-        x=screen(5,e,fq)[0]
-        y=screen(20,e,fq)[0]
-        print("5-20 s secant",fq,e,log(x/y)/log(4))
+        a,b=screen(5,e,z),screen(20,e,z)
+        print("rms, pick20, secant on picked axis, direct axis",e,*(round(x,5) for x in [b[0]-20,log(a[1]/b[1])/log(b[0]/a[0]),log(a[1]/b[1])/log(4)]))
+    for t in [5,10,15,20]:
+        a=screen(t,.03,z)
+        row=[]
+        for N,lag in [(10,0),(10,.02),(40,0)]:
+            p=screen(t,.03,z,N=N,lag=lag)[2]
+            l,b=[screen(t*exp(h),.03,z,N=N,lag=lag) for h in [-1e-5,1e-5]]
+            assert abs(log(l[1]/b[1])/log(b[0]/l[0])-p)<1e-7
+            row.append(round(p,5))
+        print("T, p10, lag20ms, p40",t,*row)
+        for fq in [.01,.05]:
+            roots=[]
+            fun=lambda e: screen(t,e,z,fq=fq)[2]-3
+            grid=[i*.0001 for i in range(501)]
+            for x,y in zip(grid,grid[1:]):
+                if fun(x)*fun(y)<0: roots.append(round(100*solve(fun,x,y),5))
+            print("f/Q, roots (%) for p=3 in scan 0-5%",fq,roots)

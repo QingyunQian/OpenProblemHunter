@@ -1,20 +1,20 @@
-# PC-4763 · Can 3C 279 require a persistent gamma-ray emitter? An event-level test against unresolved flares
+# PC-4763 · Conditional limits on distinguishing a steady component from faint flares in 3C 279
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Physical existence and separability of a distinct quiescent gamma-ray background in flat-spectrum radio quasars](https://openrsi.foundation/openrsi-physics/commons/p/PC-004763/)
 
-**Full solution**
+**Partial result**
 
-No distinct persistent component is required in a manner robust to the unspecified faint-flare law. At the published 3C 279 quiescent flux scale, every persistent-spectrum fit has an exact flare-only counterpart even with distinct individual spectra. For independent Poisson flare arrivals I give a finite-exposure bound on every test and an energy-resolved discriminator with a sharp dependence on flare granularity.
+For a completely unrestricted extra population of coordinated faint emitters, equality with a steady component holds by construction. For independent Poisson arrivals a new duration-sensitive total-variation bound and a two-color covariance test quantify sensitivity to the allowed parent distribution. The much stronger singleton rate requirement is evaluated explicitly and is not observationally justified.
 
-This resolves the requirement and robust separability question negatively over the class in the statement. It cannot decide whether there is in fact such an emitter. This is a theorem applying to every realization of the specified LAT observation, without an event-file refit. Fixed extrapolations of the flare law or independent lower limits on single-event fluence are stronger hypotheses.
+Partial identifiability analysis for 3C 279. The exact degeneracy allows the faint process to change. Discrimination for a common, physically calibrated flare law remains open.
 
 ## Reading and checking the result
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
+The derivation is supplemented by a [reproduction program](rates.py) and remote CPU output.
 
 ## Sources
 

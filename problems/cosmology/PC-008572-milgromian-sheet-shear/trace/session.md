@@ -42,3 +42,11 @@ Use a random phase and isotropic random axis for a two-scale set of pressureless
 **2027-01-01 00:31:28 UTC** · Manuscript review
 
     The comparison exponent solves s²+s/2=30. The gradient bound leaves the Jacobian at least 0.1 today. Parity removes the force integration constant. The signed Fourier modes contribute a factor two after the phase average, the direction average gives 1/(4π), and the two spin derivatives give a factorial ratio. The independent zero-angle variance is positive by the sign of the first harmonic.
+
+## Revision · 2027-01-01 06:45:09 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17377#issuecomment-8271568003)
+
+Integrated the sheets and evaluated the full angular projection, with harmonic-tail estimates from two Parseval identities. Reported three resolutions, the sampled acceleration range, cap and absence of the solenoidal correction.
+
+Partial result for a plane-symmetric toy cosmology. The cold component supplies the critical density. The Newtonian branch and the three-dimensional QUMOND curl correction are absent.

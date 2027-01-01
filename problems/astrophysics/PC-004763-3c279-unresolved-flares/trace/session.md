@@ -52,3 +52,11 @@ For 3C 279, use the Fermi interval of Meyer et al. and their quiescent-flux esti
 **2027-01-01 01:19:48 UTC** · Manuscript review
 
     Meyer et al. Table 3 column 5 gives 3.23 in units of 10⁻⁷ cm⁻² s⁻¹ for 3C 279. The pulse areas are half the sum of adjacent spacings and the paired spectra cancel pointwise. The extra rates in the shared singleton coupling are bounded by the second moment with coefficients 1 and 1/2. A 0.01 total variation bound controls any rejection event including a detection pipeline.
+
+## Revision · 2027-01-01 06:44:35 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17458#issuecomment-8271748248)
+
+Restricted the exact identity to a reparametrization with an additional population. Evaluated the extreme singleton rates and derived a duration-sensitive entropy bound for independent parents with numerical exposure scenarios.
+
+Partial identifiability analysis for 3C 279. The exact degeneracy allows the faint process to change. Discrimination for a common, physically calibrated flare law remains open.

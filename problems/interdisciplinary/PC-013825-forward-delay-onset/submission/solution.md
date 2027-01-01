@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-With 3 km Gaussian correlation length, 6 km/s and effective f/Q of 0.01 per second, 2–3% rms heterogeneity gives 5–20 s log slopes of −2.36 to −3.84. The local slopes curve strongly. At f/Q of 0.05 per second and T of 20 s even zero forward scattering is too steep for a local slope of −4 in the model. I give path and window tests distinguishing these mechanisms.
+Using a 1–10% envelope pick at 3% rms, correlation length 3 km, speed 6 km/s and f/Q = 0.01 per second, the 5–20 s slope magnitude is 2.17–2.61. A 3% pick gives 2.43. The local slope changes strongly with the window and intrinsic attenuation.
 
 Conditional predictions for a high-frequency forward-diffusion envelope with a step in source power and stable post-selection amplitude statistics. The rms values are model inputs or inversions. No reanalysis of Japanese records or inference of their actual heterogeneity is claimed.
 
@@ -32,39 +32,43 @@ The first follows by expanding the inverse hyperbolic sine as a geometric series
 
 ## From intensity to the measured quantity
 
-For an initially constant source acceleration power switched on at zero, incoherent convolution with the delay law gives power proportional to $F$. I use a shape-preserving envelope model in which the absolute samples are proportional to its square root with a common positive random amplitude $A$ per record. This is a closure for the median calculation, stronger than specifying a mean-square envelope. Let the median of $\log A$ be independent of $T$ **among accepted paths in a given class**. With $t_i=i/100$ seconds for $0\le i<10$, as in Eq. (2), and a constant pick offset $\ell$ positive for late picks, the prediction is
+For an initially constant source acceleration power switched on at zero, incoherent convolution with the delay law gives power proportional to $F$. I use a shape-preserving envelope model in which the absolute samples are proportional to its square root with a common positive random amplitude $A$ per record. This is a closure for the median calculation, stronger than specifying a mean-square envelope. Let the median of $\log A$ be independent of $T$ **among accepted paths in a given class**. Take $t_i=i/100$ s as in Eq. (2).
+
+Define the pick as the **first crossing of a fraction $r$ of the plateau envelope**, using the unwindowed model envelope. For $r=0.01,0.03,0.10$, solve $F(z_r)=r^2$ to get $z_r=44.93492,35.68506,25.37103$. Then $\ell=\beta/z_r$ and the measured abscissa is $T_p=T+\ell$. When there is no scattering take $\ell=0$. This idealized pick presumes sufficient signal and a source plateau long enough to define its reference level. It does not reproduce a noisy analyst pick. Add a fixed delay $b\ge0$ to the window only for the window test. Put $u_i=t_i+\ell+b$ and $x_i=\beta/u_i$ for $i=1,\dots,N-1$. The sample at zero has zero weight. Thus
 $$
-B=\frac{A e^{-\pi fT/Q}}{T}
-\frac{\sum_{i:t_i+\ell>0}t_i\sqrt{F(x_i)}}{\sum_i t_i^2},
-\qquad x_i=\beta/(t_i+\ell).
+ B_N=\frac{A e^{-\pi fT/Q}}{T}
+ \frac{\sum_i t_i\sqrt{F(x_i)}}{\sum_i t_i^2},\qquad
+ p=-\frac{d\log B_N}{d\log T_p}
+ =\frac{T+\ell}{T+2\ell}
+ \left[1+\pi fT/Q-
+ \frac{\sum_i t_i(1-\ell/u_i)x_i F'(x_i)/\sqrt{F(x_i)}}
+ {\sum_i t_i\sqrt{F(x_i)}}\right].
 $$
-Use $T$ as the reference abscissa. A shift in the pick also changes the reported travel time to $T+\ell$, giving a factor $(T+\ell)/T$ in a local log slope if plotted against that value. The slope magnitude of the conditional median of log $B$ versus log $T$, at fixed path parameters, is
-$$
-p=1+\pi fT/Q-
-\frac{\sum_i t_i x_i F'(x_i)/\sqrt{F(x_i)}}{\sum_i t_i\sqrt{F(x_i)}}.
-$$
-Here the sums use the same active indices. Since $F$ decreases, $p\ge1+\pi fT/Q$. This exclusion is independent of the Gaussian strength within this family. The fixed-$q$ derivative uses $d\log\beta/d\log T=2$. If a family of paths instead has effective $\beta(T)$ in the same scaled shape, multiply the final fraction by $\frac12 d\log\beta/d\log T$. A depth-dependent diffusion profile need not have this same shape.
+This uses $d\ell/d\log T=2\ell$. Both the change in the kernel argument and the change in abscissa matter. The old distance-independent pick predictions are withdrawn. With the stated conditional median assumption the same magnitude applies to the median of $\log B$.
 
-## Numerical implications and a way to reject the model
+## Numerical implications with a moving pick
 
-Use $a=3$ km, $v=6$ km/s, zero pick offset and $f/Q=0.01$ per second. The inputs illustrate weaker intrinsic attenuation than the paper's illustrative upper-envelope attenuation range. The following are local slope **magnitudes**.
+Take $a=3$ km, $v=6$ km/s, $f/Q=0.01$ per second. Each secant uses the two **picked** times corresponding to direct $T=5,20$ s. The local columns use 3% rms and direct $T=10$ s. Window changes keep the original pick.
 
-| T in seconds | 1% rms | 2% rms | 3% rms |
-|---:|---:|---:|---:|
-|5|1.158|1.209|1.423|
-|10|1.366|2.002|3.192|
-|15|1.737|3.349|5.771|
-|20|2.316|5.037|9.117|
+| Pick fraction | Late pick at 20 s, 3% rms (ms) | Secant, 2% rms | Secant, 3% rms | Local 10 samples | Local 10 delayed 20 ms | Local 40 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1% | 56.80 | 2.005 | 2.607 | 2.534 | 2.284 | 1.503 |
+| 3% | 71.52 | 1.938 | 2.431 | 2.410 | 2.197 | 1.491 |
+| 10% | 100.60 | 1.830 | 2.173 | 2.206 | 2.052 | 1.468 |
 
-At 10 seconds a local magnitude of three needs about 2.86% rms in this example. At 20 seconds it needs about 1.31%. These are inversions on different fixed-property paths. They should not be pasted together into one varying-strength path without the derivative correction. The secant magnitude from 5 to 20 seconds is 1.34 without scattering and 2.36 or 3.84 for 2% or 3%. Agreement of a secant alone is a weak test. The 3% case at 20 seconds has $qL$ about 0.13, so small-angle accuracy is already a concern, especially for large individual deflections.
+For the 3% pick and 3% rms the local magnitudes at 5, 10, 15, 20 s are 1.349, 2.410, 3.187, 3.544. Inverting a **local** magnitude of three at 10, 15 and 20 s gives examples at 4.402%, 2.610% and 1.769% rms, respectively. These separate path fits are not one variable-strength path. At 10 s and $f/Q=0.05$ per second the corresponding inversion gives 1.923%. No sign-changing root was found for a 10% pick and $f/Q=0.01$ in the 0–5% scan at 10 s. A gridded failure to bracket is not a global exclusion. The revised lower bound is $(1+\pi fT/Q)(T+\ell)/(T+2\ell)$, since $F'\le0$. For example at 20 s, $f/Q=0.05$, up to 3% rms and picks up to 10%, this is still above four. The conditional model can reach the lower end of the observed secants but the earlier near-four secant at 3% rms does not survive these picks.
 
-At $f/Q=0.05$ per second the no-scattering secant is already 2.70. At 20 seconds the local lower bound exceeds four. In that case additional forward delay cannot explain a shallower local slope at fixed parameters. Independent attenuation constraints matter.
+At 3% rms and 20 s, $qL\simeq0.13$, already a caution for the angular expansion. The [program](../onset.py) compares the two convergent CDF representations, tests analytic derivatives against log differences, reports both time axes and brackets inverse examples. It uses 12 terms, switching at $x=4$. At the switch the first omitted exponents have magnitudes at least 625 and $169\pi^2/4$, respectively.
 
-A second diagnostic uses the same stations and events. At 10 seconds, 3% and the lower attenuation, changing the integration window from ten to forty samples changes the predicted magnitude from 3.19 to 1.56. Delaying the ten-sample window by 20 ms gives 2.74 on the original abscissa. The window ratio cancels the common geometric and amplitude factors in this model. It should be checked on sources long enough to sustain the assumed onset power and with identical record selection. The [calculation](../onset.py) uses the large-$x$ series above 4 and the small-$x$ series otherwise. It checks derivatives against symmetric log differences and reports inverse examples. At the switch the first omitted exponents after twelve terms are at least 625 and $169\pi^2/4$ in magnitude, respectively.
+## Relation to earlier envelope calculations
+
+[Sato (1989)](https://doi.org/10.1029/JB094iB12p17735) developed the parabolic-approximation broadening interpretation. [Sato (2007), spherical waves](https://doi.org/10.1029/2006JB004437) treats vector envelopes in Gaussian random elastic media under the Markov approximation. The point geometry and broadening proportional to path length squared are established physics. Here the scalar small-angle treatment gives the impulse kernel by differentiating $F(\beta/u)$ with respect to $u$, then integrates it against a step in source power. It does not resolve the longitudinal and transverse vector envelopes or impose plane incidence. No novelty is claimed for the impulse broadening law. The additional calculation is its passage through a fractional-envelope pick, the discrete absolute-amplitude regression and the picked-time slope, inversion and changed-window diagnostics.
 
 The observation bins mix paths, sources and radiation patterns, and a signal cut can preferentially remove records with large delays. Rapid sample fluctuations need not be a common multiplier. Neither a changing path mixture nor that truncation is inferred here. The slope test quantifies a forward-scattering explanation and its failure conditions, leaving observational attribution open.
 
 ## Sources
+
+- [Sato 1989](https://doi.org/10.1029/JB094iB12p17735) and [Sato 2007, spherical wave case](https://doi.org/10.1029/2006JB004437).
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-013825/)
 
@@ -73,4 +77,4 @@ The observation bins mix paths, sources and radiation patterns, and a signal cut
 
 ## Prior work on this problem
 
-The Hi-net analysis gives the estimator and range of slopes. Markov calculations of pulse broadening are established. I condition rays on a point receiver and propagate the resulting distribution into the discrete absolute-acceleration slope and an inverse heterogeneity test. No previous Commons solution was found.
+Sato's Markov calculations establish the broadening mechanism. The added calculation propagates a moving pick into the Hi-net-style discrete regression, its inversions and matched window tests. No previous Commons solution was found.

@@ -12,7 +12,7 @@ Meyer et al. Table 3 column 5 gives 3.23 in units of 10⁻⁷ cm⁻² s⁻¹ for
 
 ## Scope
 
-This resolves the requirement and robust separability question negatively over the class in the statement. It cannot decide whether there is in fact such an emitter. This is a theorem applying to every realization of the specified LAT observation, without an event-file refit. Fixed extrapolations of the flare law or independent lower limits on single-event fluence are stronger hypotheses.
+Partial identifiability analysis for 3C 279. The exact degeneracy allows the faint process to change. Discrimination for a common, physically calibrated flare law remains open.
 
 ## Sources
 
@@ -25,3 +25,11 @@ This resolves the requirement and robust separability question negatively over t
 ## Prior work on this problem
 
 Meyer et al. estimate a quiescent level for 3C 279. Pacciani studies flare populations and incompleteness. Multiphoton statistics for unresolved sky sources are established. I compare entire marked arrival laws at one variable source, exhibit a pathwise equal-likelihood construction and bound finite-sample discrimination for independent subthreshold events. The issue search returned a source-note challenge for this ID and no earlier solution.
+
+## Revision · 2027-01-01 06:44:35 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17458#issuecomment-8271748248)
+
+Restricted the exact identity to a reparametrization with an additional population. Evaluated the extreme singleton rates and derived a duration-sensitive entropy bound for independent parents with numerical exposure scenarios.
+
+Partial identifiability analysis for 3C 279. The exact degeneracy allows the faint process to change. Discrimination for a common, physically calibrated flare law remains open.

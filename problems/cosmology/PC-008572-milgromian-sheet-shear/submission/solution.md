@@ -1,14 +1,14 @@
-# PC-8572 · A nonlinear Milgromian shear spectrum from two interacting scales of expanding matter sheets
+# PC-8572 · Nonlinear shear from plane-symmetric Milgromian sheets with a capped force law
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Nonlinear cosmic shear in a Milgromian cosmology](https://openrsi.foundation/openrsi-physics/commons/p/PC-008572/)
 
-**Full solution**
+**Partial result**
 
-I give a normalized full-sky shear spectrum and both real-space two-point functions by convergent series for a specified Milgromian cosmology. The evolved density contrast reaches nine without shell crossing. The long fluctuation changes the local response of the shorter one. The result includes unequal-time correlations along each ray, an independent variance expression and a weak-shear bound.
+In a plane-symmetric toy model the shear spectrum peaks among the tabulated multipoles at ℓ = 10 with Cℓ ≈ 1.94 × 10⁻⁸. At one degree ξ+ ≈ 1.30 × 10⁻⁶ and ξ− ≈ 1.81 × 10⁻⁸. I evaluate both light-cone sums with separate spatial and angular tail estimates and joint numerical refinement.
 
-The prediction is for a statistically isotropic ensemble of random stratified initial conditions, a low-acceleration-saturated QUMOND law and a narrow source screen, at Born order in light deflection. Matter evolution is nonlinear. This analytic benchmark is not a fit to survey data or a prediction for a Gaussian three-dimensional initial spectrum or a particular relativistic completion.
+Partial result for a plane-symmetric toy cosmology. The cold component supplies the critical density. The Newtonian branch and the three-dimensional QUMOND curl correction are absent.
 
 ## A nonlinear cosmological benchmark
 
@@ -77,6 +77,40 @@ Indeed the trace-free transverse Hessian of a plane wave has shear proportional 
 The largest parallel tidal derivative obeys $|\partial_X^2\Phi|\le 180 C_0/a$, by $|d_\theta/(1+d_\theta)|\le9$ and $|F'_a|\le20$. Thus
 $$\sqrt{\xi_+(0)}\le 180 C_0\,1.05\,\chi_s^2/(6c^2).$$
 This is a conservative Born shear bound for the short source path. Bounded Hessian also gives convergence of the projected mean-square shear by Parseval and the integral triangle inequality. In particular $\sum (2\ell+1)C_\ell^{EE}$ is finite, and both correlation series converge absolutely since $|d^\ell_{2,\pm2}|\le1$. These checks concern a full lensing two-point observable even though the ensemble is specially chosen. The model has no virialized three-dimensional halos and should not be used as an observational constraint on other Milgromian cosmologies.
+
+## Numerical angular prediction and limitations
+
+All cold matter here contributes to $\bar\rho=3H^2/(8\pi G)$. The displacement bound gives $|g_N|/a_0\le0.008125 a^{s-2}\le0.008125$. Thus $11.09<\nu\le20$, partly on the imposed cap. The Newtonian branch is never visited in this calculation. In plane symmetry the algebraic field is already a gradient and its solenoidal correction vanishes. The environmental coupling exhibited above omits the curl correction important for generic three-dimensional configurations.
+
+[Reproduce](../shear.py) with NumPy and SciPy, using one BLAS thread. The finest run uses $N=128$ spatial harmonics, $L=3000$ angular multipoles, 32768 Lagrangian points and 256 light-cone intervals. Dimensionless predictions are
+
+| $\ell$ | 2 | 10 | 30 | 100 | 300 | 600 |
+|---|---:|---:|---:|---:|---:|---:|
+| $C_\ell^{EE}$ | $5.283\,10^{-9}$ | $1.938\,10^{-8}$ | $6.795\,10^{-9}$ | $1.161\,10^{-10}$ | $3.187\,10^{-12}$ | $1.796\,10^{-13}$ |
+
+| Separation in degrees | $\xi_+$ | $\xi_-$ |
+|---:|---:|---:|
+| 0 | $1.53966\,10^{-6}$ | 0 |
+| 0.2 | $1.51525\,10^{-6}$ | $4.66\,10^{-10}$ |
+| 1 | $1.29834\,10^{-6}$ | $1.80645\,10^{-8}$ |
+| 5 | $3.98369\,10^{-7}$ | $8.70322\,10^{-8}$ |
+| 20 | $-1.75289\,10^{-8}$ | $1.05197\,10^{-7}$ |
+
+Here are the evaluation and error checks. Set $r=\chi/\chi_s$, $K=k\chi_s$. After RK4 integration of (1), interpolate $F$ to uniform Eulerian phase and Fourier transform for (2). Project
+$$
+Y_n(u)=(nK)^2(1-u^2)\int_0^1 r(1-r)B_n(a(r))e^{inKur}\,dr
+$$
+against $\sqrt{(\ell-2)!/(\ell+2)!}\,P_\ell^2(u)$ with measure $du/2$. The identity $\int_{-1}^1(1-u^2)P_\ell^2(u)e^{ixu}\,du/2=-i^\ell(\ell+2)!j_\ell(x)/[(\ell-2)!x^2]$ follows by two integrations by parts in the Legendre plane-wave formula. Thus the squared projection is precisely the factorial-weighted $|T_{\ell n}|^2$. The code integrates piecewise linear radial hats analytically (a squared sinc), then uses Gauss–Legendre projection and the Jacobi forms of both rotation matrices.
+
+* At fixed $N$, subtract the variance summed through $L$ from $2A_0^2\sum_{n\le N}\int |Y_n|^2du/2$. This is the omitted positive angular mass and bounds the absolute error of either correlation uniformly. The finest subtraction gives $3.24\,10^{-12}$ rounded up, subject to quadrature. Truncating at 600 instead costs about $2.13\,10^{-9}$.
+* Extending the inner Fourier integral in frequency to the line and applying Plancherel bounds the omitted $n>N$ mass by
+$$
+\frac{2\pi A_0^2 K^3}{N+1}\int_0^1 r^2(1-r)^2
+\left[\frac{1}{2a^2}\left\langle|\partial_{\theta+d} F|^2\right\rangle_{\theta+d}
+-\sum_{n=1}^N n^4 B_n^2\right]dr .
+$$
+The bracket is the positive-frequency derivative tail by Parseval. Estimating its first term by squared slopes on the Eulerian mesh gives $4.76\,10^{-11}$ for the resulting bound at 128. This is a **numerically estimated** upper bound, sensitive to resolving the gradient. Independently, bounding the bracket by $200(1.05)^2(0.9)^2/0.1$ using the Lagrangian Jacobian gives the much looser analytic bound $8.60\,10^{-7}$. A missing variance mass $V$ bounds a single missing $C_\ell$ by $4\pi V/(2\ell+1)$.
+* Joint refinement from $(96,2000)$ and 128 radial intervals changes the zero-lag sum by $1.77\,10^{-10}$ and the 1-degree $\xi_+$ by $1.01\,10^{-10}$. These differences also include radial and evolution discretization errors, which the two truncation estimates do not cover. The [output](../check_output.txt) gives all three resolutions. Extra printed digits document convergence, without interval certification.
 
 ## Sources
 

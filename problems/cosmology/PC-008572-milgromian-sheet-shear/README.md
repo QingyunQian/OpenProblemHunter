@@ -1,20 +1,20 @@
-# PC-8572 · A nonlinear Milgromian shear spectrum from two interacting scales of expanding matter sheets
+# PC-8572 · Nonlinear shear from plane-symmetric Milgromian sheets with a capped force law
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Nonlinear cosmic shear in a Milgromian cosmology](https://openrsi.foundation/openrsi-physics/commons/p/PC-008572/)
 
-**Full solution**
+**Partial result**
 
-I give a normalized full-sky shear spectrum and both real-space two-point functions by convergent series for a specified Milgromian cosmology. The evolved density contrast reaches nine without shell crossing. The long fluctuation changes the local response of the shorter one. The result includes unequal-time correlations along each ray, an independent variance expression and a weak-shear bound.
+In a plane-symmetric toy model the shear spectrum peaks among the tabulated multipoles at ℓ = 10 with Cℓ ≈ 1.94 × 10⁻⁸. At one degree ξ+ ≈ 1.30 × 10⁻⁶ and ξ− ≈ 1.81 × 10⁻⁸. I evaluate both light-cone sums with separate spatial and angular tail estimates and joint numerical refinement.
 
-The prediction is for a statistically isotropic ensemble of random stratified initial conditions, a low-acceleration-saturated QUMOND law and a narrow source screen, at Born order in light deflection. Matter evolution is nonlinear. This analytic benchmark is not a fit to survey data or a prediction for a Gaussian three-dimensional initial spectrum or a particular relativistic completion.
+Partial result for a plane-symmetric toy cosmology. The cold component supplies the critical density. The Newtonian branch and the three-dimensional QUMOND curl correction are absent.
 
 ## Reading and checking the result
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
+The derivation is supplemented by a [reproduction program](shear.py) and remote CPU output.
 
 ## Sources
 

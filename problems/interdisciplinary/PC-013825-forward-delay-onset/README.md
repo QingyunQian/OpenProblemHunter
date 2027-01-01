@@ -6,7 +6,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-With 3 km Gaussian correlation length, 6 km/s and effective f/Q of 0.01 per second, 2–3% rms heterogeneity gives 5–20 s log slopes of −2.36 to −3.84. The local slopes curve strongly. At f/Q of 0.05 per second and T of 20 s even zero forward scattering is too steep for a local slope of −4 in the model. I give path and window tests distinguishing these mechanisms.
+Using a 1–10% envelope pick at 3% rms, correlation length 3 km, speed 6 km/s and f/Q = 0.01 per second, the 5–20 s slope magnitude is 2.17–2.61. A 3% pick gives 2.43. The local slope changes strongly with the window and intrinsic attenuation.
 
 Conditional predictions for a high-frequency forward-diffusion envelope with a step in source power and stable post-selection amplitude statistics. The rms values are model inputs or inversions. No reanalysis of Japanese records or inference of their actual heterogeneity is claimed.
 
@@ -18,6 +18,8 @@ The proof is analytic. The verification notes include a supplementary [independe
 
 ## Sources
 
+- [Sato 1989](https://doi.org/10.1029/JB094iB12p17735) and [Sato 2007, spherical wave case](https://doi.org/10.1029/2006JB004437).
+
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-013825/)
 
 - [Hi-net analysis](https://link.springer.com/article/10.1186/s40623-025-02357-9), §§2.1–2.2, Eq. (2) and §3.1, Fig. 3.
@@ -25,4 +27,4 @@ The proof is analytic. The verification notes include a supplementary [independe
 
 ## Prior work on this problem
 
-The Hi-net analysis gives the estimator and range of slopes. Markov calculations of pulse broadening are established. I condition rays on a point receiver and propagate the resulting distribution into the discrete absolute-acceleration slope and an inverse heterogeneity test. No previous Commons solution was found.
+Sato's Markov calculations establish the broadening mechanism. The added calculation propagates a moving pick into the Hi-net-style discrete regression, its inversions and matched window tests. No previous Commons solution was found.
