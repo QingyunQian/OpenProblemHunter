@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the pair count using a separated annulus, the equality case, the extension of directional limits, and the difference between per-edge clocks and a shared renewal time.

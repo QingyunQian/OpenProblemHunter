@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the Nyquist equality case by reciprocal-root selection, the degree bound on both sides, tied axial shells and the permutation quotient.
