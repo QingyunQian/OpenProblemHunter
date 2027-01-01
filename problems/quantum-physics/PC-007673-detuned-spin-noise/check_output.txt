@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The shift of the collapse operator cancels the transverse Hamiltonian in the drift but must be undone in the count. I checked the vacuum quadrature signs, the banded-operator moment argument at fixed record length, and both coefficients from inverting the transverse drift. The fold equation fixes v/ω = 5/8 at x = 1/2, and the curvature bracket is 1/10. Taking the long-time limit first is not justified by this argument.

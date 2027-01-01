@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+For r ≥ |y| the two subtracted multipoles produce the coefficient q^(b−2−2j)−q^(b−2) in (5). The smallest b is 2m+2, enough for the remainder estimate. The convolution indices sum to n−1, so the Catalan comparison closes with a running moment bound. The tightness argument divides by the historical maximum radius only in the unbounded case. The determinant estimate uses a linear map of determinant one.
