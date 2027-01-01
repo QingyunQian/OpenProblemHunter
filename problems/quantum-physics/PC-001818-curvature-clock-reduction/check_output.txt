@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The comoving radius of each smearing is r/s while light before record release covers 2r/s. Unread hits are Gaussian averages of Weyl conjugations and map each local algebra into itself. The release restriction is needed for retained marks. The impulse energy estimate scales as (t/s)³ and the center integral supplies the reciprocal volume factor. The finite mark regression controls the mean before the Poisson average.

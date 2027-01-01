@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The pushforward by x² carries x times the GPD variation with no missing factor. The measured and conjugate arcs have total angular fraction 1/3. The Hardy estimate uses the lower bank and its conjugate. The bounded outer-function construction cancels the endpoint Jacobian and its pushforward has mass equal to the desired shifted moment. The coefficients 25/9 and −16/9 cancel the D-term exactly.
