@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The dilation preserves zero mean and divergence. The lower eigenvalue bound passes to the limit by weak convergence of weighted derivatives. Both parities of integer length are linked by the insertion so the growing count forces arbitrarily large crossings. The normal cut can be selected in the periodic region, and the first-order formulation only multiplies the fixed electric field by the coefficient error. The packing margin and later filling rule rule out unbounded balls of either phase.

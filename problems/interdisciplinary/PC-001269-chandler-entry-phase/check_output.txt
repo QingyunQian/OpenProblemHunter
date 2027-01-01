@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The conditional mean velocity rotates tangentially, so it cancels in the inward flux. Weighting the Rayleigh speed by speed itself gives the stated normalized density. The opposite signs of the secant projections make a double entry cost two powers of the lag, cancelling the position density singularity. The summed multiple-entry error is of order square root of the radius. I checked that uniform rescaling of the spectrum cancels when the threshold is rescaled by RMS.

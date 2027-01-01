@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The survival factor is an exposure correction, separate from the channel ratio. The constant source and the regular Bessel solution give the initial string energy and a zero initial polarization speed. Extremizing the disk action gives radius m⊥/w. The static branch includes the scalar energy whereas a fast bounce compares electric sectors at frozen polarization. These checks distinguish the two late tensions and recover their equality with zero coupling.
