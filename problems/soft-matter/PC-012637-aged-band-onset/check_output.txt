@@ -1,14 +1,8 @@
-No checking program for this problem (expert review).
-An auxiliary calculation was run on a remote CPU. It is not an official checker.
+Supplementary remote CPU check, python3 coupled.py. No official checker. The times of arrest are registered on the integration grid. At fixed rate the reported last value is at 35 after the peak strain, before complete relaxation to 1.59.
 
-Run python3 paired.py. Quadrature checks the two creep integrals. The Euler step is illustrative and the analytic inequalities prove arrest.
-
-age 0 creep time to strain 1 693.1471806
-age 1 creep time to strain 1 3.8007012
-old jump factor 41.0 prepeak bound 0.008333333333333333
-bulk arrest time after peak 0.024520000000000004 arrest strain 1.000098002729595
-limiting stress 1.5 half drop time 3.465735902799726
-
-Proof checks
-
-The creep threshold is computed from first passage, not assigned by the flow curve. The bulk strain bound closes the rate-controlled argument. Auxiliary quadrature and a time step check use the same excess and layer parameters.
+stress time to e=1 after initial yield 72.54329119262047
+0.002 arrest t, x2, v1 10.176 2.944e-06 3.8316e-05 peak stress, final stress, mean rate 3.000001 3.000001 0.033898322
+0.001 arrest t, x2, v1 10.176 2.944e-06 3.8317e-05 peak stress, final stress, mean rate 3.000001 3.000001 0.033898322
+rate time to e=1 after initial yield 120.83333333333334
+0.002 arrest t, x2, v1 9.348 0.105373407 0.626744024 peak stress, final stress, mean rate 3.088203363 1.607824326 0.010302107
+0.001 arrest t, x2, v1 9.347 0.105373406 0.625704039 peak stress, final stress, mean rate 3.088203364 1.607824326 0.010302107

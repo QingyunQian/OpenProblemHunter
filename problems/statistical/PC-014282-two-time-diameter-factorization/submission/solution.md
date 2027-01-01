@@ -1,4 +1,4 @@
-# PC-14282 · An all-order, two-snapshot criterion for continuum charge–current factorization
+# PC-14282 · Separated-block bounds for all-order charge–current factorization
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-Under stated fixed-time clustering at separated current cuts, I characterize the desired order-by-order factorization by a signed first spatial moment of connected density words at times 0 and T. A sufficient test uses permutation invariance only on bounded ballistic windows and tightness of a signed diameter tail. It requires no velocity cutoff. I verify the conditions in a continuum gas of independently moving bound molecules with interacting constituents.
+A ballistic-window permutation limit and two quantitative clustering bounds for single, unsubtracted block cumulants imply factorization at every order. A dyadic expansion gives the spatial error before taking the time limit. I prove the bounds for a continuum quantum gas of bound pairs using uniform fractional moments after repeated sharp cuts. The earlier signed diameter identities alone are reformulations.
 
-The question asks for conditions. This is a conditional equivalence and sufficient criterion, not a claim that initial clustering alone suffices. The explicit example has confining interactions within molecules, with no forces between different molecules. I make no assertion of the large-time criterion for a finite-coupling Lieb–Liniger quench.
+This answers the conditional question. The gas used for verification has interactions within each molecule only. The conditions are not deduced for generic gases from initial clustering, and no result on finite-coupling Lieb–Liniger is claimed.
 
 ## A criterion in terms of charge measurements at two times
 
@@ -39,7 +39,7 @@ $$
 $$
 This keeps all partially nested products that a calculation of fully nested commutators alone would miss.
 
-### The spatial criterion
+### The spatial reformulation
 
 Choose arbitrary fixed units of length and use half-open cells $[j,j+1)$. For $s\ge1$ let $b_w(s,T)$ be the sum over $n$ labeled cell positions in $\{0,\ldots,s\}$, with both $0$ and $s$ represented, of their ordered connected number correlations with times $w_iT$. Subtract the corresponding sum with time word $w^\uparrow$. Coincident positions are allowed. The sorting applies to the time labels in the summed expression. It is equivalent to permuting the full slots by relabeling the dummy positions.
 
@@ -60,7 +60,7 @@ $$
 $$
 The diameter-zero term is linear in $m$ and disappears. Since $D_w(m,T)$ converges at fixed $T$, telescoping gives $H_w(j,T)=D_w(j-1,T)-D_w(j,T)$ and $L_w=-D_w(\infty,T)$. This proves (3) by (2). The two exponentials agree through second order by direct multiplication.
 
-A useful sufficient version separates hydrodynamic scales from the tails.
+A related decomposition separates finite windows from signed tails.
 
 1. For each fixed $a>0$, connected two-time charge words on $[0,\lfloor aT\rfloor)$ divided by $T$ agree to $o(1)$ under slot permutation. For example this holds if their ballistic limits are cumulants of classical transported charges.
 2. For each mixed word,
@@ -71,6 +71,24 @@ $$
 An alternative stronger sufficient tail bound is $\sum_{s>aT} s |b_w(s,T)|=o_a(1)T$ uniformly at large $T$.
 
 Split the outer sum at $\lfloor aT\rfloor$. The first piece divided by $T$ tends to zero by the telescoping identity and condition 1. The second is controlled by (4). This argument never exchanges the two limits required in the question.
+
+### An independent sufficient condition from separated blocks
+
+Since $L_w=-D_w(\infty,T)$, (3) is (2) rewritten. Under condition 1, (4) is itself equivalent to $D_w(\infty,T)=o(T)$ for each word. Neither identity estimates the long-distance contribution. Here is a different test. It requires bounds on ordinary connected correlations of separated blocks **before subtraction of any time orderings**. Its verification below uses only one-particle localization estimates, with no cancellations among integrated words.
+
+Keep the fixed-time conditions and condition 1 above. Write $A_L=Q_{[0,L)}(0)$, $C_L=Q_{[L,2L)}(0)$, $I=J_0$, $I_L=J_L$. At each order require the following two bounds for $L\ge T\ge1$, with constants independent of $L,T$ and some $\eta_n>0$.
+
+* Every connected word in $A_L,C_L,I$ containing both $C_L$ and $I$ has modulus at most $c_n T(T/L)^{\eta_n}$.
+* The same holds for each word in $A_L,I,I_L$ containing both currents.
+
+Only the two specified blocks need be far apart. Other slots can bridge the separation. In particular the test bounds individual words even in a commuting system, where all differences in (2) vanish identically. No exponent depending on the counting field is needed. A summable envelope on dyadic scales suffices in place of a power.
+
+**Proof.** Expand a fixed single-cut connected word with at least one current at length $2L$ using $A_{2L}=A_L+C_L$. Subtract its value at $L$. Every surviving term has a distant initial slot and a current, so the first bound controls the change by $2^n c_n T(T/L)^{\eta_n}$. Sum over $L,2L,4L,\ldots$ to obtain the same error up to a geometric constant for its fixed-$T$ infinite-volume limit. In the comparison with both cuts at finite $L$, terms using both currents cost at most this order by the second bound. Reflection pairs the other terms exactly. Consequently
+$$
+\left|2\Delta_n(T)-\sum_w d_w D_w(L,T)\right|
+\le C_n T(T/L)^{\eta_n}.
+$$
+Take $L=\lfloor aT\rfloor$ with $a>2$. Condition 1 controls the finite sum after division by $T$. Sending $a$ to infinity proves the desired limit. The argument also permits obtaining condition 1 just on an unbounded sequence of fixed values of $a$. The bounds on separated blocks are new input, and the statement is conditional on them for a general interacting gas.
 
 ### An interacting continuum example with unbounded velocities
 
@@ -92,9 +110,26 @@ $$
 $$
 To see this, telescope the product against its scalar values, replacing the rightmost factor first. All remaining operators have bounded norm. The norm of a wrong-side projection on the original state is bounded by the square root of its tail probability. The fourth centered moments of constituent displacements are $O((1+T)^4)$ by free center motion and bounded oscillator motion. This proves (5). For words with currents the scalar current is zero and the same bound holds. Split the integral at $R/2$ and use coordinates relative to the nearer end. At either end the other end's current tends strongly to zero, since a translated spectral half-line projection tends strongly to zero or identity at both times. Dominated convergence proves both fixed-time assumptions.
 
-Finally scale $y=Tu$. On the original pair space the initial positions divided by $T$ tend to $u$ and the final positions to $u+P/M$. More precisely the Weyl unitaries converge strongly by the linear oscillator and free-center formulas, hence so do interval projections at continuity points of the limiting spectral measures. The initial scalar only excludes finitely many $u$ and the momentum spectrum has no atoms. The limiting operators commute. For fixed $R=\lfloor aT\rfloor$ in this scaling, (5) gives an integrable majorant in $u$ uniform for large $T$. Therefore the divided word differences vanish. For the spatial limit taken first, use the two endpoint integrals obtained above, each with half-line projections. The same scaling gives an integrable bound $C_n(1+|u|)^{-2}$ at each end and again commuting limits. Hence $D_w(\infty,T)/T\to0$. Subtracting the finite ballistic-window result and telescoping proves (4). This verifies factorization at every order for this quench with binding forces.
+Finally scale $y=Tu$. On the original pair space the initial positions divided by $T$ tend to $u$ and the final positions to $u+P/M$. More precisely the Weyl unitaries converge strongly by the linear oscillator and free-center formulas, hence so do interval projections at continuity points of the limiting spectral measures. The initial scalar only excludes finitely many $u$ and the momentum spectrum has no atoms. The limiting operators commute. For fixed $R=\lfloor aT\rfloor$ in this scaling, (5) gives an integrable majorant in $u$ uniform for large $T$. Therefore the divided word differences vanish. ### Checking the separated-block hypotheses without factorization
 
-The criterion itself has no molecular assumption. Verifying its large-time hypotheses in a gas with collisions between all particles is a separate dynamical problem. Strong initial clustering alone has not been used as a substitute for them.
+For this verification take Gaussian packets, allowing arbitrary fixed positive pre- and post-quench frequencies. All sharp interval operators on a single pair are finite sums of interval projections of real linear forms in the four canonical variables, with a translation $y$. Their coefficient norms are bounded by $C(1+T)$. A current is a difference of such operators. The issue for an interior slot is that preceding sharp cuts can create momentum tails.
+
+Here is the needed uniform estimate. For $0<s<1/2$ put
+$$
+\|\psi\|_s^2=\|\psi\|_2^2+\sum_{\ell=1}^2
+(\||X_\ell|^s\psi\|_2^2+\||P_\ell|^s\psi\|_2^2)
+$$
+in fixed dimensionless canonical coordinates. A projection onto any interval of a real linear quadrature has bounded norm on this space, uniformly in the interval, shift and direction. To check this, rotate the normalized quadrature onto $X_1$ by an orthogonal change of positions with the same change of momenta and independent phase rotations of each oscillator. The former is bounded by the elementary power inequality for commuting variables. For the phase rotations one can use the following direct argument, which also covers the full rotation. For any linear combination $V$ with coefficient norm one, write $e^{ihV}$ as the product of the four coordinate Weyl unitaries times a scalar phase with argument $O(h^2)$. Telescoping on the original vector and integrating the squared increment against $|h|^{-1-2s}dh$ bounds $\||V|^s\psi\|_2^2$ by a constant times $\|\psi\|_s^2$. This follows by the spectral theorem and substitution in the scalar integral. The phase contribution is integrable at zero and infinity. Thus both the canonical rotation and its inverse are uniformly bounded.
+
+For a coordinate step the only nontrivial term is the fractional momentum in that coordinate. The same integrated increment equals a constant times the squared difference integral with kernel $|x-y|^{-1-2s}$. The new cross-boundary term is bounded by a constant times $\int_0^\infty |f(x)|^2 x^{-2s}dx$ after translation. To bound this last integral average
+$|f(x)|^2\le2|f(x)-f(y)|^2+2|f(y)|^2$
+over $Kx<y<2Kx$. The first contribution is bounded by a $K$-dependent multiple of the difference integral, and interchanging integrals in the second gives at most $C_s K^{2s-1}$ times the original weighted integral. Fix $K$ large and absorb, first for smooth packets and then by completion. Differences of two steps give intervals. This proves the uniform estimate including discontinuous cuts.
+
+In each of the two block tests choose the marked current at zero and either the marked initial interval $[L,2L)$ or the current at $L$. Let $D=\max(|y|,|y-L|)$ for the two currents, or $D=\max(|y|,\mathrm{dist}(y,[L,2L]))$ for the interval. In either case $D\ge L/2$. Apply the more distant marked operator to the vector produced by all slots to its right. That vector has bounded $\|\cdot\|_s$ by the projection estimate. The current is a difference after subtracting the same scalar half-line count at the two times. A wrong-side norm is at most $C_n((1+T)/D)^s$ by the fractional moment bound. The initial distant interval obeys the same bound, and all remaining left slots have bounded ordinary norm. Thus even the **absolute value of the one-pair integrand** is at most $C_n(T/L)^s$.
+
+Independently, telescoping from the right against scalar counts as in (5) gives an integrable envelope with fourth power decay instead of second power, using the eighth Gaussian moments. The scalar product is zero because a current is present. The finitely many ends are among $0,L,2L$. The geometric mean of these two estimates integrates to at most $C_n T(T/L)^{s/2}$, since the square root of the fourth-power envelope has integral $O(T)$. The Poisson identity now proves both hypotheses with $\eta_n=s/2$. No infinite-volume time-ordering difference or signed telescoping tail was used to get this bound.
+
+The theorem is a sufficient set of conditions for general interactions. This verification involves binding forces within each molecule and no intermolecular scattering. A finite-coupling Lieb–Liniger verification remains open.
 
 ## Sources
 

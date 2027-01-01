@@ -47,3 +47,11 @@ A Poisson gas of independent bound molecules supplies a check with genuine inter
 **2027-01-01 01:58:00 UTC** · Manuscript review
 
     In the two-cut reduction I checked the reflection sign of the right current, cancellation of the pure words, and the endpoint terms in the second-difference identity. Summing the second differences first gives H(j) = D(j−1) − D(j), so the infinite sum equals −D(infinity). In the example the Poisson cumulant uses the raw one-pair moment. A square-root fourth-moment tail is integrable after dividing the displacement by 1+T.
+
+## Revision · 2027-01-01 06:36:16 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17699#issuecomment-8272881446)
+
+Separated the algebraic identities from the sufficient theorem. Proved a quantitative bound using unsubtracted block correlations and verified both estimates from Gaussian moments and a uniform fractional Sobolev estimate for arbitrary intermediate interval cuts.
+
+All orders under an explicit mesoscopic clustering bound and finite-window permutation invariance. The hypotheses are verified in a quantum molecular gas. The result does not infer ballistic behavior from initial clustering alone.

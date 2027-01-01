@@ -48,3 +48,11 @@ Use a series elastic and plastic shear model with an age-dependent strain-harden
 **2027-01-01 03:49:31 UTC** · Manuscript review
 
     The creep threshold is computed from first passage, not assigned by the flow curve. The bulk strain bound closes the rate-controlled argument. Auxiliary quadrature and a time step check use the same excess and layer parameters.
+
+## Revision · 2027-01-01 06:39:13 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17764#issuecomment-8273395865)
+
+Withdrew the independent-layer argument after evaluating its larger second jump. Replaced it with a convex coupled dissipation law and continuous contact loss. Derived the contrast instability, the active-set transition and permanent bulk arrest for both protocols. Compared with Moorcroft and Fielding and checked both integrations on a remote CPU.
+
+Whole problem via the viscoelastic-model option, for a specified rested material with collective plastic dissipation.

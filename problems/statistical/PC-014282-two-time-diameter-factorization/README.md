@@ -1,4 +1,4 @@
-# PC-14282 · An all-order, two-snapshot criterion for continuum charge–current factorization
+# PC-14282 · Separated-block bounds for all-order charge–current factorization
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-Under stated fixed-time clustering at separated current cuts, I characterize the desired order-by-order factorization by a signed first spatial moment of connected density words at times 0 and T. A sufficient test uses permutation invariance only on bounded ballistic windows and tightness of a signed diameter tail. It requires no velocity cutoff. I verify the conditions in a continuum gas of independently moving bound molecules with interacting constituents.
+A ballistic-window permutation limit and two quantitative clustering bounds for single, unsubtracted block cumulants imply factorization at every order. A dyadic expansion gives the spatial error before taking the time limit. I prove the bounds for a continuum quantum gas of bound pairs using uniform fractional moments after repeated sharp cuts. The earlier signed diameter identities alone are reformulations.
 
-The question asks for conditions. This is a conditional equivalence and sufficient criterion, not a claim that initial clustering alone suffices. The explicit example has confining interactions within molecules, with no forces between different molecules. I make no assertion of the large-time criterion for a finite-coupling Lieb–Liniger quench.
+This answers the conditional question. The gas used for verification has interactions within each molecule only. The conditions are not deduced for generic gases from initial clustering, and no result on finite-coupling Lieb–Liniger is claimed.
 
 ## Reading and checking the result
 

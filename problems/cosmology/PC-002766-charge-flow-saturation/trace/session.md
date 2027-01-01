@@ -48,3 +48,11 @@ A transverse shear at twice the unit wavenumber and charge at three times that w
 **2027-01-01 00:38:31 UTC** · Manuscript review
 
     The electric work cancels against current, fluid and axial work, with the remaining pressure term accounted for by Gauss and continuity. The helicity projections of the convective current have the same coefficient. The slow coordinate cancels both fast derivatives exactly. The crossover follows from comparing exponents 36 and 1. The auxiliary ODE calculation tests the generated second-order coefficient only. The all-orders argument takes the amplitude limit before the collision limit.
+
+## Revision · 2027-01-01 06:37:48 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17386#issuecomment-8271571687)
+
+Computed the longitudinal Ohmic comparator retaining Gauss's law and the strictly neutral limit. Distinguished peak enhancement from late-field agreement and limited the claim to the stable perturbative regime.
+
+Order-ε² charge-driven field (order-ε⁴ power) and integral scale in an explicitly specified weak-field closure. No unstable chiral mode, nonlinear saturation by feedback or developed turbulent inverse cascade is resolved.

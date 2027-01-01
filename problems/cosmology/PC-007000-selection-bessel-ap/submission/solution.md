@@ -1,4 +1,4 @@
-# PC-7000 · A void-selection sign reversal inside a rising wall and an exact growth–geometry degeneracy
+# PC-7000 · Void orientation reversal and growth bias with a fixed observed window
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-For a specified spherical redshift-space counts finder and galaxy sample I obtain the exact linear selection anisotropy in real coordinates. Its quadrupole reverses within one rising underdense radial interval, without random velocities, radius-bin selection or a change of slope sign. In a separately specified fitting band of the same sample, ignoring selection gives a perfect angular fit with growth zero instead of 9/16 and a line-of-sight distance ratio of 4/5 instead of one.
+Gaussian conditioning gives the selection quadrupole at every radius. It changes sign within one strictly rising underdense wall. With the finder fixed in observed coordinates, radial ratios determine the true line-of-sight distance ratio even in the fitting band. A subsequent one-factor angular fit gives a growth bias of β + 5β²/7 at β = 9/16, with zero geometric bias for this estimator and a nonzero angular residual. Including selection recovers both parameters.
 
-This is a controlled analytic sample with a structured spectrum and a stated estimator, not a survey calibration. The false shifts are for an uncorrected fit on the specified band. A feature outside the band removes the degeneracy in the correct model. Anisotropy is defined by the cross-correlation quadrupole. The result does not assign a global ellipsoid to a multiscale density profile.
+The sign, amplitude and shifts refer to the stated analytic sample and estimator. The earlier perfect-fit and AP degeneracy claims are withdrawn. A simultaneous least-squares fit need not share the two-stage biases.
 
 ## Finder, sample and conventions
 
@@ -46,18 +46,30 @@ where $|\delta_i|\le10^{-3}$ from the unit-normalized continuous weight and $|j_
 
 ## The inferred geometry and growth
 
-Use the cross-spectrum on $1/2\le kR\le7/10$ with all angles. Fit the shape in fiducial coordinates by minimizing integrated squared residual with any strictly positive smooth weights and a free overall amplitude. Keep transverse distance calibrated. Write $q$ for the assumed line-of-sight distance per fiducial distance relative to transverse, $3/4\le q\le5/4$. Then $a=q^{-2}-1$, $u_\mu=\mu^2$,
-$$k'=k\sqrt{1+a u_\mu},\qquad \mu'^2=(1+a)u_\mu/(1+a u_\mu).$$
-The volume Jacobian is constant and absorbed in the amplitude. Every mapped wavenumber stays in the continuous band. Choose the usual misspecified model in which centres are treated as real-space selected with known isotropic scale dependence $F=WP$, and galaxies alone receive the velocity factor $1+\beta'\mu'^2$, $\beta'\ge0$. This is the explicit fit whose bias is being evaluated. The finder is held fixed in the observed coordinates and the assumed isotropic template is stretched together with the correlation.
+Use the observed cross-spectrum on $1/2\le kR\le7/10$ with all angles. Calibrate the transverse distance and write $q$ for the assumed line-of-sight distance per fiducial distance relative to transverse, $3/4\le q\le5/4$. Put $a=q^{-2}-1$, $u=\mu^2$, $s=\sqrt{1+au}$. The mapped wavenumber and angle are $k'=ks$, $\mu'^2=(1+a)u/(1+au)$. All mapped arguments stay inside the continuum. The volume Jacobian and the threshold normalization are scalars absorbed in an amplitude.
 
-By construction $F(k)\propto k^4$ on this band. After normalizing at $\mu=0$ the model angular factor is exactly
-$$(1+a u_\mu)\,[1+(a+(1+a)\beta')u_\mu].$$
-The actual factor is $(1+\beta u_\mu)^2$. The two polynomials coincide only if both linear slopes equal $\beta$, since the true polynomial has a double root. Therefore the unique zero-residual fit gives
-$$q=(1+\beta)^{-1/2}=4/5,\qquad \beta'=0,\qquad
-\Delta q=-1/5,\qquad \Delta f=-9/16.$$
-The missed selection can be statistically invisible to a fit on this band even with arbitrarily accurate data. If the convention for AP is the reciprocal ratio the fitted value is $5/4$. For general $F\propto k^p$ the one-factor model is $(1+a u_\mu)^{p/2-1}[1+(a+(1+a)\beta')u_\mu]$. With $a\ne0$, $\beta>0$ and $\beta'\ge0$, equality on an open angular interval forces either the double-factor solution above or a vanishing second slope with exponent two on the first. The latter would require $a=\beta>0$ and $\beta'=-a/(1+a)<0$. This follows by comparing the poles and residues of the logarithmic derivatives. If $a=0$ a linear polynomial cannot equal the quadratic. The exact degeneracy of the misspecified model is consequently particular to the fourth-power shape.
+The observed window remains **$W(kR)$ for every trial geometry**. The underlying isotropic spectrum has $P(k')\propto k'^4/W(k'R)$ on the band. Divide the cross-spectrum by its transverse value at the same observed $k$. For one velocity factor ($m=1$, ignoring selection) or two ($m=2$, including selection), the resulting template is
+$$
+M_m(x,u)=\frac{W(x)}{W(sx)}(1+au)^2
+\left(1+\beta'\frac{(1+a)u}{1+au}\right)^m,
+\qquad x=kR,\quad \beta'\ge0 .
+$$
+The data are $D(u)=(1+\beta u)^2$. In particular, an isotropic feature in the spectrum *before* observed smoothing remains useful even where the observed transverse product $WP$ is a power law.
 
-Including selection correctly restores a second velocity factor. On this single featureless band with a free amplitude, the combination $a+(1+a)\beta'$ is then all that is measured. The same sample has a direct independent calibration outside that band. The narrow isotropic shell peaks at $k'=k_*$, which in the fiducial data has the same radial position at all angles. Its position forces $q=1$. The angular factor now recovers the true growth. This separates a selection-induced estimator shift from genuine geometry and explains why a fit range and template must be stated before assigning a bias.
+**Geometry from radial ratios.** First minimize the integral over $0<\mu<1$ of the squared difference between the predicted and observed log ratios at $x=7/10$ and $x=1/2$. Growth cancels. The measured log ratio is zero. To see uniqueness let $W(x)=\mathbb E\cos(xZ)$ where $Z$ is the axial coordinate in a uniformly filled unit ball. For $0<x<1$ we have $W>0$, $W'<0$, $W''<0$ by differentiating the expectation. Hence $g(x)=xW'(x)/W(x)$ is strictly decreasing. The log derivative in $x$ of the window ratio with respect to $\log x$ is $g(x)-g(sx)$, strictly of one sign whenever $s\ne1$. Thus both templates give $q=1$ exactly. This also proves that any simultaneous perfect fit to all radial and angular data must have $q=1$.
+
+**Growth from angular shape.** At this inferred geometry minimize the squared residual of the transverse-normalized spectrum with uniform measure $d\mu$ on $[0,1]$ and uniform measure on the band. The complete template gives the unique solution $\beta'=\beta$. The incomplete one projects $2\beta\mu^2+\beta^2\mu^4$ onto $\mu^2$, so
+$$
+\widehat\beta_1=2\beta+\frac{5}{7}\beta^2,\qquad
+\Delta f=\widehat\beta_1-\beta=\frac{1413}{1792},\qquad \Delta q=0
+$$
+for the specified $b=1$, $\beta=9/16$. The data minus fit are $\beta^2(\mu^4-5\mu^2/7)$. The mean squared residual is $\beta^4(1/9-5/49)>0$. These are the exact shifts for the two-stage estimator.
+
+**What changes in a joint fit.** No misspecified fit on the whole band with strictly positive weights can be perfect, by the radial argument followed by the nonzero quartic term. In fact the two-stage answer is not stationary for simultaneous least squares with the same uniform measures. At $a=0$ and $b_*=\widehat\beta_1$,
+$$
+\partial_a M_1=(2+b_* -g(x)/2)u + b_*(1-g(x)/2)u^2.
+$$
+The first term is orthogonal to the residual and the second has positive inner product with it. The loss therefore decreases initially as $a$ increases, i.e. toward smaller $q$. A physical reason for this distinction is that joint fitting can trade radial consistency for a better angular fit. The earlier values $q=4/5$ and $\beta'=0$ omitted the window ratio and are withdrawn.
 
 ## Sources
 
@@ -68,4 +80,4 @@ Including selection correctly restores a second velocity factor. On this single 
 
 ## Prior work on this problem
 
-The earlier submission [#15065](https://github.com/OpenRSI-Foundation/physics-commons/issues/15065) develops a conditioned-field approach and discusses several sign changes. I use that linear selection mechanism. The additional results are a sign reversal within a strictly rising underdense interval and an exact perfect-fit false AP and growth inference, with a classification of the degeneracy for a family of band shapes.
+The conditioned-field mechanism was developed in [#15065](https://github.com/OpenRSI-Foundation/physics-commons/issues/15065). The additional results here are a reversal within a strictly rising underdense interval, fixed-window identifiability and an exact projection bias for a specified estimator.

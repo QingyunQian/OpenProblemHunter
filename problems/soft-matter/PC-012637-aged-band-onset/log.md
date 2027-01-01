@@ -8,11 +8,11 @@ I compared the two loading protocols before and after exhaustion of a stored str
 
 ## Verification
 
-The creep threshold is computed from first passage, not assigned by the flow curve. The bulk strain bound closes the rate-controlled argument. Auxiliary quadrature and a time step check use the same excess and layer parameters.
+Checked the inactive-set condition, the growth of the rate contrast and the separate inequalities for depletion. Repeated the integration with two step sizes.
 
 ## Scope
 
-This answers the model option. The layer is selected by a small imperfection in exhaustion strain. The model predicts neither the spontaneous band width nor the behavior of a particular laboratory paste. The band under stress control eventually spreads.
+This is a constitutive existence example. The rate jump is a rapid continuous rise quantified by its 10–90% duration. The weak perturbation fixes a location and a candidate width, and the competition between regions determines whether the rest arrests. No universal switch, microscopic width selection or experimental calibration is claimed.
 
 ## Sources
 
@@ -20,3 +20,11 @@ This answers the model option. The layer is selected by a small imperfection in 
 
 - [Creep and preparation motivation](https://arxiv.org/abs/2312.14278)
 - [Different preparation protocol for comparison](https://arxiv.org/abs/2501.17952)
+
+## Revision · 2027-01-01 06:39:13 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17764#issuecomment-8273395865)
+
+Withdrew the independent-layer argument after evaluating its larger second jump. Replaced it with a convex coupled dissipation law and continuous contact loss. Derived the contrast instability, the active-set transition and permanent bulk arrest for both protocols. Compared with Moorcroft and Fielding and checked both integrations on a remote CPU.
+
+Whole problem via the viscoelastic-model option, for a specified rested material with collective plastic dissipation.

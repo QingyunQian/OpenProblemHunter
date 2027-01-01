@@ -3,4 +3,4 @@ No executable verification or numerical output is claimed.
 
 Proof checks
 
-The top-hat weight has positive sign on both spectral components. The spherical Bessel values at 5π/2 and 3π have opposite quadrupole signs even after the bounded continuum perturbation. In the fit, both mapped endpoints stay inside the continuum, and the two linear angular factors must have the same slope. The true factor is squared because galaxies and selection each contribute one velocity factor.
+The top-hat weight has positive sign on both spectral components. The spherical Bessel values at 5π/2 and 3π have opposite quadrupole signs even after the bounded continuum perturbation. The observed top hat is fixed. The radial log slope of W is strictly decreasing on the mapped interval. This identifies q even on the band alone. The one-factor shape projection uses the ratio of the sixth and fourth angular moments, 5/7. A simultaneous fit cannot have zero residual with this window.

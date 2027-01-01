@@ -1,4 +1,4 @@
-# PC-12637 · A paired aging model with a shear-rate jump at matched excess creep stress
+# PC-12637 · Matched creep and rate startup with a continuously weakening aged network
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,58 +6,65 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-In a viscoelastic model with physical waiting after rejuvenation I obtain gradual homogeneous yielding in the young sample and an abrupt localized rate-startup stress drop in the aged one. At equal excess over the actual creep thresholds the same preparations switch from smooth uniform flow to decelerating creep followed by a 41-fold mean rate jump in a 2 percent layer. The jump contrast and delay can both grow without bound.
+For a viscoelastic material with resting contact recovery, continuous onset of contact loss and a common viscous resistance, aging switches both protocols. A relative change of five parts in ten million in the softening slope is enough to localize the main creep rise after prolonged deceleration. The rate rises from 10% to 90% of its final value in under 2% of the primary delay. The remaining 98% of the gap arrests in both old tests. The young sample stays homogeneous.
 
-This answers the model option. The layer is selected by a small imperfection in exhaustion strain. The model predicts neither the spontaneous band width nor the behavior of a particular laboratory paste. The band under stress control eventually spreads.
+This is a constitutive existence example. The rate jump is a rapid continuous rise quantified by its 10–90% duration. The weak perturbation fixes a location and a candidate width, and the competition between regions determines whether the rest arrests. No universal switch, microscopic width selection or experimental calibration is claimed.
 
-## A constitutive example with one preparation knob
+## Why replace the independent layers?
 
-In a planar gap take two regions occupying fractions $f=0.02$ and $1-f$, with the same uniform stress $\sigma$ by force balance. The total strain in each is $\sigma/G+e_i$, with $G=10$ and $e_i$ the plastic strain since loading. Units of stress and time set the baseline flow threshold and viscosity to one. Only positive monotone loading is needed. The preparation is shear rejuvenation followed by rest time $t_w$. At rest let stored elastic strain relax as $\dot\epsilon_{\rm el}=-\epsilon_{\rm el}/t_r$ at fixed total strain, and let an aged fraction grow as $a=\min(t_w/t_a,1)$, $t_a\gg t_r$. Use a stress-free release before the hold. Both specimens start loading with zero elastic strain and $e_i=0$. Compare immediate loading and $t_w\ge t_a$. These are ordinary waits, with no manipulation of a glass ensemble.
+In the original toy law the stored resistance was removed discontinuously at two prescribed strains. At fixed stress the layers did not compete. At $\Delta=10^{-3}$ the first mean-rate rise was $0.001\to0.041$, followed at $t_*+0.02/\Delta$ by $0.041\to2.001$ in uniform flow. The second event dominated. Those results, retained only for provenance in the earlier [draft](../trace/input.md) and [script](../paired.py), do not establish localization of the main event.
 
-Adopt the limit of negligible new aging during the loaded test. The load-bearing structure established at rest hardens, then exhausts at a local strain $d_i$, with $d_1=1,d_2=1.02$, fixed in both protocols. Its remaining fraction is $a_i=a\,1_{\{e_i<d_i\}}$. Specify
-$$
-Y_i=1+2a_i\min(e_i,1),\qquad
-\dot e_i=[1+(1-a)\min(e_i,1)](\sigma-Y_i)_+ .
-$$
-Here the mobility reflects the initial preparation during this first loading, while the aged contribution to resistance is destroyed irreversibly at exhaustion. This ideal sharp strain softening is a constitutive assumption. It prescribes neither a stress drop nor a macroscopic jump time. Plastic work is nonnegative and the elastic energy stays continuous through exhaustion. No opening or slip at a wall is used.
+## A coupled material under two protocols
 
-## Constant stress
+Use 50 equal mesoscopic cells across a planar gap. Stress is uniform, local total strain is $\sigma/G+e_i$, $G=10$, and $e_i$ is irreversible strain since loading. No crack or sliding boundary is allowed. At rest after rejuvenation let the recoverable stress relax by Maxwell relaxation $\dot\sigma=-\sigma/t_r$ at fixed strain, and let a normalized population of load-bearing contacts rebuild at rate $1/t_a$ up to saturation, $t_a\gg t_r$. Unload the rejuvenated specimen to zero stress before waiting. Compare immediate loading ($a=0$) with $t_w\ge t_a$ ($a=1$), where $a=\min(t_w/t_a,1)$. Take the rebuilding time long compared with the onset experiment and neglect further rebuilding under drive. During positive loading the surviving contact population and resistance are
+$$
+a_i=a[1-k_i(e_i-1)_+/2]_+,\qquad
+Y_i=1+2a_i\min(e_i,1).
+$$
+Thus initially the contacts stretch, then a distribution of failure strains depletes them continuously. For example a uniform excess failure strain on $[0,2/k_i]$ gives this survival law. The slight spatial imperfection is $k_1=2+\delta$ in one interior cell and $k_i=2$ elsewhere, with $\delta=10^{-6}$. It is identical in both tests. Everything through the maximum, including its strain and height, is exactly homogeneous.
 
-Apart from the initial elastic step the measured rate is $f\dot e_1+(1-f)\dot e_2$. The threshold, defined as the infimum applied stress for positive sustained flow from the specified preparation, is
+Use positive rates $v_i=\dot e_i$, $m=\langle v_i\rangle$, mobility $M_i=1+(1-a)\min(e_i,1)$ and
 $$
-\sigma_y(a)=1+2a .
+v_i=M_i[\sigma-Y_i-cm]_+,\qquad c=9 .
 $$
-For $a>0$ at or below the peak the common strain cannot pass the first exhaustion point. At equality it only approaches one asymptotically. Above the peak both layers pass it in finite time and maintain flow. For $a=0$ the result is immediate. This is a start-from-rest threshold, distinct from the dynamic threshold after breakdown.
+The last stress models viscous resistance of a common network to mean plastic deformation. This nonlocal constitutive choice is essential. It follows by minimizing $\langle (Y_i-\sigma)v_i+v_i^2/(2M_i)\rangle+cm^2/2$ over nonnegative rates. Strict convexity gives uniqueness, and the plastic work rate is $\langle Y_i v_i+v_i^2/M_i\rangle+cm^2\ge0$. Stress continuity and elastic storage hold in every cell. This is an assumed material law, not a microscopic derivation for a particular glass. The parameters have fixed stress and time units with baseline resistance and minimum local viscosity one.
 
-Use $\sigma=1+2a+\Delta$, $\Delta>0$. When young the common strain satisfies $1+e=\exp(\Delta t)$ until $e=1$ and the rate then stays at $2\Delta$. The transient is spatially uniform and continuous. When old the common plastic rate until first exhaustion is
-$$
-(2+\Delta)e^{-2t},\qquad t_*=\tfrac12\log[(2+\Delta)/\Delta].
-$$
-At this time layer 1 loses resistance while layer 2 is on its plateau. The mean rate jumps from $\Delta$ to $\Delta+2f$. The narrow layer carries fraction $f(2+\Delta)/(\Delta+2f)$ of the plastic rate. Layer 2 stays slow for another $0.02/\Delta$, then joins the flow. With $\Delta=10^{-3}$ the jump factor is 41, the fast layer carries over 97 percent of the rate and the localized interval lasts 20 time units. As $\Delta$ decreases the primary delay diverges logarithmically and the band interval diverges inversely. The matched control removes the trivial effect of measuring closer to one sample's threshold.
+## Matched creep and imposed rate before softening
 
-## Fixed-rate startup under the same law
+For the two preparations the start-from-rest threshold is $\sigma_y=1+2a$. Below or at the old peak the common strain cannot pass one in finite time, and the young threshold is immediate. Above the maximum the resisting stresses never exceed it, so $m\ge(\sigma-\sigma_y)/(1+c)>0$ by the rate equation. Use the same absolute excess $\Delta=10^{-6}$.
 
-Impose $R=0.01$ and use
-$$
-\dot\sigma=G[R-f\dot e_1-(1-f)\dot e_2].
-$$
-Loading is elastic up to $\sigma=1$. In the young case both layers remain identical with no resistance loss. Once above one, $\sigma-1$ stays in $[0,R]$ by the inward vector field. Any elastic overshoot is therefore at most $R$ and there is no rate discontinuity.
+The young creep rate rises uniformly and continuously as $m=M\Delta/(1+cM)$ until $M=2$. Under rate control $R=0.01$, $\dot\sigma=G(R-m)$, it stays homogeneous, and after initial yield the stress stays in $[1,1+(1+c)R]$ by the inward vector field. There is no substantial stress release.
 
-For the aged sample before $e=1$ set $w=\sigma-1-2e$. From the start of plastic flow $w'=GR-(G+2)w$, $w(0)=0$ in the shifted clock. Thus the common strain reaches one in finite time, with stress $3+w$ where $0<w<GR/(G+2)=1/120$. Just after this crossing, as long as $\sigma\ge3$ and the bulk has not exhausted,
-$$
-\dot\sigma\le G(R-2f)=-0.3 .
-$$
-Reaching three takes at most $(1/120)/0.3<0.028$, during which the bulk gains at most $0.028/120<0.02$ strain. This proves the assumed ordering without extrapolating past a possible second breakdown. Thereafter the thick layer arrests and
-$$
-\sigma(t)=1+R/f+(3-1-R/f)e^{-Gf(t-t_3)}
-$$
-where $t_3$ is the downward crossing of three. The final stress is 1.5. Half this drop takes applied strain $R\log2/(Gf)<0.035$ after a plastic loading strain of one. The narrow layer carries all stationary deformation.
+For old creep, $m=(2+\Delta)e^{-t/5}/10$ up to $e=1$ at $t_*=5\log[(2+\Delta)/\Delta]$, about 72.54. The minimum rate is $\Delta/10$. At fixed rate, with clock starting at initial plastic yield, $10\dot m=GR-(G+2)m$ until $e=1$, starting from zero. Hence this stage lasts over 120 and the exit rate lies between 0.0083 and $1/120$. The stress there is $3+10m$.
 
-## Scope and falsifiable features
+## Localization from a perturbation
 
-The preparation switch is a competition between age-dependent stored resistance and the unloading capacity of a small flowing layer. The inequality $R<2f$ and the explicit strain margin above control arrest. At fixed stress the bulk cannot unload, so it eventually catches up. Removing the imperfection makes the symmetric deterministic trajectory break down everywhere at once. This control distinguishes rate acceleration from localization. Varying excess stress tests both the delay and the duration, while varying rate tests whether the band can unload its surroundings. The result establishes possibility for the model permitted in the question.
+Restart time at $e=1$. Write $f=1/50$, $x_i=e_i-1$ and let index 2 denote the remaining group. While both flow and have surviving contacts, set $w=v_1-v_2$. Direct differentiation gives
+$$
+10\dot m=\dot\sigma+2m+f\delta v_1,\qquad
+\dot w=2w+\delta v_1,\qquad
+v_1=m+(1-f)w,\quad v_2=m-fw .
+$$
+Thus a contrast initially zero grows at a much faster rate than the average. For $\delta=0$ the equal solution remains equal, but a positive contrast on the softening branch grows as $e^{2t}$ while both cells flow. No jump in resistance or velocity was inserted.
+
+In creep $m_0=10^{-7}$ and $m_0 e^{t/5}\le m\le m_0e^{(2+\delta)t/10}$ because $fv_1\le m$. Hence $w\ge\delta m_0(e^{2t}-e^{t/5})/1.8$. By $t=11$ this would exceed $m/f$, so the bulk stops earlier. At imposed rate $0.0083\le m\le GR/(G-2-\delta)<0.01251$, and $w\ge0.0083\delta(e^{2t}-1)/2$ exceeds the allowed maximum $0.01251/f$ by $t=10$. No depletion invalidates this argument. Through either estimated time $x_2\le\int m\,dt<0.126$, and $x_1-x_2\le w/2\le m/(2f)$ by the contrast equation. Thus $x_1<0.44$ at first arrest.
+
+After arrest, until the active cell exhausts,
+$$
+(1+cf)\dot v_1=\dot\sigma+(2+\delta)v_1 .
+$$
+At fixed stress this gives exponential acceleration. At fixed rate the right side is $GR+(2+\delta-Gf)v_1>0$. At arrest $m\ge R$ in the latter protocol since $10\dot m\ge GR-(G-2)m$ and arrest takes more than two time units (use $\dot w\le2w+\delta\,0.01251/f$ there). Thus $\sigma-cfv_1$ decreases in either protocol, keeping the bulk stopped. Once the cell exhausts, creep is steady, and in rate control $v_1$ decreases to $R/f=0.5$. The effective stress $1+v_1$ then decreases too. This closes the arrest argument for the entire motion.
+
+## Magnitude of the main event and interpretation
+
+* In old creep **all** the eventual flow is in the narrow cell. The final mean rate is $f(2+\Delta)/(1+cf)$, about 0.03390, over $3.38\times10^5$ times the minimum. At arrest $m<10^{-6}$, so the 10–90% rise lies wholly in the exponential stage and takes $(1+cf)\log(9)/(2+\delta)<1.30$. This is under 2% of the primary delay. The other 98% does not undergo a later uniform breakdown.
+* At fixed rate the stress drops from above 3 to $1+(1+cf)R/f=1.59$. At arrest the lower solution is $GR/(G-2)+(m_0-GR/(G-2))e^{-0.8t}>0.0116$ there. During localized softening $v_1$ grows at least as $e^{(2+\delta-Gf)t/(1+cf)}$ relative to its arrest value. Exhaustion takes less than one additional unit since its integrated strain by then would exceed one. Afterwards the stress distance to 1.59 halves in $(1+cf)\log2/(Gf)$, an imposed strain below 0.041. These changes are fast on the startup strain scale.
+
+Moorcroft and Fielding [Fig. 2 and accompanying text](https://arxiv.org/pdf/1201.6259) already show delayed fluidization and transient shear banding in step-stress soft glassy rheology, including waiting-time dependence. Their example returns to homogeneous flow. The addition here is the explicit paired protocol at equal excess over the separately computed thresholds, with a proof of amplification and arrest for a continuous survival law. The unsheared bulk persists because of collective dissipation. Location and the candidate band width are set by the imperfection and the cell scale. The model does not establish a material-independent mode switch, or a spontaneous length scale.
 
 ## Sources
+
+- [Moorcroft and Fielding, PRL 110, 086001 (2013), Fig. 2 and step-stress discussion](https://arxiv.org/pdf/1201.6259)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-012637/)
 

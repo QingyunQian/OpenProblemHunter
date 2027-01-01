@@ -43,3 +43,11 @@ A spherical threshold in a linear Gaussian field supplies one Kaiser factor in t
 **2027-01-01 00:32:54 UTC** · Manuscript review
 
     The top-hat weight has positive sign on both spectral components. The spherical Bessel values at 5π/2 and 3π have opposite quadrupole signs even after the bounded continuum perturbation. In the fit, both mapped endpoints stay inside the continuum, and the two linear angular factors must have the same slope. The true factor is squared because galaxies and selection each contribute one velocity factor.
+
+## Revision · 2027-01-01 06:33:33 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17385#issuecomment-8271570848)
+
+Kept the observed smoothing fixed and remapped only the underlying field. Proved radial identifiability and the impossibility of an exact one-factor fit. Replaced the biased perfect-fit claim by exact shifts for a specified two-stage estimator and checked the joint-fit derivative.
+
+Whole problem for the specified finder, spectrum and two-stage shape estimator.

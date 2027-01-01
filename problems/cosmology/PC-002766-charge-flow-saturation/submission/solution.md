@@ -1,18 +1,18 @@
-# PC-2766 · A damped charge-flow magnetic maximum and delayed long-wave transfer in chiral plasma
+# PC-2766 · Charge relaxation versus frozen charge in a weak-field chiral plasma
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Nonlinear chiral magnetic evolution with charge damping in the radiation era](https://openrsi.foundation/openrsi-physics/commons/p/PC-002766/)
 
-**Full solution**
+**Partial result**
 
-For a specified radiation-era weak-field experiment the longitudinally dynamical to quasi-static ratio of peak generated magnetic powers is asymptotic to g²/e², with g the collision rate in plasma units and e Euler's number. The persistent generated amplitudes are suppressed by g⁴. The dynamical spectrum returns to seed dominance before migrating to the lowest shell after a logarithmic resistive delay. A matched transverse-inertia control identifies the lost longitudinal impulse.
+At second order in amplitude, retaining longitudinal inertia gives a resonant generated-power peak larger by a factor asymptotic to 1/(e²g⁶) than Gauss-consistent Ohmic relaxation, but both give the same leading late generated field and transfer delay. The smaller peak ratio g²/e² and the g⁴ suppression of the late amplitude apply only against a frozen-charge driver. Strict quasineutrality deletes this drive.
 
-Solution in an explicitly specified small-field limit of an inertial radiation-plasma closure. Saturation is the resolved maximum over the era. Long-wave transfer is by nonlinear generation and selective decay. The comparison tracks a charge pattern in the algebraic MHD closure, which has no independent longitudinal Maxwell mode. The calculation does not extrapolate to a universal turbulent cascade or to precision Standard Model transport.
+Order-ε² charge-driven field (order-ε⁴ power) and integral scale in an explicitly specified weak-field closure. No unstable chiral mode, nonlinear saturation by feedback or developed turbulent inverse cascade is resolved.
 
 ## A weak-field nonlinear experiment
 
-I give an analytic benchmark in which charge transport generates magnetic power by mode coupling. Saturation means the first global maximum of that generated power over the specified epoch, with rapid plasma oscillations resolved. A separate magnetic seed provides a nonzero initial integral scale. The input has no uniform guide field. This tests growth driven directly by the convective charge current, without assuming a homogeneous-charge instability or a turbulent steady state.
+I give an analytic benchmark in which charge transport generates magnetic power by mode coupling. A peak here means a maximum of the driven response in the specified epoch. All seeded and driven modes have $p\ge k>C\mu_5(0)$, so none is chirally unstable. Flow and axial feedback occur beyond the order of this peak. A separate magnetic seed provides a nonzero initial integral scale. The input has no uniform guide field. This tests growth driven directly by the convective charge current, without assuming a homogeneous-charge instability or a turbulent steady state.
 
 Use a flat radiation epoch starting at a temperature well above the electron mass and below electroweak restoration, for example 10 GeV. Treat the electron–positron component as relativistic with other radiation included in the expansion. Use conformal time $t$ in inverse comoving plasma-frequency units, $a=1+\mathcal H_i t$, $T=T_i/a$, and take $\mathcal H_i\ll g^5$ over the experiment. The fields are comoving, in units with plasma frequency, comoving enthalpy density and light speed one. Physical magnetic energy density has a further $a^{-4}$ factor and lengths a factor $a$ in addition to the units. Use constant comoving transport coefficients over this short interval. Let $0<g\ll1$ be a current collision rate, $k=g^2$, viscosity $\nu=1/(4g)$, axial diffusivity $D_5=1/(3g)$, flip rate $\Gamma=g k^2>0$ and charge susceptibility $\chi=3$. These are model parameters with a relativistic sound-speed term $1/\chi$. For instance one can set $g=10^{-2}$ in the integral solution. The hierarchy is a family of plasma closures, not a precision calculation of transport coefficients of the Standard Model.
 
@@ -63,7 +63,7 @@ j_z^{[1]}\hat z\times B^{[2]}\right](s)\,ds,$$
 where $j_z^{[1]}=-\partial_t E_z^{[1]}$ and the superscripts include their small factors. In particular the force from the seed and longitudinal current is nonzero. The correction to $E_z$ at this order is convolution of $-(v^{[1]}\times B^{[2]})_z$ with the damped longitudinal sine Green function (replace $3k^2$ by $p^2/3$ in $\omega^2$ for each spatial mode). Axial feedback is the convolution of $C E_\perp^{[2]}\cdot B^{[2]}/\chi_5$ with $e^{(D_5\partial_z^2-\Gamma)(t-s)}$. The new velocity changes $\rho v$ only at fourth order. These order statements follow also by iterating (1). For fixed positive $g$ the linear damped wave and heat propagators on a finite interval bound the mild equations near the zero-field trajectory. Use smooth periodic data, tracking $E_z$ with one extra derivative by its wave equation and $j_z$ by its time derivative. The remaining products are bounded in a one-dimensional Sobolev algebra of order above $3/2$. Small-data iteration on successive finite subintervals gives the stated expansion with constants allowed to depend on $g$ and the endpoint.
 
 
-## The quasi-static comparison
+## The quasi-static comparison with frozen charge
 
 Use the same shear, magnetic, axial and charge inputs and the same viscosity, flip and conductivity. Specify the quasi-static convention since this choice matters. Set $J=\nabla\times B$ and discard current inertia in Ohm's law, so
 $$E=-v\times B+\nabla\rho/\chi+g(\nabla\times B-\rho v-C\mu_5 B).$$
@@ -77,7 +77,7 @@ This results from the transverse component of Ohm's law. The pressure and $v\tim
 $$A_Q=\varepsilon^2 g^2/4,\qquad A=g A_Q.$$
 For $t\gg g/k^2$, the generated amplitudes are $hd A_Q G_{dh}(t,0)[1+o(1)]$ as $g\to0$. Indeed $G(t,s)/G(t,0)=1/G(s,0)$ differs little from unity on the forcing time scale $u(s)=O(g^2)$ and is bounded by $\exp[(d^2+d/2)u(s)]$. Also $0<G(t,s)\le1$. Hence the maximum of $P_1+P_5$ is $52 A_Q^2[1+o(1)]$, reached to leading order for $g/k^2\ll t\ll1/(gk^2)$. At that maximum $k\xi_B\to12/52$. Subsequently (3) and (4) give the helicity-dependent decay and transfer toward $k\xi_B=1$ on the $u=O(1)$ scale.
 
-## Dynamical saturation and the surviving field
+## Dynamical peak and the surviving field
 
 In the next estimates work with the calculated coefficients of order $\varepsilon^2$, taking the small-field limit first. For either generated shell the zero-$\kappa$ Laplace transfer following from (2) is
 $$\widehat b=\frac{hp(s+g)\widehat F}{s^3+gs^2+(1+p^2)s+gp^2},\qquad
@@ -102,9 +102,24 @@ Beyond the layer divide $Y,W,b$ by $G_{dh}(t,t_*)$. This changes the damping rat
 $$b_{h,dk}=h d g^3 A G_{dh}(t,0)[1+o(1)]\quad(d=1,5),\qquad b_{+,6k}=A G_{6+}(t,0)[1+o(1)].\tag{7}$$
 In particular there is no larger late peak.
 
+## Quasi-static transverse evolution with Gauss's law and Ohmic charge relaxation
+
+Keep the transverse Ohm law in (4) but keep longitudinal displacement current, $E_{z,t}=-j_z$, and $\rho=\partial_z E_z$. Set $g j_z=E_z+(v\times B)_z-\partial_z\rho/3$. This imposes the initial longitudinal field and charge, with the longitudinal current set algebraically. It cannot also match the inertial datum $j_z(0)=0$. At first order the pressure term increases the relaxation rate to $(1+3k^2)/g$ for the specified $3k$ mode. Thus in (4) replace the decay rate $k^2/g$ by
+$$
+\lambda=(1+3k^2+k^2)/g .
+$$
+Indeed the extra $k^2/g$ comes from shear decay. Since $0<G\le1$, the magnitude of each generated coefficient is bounded by $p g F_0/\lambda$. At $t=g|\log g|$ this bound is attained to relative $o(1)$ for all four coefficients. After this layer the same integrability estimate as in (4), now with forcing duration $O(g)$, gives
+$$
+b^{O}_{h,dk}=hd\, g^3 A\,G_{dh}(t,0)[1+o(1)],\qquad
+\max(P_1^O+P_5^O)=52 g^6 A^2[1+o(1)] .
+$$
+Here $k g^2 F_0=g^3 A$. In particular (7) agrees at leading order with this *relaxing* comparator. The generated peak is smaller than (6) by a factor asymptotic to $\mathrm e^2 g^6$. At that early Ohmic peak the seed still dominates, $k\xi_B\to1/6$ (resistive attenuation is negligible up to the peak, since approaching the upper bound requires $u=o(1)$). The late crossover calculated below is shared. This is a formal algebraic Ohm comparison on a time scale shorter than the inertial relaxation time, which is exactly where it misses the oscillatory peak.
+
+In standard strictly quasineutral chiral MHD one drops $\rho v$ and the independent longitudinal fluctuation. With the otherwise matched initial fields the transverse source vanishes here, the seed follows $A G_{6+}$, and $k\xi_B=1/6$ at this order. This comparator cannot accept the initial nonzero charge as a free input. Thus the late suppression relative to frozen charge measures loss of a sustained source. It cannot be attributed uniquely to inertia.
+
 ## Interpretation
 
-The dynamic to quasi-static ratio of peak generated powers is $g^2/\mathrm e^2[1+o(1)]$. The ratio of corresponding post-transient generated amplitudes is even smaller, $g^4[1+o(1)]$. A control changes only the longitudinal source in (2) to its static-charge value $F_0 e^{-k^2t/g}$. The coordinate $Y$ then receives an impulse $hp g F_0 g/k^2$ to leading order. Indeed the oscillator estimate gives $|W|\lesssim(F_0+k\sup |Y|)/g$ during forcing, so $b-Y=O(k F_0/g)+O(k^2\sup |Y|/g)$, both small on the $A_Q$ scale. Integrating to $t=|\log g|\,g/k^2$ costs $O(g^2|\log g|)$ in resistive time. This recovers (4) to leading order after forcing even with transverse inertia. Longitudinal oscillation and charge damping have removed almost the entire coherent impulse in (1).
+The dynamic to **frozen-charge** ratio of peak generated powers is $g^2/\mathrm e^2[1+o(1)]$. The ratio of corresponding post-transient generated amplitudes is even smaller, $g^4[1+o(1)]$. A control changes only the longitudinal source in (2) to its static-charge value $F_0 e^{-k^2t/g}$. The coordinate $Y$ then receives an impulse $hp g F_0 g/k^2$ to leading order. Indeed the oscillator estimate gives $|W|\lesssim(F_0+k\sup |Y|)/g$ during forcing, so $b-Y=O(k F_0/g)+O(k^2\sup |Y|/g)$, both small on the $A_Q$ scale. Integrating to $t=|\log g|\,g/k^2$ costs $O(g^2|\log g|)$ in resistive time. This recovers (4) to leading order after forcing even with transverse inertia. Longitudinal oscillation and charge damping have removed almost the entire coherent impulse in (1).
 
 After the early peak the dynamical integral scale returns close to its seed value $1/(6k)$. By (7) the eventual change to dominance of $k$ occurs at
 $$u=\frac{3}{35}|\log g|+O(1),$$
@@ -123,4 +138,4 @@ For an all-orders integral prescription, use (2) on every transverse Fourier mod
 
 ## Prior work on this problem
 
-The only earlier issue located, [#6550](https://github.com/OpenRSI-Foundation/physics-commons/issues/6550), reports archived records. I give a separate analytic calculation with an energy identity, mode propagators, a matched quasi-static comparison and a bound resolving the persistent magnetic field below the transient error scale.
+[#6550](https://github.com/OpenRSI-Foundation/physics-commons/issues/6550) reports archived records. This benchmark separates transient resonance, charge decay and the slow magnetic field with explicitly different longitudinal closures.

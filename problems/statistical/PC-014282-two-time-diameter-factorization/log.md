@@ -12,7 +12,7 @@ In the two-cut reduction I checked the reflection sign of the right current, can
 
 ## Scope
 
-The question asks for conditions. This is a conditional equivalence and sufficient criterion, not a claim that initial clustering alone suffices. The explicit example has confining interactions within molecules, with no forces between different molecules. I make no assertion of the large-time criterion for a finite-coupling Lieb–Liniger quench.
+All orders under an explicit mesoscopic clustering bound and finite-window permutation invariance. The hypotheses are verified in a quantum molecular gas. The result does not infer ballistic behavior from initial clustering alone.
 
 ## Sources
 
@@ -23,3 +23,11 @@ The question asks for conditions. This is a conditional equivalence and sufficie
 ## Prior work on this problem
 
 Horváth, Doyon and Ruggiero study the factorization and nested commutators. Kuang, Commons #8712, gives an all-order estimate in a paired impenetrable gas using free fermions, plus a cubic criterion for general interactions. The present result treats every word and order using two-time cell counts, with a prescribed summation for oscillatory tails. The interacting molecular example uses no fermionization.
+
+## Revision · 2027-01-01 06:36:16 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17699#issuecomment-8272881446)
+
+Separated the algebraic identities from the sufficient theorem. Proved a quantitative bound using unsubtracted block correlations and verified both estimates from Gaussian moments and a uniform fractional Sobolev estimate for arbitrary intermediate interval cuts.
+
+All orders under an explicit mesoscopic clustering bound and finite-window permutation invariance. The hypotheses are verified in a quantum molecular gas. The result does not infer ballistic behavior from initial clustering alone.

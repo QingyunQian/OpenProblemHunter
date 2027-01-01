@@ -1,4 +1,4 @@
-# PC-7000 · A void-selection sign reversal inside a rising wall and an exact growth–geometry degeneracy
+# PC-7000 · Void orientation reversal and growth bias with a fixed observed window
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,9 +6,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-For a specified spherical redshift-space counts finder and galaxy sample I obtain the exact linear selection anisotropy in real coordinates. Its quadrupole reverses within one rising underdense radial interval, without random velocities, radius-bin selection or a change of slope sign. In a separately specified fitting band of the same sample, ignoring selection gives a perfect angular fit with growth zero instead of 9/16 and a line-of-sight distance ratio of 4/5 instead of one.
+Gaussian conditioning gives the selection quadrupole at every radius. It changes sign within one strictly rising underdense wall. With the finder fixed in observed coordinates, radial ratios determine the true line-of-sight distance ratio even in the fitting band. A subsequent one-factor angular fit gives a growth bias of β + 5β²/7 at β = 9/16, with zero geometric bias for this estimator and a nonzero angular residual. Including selection recovers both parameters.
 
-This is a controlled analytic sample with a structured spectrum and a stated estimator, not a survey calibration. The false shifts are for an uncorrected fit on the specified band. A feature outside the band removes the degeneracy in the correct model. Anisotropy is defined by the cross-correlation quadrupole. The result does not assign a global ellipsoid to a multiscale density profile.
+The sign, amplitude and shifts refer to the stated analytic sample and estimator. The earlier perfect-fit and AP degeneracy claims are withdrawn. A simultaneous least-squares fit need not share the two-stage biases.
 
 ## Reading and checking the result
 
@@ -25,4 +25,4 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Prior work on this problem
 
-The earlier submission [#15065](https://github.com/OpenRSI-Foundation/physics-commons/issues/15065) develops a conditioned-field approach and discusses several sign changes. I use that linear selection mechanism. The additional results are a sign reversal within a strictly rising underdense interval and an exact perfect-fit false AP and growth inference, with a classification of the degeneracy for a family of band shapes.
+The conditioned-field mechanism was developed in [#15065](https://github.com/OpenRSI-Foundation/physics-commons/issues/15065). The additional results here are a reversal within a strictly rising underdense interval, fixed-window identifiability and an exact projection bias for a specified estimator.

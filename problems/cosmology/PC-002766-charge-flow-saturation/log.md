@@ -12,7 +12,7 @@ The electric work cancels against current, fluid and axial work, with the remain
 
 ## Scope
 
-Solution in an explicitly specified small-field limit of an inertial radiation-plasma closure. Saturation is the resolved maximum over the era. Long-wave transfer is by nonlinear generation and selective decay. The comparison tracks a charge pattern in the algebraic MHD closure, which has no independent longitudinal Maxwell mode. The calculation does not extrapolate to a universal turbulent cascade or to precision Standard Model transport.
+Order-ε² charge-driven field (order-ε⁴ power) and integral scale in an explicitly specified weak-field closure. No unstable chiral mode, nonlinear saturation by feedback or developed turbulent inverse cascade is resolved.
 
 ## Sources
 
@@ -24,3 +24,11 @@ Solution in an explicitly specified small-field limit of an inertial radiation-p
 ## Prior work on this problem
 
 The only earlier issue located, [#6550](https://github.com/OpenRSI-Foundation/physics-commons/issues/6550), reports archived records. I give a separate analytic calculation with an energy identity, mode propagators, a matched quasi-static comparison and a bound resolving the persistent magnetic field below the transient error scale.
+
+## Revision · 2027-01-01 06:37:48 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17386#issuecomment-8271571687)
+
+Computed the longitudinal Ohmic comparator retaining Gauss's law and the strictly neutral limit. Distinguished peak enhancement from late-field agreement and limited the claim to the stable perturbative regime.
+
+Order-ε² charge-driven field (order-ε⁴ power) and integral scale in an explicitly specified weak-field closure. No unstable chiral mode, nonlinear saturation by feedback or developed turbulent inverse cascade is resolved.

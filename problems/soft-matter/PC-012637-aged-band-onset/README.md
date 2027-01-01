@@ -1,4 +1,4 @@
-# PC-12637 · A paired aging model with a shear-rate jump at matched excess creep stress
+# PC-12637 · Matched creep and rate startup with a continuously weakening aged network
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,17 +6,19 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Full solution**
 
-In a viscoelastic model with physical waiting after rejuvenation I obtain gradual homogeneous yielding in the young sample and an abrupt localized rate-startup stress drop in the aged one. At equal excess over the actual creep thresholds the same preparations switch from smooth uniform flow to decelerating creep followed by a 41-fold mean rate jump in a 2 percent layer. The jump contrast and delay can both grow without bound.
+For a viscoelastic material with resting contact recovery, continuous onset of contact loss and a common viscous resistance, aging switches both protocols. A relative change of five parts in ten million in the softening slope is enough to localize the main creep rise after prolonged deceleration. The rate rises from 10% to 90% of its final value in under 2% of the primary delay. The remaining 98% of the gap arrests in both old tests. The young sample stays homogeneous.
 
-This answers the model option. The layer is selected by a small imperfection in exhaustion strain. The model predicts neither the spontaneous band width nor the behavior of a particular laboratory paste. The band under stress control eventually spreads.
+This is a constitutive existence example. The rate jump is a rapid continuous rise quantified by its 10–90% duration. The weak perturbation fixes a location and a candidate width, and the competition between regions determines whether the rest arrests. No universal switch, microscopic width selection or experimental calibration is claimed.
 
 ## Reading and checking the result
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-The proof is analytic. The verification notes include a supplementary [independent check](paired.py).
+The proof is analytic. The verification notes include a supplementary [independent check](coupled.py).
 
 ## Sources
+
+- [Moorcroft and Fielding, PRL 110, 086001 (2013), Fig. 2 and step-stress discussion](https://arxiv.org/pdf/1201.6259)
 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-012637/)
 
