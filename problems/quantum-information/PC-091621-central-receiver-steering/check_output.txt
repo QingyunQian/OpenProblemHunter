@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the crossed-map coordinates in both tensor directions and the reversal of the norming-functional mismatch. The absolute defect controls the reciprocity error even for unbounded masses. The projective cone approximation is only used with bounded masses in the determinism argument. In the final quotient argument the slowly growing penalty keeps the representative errors negligible after multiplying by L. The result does not exchange the measured and receiving units.

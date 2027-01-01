@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The signs of the surface equation follow from varying the lower integration boundary. The Wronskian gives a positive imaginary part for the outgoing logarithmic derivative. I checked the projected-source references (4.27) and (5.16), the factor for both azimuthal signs and the common static response. Completing the square in the flux denominator produces s² = (B/F₀)(1+f₀a²/F₀). Differentiating the primitive returns the inverse-flux difference, and dz/dΩ at the center fixes the factor 4ω₀. The scaled formula is used only after the fixed-width adiabatic limit.

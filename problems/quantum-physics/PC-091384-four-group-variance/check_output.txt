@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked the fixed-mean extreme-law reduction, including unused bit values. In the maximum-three case averaging reduces the parameter variance by twice the product increase, and the Boolean edge derivative converts the variance bound to covariance. At maximum two the polynomial is nonnegative on the unit interval. Five unmergeable fragments at depth four would require at least fourteen observed sites. At equality the two extreme ray projections fix the unobserved cells as well.
