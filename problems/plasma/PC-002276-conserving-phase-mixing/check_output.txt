@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked local stress and current cancellation by angular order, the velocity drift sign, the phase-averaged entropy derivative, and smoothing of the Maxwellian reference along with the signal.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked flux balance, the sign of the return phase, fixed point at the bright boundary, zero-light and black-pulse limits, and separate use of amplitude versus returned power.
