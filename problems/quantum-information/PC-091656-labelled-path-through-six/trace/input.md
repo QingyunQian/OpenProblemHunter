@@ -83,7 +83,7 @@ This proves the six-wire depth bound $24+3+1=28$. The counts refer to the search
 
 ## 3. Reproduction and scope
 
-Use the accompanying [C++17 verifier](91656_verify.cpp) and [recorded output](91656_verify.txt). On a CPU with a recent GNU C++ compiler run
+Use the accompanying [C++17 verifier](../submission/91656_verify.cpp) and [recorded output](../submission/91656_verify.txt). On a CPU with a recent GNU C++ compiler run
 
 ```sh
 g++ -std=c++17 -O3 91656_verify.cpp -o verify
