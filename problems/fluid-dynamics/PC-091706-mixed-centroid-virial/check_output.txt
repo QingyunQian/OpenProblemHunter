@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the energy factor with the 3D volume element, cancellation of the radial and axial kinetic terms, and the half factor in symmetrization. The support assumption is radial only. No long-time interchange of limits or convergence of instantaneous median velocity is used.

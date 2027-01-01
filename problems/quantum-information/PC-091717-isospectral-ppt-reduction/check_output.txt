@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked block sorting for unequal rational weights including endpoints, the tent weights at N=2 and general even N, the factor two in trace distance, and that the keys reside opposite the masked registers. No reverse operation needs access to unobserved ensemble labels.

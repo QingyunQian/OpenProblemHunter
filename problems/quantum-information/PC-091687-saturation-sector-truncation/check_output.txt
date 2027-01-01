@@ -1,0 +1,14 @@
+No checking program for this problem. Expert review.
+
+Rebuilt the spin-basis diagonal and hopping matrix independently for every sector through nine sites. Subtracting nearest-neighbor repulsion leaves a minimum at least the Dirichlet free-fermion sum. The recursion and complexity estimates are analytic.
+
+Remote CPU output from python3 check.py
+
+2 all sectors passed
+3 all sectors passed
+4 all sectors passed
+5 all sectors passed
+6 all sectors passed
+7 all sectors passed
+8 all sectors passed
+9 all sectors passed
