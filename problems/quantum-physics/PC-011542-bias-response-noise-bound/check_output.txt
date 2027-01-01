@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I read the supplemental definitions of the greater propagator, reservoir occupations, linewidth and current. They give e/π in the current and both frequency signs in the transverse rate. Expanding the two convex mixtures gives the same nonnegative cross term. The finite-difference Cauchy–Schwarz norm is exact. The zero-temperature and vanishing-tunnel-element exception is retained.

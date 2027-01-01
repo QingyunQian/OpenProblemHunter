@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Eliminating the earlier endpoint gives the exact identity 2hχ + S = 2EWA + 2ENA. Conditional centering permits use of the variance of the integrated forcing. Both terms containing h and Hₚ have the claimed exponent for h equal to the square root of the logarithm. Tail truncation is performed at fixed h before the long-window limit.
