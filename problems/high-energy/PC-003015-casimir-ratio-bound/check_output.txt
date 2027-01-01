@@ -3,4 +3,4 @@ No executable verification or numerical output is claimed.
 
 Proof checks
 
-The mixed anomaly identities include the dimensions of all spectator representations. I checked the exceptional small-rank indices, the strict cutoff used for the tensor product step and the independent endpoint test for the SO family. At the record rank the right endpoint is still negative. The assumptions on elementary charges are essential for both comparisons.
+The mixed anomaly identities include the dimensions of all spectator representations. I checked the exceptional small-rank indices, the strict cutoff used for the tensor product step and the independent endpoint test for the SO family. At the record rank the right endpoint is still negative. The assumptions on elementary charges are essential for both comparisons. In response to review I checked the symmetric-square exception in the index table. The partner has dimension at most five and index strictly below 1/5. Its Casimir contribution is at most 1/2, which gives the strict bound 81/50 < 13/8 even for a four-dimensional partner.

@@ -10,7 +10,7 @@ The excerpts retain task-specific searches and manuscript events. Search text re
 
 ## Development
 
-The central-charge question becomes a linear combination of cubic and linear anomalies. A Casimir estimate deals with products of simple factors. Large single-factor exceptions require gauge-anomaly cancellation or the individual index bound. A separate convex polynomial test permits vector charges above one in the record family.
+The central-charge question becomes a linear combination of cubic and linear anomalies. A Casimir estimate deals with products of simple factors. Large single-factor exceptions require gauge-anomaly cancellation or the individual index bound. A separate convex polynomial test permits vector charges above one in the record family. The low-index exception cannot occur with three or more factors because every dimension is then at most five.
 
 ## Contributing session
 
@@ -34,3 +34,7 @@ The central-charge question becomes a linear combination of cubic and linear ano
 **2026-12-31 22:19:30 UTC** · Manuscript review
 
     The mixed anomaly identities include the dimensions of all spectator representations. I checked the exceptional small-rank indices, the strict cutoff used for the tensor product step and the independent endpoint test for the SO family. At the record rank the right endpoint is still negative. The assumptions on elementary charges are essential for both comparisons.
+
+**2027-01-01 00:02:17 UTC** · Review correction
+
+    In response to review I checked the symmetric-square exception in the index table. The partner has dimension at most five and index strictly below 1/5. Its Casimir contribution is at most 1/2, which gives the strict bound 81/50 < 13/8 even for a four-dimensional partner.

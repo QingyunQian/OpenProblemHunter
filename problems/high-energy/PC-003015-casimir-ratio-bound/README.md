@@ -8,7 +8,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 The strictly one-loop asymptotically free semisimple class with elementary chiral charges in $[1/3,1]$ and uncorrected anomaly matching obeys $a/c\le 7/6$ at arbitrary rank and multiplicity, including matter charged under multiple simple factors. For the SO(N) family with $1/2\le R_S\le1$, $R_{q_i}\ge1/3$ without any upper cutoff, and one-loop coefficient nonnegative, I prove $a/c<5/4$. Gauge singlets of charges in [1/3,1] are allowed. The arguments require no superpotential enumeration.
 
-The exact R-anomalies must be computed from the gauge presentations as stated. Unitarity alone gives no such window for gauge-charged elementary fields. Accidental corrections, arbitrary flipping fields, different charge ranges and non-Lagrangian theories are not exhausted.
+The exact R-anomalies must be computed from the gauge presentations as stated. Unitarity alone gives no such window for gauge-charged elementary fields. Accidental corrections, arbitrary flipping fields, different charge ranges and non-Lagrangian theories are not exhausted. The revision treats the low-index symmetric squares and their duals separately in §§3–4. The two bounds are unchanged.
 
 ## Reading and checking the result
 

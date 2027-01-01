@@ -8,7 +8,7 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 The strictly one-loop asymptotically free semisimple class with elementary chiral charges in $[1/3,1]$ and uncorrected anomaly matching obeys $a/c\le 7/6$ at arbitrary rank and multiplicity, including matter charged under multiple simple factors. For the SO(N) family with $1/2\le R_S\le1$, $R_{q_i}\ge1/3$ without any upper cutoff, and one-loop coefficient nonnegative, I prove $a/c<5/4$. Gauge singlets of charges in [1/3,1] are allowed. The arguments require no superpotential enumeration.
 
-The exact R-anomalies must be computed from the gauge presentations as stated. Unitarity alone gives no such window for gauge-charged elementary fields. Accidental corrections, arbitrary flipping fields, different charge ranges and non-Lagrangian theories are not exhausted.
+The exact R-anomalies must be computed from the gauge presentations as stated. Unitarity alone gives no such window for gauge-charged elementary fields. Accidental corrections, arbitrary flipping fields, different charge ranges and non-Lagrangian theories are not exhausted. The revision treats the low-index symmetric squares and their duals separately in §§3–4. The two bounds are unchanged.
 
 ## 1. Two bounds
 
@@ -39,7 +39,7 @@ For $0\le x_i\le2/3$ each term is nonnegative as soon as $c_i\le13/8$. We prove 
 For a nontrivial irreducible representation of just one simple algebra write $d$ for its dimension, $t$ for its index divided by the adjoint index, and $b=t\dim(\mathfrak g)/d$ for its Casimir ratio. Only $t<3$ can occur. The following short list of estimates is useful.
 
 * $t\ge1/(2d)$.
-* If $t<3/2$ then $b\le5/4$. If $t<1$ then $b\le9/8$. If $t<3/4$ then $b\le1$. If $t<1/3$ then $b\le13/16$.
+* If $t<3/2$ then $b\le5/4$. If $t<1$ then $b\le9/8$. If $t<3/4$ then $b\le1$ except for the symmetric square of $SU(M)$ for $M\ge5$ or its dual. In that case $t=1/2+1/M$ and $b=1+1/M-2/M^2\le28/25$ (decreasing for $M\ge5$). If $t<1/3$ then $b\le13/16$.
 * With $d\le8$ and $b>5/8$, the possibilities are the quartet of $SU(2)$, the adjoints of $SU(2),SU(3)$, the six of $SU(3)$ and its dual, and the five of $SO(5)$. For $d\le5$ and $t<3/4$ the only case above $1/2$ is the five of $SO(5)$.
 * Under $t<3$ the only representations with $b>13/8$ are $\operatorname{Sym}^3$ of the defining $SU(M)$ for $2\le M\le5$ and the traceless symmetric tensor of $SO(5)$, including conjugates.
 
@@ -58,7 +58,9 @@ Suppose one chiral multiplet transforms nontrivially under $k\ge2$ factors. Writ
 $$t_j\prod_{h\ne j}d_h<3,\qquad \prod_h d_h<6d_1^2.$$
 Thus $d_1^{k-2}<6$. For $k\ge5$ this is impossible. For $k=4$ the only tuple is $(2,2,2,2)$, giving total $b$ equal to $3/2$. For $k=3$, $d_3<6d_1/d_2\le6$ and every $t_j<3/4$. All three ratios are at most $1/2$ except possibly for a five of $SO(5)$. In that case $d_1d_2<9$ from its index, both remaining factors cannot include another five, and actually $d_1=2$ since $3\cdot3=9$. So the sum is at most $3/8+1/2+2/3<13/8$.
 
-For $k=2$, both indices are less than $3/2$. If one $b_j>1$, its index is at least $3/4$, so the partner has dimension two or three. A three-dimensional adjoint partner would require the first dimension to be less than three, impossible. The doublet gives a sum at most $5/4+3/8=13/8$. A defining triplet requires $t_j<1$, giving at most $9/8+4/9<13/8$.
+For $k=2$, both indices are less than $3/2$. First suppose $b_j>1$ with $t_j<3/4$. By the exception in §3 we have $d_j=M(M+1)/2\ge15$ and $t_j>1/2$. The partner has dimension $<3/t_j<6$ and index $<3/d_j\le1/5$. Thus its ratio is at most $1/2$ by the small-dimension list, since the five of $SO(5)$ has index $1/3$. The sum is at most $28/25+1/2=81/50<13/8$. This covers the example raised in review, the 15 of $SU(5)$ times the four of $SU(4)$, with index products $4(7/10),15/8$ and ratio sum $28/25+15/32$.
+
+In the remaining cases, if one $b_j>1$, its index is at least $3/4$, so the partner has dimension two or three. A three-dimensional adjoint partner would require the first dimension to be less than three, impossible. The doublet gives a sum at most $5/4+3/8=13/8$. A defining triplet requires $t_j<1$, giving at most $9/8+4/9<13/8$.
 
 Otherwise both ratios are at most one. If one exceeds $13/16$, its index is at least $1/3$, so the other dimension is at most eight. To exceed $13/8$ the partner ratio must exceed $5/8$. The small-dimension list shows that this partner has index at least $1/3$ as well, so the first dimension is also at most eight. A representation of dimension at most eight, $13/16<b\le1$, must be an adjoint. Its partner must then have dimension two, contradicting $b_{\rm partner}>5/8$. This completes the multicharged case.
 
