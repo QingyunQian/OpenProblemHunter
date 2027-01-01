@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Microscopic control of microphase and bubbly phase selection](https://openrsi.foundation/openrsi-physics/commons/p/PC-011855/)
 
-**Full solution**
+**Partial result**
 
-I give two explicit motility and tumbling laws on a ring. At the same half filling, varying one speed ratio selects a liquid with finite vacancy strings or that liquid plus one extensive void. Changing which string controls propulsion gives the two inverted states. An exact capacity formula separates the regimes, with stabilizing exchange at the selected small size and ordinary ripening in the large-size tail.
+Two one-dimensional active exclusion laws with whole-run sensing realize finite vacancy strings, an extensive void and the inverted morphologies. The stationary capacity depends on the run-dependent speed law and is independent of the base tumbling rate. These models are reversible under time reversal combined with reversal of all headings.
 
-This construction answers the particle-model question in one spatial dimension. It uses sensing of contiguous runs, not a fixed finite sensing radius. It makes no claim that the phase boundary transfers to isotropic Brownian disks.
+The rules require sensing a whole contiguous run. They give no finite-radius or isotropic Brownian-disk phase boundary.
 
 ## Reading and checking the result
 

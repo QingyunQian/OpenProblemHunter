@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Nuclear parton distribution constraints from coherent J/ψ photoproduction](https://openrsi.foundation/openrsi-physics/commons/p/PC-010320/)
 
-**Full solution**
+**Partial result**
 
-At fixed perturbative prescription the direct observables are real quadratic forms in joint gluon and singlet convolutions. I give a projection test for their identifiable combinations and two exact ambiguities. At finite nonzero skewness samples a whole class of forward shape changes survives even complex amplitude measurements at every evolution scale. For physical finite transfer bins with no forward atom, every allowed forward direction has an invisible lift to first order, with exact local ambiguity at regular points.
+Under unrestricted smooth double-distribution and transfer profiles I give a projection test and two ambiguities for coherent nuclear J/ψ data. Finite skewness or transfer sampling can leave forward shape variations invisible even with amplitude information. I have not extracted the surviving gluon and singlet combinations for experimental bins.
 
 The results concern identification in collinear factorization with unrestricted smooth double-distribution and transfer profiles subject to support, parity, polynomiality and specified sum rules. This class is larger than a fit with a fixed nuclear form factor or a prescribed skewness relation. The result does not assign numerical errors to a chosen global fit or claim that every member of this relaxation is a nuclear wavefunction.
 
@@ -66,6 +66,8 @@ Two exact conclusions follow.
 This proof uses no assertion that the measured cross sections are insensitive to the nucleus. They constrain the off-forward interference integrals. The obstruction is the unrestricted transfer extrapolation to an ordinary PDF. Equation (2) remains relevant even if that extrapolation is fixed and skewness is sampled discretely.
 
 ## What a restricted analysis can quote
+
+This is a prescription for a future fit. The rows of (1) have not been evaluated for measured bins with fixed PDF basis, scales and off-forward ansatz. Neither the rank after experimental cuts nor an error bar on a measured combination is determined here.
 
 For specified PDF shapes and nuisance profiles whiten (1) with the experimental covariance. Write the resulting derivatives as $B$ for forward shape coefficients and $N$ for nuisance coefficients including flux, skewness, transfer and any *continuously parametrized* scale variations. At unit whitened residual, the local allowed shifts satisfy
 $$

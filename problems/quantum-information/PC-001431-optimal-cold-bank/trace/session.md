@@ -52,3 +52,11 @@ The plant is a thermal qubit. Use a fermionic representation of auxiliary modes,
 **2027-01-01 04:21:43 UTC** · Manuscript review
 
     Compared the eight-level master equation to the covariance integral for a detuned mixed helper bank, including parity factors. Checked the first-zero formula at critical damping and the strict-loss argument beyond the earlier stop.
+
+## Revision · 2027-01-01 06:00:50 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17778#issuecomment-8273408010)
+
+Restricted the optimum to passive quadratic controls in every summary. Explained the even-parity counterexample mechanism and the collective fermionic jump convention.
+
+Exact control over the passive quadratic class for a thermal qubit and a cold fermionic bank. Optimality with general bounded interactions remains open.

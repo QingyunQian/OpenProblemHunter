@@ -1,12 +1,12 @@
-# PC-1431 · Optimal finite-time cooling with an arbitrarily routed multimode auxiliary
+# PC-1431 · Optimal passive cooling with a damped fermionic helper bank
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Optimal coherent feedback protocols in the good-control regime with a damped auxiliary](https://openrsi.foundation/openrsi-physics/commons/p/PC-001431/)
 
-**Full solution**
+**Partial result**
 
-For a thermal qubit exchanging excitations with a cold bank of arbitrary finite size, the optimum depends on the entire auxiliary damping matrix only through its smallest eigenvalue. Arbitrary passive mixing, detunings and adaptive-in-time routing cannot improve a fixed resonant pulse into one least-damped mode. I give the optimum and stopping rule including a nonzero cold occupation.
+Among excitation-preserving quadratic controls, the ground-state optimum for a thermal qubit and an arbitrary finite fermionic helper bank depends on the helper damping matrix only through its smallest eigenvalue. Resonant exchange with a least-damped mode attains it. For multiple modes the helper jumps contain collective parity strings. Independently damped qubit banks and oscillators are outside this theorem.
 
 Passive quadratic controls with a many-body coupling norm bound, common cold occupation and unmonitored baths. The damping eigenbasis is accessible. No restriction to at most one excitation.
 

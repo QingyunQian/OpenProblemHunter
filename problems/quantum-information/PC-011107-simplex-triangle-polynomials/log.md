@@ -24,3 +24,11 @@ The expressions are closed finite sums, powers, products and determinant coeffic
 ## Prior work on this problem
 
 Denis Titov’s [#2817](https://github.com/OpenRSI-Foundation/physics-commons/issues/2817) already gives deterministic six-letter supports, an algorithmic Hermite test of order 13^18 and a weak conversion with auxiliary determinants. I use that reduction and separation principle. Here simplex faces avoid squaring the latent variables, and the weak family uses scalar height formulas only beyond its first signatures. [#3257](https://github.com/OpenRSI-Foundation/physics-commons/issues/3257) and [#3270](https://github.com/OpenRSI-Foundation/physics-commons/issues/3270) give much smaller tests on special faces.
+
+## Revision · 2027-01-01 06:01:40 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17740#issuecomment-8273202311)
+
+Credited Section 7 of #3257 explicitly and separated the determinant-order reduction from a description of the actual boundary.
+
+Sharper determinant order for an unexpanded elimination procedure. Explicit geometric characterization of the binary triangle boundary remains open.

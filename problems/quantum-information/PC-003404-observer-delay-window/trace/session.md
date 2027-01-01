@@ -38,3 +38,11 @@ Seek a finite-horizon recurrence test via a controlled innovation path or a diss
 **2027-01-01 03:54:36 UTC** · Manuscript review
 
     Checked the innovation correction, the delay interval before stochastic increments are available, every constant in the increment estimate, and passage from endpoint norms to the segment supremum.
+
+## Revision · 2027-01-01 06:00:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17766#issuecomment-8273397534)
+
+Added the exact uncontrolled population law and isolated the signed feedback term. Limited the theorem to the monitored damped qubit and stated the additional observer and delay guarantees.
+
+Robust delayed observation and stabilization of an already attracting, amplitude-damped qubit with efficient Z monitoring, γ > 24κ and small delay. General feedback-created attraction is open.

@@ -20,3 +20,11 @@ This construction answers the particle-model question in one spatial dimension. 
 
 - [Active phase separation](https://doi.org/10.1088/1361-6633/add278)
 - [Zero-range condensation](https://arxiv.org/abs/cond-mat/0302079)
+
+## Revision · 2027-01-01 06:00:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17765#issuecomment-8273396636)
+
+Proved the heading-reversed path symmetry, including holding times, and separated the kinetic effect of tumbling from the stationary control parameter.
+
+Stationary phase selection in two designed one-dimensional run-sensing particle systems. Persistence-driven selection in general active suspensions is unresolved.

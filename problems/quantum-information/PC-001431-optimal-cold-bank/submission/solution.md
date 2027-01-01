@@ -1,12 +1,12 @@
-# PC-1431 · Optimal finite-time cooling with an arbitrarily routed multimode auxiliary
+# PC-1431 · Optimal passive cooling with a damped fermionic helper bank
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [Optimal coherent feedback protocols in the good-control regime with a damped auxiliary](https://openrsi.foundation/openrsi-physics/commons/p/PC-001431/)
 
-**Full solution**
+**Partial result**
 
-For a thermal qubit exchanging excitations with a cold bank of arbitrary finite size, the optimum depends on the entire auxiliary damping matrix only through its smallest eigenvalue. Arbitrary passive mixing, detunings and adaptive-in-time routing cannot improve a fixed resonant pulse into one least-damped mode. I give the optimum and stopping rule including a nonzero cold occupation.
+Among excitation-preserving quadratic controls, the ground-state optimum for a thermal qubit and an arbitrary finite fermionic helper bank depends on the helper damping matrix only through its smallest eigenvalue. Resonant exchange with a least-damped mode attains it. For multiple modes the helper jumps contain collective parity strings. Independently damped qubit banks and oscillators are outside this theorem.
 
 Passive quadratic controls with a many-body coupling norm bound, common cold occupation and unmonitored baths. The damping eigenbasis is accessible. No restriction to at most one excitation.
 
@@ -46,6 +46,10 @@ Thus while $X>0$, $r=Y/X$ obeys $r'\le g(1+r^2)+(\gamma-\kappa)r/2$, also almost
 Increasing the minimal loss strictly decreases the optimum for $T>0$: the extremal ratio with larger loss is strictly smaller while both remain finite, so its $x$ is strictly larger there. Compare at the later-loss optimizer, using the earlier first-zero bound if required. The integral makes the comparison strict even for a zero terminal term. Raising other rates at fixed minimum has no effect. As $\kappa\to\infty$, $|y|\le 2g/\kappa$ and the overlap tends to $1-p$ at fixed deadline.
 
 The supplementary script compares a nonresonant two-helper density matrix (including helper mixing and finite $q$) against the covariance formula, then sweeps the analytic optimum at $g=1,\gamma=0.06,p=0.36,q=0.04,T=3$.
+
+## The role of the control restriction
+
+The bound on the exchange row is equivalent to a many-body operator norm bound **within the passive family**. A norm bound alone also permits $|00\rangle\langle11|+\mathrm{h.c.}$ on a single helper. Its independent even-parity block can be driven while the odd exchange block saturates the norm. Such a drive mixes creation with annihilation operators, so the closed equation for $C$ in the comparison proof no longer holds. The one-helper parity optimization in [#14789](https://github.com/OpenRSI-Foundation/physics-commons/issues/14789) and the review's low-loss example illustrate the difference. Nor may one drop $P_A$ from a multimode bath simply because it is unitary. Conjugation by helper parity alone changes the sign of the cross correlations $c_0^\dagger c_j$. The cancellation used above requires **total** parity.
 
 ## Sources
 

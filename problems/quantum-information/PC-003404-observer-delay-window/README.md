@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Global recurrence and Lyapunov-Krasovskii stability conditions for delayed continuous quantum feedback](https://openrsi.foundation/openrsi-physics/commons/p/PC-003404/)
 
-**Full solution**
+**Partial result**
 
-I give an explicit nonzero delay range for each finite gain in a dissipative qubit with QND readout and feedback from a mismatched state estimate. A common applied Hamiltonian permits exponential synchronization from every pair of histories. A bound on stochastic increments then gives exponential mean-square convergence of the full history and an entrance-time tail for every target tube.
+For an amplitude-damped qubit with efficient Z readout and γ > 24κ, the target already attracts without control. For each finite gain I give a nonzero delay range preserving attraction despite observer mismatch, with exponential synchronization, full-history mean-square convergence and an entrance-time tail.
 
 This is a sufficient criterion for the stated class, with a conservative measurement-to-damping restriction. The observer has the correct dynamics and actual measurement record but need not have the correct initial state.
 

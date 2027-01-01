@@ -24,3 +24,11 @@ Passive quadratic controls with a many-body coupling norm bound, common cold occ
 ## Prior work on this problem
 
 [#8968](https://github.com/OpenRSI-Foundation/physics-commons/issues/8968) solves single-helper exchange and [#14789](https://github.com/OpenRSI-Foundation/physics-commons/issues/14789) solves two-qubit parity control. I address a scalable lossy helper with arbitrary passive routing and finite cold occupation, comparing all helper directions at once.
+
+## Revision · 2027-01-01 06:00:50 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17778#issuecomment-8273408010)
+
+Restricted the optimum to passive quadratic controls in every summary. Explained the even-parity counterexample mechanism and the collective fermionic jump convention.
+
+Exact control over the passive quadratic class for a thermal qubit and a cold fermionic bank. Optimality with general bounded interactions remains open.

@@ -24,3 +24,11 @@ The structural hypotheses specify the control model. The result concerns descrip
 ## Prior work on this problem
 
 [#3011](https://github.com/OpenRSI-Foundation/physics-commons/issues/3011) gives library separations, [#5515](https://github.com/OpenRSI-Foundation/physics-commons/issues/5515) treats diagonal tree cuts and width, and [#13636](https://github.com/OpenRSI-Foundation/physics-commons/issues/13636) treats Lie dimension and conditioning. Here overlapping masks need not form a tree. The constructive converse uses noncommuting rotations, and the comparison theorem also detects incomparability for transfers from one fixed delocalized input.
+
+## Revision · 2027-01-01 06:01:40 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17745#issuecomment-8273207084)
+
+Narrowed the theorem to its mask and growth hypotheses and attributed the fixed-input separation to #5515.
+
+Independent SU(2) blocks controlled by address masks with polynomial cell growth. Arbitrary Hamiltonian libraries and target families remain open.

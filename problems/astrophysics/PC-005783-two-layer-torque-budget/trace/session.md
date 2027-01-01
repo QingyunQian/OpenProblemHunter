@@ -42,3 +42,11 @@ Use upper and lower surfaces with radial slopes, include angular momentum carrie
 **2027-01-01 03:29:06 UTC** · Manuscript review
 
     Checked the signed slope flux, cancellation of advected angular momentum, both scale-free normalizations, and the example with zero disk mass current but nonzero disk driving fraction.
+
+## Revision · 2027-01-01 06:00:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17752#issuecomment-8273213710)
+
+Separated the five prescribed parameters from the fluxes inferred by conservation and narrowed the claim to the conditional two-layer budget.
+
+Conditional angular-momentum and mass budgets in an assumed steady Newtonian two-layer closure. Predicting the closure from disk data remains open.

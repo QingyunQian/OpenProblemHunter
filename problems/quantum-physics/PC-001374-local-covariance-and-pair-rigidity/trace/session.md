@@ -42,3 +42,11 @@ The dimension of a finite operator algebra divided by the square of the ambient 
 **2027-01-01 03:03:13 UTC** · Manuscript review
 
     The real covariance kernel captures Hermitian parents, after which complex spans are appropriate. Centered strings on distinct pair sets have orthogonal images. Two possible lifts must be complementary. Holding all but one nonflat site fixed yields the stronger fraction bound 1−1/q. The last product criterion explicitly uses #6438.
+
+## Revision · 2027-01-01 06:01:40 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17729#issuecomment-8273048184)
+
+Made the nonflat matched-pair obstruction the principal result, cited covariance reconstruction and identified what equation (1) still requires.
+
+Rigidity for separated matched pairs with full Schmidt rank. Classification for general families without generating the parent algebra remains open.

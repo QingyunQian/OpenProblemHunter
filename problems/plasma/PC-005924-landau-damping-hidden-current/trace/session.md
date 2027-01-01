@@ -50,3 +50,11 @@ The outgoing tag current has a universal response coefficient. With $G(t)=\exp(-
 **2027-01-01 02:07:53 UTC** · Manuscript review
 
     I checked that the change to logarithmic perpendicular energy preserves passive transport and that all integer powers of perpendicular energy annihilate the periodic odd tag. Only the common marginal requires nonlinear damping. The signed current uses the causal kernel tG(t) with norm less than one, giving the strictly positive response. I checked the displacement bound used in passing to a fixed Gaussian detector and the reflection argument for equal entropies.
+
+## Revision · 2027-01-01 06:01:41 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17708#issuecomment-8273037740)
+
+Restricted the result to the stated lognormal-tag slab and made explicit that the generic entropy-selection question is unresolved.
+
+Small-amplitude collisionless gyrotropic electrostatic slab near a Maxwellian, with lognormal perpendicular-energy tags. The entropy of strongly mixed turbulent relaxation remains open.

@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Global recurrence and Lyapunov-Krasovskii stability conditions for delayed continuous quantum feedback](https://openrsi.foundation/openrsi-physics/commons/p/PC-003404/)
 
-**Full solution**
+**Partial result**
 
-I give an explicit nonzero delay range for each finite gain in a dissipative qubit with QND readout and feedback from a mismatched state estimate. A common applied Hamiltonian permits exponential synchronization from every pair of histories. A bound on stochastic increments then gives exponential mean-square convergence of the full history and an entrance-time tail for every target tube.
+For an amplitude-damped qubit with efficient Z readout and γ > 24κ, the target already attracts without control. For each finite gain I give a nonzero delay range preserving attraction despite observer mismatch, with exponential synchronization, full-history mean-square convergence and an entrance-time tail.
 
 This is a sufficient criterion for the stated class, with a conservative measurement-to-damping restriction. The observer has the correct dynamics and actual measurement record but need not have the correct initial state.
 
@@ -17,6 +17,8 @@ $$
 F(r)=(-dx+uz,-dy,\gamma(1-z)-ux),\qquad
 G(r)=2\sqrt\kappa(e-zr).
 $$
+Setting $u=0$ gives $dp=-\gamma p\,dt-\sqrt\kappa(1-z^2)dW$, so $\mathbb E p(t)=p(0)e^{-\gamma t}$ for every delay. The martingale has bounded integrand. Feedback adds the sign-indefinite term $ux/2$ to the drift of $p$. The issue here is robustness of the joint observer and plant when that term is present, including mismatched histories, rather than a need for control to make the pole attractive. No claim extends this calculation to a plant with a repelling target.
+
 The plant equation is $dr=F(r)dt+G(r)dW$. The observer uses the same applied $u$, its own vector in the coefficients and innovation $dW+2\sqrt\kappa(z-\hat z)dt$. This is the physical output minus its predicted drift. Use any continuous initial histories in the two closed balls. The standard normalized quantum filter preserves positivity on each successive delay interval. Equivalently, change the observer innovation by the bounded drift on each finite interval by Girsanov and use state preservation there. Coefficients are Lipschitz on the balls, giving a Markov segment process. The joint target is invariant.
 
 ## Test

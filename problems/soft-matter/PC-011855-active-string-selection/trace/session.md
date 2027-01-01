@@ -47,3 +47,11 @@ Treat vacancy strings between moving particles as masses. A departure law depend
 **2027-01-01 03:53:00 UTC** · Manuscript review
 
     Checked the gap and occupied-run reverse rates separately. Exact rational balance is also verified for all 1120 states at each of the four test settings. The thermodynamic result uses the tail argument.
+
+## Revision · 2027-01-01 06:00:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17765#issuecomment-8273396636)
+
+Proved the heading-reversed path symmetry, including holding times, and separated the kinetic effect of tumbling from the stationary control parameter.
+
+Stationary phase selection in two designed one-dimensional run-sensing particle systems. Persistence-driven selection in general active suspensions is unresolved.

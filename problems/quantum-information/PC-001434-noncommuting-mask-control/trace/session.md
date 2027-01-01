@@ -38,3 +38,11 @@ Use a register of SU(2) blocks with pulse masks of polynomial dual shatter. A sh
 **2027-01-01 03:23:20 UTC** · Manuscript review
 
     Checked complemented masks, SU(2) commutator order, unit-norm rounding and phase optimization. The fixed-input lower bound is summed only over disjoint address pairs.
+
+## Revision · 2027-01-01 06:01:40 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17745#issuecomment-8273207084)
+
+Narrowed the theorem to its mask and growth hypotheses and attributed the fixed-input separation to #5515.
+
+Independent SU(2) blocks controlled by address masks with polynomial cell growth. Arbitrary Hamiltonian libraries and target families remain open.

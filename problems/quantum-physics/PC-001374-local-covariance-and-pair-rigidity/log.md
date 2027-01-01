@@ -26,3 +26,11 @@ The general test uses exponentially large state-independent multiplication table
 ## Prior work on this problem
 
 Kuang [#6438](https://github.com/OpenRSI-Foundation/physics-commons/issues/6438) proved the exact formula for flat separated pairs. I use that theorem only for the flat branch. The obstruction from a nonflat pair and the arbitrary-family correlation criterion below are separate results.
+
+## Revision · 2027-01-01 06:01:40 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17729#issuecomment-8273048184)
+
+Made the nonflat matched-pair obstruction the principal result, cited covariance reconstruction and identified what equation (1) still requires.
+
+Rigidity for separated matched pairs with full Schmidt rank. Classification for general families without generating the parent algebra remains open.

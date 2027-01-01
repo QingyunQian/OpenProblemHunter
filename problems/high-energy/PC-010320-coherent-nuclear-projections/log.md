@@ -27,3 +27,11 @@ The results concern identification in collinear factorization with unrestricted 
 ## Prior work on this problem
 
 The cited NLO computations show large cancellations and the importance of the singlet at central rapidity. Forward-limit fits use extra assumptions. Earlier shadow-distribution work concerns convolution ambiguities. Here the fixed-skewness null functions change the forward distributions themselves and survive evolution, and a distinct argument treats integrated physical bins.
+
+## Revision · 2027-01-01 06:01:41 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17726#issuecomment-8273393832)
+
+Separated the non-identifiability construction from an actual data analysis and listed the missing bin-specific inputs and outputs.
+
+A partial identifiability result for a flexible class of nuclear profile models. The combinations and uncertainties actually constrained by the measured cross sections in a specified fit remain undetermined.

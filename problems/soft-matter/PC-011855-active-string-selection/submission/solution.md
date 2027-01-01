@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Microscopic control of microphase and bubbly phase selection](https://openrsi.foundation/openrsi-physics/commons/p/PC-011855/)
 
-**Full solution**
+**Partial result**
 
-I give two explicit motility and tumbling laws on a ring. At the same half filling, varying one speed ratio selects a liquid with finite vacancy strings or that liquid plus one extensive void. Changing which string controls propulsion gives the two inverted states. An exact capacity formula separates the regimes, with stabilizing exchange at the selected small size and ordinary ripening in the large-size tail.
+Two one-dimensional active exclusion laws with whole-run sensing realize finite vacancy strings, an extensive void and the inverted morphologies. The stationary capacity depends on the run-dependent speed law and is independent of the base tumbling rate. These models are reversible under time reversal combined with reversal of all headings.
 
-This construction answers the particle-model question in one spatial dimension. It uses sensing of contiguous runs, not a fixed finite sensing radius. It makes no claim that the phase boundary transfers to isotropic Brownian disks.
+The rules require sensing a whole contiguous run. They give no finite-radius or isotropic Brownian-disk phase boundary.
 
 ## Driven particle rules
 
@@ -32,6 +32,8 @@ $$
 W=\prod_{i=1}^K w(n_i),\qquad \sum_i n_i=M
 $$
 times uniform independent headings is stationary. To check this without assuming reversibility, the hypothetical reverse direction has rate $u(m+1)$ in the resulting position. The identity $w(n)w(m)u(n)=w(n-1)w(m+1)u(m+1)$ implies that the incoming hop flux divided by the proposed weight, for the particle now heading $s$, is $h_{-s}$. The outgoing one is $h_s$. The incoming minus outgoing tumble rate is $h_s-h_{-s}$. This cancels for each particle, including blocked directions. Positivity of both tumbling and every available forward move gives irreducibility for indistinguishable particles. Rooting at a uniformly chosen separator introduces no bias because their number is fixed.
+
+The factor $\omega$ does not enter the position law. More precisely let $\Theta$ reverse all headings and keep positions fixed. For an allowed hop $x\to y$, the rate-weight identity above is $\pi(x)k(x,y)=\pi(\Theta y)k(\Theta y,\Theta x)$. For a tumble the same equality holds because the reversed transition starts with the same heading of the flipping particle, and other headings do not enter its rate. The escape contribution for each particle is $\omega+\max(h_s,h_{-s})$, invariant under $\Theta$. Thus the full process satisfies generalized detailed balance under heading reversal. Persistence can alter kinetics here, but tuning $\omega$ at fixed $u$ cannot select a different stationary phase.
 
 ## Selection and size limits
 

@@ -23,3 +23,11 @@ The problem explicitly asks for a specified regime and coarse-graining. This is 
 ## Prior work on this problem
 
 Damböck (#382) classifies measures after integrable damping and Titov (#953) matches any prescribed finite set of moment orders in a stationary trapping wave. Here a common time-dependent field near a Penrose-stable Maxwellian produces the separation from zero, with all polynomial orders matched simultaneously. I use the nonlinear damping estimates of Grenier, Nguyen and Rodnianski and the classical lognormal moment ambiguity.
+
+## Revision · 2027-01-01 06:01:41 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17708#issuecomment-8273037740)
+
+Restricted the result to the stated lognormal-tag slab and made explicit that the generic entropy-selection question is unresolved.
+
+Small-amplitude collisionless gyrotropic electrostatic slab near a Maxwellian, with lognormal perpendicular-energy tags. The entropy of strongly mixed turbulent relaxation remains open.

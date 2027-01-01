@@ -42,3 +42,11 @@ For a compactly supported smooth double distribution take a product of paired de
 **2027-01-01 02:58:35 UTC** · Manuscript review
 
     The paired derivative has Radon multiplier ξ²−ξⱼ². I checked parity, the vanishing moments, fixed-skewness evolution, and the different assumptions for transfer-integrated data. The two-sided equal-yield construction keeps the pair identical to each other. Preserving the baseline exactly requires the separate rank hypothesis.
+
+## Revision · 2027-01-01 06:01:41 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17726#issuecomment-8273393832)
+
+Separated the non-identifiability construction from an actual data analysis and listed the missing bin-specific inputs and outputs.
+
+A partial identifiability result for a flexible class of nuclear profile models. The combinations and uncertainties actually constrained by the measured cross sections in a specified fit remain undetermined.

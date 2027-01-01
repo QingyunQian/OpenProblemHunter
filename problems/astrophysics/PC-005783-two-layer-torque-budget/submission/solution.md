@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Partition of accretion-disk angular momentum transport between local MRI turbulence, mesoscale coronae, and large-scale jets](https://openrsi.foundation/openrsi-physics/commons/p/PC-005783/)
 
-**Full solution**
+**Partial result**
 
-I solve a steady two-layer Keplerian model with prescribed net flux, cooling, inner data and a loaded magnetic wind. It predicts both radial angular-momentum currents, the mass and angular momentum crossing the layer interface and the escaping current by quadratures. In a scale-free example the corona can carry all the inward mass with only a small wind fraction. The radial magnetic torque can even reverse sign at fixed outward stress.
+Given a two-layer Keplerian closure, I solve the radial flux and interface budgets by quadratures. A scale-free conditional example allows coronal inflow with small wind loss and reversal of the radial magnetic torque at outward stress. Thickness, flux, cooling and boundary data alone have not determined the transport coefficients.
 
 The results concern the specified averaged closure. Its transport coefficients and field inclinations require independent calibration. They are not claimed to follow universally from disk thickness and net flux. This is a Newtonian wind model with no relativistic spine.
 
@@ -29,7 +29,9 @@ j'M_{\rm tot}=G_d'+G_c'+W.                                    \tag{1}
 $$
 In particular neither $I$ nor the matter term $jw$ is to be added again to the total driving torque.
 
-## A closed prescription
+## A prescribed closure
+
+Here $A,q,u,\Lambda,\alpha$ are constitutive inputs. Conservation determines the consequences of their choice. Changing a stress or loading prescription while retaining the same large-scale boundary data need not preserve those consequences. Predicting these inputs from vertical transport, magnetic geometry and thermodynamics remains an independent part of the disk problem.
 
 Prescribe vertical flux density $B_z=B_i(R/R_i)^{-p}$, so the annular flux is $2\pi\int R B_z dR$. Hold this profile externally in the steady problem. Use a short-scale stress closure $G_d=2\pi R^2\alpha\Sigma_d c_s^2$ with constant positive $\alpha$. A measurable scale convention is to average azimuthally and split Maxwell products by Fourier modes with wavelength above and below $H$ (count the mean as large). Integrated cross terms vanish by orthogonality. Here take disk transport to be the short component including Reynolds stress, and corona and surface transport the coherent magnetic component. Define $S=R^2 B_z^2$ in Gaussian units and take
 $$

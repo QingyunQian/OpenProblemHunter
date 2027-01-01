@@ -1,12 +1,12 @@
-# PC-1374 · A two-interval scar criterion and a rigidity theorem for long partially entangled pairs
+# PC-1374 · Matched-pair rigidity for a large irreducible parent block
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 [State-space criteria for exact quantum many-body scar realizability](https://openrsi.foundation/openrsi-physics/commons/p/PC-001374/)
 
-**Full solution**
+**Partial result**
 
-Two-interval reductions suffice for a necessary and sufficient rank test for the large irreducible parent block, for arbitrary pure-state families. For long matched qudit pairs of full Schmidt rank the test reduces to a rigidity rule. Even one nonflat Schmidt spectrum forces the largest block fraction to stay at most 1−1/q, irrespective of how small the splitting is. The remaining flat case has a component criterion.
+For long matched pairs of local dimension q and full Schmidt rank, a single nonflat Schmidt spectrum bounds the largest irreducible parent block fraction by 1−1/q, however small the splitting. The flat branch uses the component criterion of #6438. For arbitrary families the rank calculation only reformulates the algebra test.
 
 The general test uses exponentially large state-independent multiplication tables. It characterizes the specified algebraic criterion. It does not infer thermalization of an individual Hamiltonian or efficient computation in the chain length.
 
@@ -18,6 +18,8 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Sources
 
+- [Qi and Ranard, local Hamiltonian reconstruction](https://arxiv.org/abs/1712.01850)
+
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-001374/)
 
 - [Original scar question](https://arxiv.org/abs/2011.09486)
@@ -27,4 +29,4 @@ This submission is entirely analytic. The verification notes identify steps a re
 
 ## Prior work on this problem
 
-Kuang [#6438](https://github.com/OpenRSI-Foundation/physics-commons/issues/6438) proved the exact formula for flat separated pairs. I use that theorem only for the flat branch. The obstruction from a nonflat pair and the arbitrary-family correlation criterion below are separate results.
+Kuang [#6438](https://github.com/OpenRSI-Foundation/physics-commons/issues/6438) proved the exact formula for flat separated pairs. I use that theorem only for the flat branch. The new structural obstruction concerns nonflat pairs. The general kernel construction uses the covariance method of Qi and Ranard.

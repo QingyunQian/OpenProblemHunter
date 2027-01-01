@@ -42,3 +42,11 @@ Use the six-letter deterministic reduction of Titov (#2817). On each product fac
 **2027-01-01 03:18:07 UTC** · Manuscript review
 
     Checked Laurent exponents, signature factors, minimal-face interior and all slack bounds, including identically vanishing coefficients and an empty sign product. All faces enter the common height constants.
+
+## Revision · 2027-01-01 06:01:40 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17740#issuecomment-8273202311)
+
+Credited Section 7 of #3257 explicitly and separated the determinant-order reduction from a description of the actual boundary.
+
+Sharper determinant order for an unexpanded elimination procedure. Explicit geometric characterization of the binary triangle boundary remains open.

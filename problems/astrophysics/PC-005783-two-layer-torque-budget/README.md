@@ -4,9 +4,9 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Partition of accretion-disk angular momentum transport between local MRI turbulence, mesoscale coronae, and large-scale jets](https://openrsi.foundation/openrsi-physics/commons/p/PC-005783/)
 
-**Full solution**
+**Partial result**
 
-I solve a steady two-layer Keplerian model with prescribed net flux, cooling, inner data and a loaded magnetic wind. It predicts both radial angular-momentum currents, the mass and angular momentum crossing the layer interface and the escaping current by quadratures. In a scale-free example the corona can carry all the inward mass with only a small wind fraction. The radial magnetic torque can even reverse sign at fixed outward stress.
+Given a two-layer Keplerian closure, I solve the radial flux and interface budgets by quadratures. A scale-free conditional example allows coronal inflow with small wind loss and reversal of the radial magnetic torque at outward stress. Thickness, flux, cooling and boundary data alone have not determined the transport coefficients.
 
 The results concern the specified averaged closure. Its transport coefficients and field inclinations require independent calibration. They are not claimed to follow universally from disk thickness and net flux. This is a Newtonian wind model with no relativistic spine.
 

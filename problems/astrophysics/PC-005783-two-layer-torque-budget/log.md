@@ -21,3 +21,11 @@ The results concern the specified averaged closure. Its transport coefficients a
 - [Transport question](https://arxiv.org/abs/2009.08057)
 - [Coronal structure](https://arxiv.org/abs/2304.06067)
 - [Zhu and Stone, net vertical flux](https://arxiv.org/abs/1701.04627)
+
+## Revision · 2027-01-01 06:00:51 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17752#issuecomment-8273213710)
+
+Separated the five prescribed parameters from the fluxes inferred by conservation and narrowed the claim to the conditional two-layer budget.
+
+Conditional angular-momentum and mass budgets in an assumed steady Newtonian two-layer closure. Predicting the closure from disk data remains open.

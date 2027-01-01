@@ -4,11 +4,11 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Universal collisionless plasma equilibria and maximum-entropy variational functional](https://openrsi.foundation/openrsi-physics/commons/p/PC-005924/)
 
-**Full solution**
+**Partial result**
 
-In a gyrotropic magnetized slab I construct uncountably many initial states with identical spatially averaged joint velocity distributions, magnetic-moment-resolved Casimirs, nonlinear electric field and entire histories of all local polynomial velocity moments. Their initially identical detector outputs become pairwise distinct after nonlinear Landau damping. A positive response coefficient and a factorized distance formula classify the stationary outputs, including at fixed Gaussian resolution.
+In a small-amplitude, collisionless, gyrotropic electrostatic slab near a Maxwellian I use lognormal perpendicular-energy tags to construct distinct stationary detector outputs despite common fields, all local polynomial velocity moments and the stated Casimirs. This excludes predictions from those data in that subcase. It does not identify a turbulent entropy.
 
-The problem explicitly asks for a specified regime and coarse-graining. This is collisionless phase mixing in an exact electrostatic symmetry sector, without weak collisions or transverse fluctuations. Simultaneous equality of all moments uses a moment-indeterminate perpendicular distribution. I exclude unique entropy prediction from the listed common data in this regime.
+The construction uses a moment-indeterminate perpendicular distribution. It does not cover collisions, transverse instabilities or turbulent breaking of Casimirs.
 
 ## Reading and checking the result
 
