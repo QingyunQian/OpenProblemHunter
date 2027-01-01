@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the observer innovation sign, the overlap drift on the diagonal, the tangent variance, the uniform heat-kernel bound and the cancellation at each endpoint of the passage integrals.

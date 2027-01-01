@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I checked analytic continuation in the energy scale with the initial projector fixed, relative openness inside the derivative span, and the determinant of the doubled Weyl block. In the pairing model the two auxiliary holes add 2+cos(kx)+cos(ky) to −3 and the two auxiliary electrons subtract the same quantity from 3. No off-diagonal normal hopping enters the current.
