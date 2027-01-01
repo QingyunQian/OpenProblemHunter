@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the Riesz isometry on mean-zero data, Lagrangian inverse metric, sign of inverse Laplacian damping, time-ordered simplex error and tangent return on compact intervals.
