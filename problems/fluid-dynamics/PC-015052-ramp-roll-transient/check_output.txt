@@ -1,0 +1,3 @@
+PC-15052 · no checking program for this problem
+
+The carrier is solenoidal, the logarithmic cut enforces both clamped traces, and the opposite wall is removed only in the comparison estimates. The gain counts streamwise energy alone. At α=0.1 it is 625. The fixed-slope limit is continuous through 1/12.

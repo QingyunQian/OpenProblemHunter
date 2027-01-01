@@ -1,0 +1,26 @@
+PC-5293 · no checking program for this problem
+
+Reproduce with Python 3 and the standard library. The program evaluates both the stationary point and discrete grids, includes the endpoints, and reports the multiplicative envelope exp(radius) for a stated illustrative exponent.
+
+python3 windows.py
+Al gap range 1 69
+690..724.50 exponent ratio 0.38120 log cost/nu 0.032109, 3 and 6 nodes 0.028822 0.031530, factor(nu=2) 1.06633
+690..793.50 exponent ratio 0.49148 log cost/nu 0.087013, 3 and 6 nodes 0.064642 0.086425, factor(nu=2) 1.19009
+730..766.50 exponent ratio 0.65180 log cost/nu 0.004248, 3 and 6 nodes 0.004154 0.004237, factor(nu=2) 1.00853
+730..839.50 exponent ratio 0.71359 log cost/nu 0.016939, 3 and 6 nodes 0.015268 0.016670, factor(nu=2) 1.03446
+780..819.00 exponent ratio 0.77066 log cost/nu 0.001196, 3 and 6 nodes 0.001185 0.001183, factor(nu=2) 1.00240
+780..897.00 exponent ratio 0.80564 log cost/nu 0.005833, 3 and 6 nodes 0.005532 0.005828, factor(nu=2) 1.01173
+BLJ gap range -20 42
+512..537.60 exponent ratio 0.62774 log cost/nu 0.023154, 3 and 6 nodes 0.020714 0.022713, factor(nu=2) 1.04740
+512..588.80 exponent ratio 0.71189 log cost/nu 0.057012, 3 and 6 nodes 0.041406 0.056763, factor(nu=2) 1.12078
+552..579.60 exponent ratio 0.84919 log cost/nu 0.001543, 3 and 6 nodes 0.001515 0.001536, factor(nu=2) 1.00309
+552..634.80 exponent ratio 0.87790 log cost/nu 0.006318, 3 and 6 nodes 0.005778 0.006253, factor(nu=2) 1.01272
+602..632.10 exponent ratio 0.91185 log cost/nu 0.000348, 3 and 6 nodes 0.000345 0.000343, factor(nu=2) 1.00070
+602..692.30 exponent ratio 0.92514 log cost/nu 0.001782, 3 and 6 nodes 0.001710 0.001782, factor(nu=2) 1.00357
+CuZr gap range 79 137
+910..955.50 exponent ratio 0.19030 log cost/nu 0.027360, 3 and 6 nodes 0.024725 0.026923, factor(nu=2) 1.05624
+910..1046.50 exponent ratio 0.28632 log cost/nu 0.085523, 3 and 6 nodes 0.066327 0.084401, factor(nu=2) 1.18654
+950..997.50 exponent ratio 0.39359 log cost/nu 0.006622, 3 and 6 nodes 0.006467 0.006607, factor(nu=2) 1.01333
+950..1092.50 exponent ratio 0.47687 log cost/nu 0.027814, 3 and 6 nodes 0.025103 0.027380, factor(nu=2) 1.05720
+1000..1050.00 exponent ratio 0.53129 log cost/nu 0.002554, 3 and 6 nodes 0.002527 0.002529, factor(nu=2) 1.00512
+1000..1150.00 exponent ratio 0.59260 log cost/nu 0.012558, 3 and 6 nodes 0.011860 0.012538, factor(nu=2) 1.02543
