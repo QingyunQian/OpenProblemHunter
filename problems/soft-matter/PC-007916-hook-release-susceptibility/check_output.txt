@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the density and stress limits, inversion of the experimental inverse-slope convention, and the obstruction increment for one illustrative decade. No extra shift in the reported yield fraction was fitted.

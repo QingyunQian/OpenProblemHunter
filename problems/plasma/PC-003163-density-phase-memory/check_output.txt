@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the zero-dephasing, complete-mixing and single-phase limits and the separate dependence of temporal and spatial increments on frequency. The numerical example at 39 is illustrative and is not a measured peak.

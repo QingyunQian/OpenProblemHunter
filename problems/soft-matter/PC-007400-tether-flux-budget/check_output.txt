@@ -1,0 +1,19 @@
+No checking program for this problem. Expert review.
+
+Remote SI calculation includes the hydraulic screening correction, radii from 0.15 to 0.50 micrometres and three test lengths. One osmole per cubic metre equals one mOsm/L. At zero deficit the moving-wall solution needs no net shaft permeation.
+
+Remote CPU output from python3 supply.py
+
+Lp 1.128334416916813e-12
+shaft radius um 0.15 screening um 483.41 bend alone pN 1.676
+shaft um 5 mOsm/L for deficit speed 1 um/s 5.2744
+shaft um 20 mOsm/L for deficit speed 1 um/s 1.3193
+shaft um 50 mOsm/L for deficit speed 1 um/s 0.5293
+shaft radius um 0.25 screening um 1040.13 bend alone pN 1.005
+shaft um 5 mOsm/L for deficit speed 1 um/s 8.7905
+shaft um 20 mOsm/L for deficit speed 1 um/s 2.1979
+shaft um 50 mOsm/L for deficit speed 1 um/s 0.8797
+shaft radius um 0.5 screening um 2941.92 bend alone pN 0.503
+shaft um 5 mOsm/L for deficit speed 1 um/s 17.5809
+shaft um 20 mOsm/L for deficit speed 1 um/s 4.3953
+shaft um 50 mOsm/L for deficit speed 1 um/s 1.7583

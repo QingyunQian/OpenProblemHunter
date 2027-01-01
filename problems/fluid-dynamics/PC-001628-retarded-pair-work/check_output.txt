@@ -1,0 +1,12 @@
+No checking program for this problem. Expert review.
+
+Verified the two radial Hessian eigenvalues by differentiating x K1, and computed the extremum and first sign change with scalar root finding. The plateau illustration uses equal component moments, not a fit to individual tracks.
+
+Remote CPU output from python3 memory.py
+
+sign reversal 1.5526512556453635 flat point 0.1742536605993731
+0.5 times peak separation, signal/peak 0.9289566259194
+0.75 times peak separation, signal/peak 0.9859262815350067
+1 times peak separation, signal/peak 1.0
+1.5 times peak separation, signal/peak 0.9654965665286973
+2 times peak separation, signal/peak 0.8919946951954427
