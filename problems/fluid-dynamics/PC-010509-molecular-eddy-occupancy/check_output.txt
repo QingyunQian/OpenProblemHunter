@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Verified the dyadic factor eight, fourth-power sum, viscosity dimensions, finite-Re inequality direction and the distinction between occupancy and any event in a volume.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the thermal length dimensions, logarithmic band power, Lambert inversion, derivative at the join, both censoring inequalities and the fixed-velocity scaling.

@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked which opposite end contaminates each spectrum, the round-trip denominator, monotonicity at fixed contrast, and the zero-return mirror limit. No unreported line intensities were used.
