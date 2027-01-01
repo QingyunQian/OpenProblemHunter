@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The comparison exponent solves s²+s/2=30. The gradient bound leaves the Jacobian at least 0.1 today. Parity removes the force integration constant. The signed Fourier modes contribute a factor two after the phase average, the direction average gives 1/(4π), and the two spin derivatives give a factorial ratio. The independent zero-angle variance is positive by the sign of the first harmonic.

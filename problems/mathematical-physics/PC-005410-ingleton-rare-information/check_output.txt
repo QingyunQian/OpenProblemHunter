@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+All five zero limits follow directly from the pair and triple coordinates. Conditional Pinsker is averaged before summing over a fixed finite set of labels. In the localization identity the joint divergence enters with a minus sign. Splitting into four minimizing subevents adds at most four vanishing binary-entropy errors. The product-law tail estimate concerns A and B alone. Integration to infinity is used only for exact independence. The score bound is applied to the conditional law itself, with entropy measured in nats.
