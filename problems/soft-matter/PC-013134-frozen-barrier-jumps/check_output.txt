@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the inverse-volume transformation at the equilibrium anchor, the pressure interpolation weights, elimination of nonnegative barriers and the exact two-jump error amplification.

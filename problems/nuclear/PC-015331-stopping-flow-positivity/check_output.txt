@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the factor two for variance, the proper susceptibility variable, the positive decomposition before net subtraction, the sine and cosine extremizers, and the direction of the dual exclusion test.

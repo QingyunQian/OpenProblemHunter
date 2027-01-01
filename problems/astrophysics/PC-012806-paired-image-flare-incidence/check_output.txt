@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked characteristic-function derivative and mean anchoring, whether an entirely lens-created event enters the denominator, the covered-flare weights and the distinction between a delayed unresolved sum and paired data.

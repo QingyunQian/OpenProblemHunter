@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+Checked the reflecting-boundary recurrence, both exposure-phase cases for one and multiple frames, power limits, and the difference between a single observed duration and a fitted exponential mean.
