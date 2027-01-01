@@ -14,7 +14,14 @@ A leading weak-tide post-Newtonian prediction with specified effective stellar p
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-The derivation is supplemented by a [reproduction program](tidal.py 0, then python3 tidal.py 1 and python3 isolate.py) and remote CPU output.
+The [tidal response](tide.cpp), [orbit and waveform integration](tidal.py) and [individual mode contributions](isolate.py) reproduce the [numerical tables](check_output.txt). With a C++17 compiler, NumPy and SciPy, run these commands in this directory.
+
+```sh
+g++ -O3 -std=c++17 -shared -fPIC tide.cpp -o tide.so
+python3 tidal.py 0
+python3 tidal.py 1
+python3 isolate.py
+```
 
 ## Sources
 
