@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The firing argument uses recovery after silence, without assuming an instantaneous noise floor after reset. I checked the two lower bounds for the excess area, cancellation of the start rate and the DP mean powers against the two-dimensional spreading data. At the median, equality atoms require a separate O(1/L) bound. The small-excursion estimate divides by the start rate, not the occupied fraction. The two strict exponent gaps are different.

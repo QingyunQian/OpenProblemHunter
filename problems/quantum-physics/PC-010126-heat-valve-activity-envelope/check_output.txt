@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I differentiated the tilted two-state equation at zero and checked the activity ratio by substituting u=(1+g)z. The derivative of the cubic as a function of p changes sign in (0,1/2) only once in the unit interval for X>1. I checked both subintervals in z at their endpoints. For independently missed events the additional variance is proportional to activity, not net current.

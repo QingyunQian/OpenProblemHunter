@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+I compared the spin-one matrix with Eq. (3.5), including the off-diagonal square root and the common inverse-mass weight. The tail has summable variation. The Vandermonde system fixes the zeroth residue sum and the stated finite Taylor jet independently. In the finite-projection argument I checked connectedness of the arc complement, the zero count for the annihilating transform, and surjectivity after removing dependent atom-free tests.
