@@ -133,7 +133,7 @@ $$
 Indeed for the first input transmitted the environment is a mixture of the vectors $\phi_0\otimes(c,s)$, $\phi_1\otimes(s,c)$ with weights $f/2$ each and $\phi_0\otimes(1,0)$, $\phi_1\otimes(0,1)$ with weights $\epsilon/2$ each. Its Gram matrix splits by even and odd combinations. For the other erasure pattern conjugate the input by swap and then by $Z\otimes Z$, which restores both pure-state projectors.
 * With both erased, weight $q^2$, the entropy difference is $h(\epsilon)$.
 
-Only squared off-diagonal entries are needed, all rational at the specified point. For a direct interval check one can enclose the quadratic eigenvalues by rational bounds on square roots, reduce logarithms by powers of two and bound the tail of the inverse hyperbolic tangent series by a geometric sum. The numerical inequalities quoted above are from [5].
+Only squared off-diagonal entries are needed, all rational at the specified point. For a direct interval check one can enclose the quadratic eigenvalues by rational bounds on square roots, reduce logarithms by powers of two and bound the tail of the inverse hyperbolic tangent series by a geometric sum. The numerical inequalities quoted above are from [5]. The [independent interval program](../verify.py) uses these block formulas and bisects the stationary equation 56 times. With assertions enabled, `python3 verify.py` encloses the achieved rate minus the converse bound between 175525 and 175526 units of $10^{-12}$ bits per use. This interval bounds the difference between the exhibited lower and upper certificates. The actual capacity gap can be larger.
 
 ## 4. Analytic separation for every fixed phase-flip probability
 

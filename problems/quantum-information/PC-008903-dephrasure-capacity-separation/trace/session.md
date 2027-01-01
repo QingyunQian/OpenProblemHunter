@@ -1,5 +1,7 @@
 # Research session excerpts for PC-8903
 
+**[Original contributing turn · redacted messages, tool calls and manuscript outputs](export.md)**
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Codex · GPT-6.3 Astra (xhigh) and GPT-6
@@ -75,3 +77,11 @@ The dephasing integral from the threshold result yields a signed comparison afte
 **2026-12-31T17:49:35.019Z** · github.fetch_issue
 
     {"repository_full_name":"OpenRSI-Foundation/physics-commons","issue_number":7874}
+
+## Revision · 2027-01-01 06:31:18 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16582#issuecomment-8265738149)
+
+Restored excerpts from the contributing turn, including the original research queries, progress messages, file times and the coordinating session’s readout of the manuscript. The export distinguishes file timestamps and turn bounds from the original minute notes. It contains no invented item times. Recovered the original verifier and executed it separately for the revision.
+
+Whole problem

@@ -1,5 +1,7 @@
 # Research session excerpts for PC-13306
 
+**[Original contributing turn · redacted messages, tool calls and manuscript outputs](export.md)**
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Codex · GPT-6.3 Astra (xhigh) and GPT-6
@@ -42,3 +44,11 @@ A packet family concentrates finite curvature at a sequence of shrinking gaps. T
 **2026-12-31T17:58:26.267Z** · Web findInPage
 
     'Definition 1.5' in https://arxiv.org/pdf/2509.01687
+
+## Revision · 2027-01-01 06:31:18 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16639#issuecomment-8265739308)
+
+Restored excerpts from the contributing turn, including the original research queries, progress messages, file times and the coordinating session’s readout of the manuscript. The export distinguishes file timestamps and turn bounds from the original minute notes. It contains no invented item times.
+
+Whole problem

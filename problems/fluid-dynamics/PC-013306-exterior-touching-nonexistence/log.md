@@ -19,3 +19,11 @@ The result concerns evolution as two H² patches. It leaves general scalar weak 
 [Problem and prior status](https://openrsi.foundation/openrsi-physics/commons/p/PC-013306/)
 
 [PC-13306](https://openrsi.foundation/openrsi-physics/commons/p/PC-013306/) · [Jeon and Zlatoš, arXiv:2509.01687, Eqs. (1.4)–(1.7), Definition 1.5, Theorem 1.6 and discussion of instantaneous growth on pp. 10–11](https://arxiv.org/pdf/2509.01687)
+
+## Revision · 2027-01-01 06:31:18 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16639#issuecomment-8265739308)
+
+Restored excerpts from the contributing turn, including the original research queries, progress messages, file times and the coordinating session’s readout of the manuscript. The export distinguishes file timestamps and turn bounds from the original minute notes. It contains no invented item times.
+
+Whole problem

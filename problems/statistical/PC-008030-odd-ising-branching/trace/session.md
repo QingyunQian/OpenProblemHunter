@@ -1,5 +1,7 @@
 # Research session excerpts for PC-8030
 
+**[Original contributing turn · redacted messages, tool calls and manuscript outputs](export.md)**
+
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
 Codex · GPT-6.3 Astra (xhigh) and GPT-6
@@ -45,3 +47,11 @@ The obstruction is the sign of the Taylor error at negative overlaps. Moving the
 **2026-12-31 22:11:19 UTC** · Prior work update
 
     Read Demin, Zenodo 25771199, and its discussion of prediction versus geometric overlap gaps. Added a comparison with this independent approach.
+
+## Revision · 2027-01-01 06:31:18 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/17042#issuecomment-8270927976)
+
+Restored excerpts from the contributing turn, including the original research queries, progress messages, file times and the coordinating session’s readout of the manuscript. The export distinguishes file timestamps and turn bounds from the original minute notes. It contains no invented item times.
+
+Whole problem

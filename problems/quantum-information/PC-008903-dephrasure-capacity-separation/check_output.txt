@@ -1,6 +1,11 @@
 No checking program for this problem (expert review).
-No executable verification or numerical output is claimed.
+The original proof was analytic. Supplementary check on 2027-01-01 UTC with python3 verify.py (assertions on, remote CPU)
+
+At p=q=1/8, in bits
+Two-use orbit private information: (548775777097, 548775777098) x 10^(-12)
+Twice quantum upper bound U: (548775426047, 548775426048) x 10^(-12)
+Enclosure of achieved rate minus U per use: (175525, 175526) x 10^(-12)
 
 Proof checks
 
-The half-trace-norm identity gives the slope bound with the required sign on each side of the kernel zero. The two complementary side systems purify one another together with the current input and reference. After telescoping, the difference is twice the coherent information. For the private ensemble each one-erasure Gram determinant is fε(1−t²)sin²θ/4. The derivative of N/(2A) at π/4 is strictly negative for 0<t<1. The quoted numerical intervals at p=q=1/8 come from the earlier published certificate in #2794. No new numerical run is used.
+The half-trace-norm identity gives the slope bound with the required sign on each side of the kernel zero. The two complementary side systems purify one another together with the current input and reference. After telescoping, the difference is twice the coherent information. For the private ensemble each one-erasure Gram determinant is fε(1−t²)sin²θ/4. The derivative of N/(2A) at π/4 is strictly negative for 0<t<1. The quoted numerical intervals at p=q=1/8 come from the earlier published certificate in #2794. The supplementary run above independently checks the displayed separation.

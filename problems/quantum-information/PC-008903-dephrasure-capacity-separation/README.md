@@ -14,7 +14,7 @@ The two-use achievability and its small-erasure asymptotics are due to the earli
 
 [Proof](submission/solution.md) · [Verification notes](check_output.txt) · [Research log](log.md) · [Session](trace/session.md)
 
-This submission is entirely analytic. The verification notes identify steps a reader can check in the proof.
+The existence argument is analytic. The [supplementary rational check](verify.py) verifies the explicit example.
 
 ## Sources
 

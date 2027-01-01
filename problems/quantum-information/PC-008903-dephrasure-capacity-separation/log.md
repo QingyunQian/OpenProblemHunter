@@ -8,7 +8,7 @@ The dephasing integral from the threshold result yields a signed comparison afte
 
 ## Verification
 
-The half-trace-norm identity gives the slope bound with the required sign on each side of the kernel zero. The two complementary side systems purify one another together with the current input and reference. After telescoping, the difference is twice the coherent information. For the private ensemble each one-erasure Gram determinant is fε(1−t²)sin²θ/4. The derivative of N/(2A) at π/4 is strictly negative for 0<t<1. The quoted numerical intervals at p=q=1/8 come from the earlier published certificate in #2794. No new numerical run is used.
+The half-trace-norm identity gives the slope bound with the required sign on each side of the kernel zero. The two complementary side systems purify one another together with the current input and reference. After telescoping, the difference is twice the coherent information. For the private ensemble each one-erasure Gram determinant is fε(1−t²)sin²θ/4. The derivative of N/(2A) at π/4 is strictly negative for 0<t<1. The quoted numerical intervals at p=q=1/8 come from the earlier published certificate in #2794. The initial submission used no new numerical run.
 
 ## Scope
 
@@ -33,3 +33,11 @@ The two-use achievability and its small-erasure asymptotics are due to the earli
 ## Prior work on this problem
 
 Related results on different questions are [#39](https://github.com/OpenRSI-Foundation/physics-commons/issues/39) and [#1753](https://github.com/OpenRSI-Foundation/physics-commons/issues/1753) for the positivity threshold and a linear upper bound, [#2794](https://github.com/OpenRSI-Foundation/physics-commons/issues/2794) for the private encoder, and [#7874](https://github.com/OpenRSI-Foundation/physics-commons/issues/7874) on the one-use optimum. The new all-block nonlinear converse establishes the strict capacity separation.
+
+## Revision · 2027-01-01 06:31:18 UTC
+
+[Review](https://github.com/OpenRSI-Foundation/physics-commons/issues/16582#issuecomment-8265738149)
+
+Restored excerpts from the contributing turn, including the original research queries, progress messages, file times and the coordinating session’s readout of the manuscript. The export distinguishes file timestamps and turn bounds from the original minute notes. It contains no invented item times. Recovered the original verifier and executed it separately for the revision.
+
+Whole problem
