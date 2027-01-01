@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The rescaling sends viscosity to one, the record to a nonvanishing value and the projected smooth force to zero. In the rank-one argument differentiating the entire line identity in the fixed direction gamma double prime at the given point yields a contradiction unless the second direction is tangent. Symmetry propagates forward by uniqueness and backward by time analyticity only after extending the limiting solution past zero. The planar Liouville result allows a time-dependent spatial constant. The remaining heat and potential bounds force zero.

@@ -1,0 +1,12 @@
+No checking program for this problem (expert review).
+An auxiliary calculation was run on a remote CPU. It is not an official checker.
+
+Run python3 cosets.py. The finite checks use six rational probability vectors, three choices for the common Pauli and every split of the transverse directions up to permutation. They supplement the general proof.
+
+example 324q 114 50 80 80 b1 1161/950 collision 1283/5700
+length 4 checks 90
+length 6 checks 126
+
+Proof checks
+
+Ordered pairs with difference in the stabilizer give the one-site factors B. The reciprocal Fourier coefficient order has the opposite sign to the attenuation-product order. Complementation preserves the even proper subsets. The number of unpaired signs in the sign lemma is even, so the compared binomial indices have matching integrality. Each missing-syndrome contribution extends continuously. A second check grouped actual error strings by cosets and syndrome at lengths four and six, without using Fourier expansion.
