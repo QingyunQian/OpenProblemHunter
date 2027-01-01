@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked unit Jacobians, outgoing packet momentum variance, the h powers from three spatial derivatives, node exclusion and the whole-interval exit argument. For quadratic potentials the comparison Gaussian is exact.

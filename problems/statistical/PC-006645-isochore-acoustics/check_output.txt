@@ -1,0 +1,3 @@
+No checking program for this problem. Expert review.
+
+Checked the modulus conversion at fixed entropy, both signs of the neighboring log-interval estimate and all response scalings of the examples. In particular the modulus integral in the spike example tends to zero although the derivative has no limit.

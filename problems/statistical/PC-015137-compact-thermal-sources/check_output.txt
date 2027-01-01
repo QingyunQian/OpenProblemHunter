@@ -1,0 +1,10 @@
+No checking program for this problem. Expert review.
+
+Checked source normalization cancellation, support compression, the variance to logarithmic-mean step and the equal-energy deficit. The supplementary finite-spin check compares the derivative and entropy formula with direct joint traces at three sources including a boundary face.
+
+Remote CPU output from python3 verify.py
+
+1 bath spins, three sources including rank one passed
+2 bath spins, three sources including rank one passed
+3 bath spins, three sources including rank one passed
+4 bath spins, three sources including rank one passed
