@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The same spatial mollifier gives exactly zero initial difference at every common weak trace. The stress times gradient error has exponent 3σ−1, and Gronwall costs twice the integrated symmetric strain. The absolute derivative estimate also permits backward comparison. In each conditional fiber a Dirac law on either side suffices for the factorization, even if the chosen side differs between states.

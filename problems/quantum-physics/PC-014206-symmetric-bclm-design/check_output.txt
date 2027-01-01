@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The direct sum over permutations leaves the reference common and the output Gram off-diagonal real. The even-block bound follows from T² ≤ T, and the rank-one construction saturates it. I checked the simplex amplitudes and the two one-sided confidence tests including the upward calibration bias. The final comparison is close, since 2(1 + 630/640) = 3.96875 and 21 times 0.189 equals 3.969. These are design thresholds, not data.

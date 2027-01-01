@@ -1,0 +1,6 @@
+No checking program for this problem (expert review).
+No executable verification or numerical output is claimed.
+
+Proof checks
+
+The hold dynamics is cooperative, with positive determinant and negative trace on the increasing branch. The excess curvature integral is fixed by the adjacent slopes and its first moment by the values. Placing the curvature at opposite ends gives both feasibility bounds. A constant post-record curvature realizes each endpoint of the threshold interval. I checked the common linear ramp and the two opposite hold outcomes. Wrong decisive calls and missed alarms with abstentions have different guarantees.
