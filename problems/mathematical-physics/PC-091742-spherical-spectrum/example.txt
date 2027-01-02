@@ -1,0 +1,4 @@
+angular shunts 1 81/11 625/66 springs 9 450/121 end ground 25/3
+static Schur complement and dynamic zero-scale pencil OK
+rescaling, interpolation and contour signs OK
+multiplicity bookkeeping OK
