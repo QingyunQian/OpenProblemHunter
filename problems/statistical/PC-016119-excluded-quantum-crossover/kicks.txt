@@ -1,0 +1,4 @@
+PASS dephasing and momentum-jump comparison 0.0
+PASS dephasing and momentum-jump comparison 0.32
+PASS dephasing and momentum-jump comparison -0.33
+PASS uniform-kick resolvent
