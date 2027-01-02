@@ -1,0 +1,15 @@
+PC-1870 · no checking program for this problem
+
+The accompanying SciPy calculation solves the stationary length and checks the analytic trial tilt using unexpanded spoke and central length derivatives, down to gap 10⁻⁸. The minimization and the next-event comparison are analytic.
+
+python3 onset.py
+k, stiffness, load derivative 0.5 6.696699141100893 3.085786437626905
+gap 1e-02 xK/4gap 1.00054756 2B/Kx^2 1.03539161
+gap 1e-04 xK/4gap 1.00000547 2B/Kx^2 1.00034984
+gap 1e-06 xK/4gap 1.00000005 2B/Kx^2 1.00000350
+gap 1e-08 xK/4gap 1.00000001 2B/Kx^2 1.00000003
+k, stiffness, load derivative 2 14.786796564403575 12.34314575050762
+gap 1e-02 xK/4gap 1.00044926 2B/Kx^2 1.01538640
+gap 1e-04 xK/4gap 1.00000449 2B/Kx^2 1.00015306
+gap 1e-06 xK/4gap 1.00000005 2B/Kx^2 1.00000153
+gap 1e-08 xK/4gap 0.99999997 2B/Kx^2 1.00000002

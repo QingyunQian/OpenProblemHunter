@@ -1,0 +1,52 @@
+PC-6664 · no checking program for this problem
+
+Compile in the directory shown and run with NumPy and SciPy. The post.dat columns are wavelength count, spatial and velocity resolutions, step, ramp duration (zero means fixed), time, carrier, total, low band and mean density error. The comparison script separately checks the kinetic root residuals.
+
+g++ -O3 -std=c++17 post.cpp -o post && ./post > post.dat && python3 summary.py && python3 compare.py
+1  16   0 initial 0.002783 0.002984, times - -, low modes 0.000000, final total 0.002785
+1  16 100 initial 0.002783 0.002984, times 240 230, low modes 0.000000, final total 0.000896
+1  16 600 initial 0.002783 0.002984, times 440 440, low modes 0.000000, final total 0.000655
+4  64   0 initial 0.002760 0.002963, times - -, low modes 0.002434, final total 0.004230
+4  64 100 initial 0.002760 0.002963, times 240 230, low modes 0.000117, final total 0.000909
+4  64 600 initial 0.002760 0.002963, times 430 440, low modes 0.000128, final total 0.000621
+1  32   0 initial 0.002742 0.002933, times - -, low modes 0.000000, final total 0.002886
+1  32 100 initial 0.002742 0.002933, times 240 230, low modes 0.000000, final total 0.000818
+1  32 600 initial 0.002742 0.002933, times 430 440, low modes 0.000000, final total 0.000648
+4 128   0 initial 0.002721 0.002919, times - -, low modes 0.001856, final total 0.003857
+4 128 100 initial 0.002721 0.002919, times 240 230, low modes 0.000117, final total 0.000854
+4 128 600 initial 0.002721 0.002919, times 440 440, low modes 0.000126, final total 0.000684
+
+Table-like state gamma -0.011275297664528424
+k 0.03142 T 10.0 phase 3.65255 gamma +0.0025664 signed ms +6.890
+k 0.03142 T  9.0 phase 3.55265 gamma +0.0012059 signed ms +14.664
+k 0.03142 T  8.0 phase 3.44245 gamma -0.0003866 signed ms -45.743
+k 0.03142 T  7.0 phase 3.31978 gamma -0.0022423 signed ms -7.886
+k 0.03142 T  6.5 phase 3.25296 gamma -0.0032805 signed ms -5.391
+k 0.03142 T  6.0 phase 3.18198 gamma -0.0044003 signed ms -4.019
+k 0.03142 T  5.5 phase 3.10644 gamma -0.0056100 signed ms -3.152
+k 0.06283 T 10.0 phase 3.62487 gamma +0.0044947 signed ms +3.934
+k 0.06283 T  9.0 phase 3.52797 gamma +0.0018039 signed ms +9.803
+k 0.06283 T  8.0 phase 3.42080 gamma -0.0013344 signed ms -13.252
+k 0.06283 T  7.0 phase 3.30121 gamma -0.0049842 signed ms -3.548
+k 0.06283 T  6.5 phase 3.23596 gamma -0.0070251 signed ms -2.517
+k 0.06283 T  6.0 phase 3.16657 gamma -0.0092269 signed ms -1.917
+k 0.06283 T  5.5 phase 3.09263 gamma -0.0116074 signed ms -1.524
+k 0.12566 T 10.0 phase 3.52227 gamma +0.0039803 signed ms +4.443
+k 0.12566 T  9.0 phase 3.43594 gamma -0.0011120 signed ms -15.903
+k 0.12566 T  8.0 phase 3.33962 gamma -0.0069960 signed ms -2.528
+k 0.12566 T  7.0 phase 3.23123 gamma -0.0138086 signed ms -1.281
+k 0.12566 T  6.5 phase 3.17172 gamma -0.0176181 signed ms -1.004
+k 0.12566 T  6.0 phase 3.10817 gamma -0.0217358 signed ms -0.814
+k 0.12566 T  5.5 phase 3.04015 gamma -0.0262026 signed ms -0.675
+ramp ms 2.0 peak to 1/e ms 3.145
+ramp ms 10.0 peak to 1/e ms 5.408
+ramp ms 30.0 peak to 1/e ms 9.533
+ramp ms 100.0 peak to 1/e ms 17.667
+bounce period ms 9.911800645293171
+waves and phase mixing ms 5 0.56
+waves and phase mixing ms 10 1.121
+waves and phase mixing ms 30 3.362
+waves and phase mixing ms 100 11.205
+waves and phase mixing ms 200 22.41
+critical ramp ms at flat E (max slope criterion)
+4.162700107884889
