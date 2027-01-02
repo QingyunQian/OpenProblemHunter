@@ -1,0 +1,3 @@
+PC-3959 · no checking program for this problem
+
+The second-moment identities retain nonlinear feedback on the forcing response. The limits require fixed viscosity and the damped estimates require a strictly positive box-independent drag coefficient. No continuum density or independent Fourier phases are needed for the shell argument.

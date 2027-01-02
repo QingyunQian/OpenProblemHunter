@@ -1,0 +1,10 @@
+PC-91728 · no checking program for this problem
+
+The 56 closed cells run from 1/4 to 3. The program checks 4,370 distinct (q,s) rows including the origin. Its floating expression is confined to failure diagnostics. The output records the four completed groups.
+
+python3 certificate.py
+b 8 passed
+b 16 passed
+b 32 passed
+b 64 passed
+certified 48 4370
