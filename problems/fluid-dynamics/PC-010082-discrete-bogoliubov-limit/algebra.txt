@@ -1,0 +1,4 @@
+Bogoliubov diagonalization OK
+sample norm degrees [1, 2, 4, 8]
+Hamiltonian commutator OK
+direction-changing shell pair OK
