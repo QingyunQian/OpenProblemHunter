@@ -1,0 +1,22 @@
+PC-10499 · no checking program for this problem
+
+Run python3 thresholds.py with SciPy. The search solves the monotone scalar equations and checks back-substitution. Independent integrations in E and inverse square root of E check the transport averages. The phase is evaluated modulo π to avoid an arctangent branch error.
+
+python3 thresholds.py
+inputs 6.5 1.9 max tail harmonic mean 0.9449211926588884 least decline 2.6859704840299625 amplitude 16.36714960182615 at 3.9 0.4230492830871701
+inputs 5.2 2.9 max tail harmonic mean 1.929672105514135 least decline 1.4390167911157496 amplitude 8.100070891970827 at 3.9 1.1427123621242927
+inputs 7.8 0.9 max tail harmonic mean 0.3830843307559804 least decline 4.2594758267907435 amplitude 40.19428930129192 at 3.9 0.12205032728791175
+p 0.5 max ratio 1.1983680186922363
+p 1 max ratio 1.470327353930473
+p 1.5 max ratio 1.845670848410056
+p 2 max ratio 2.3655414916923276
+p 2.5 max ratio 3.0866167772045303
+p 3 max ratio 4.086890711472548
+channels 2 E 0.88 2.05 harmonic mean 9.364453429650132
+channels 2 E 1.0 3.9 harmonic mean 8.470696305483898
+channels 2 E 2.05 3.9 harmonic mean 7.509273127571969
+points [(0.01, 13.68276252305346), (0.3, 12.138640415382548), (0.88, 10.202004350976782), (1.0, 9.939914128720357), (2.05, 8.404943369773138), (3.9, 6.577343268783013)]
+channels 3 E 0.88 2.05 harmonic mean 9.409151073212689
+channels 3 E 1.0 3.9 harmonic mean 8.515534870635026
+channels 3 E 2.05 3.9 harmonic mean 7.553417939440868
+points [(0.01, 13.682762874711518), (0.3, 12.143199235300846), (0.88, 10.243460767748266), (1.0, 9.988138351033083), (2.05, 8.418602036593228), (3.9, 6.7395272529627865)]

@@ -1,0 +1,14 @@
+PC-3955 · no checking program for this problem
+
+Run python3 growth.py with NumPy. It enumerates through 4,824 labeled six-element orders, checks normalization and the uniform perturbation bound for every parent through size five, and tests the Gram matrix on the partition by number of minima. The infinite product calculation includes a tail estimate independent of machine roundoff.
+
+python3 growth.py
+1 1 TV 1.0
+2 2 TV 1.0273973946193062
+3 7 TV 1.048116244773283
+4 40 TV 1.0649500234111822
+5 357 TV 1.0774724942921152
+6 4824 TV 1.0857102869276447
+unique minimum amplitude (0.3046962740342988+0.10536445577205665j) reference probability 0.2887880950866024
+off diagonal (-0.004634745139081298+0.10536445577205664j)
+analytic truncation bound for product (excludes rounding) 7.544747683438505e-17

@@ -1,0 +1,20 @@
+PC-8733 · no checking program for this problem
+
+Run python3 window.py with NumPy. A Gaussian spectral law of mean 1/2 and variance one has positive-to-negative detailed balance at β=1. The code samples its folded law, checks the Gibbs block weights and tests the triangular bound. At 10,000 samples with spacing two the target requires about 9,647 distinct sampled gaps at zero error and 4,898 at 1% absolute error. Tiny Gaussian terms from lag 50 onward are below floating-point precision. Finite draws illustrate sampling and are separate from the analytic uniform guarantee.
+
+python3 window.py
+d 64 mesh error 0.1827809674775212
+Fejer mean 0.09054729446480655 atomic floor 0.019051158195748107
+d 256 mesh error 0.12788448185391105
+Fejer mean 0.09015520677179738 atomic floor 0.00471096603611637
+d 1024 mesh error 0.08521945191946609
+Fejer mean 0.08794148074002575 atomic floor 0.0011743720449629669
+N 100 error 0 effective gaps >= 96.500395
+N 100 error 0.001 effective gaps >= 96.441183
+N 100 error 0.01 effective gaps >= 95.098833
+N 10000 error 0 effective gaps >= 9646.663554
+N 10000 error 0.001 effective gaps >= 9549.552678
+N 10000 error 0.01 effective gaps >= 4897.269665
+N 1000000 error 0 effective gaps >= 964662.980616
+N 1000000 error 0.001 effective gaps >= 490876.291311
+N 1000000 error 0.01 effective gaps >= 9896.878652
