@@ -1,0 +1,17 @@
+PC-2293 · no checking program for this problem
+
+Run python3 profile.py with SciPy. It evaluates the finite-interval statistic, independently checks curvature with a symmetric finite difference and solves the full-support mean matching equation. Numerical comparisons use the published fit parameters, with no refitting of counts.
+
+python3 profile.py
+E,T,sigma 13.2 3.8 1.3 peak p 8.754469135230526 K model & Gaussian 3.186409989777135 103.10059171597632
+depth model & Gaussian 0.015948177834524735 0.5185145014737691 max radial log sd 0.03334764559152557
+mean match a, std(keV) 2.6758537487023473 7.38874901341245
+maximum temperature from depth necessary bound 0.12739280800991806
+E,T,sigma 12.9 3.6 1.6 peak p 9.057201498963137 K model & Gaussian 3.3083128468967216 65.00390625
+depth model & Gaussian 0.016557901473731373 0.32691827934333206 max radial log sd 0.042437683783464776
+mean match a, std(keV) 2.7743558620460917 7.093513969872944
+maximum temperature from depth necessary bound 0.19746148196280683
+E,T,sigma 13.5 4.0 1.0 peak p 8.483733637972122 K model & Gaussian 3.0767036673817674 182.25
+depth model & Gaussian 0.015399446677914153 0.9165734776180819 max radial log sd 0.024902451528798414
+mean match a, std(keV) 2.5877033022409006 7.6826193103959595
+maximum temperature from depth necessary bound 0.07370524066320046

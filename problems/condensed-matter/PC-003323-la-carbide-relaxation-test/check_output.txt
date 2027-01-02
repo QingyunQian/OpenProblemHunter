@@ -1,0 +1,12 @@
+PC-3323 · no checking program for this problem
+
+Run python3 relaxation.py with SciPy. Direct radial integration checks the complex-root formula at twelve parameter pairs including a zero gap at finite frequency. The script evaluates the cooling ratios and reconstructs the third-frequency value from the first two at three different gaps.
+
+python3 relaxation.py
+Gamma*omega/m1^2 0.001 rate ratio 1.9999693874654603 uniform fixed shift ratio 0.17999724487189142 softening ceiling ratio 26.8328190840984
+Gamma*omega/m1^2 0.01 rate ratio 1.9969550912953546 uniform fixed shift ratio 0.1797259582165819 softening ceiling ratio 8.485387436941359
+Gamma*omega/m1^2 0.1 rate ratio 1.7929322060396469 uniform fixed shift ratio 0.16136389854356822 softening ceiling ratio 2.686625248076762
+Gamma*omega/m1^2 1.0 rate ratio 0.8912963521102202 uniform fixed shift ratio 0.08021667168991982 softening ceiling ratio 0.9322643844180223
+gap 1.0 rates [0.9999500087479382, 0.9992022315884368, 0.9877410689980693] inferred y 0.9999000199950013 ratio squared, direct vs predicted 1.0248737128116745 1.0248737128116905
+gap 0.3 rates [3.3131892286201174, 3.0830152543777536, 2.1759310272590304] inferred y 0.9879500578179928 ratio squared, direct vs predicted 2.3184740088427938 2.318474008842797
+gap 0.05 rates [9.395649091666412, 4.922494698064393, 2.4902535226263582] inferred y 0.22069555463432936 ratio squared, direct vs predicted 14.235294313342372 14.235294313342374
