@@ -1,3 +1,15 @@
-No checking program for this problem. Expert review.
+No official checker. Expert review.
 
-Checked the single annihilator, occupation and higher normal-product recursion, the sign of the Hamiltonian inversion and the direction of micromotion composition. A diagonal constant drive returns its original rates. With a vanishing margin the inverse noise step gives no positivity guarantee.
+Run with NumPy and SciPy. All 64 normally ordered monomials of three modes are checked against the dense adjoint Lindblad exponential for a fixed complex, nondiagonal example. An independent single-site gain test checks the sign on the odd monomial. The finite check supplements the proof.
+
+Run from this directory.
+
+```sh
+python3 car_check.py
+```
+
+Remote CPU output
+
+even 32 products passed, maximum error below 2e-12
+odd 32 products passed, maximum error below 2e-12
+odd diagonal-gain sign passed

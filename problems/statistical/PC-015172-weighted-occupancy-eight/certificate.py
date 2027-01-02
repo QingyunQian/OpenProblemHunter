@@ -4,11 +4,11 @@ L=10**7
 def loss(b,h):
     return sum(b**j/factorial(j)*max(0,h/(j+1)-1) for j in range(1,9))
 def upper(x):return -((-x.numerator)//x.denominator)
-for i in range(500):
+for i in range(1000):
     assert loss(Q(i+1,1000),4/(1+Q(i,1000)))<Q(3,16)
-for i in range(750):
+for i in range(1250):
     assert loss(Q(i+1,1000),Q(9,2)/(1+Q(i,1000)))<Q(13,50)
-print("low A through 3.5 checked")
+print("low A through 3.5 checked: 1000 cells through B=1, 1250 through B=1.25")
 # degree weights are integer percent
 def weight(x):
     for r,w in [(Q(9,5),100),(Q(12,5),80),(3,55),(Q(7,2),30),(8,0)]:

@@ -1,3 +1,15 @@
-PC-3958 · no checking program for this problem
+No official checker. Expert review.
 
-The field at a random time and at an event must be sampled differently. The no-refresh, one-refresh and multiple-refresh terms are bounded separately. The exponent sum is three without assuming independent residences.
+NumPy and SciPy. Direct trigonometric projection recovers all three signed coefficients. A separate Gaussian-environment quadrature checks the two different powers associated with ordinary-time and flip sampling.
+
+Run from this directory.
+
+```sh
+python3 drift.py
+```
+
+Remote CPU output
+
+modal coefficients -0.0576923077 -1.0 -0.5576923077
+j 1 scaled integral 0.17988732 0.18079197 limit 0.18080114
+j 2 scaled integral 0.22440365 0.22598538 limit 0.22600142

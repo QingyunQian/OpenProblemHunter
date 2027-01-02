@@ -8,6 +8,8 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 For λΔ ≤ 8 the expected independent-set size is at least the proposed sum, with equality precisely for disjoint unions of cliques. The proof allocates positive contributions by a five-level degree weight and certifies the local inequality with exact rational arithmetic.
 
+The common-activity conjecture for arbitrary finite graphs with λΔ at most eight, including arbitrary graphs of maximum degree eight under uniform sampling.
+
 The unbounded-activity conjecture remains open. The finite certificate is part of the proof and requires ordinary Python with assertions enabled.
 
 ## Theorem and accounting
@@ -45,7 +47,7 @@ Since this is affine in the displayed $h$ with everything else fixed, and $F$ co
 
 ## Small source degrees
 
-For $A\le3.5$ the target has $B<1.25$, $W(B)=1$. For $A\le3$ each bracket at $H$ is at least $3/16$. Indeed if $D_y\le1.5$ use $r\ge e^{-1.5}$ and $\rho A(H-1/2)>9/8$. Otherwise $w_y/w_x\le\max(1,4/(1+D_y))\le1.6$. For $s_{xy}=1$ each nonempty sector pays at least $1/5$. For a reverse reservation $w_y/w_x<1/2$ and $s_{xy}=1/4$. For $3<A\le3.5$ the same argument gives at least $13/50$ using cutoff $D_y=2.1$, zero-sector coefficient at least $27/8$, ratio bound $\max(1,4.5/3.1)$ above the cutoff, and $s_{xy}=2/5$ if reserved. The first two loops of the certificate bound $F(B,H)$ strictly below these respective constants using the upper endpoint for $B$ and the lower endpoint for the denominator in $H$ on cells of width $1/1000$. Since $F(b,H)\le(1-2\delta)F(B,H)$ this proves (1).
+For $A\le3.5$ the target has $B<1.25$, $W(B)=1$. For $A\le3$ each bracket at $H$ is at least $3/16$. Indeed if $D_y\le1.5$ use $r\ge e^{-1.5}$ and $\rho A(H-1/2)>9/8$. Otherwise $w_y/w_x\le\max(1,4/(1+D_y))\le1.6$. For $s_{xy}=1$ each nonempty sector pays at least $1/5$. For a reverse reservation $w_y/w_x<1/2$ and $s_{xy}=1/4$. For $3<A\le3.5$ the same argument gives at least $13/50$ using cutoff $D_y=2.1$, zero-sector coefficient at least $27/8$, ratio bound $\max(1,4.5/3.1)$ above the cutoff, and $s_{xy}=2/5$ if reserved. The first two loops of the certificate bound $F(B,H)$ strictly below these respective constants using the upper endpoint for $B$ and the lower endpoint for the denominator in $H$ on cells of width $1/1000$. Precisely, the first loop takes $0\le i<1000$ and tests $F((i+1)/1000,4/(1+i/1000))<3/16$. The second takes $0\le i<1250$ and tests $F((i+1)/1000,(9/2)/(1+i/1000))<13/50$. Each is an upper enclosure by separate monotonicity in both arguments. This covers all of $0\le B\le1$ and $0\le B\le5/4$, including the possible targets $B=3/4$ at $A=3$ and $B=1$ at $A=7/2$. Since $F(b,H)\le(1-2\delta)F(B,H)$ this proves (1).
 
 ## Large source degrees and the affine test
 
@@ -70,7 +72,17 @@ Use the accompanying Python file. The following specifies the relaxations.
 
 Finally, for equality with no bad edge, an induced path $x,v,z$ would require $w_v=2w_x=2w_z$. In particular $d_x>d_v$. Choose $y\in N(x)\setminus N[v]$, possible by degree comparison. Now $v,x,y$ is induced and the contribution of $v$ at $x$ when just $v,y$ are occupied is strictly positive. This contradiction finishes the equality analysis. Disjoint cliques attain equality by direct summation.
 
-## Prior work on this problem
+## Verification
+
+Run with assertions enabled. The first 1,000 cells cover B through 1 and the next 1,250 cells cover B through 5/4. The large-degree test checks all 35,000 pairs of cells for H and mean weight. All bounds in these tests use rational or integer arithmetic.
+
+Run from this directory.
+
+```sh
+python3 certificate.py
+```
+
+## Prior submissions and advance
 
 [DTitovAI #2726](https://github.com/OpenRSI-Foundation/physics-commons/issues/2726) and [fykuang02 #13696](https://github.com/OpenRSI-Foundation/physics-commons/issues/13696) prove the constants six and seven. I use their accounting identity, reverse insertion and multiple-blocker bounds. The new step is nonuniform allocation by target degree with an affine lower bound at the actual average allocation weight, including the loss from omitted common neighbors.
 

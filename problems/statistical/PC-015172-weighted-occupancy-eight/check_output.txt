@@ -1,9 +1,15 @@
-No checking program for this problem. Expert review.
+No official checker. Expert review.
 
-The certificate uses exact rational cell bounds at low degrees and 35,000 joint H and mean-weight cells. Endpoints, the common-neighbor deduction, reverse fraction at degree three and equality at ratio two are treated explicitly.
+Run with assertions enabled. The first 1,000 cells cover B through 1 and the next 1,250 cells cover B through 5/4. The large-degree test checks all 35,000 pairs of cells for H and mean weight. All bounds in these tests use rational or integer arithmetic.
 
-Remote CPU output from python3 certificate.py
+Run from this directory.
 
-low A through 3.5 checked
+```sh
+python3 certificate.py
+```
+
+Remote CPU output
+
+low A through 3.5 checked: 1000 cells through B=1, 1250 through B=1.25
 lower envelope sizes [9, 30, 44, 47, 224]
 mesh 40 50 100 cells 35000 minimum extra slack 2

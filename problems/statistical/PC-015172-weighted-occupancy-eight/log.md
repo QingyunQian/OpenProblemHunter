@@ -1,3 +1,25 @@
+# Revision log · PC-15172
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision · 2027-01-02 01:55:49 UTC
+
+[Review request](https://github.com/OpenRSI-Foundation/physics-commons/issues/18694#issuecomment-8295387275)
+
+I extended the two low-degree loops to 1,000 and 1,250 cells, respectively. They now cover the entire closed intervals through B = 1 and B = 1.25. The proof spells out the endpoint enclosures and both examples from the review. I reran the complete exact certificate, including the 35,000 large-degree cells, and updated check_output.txt.
+
+Run with assertions enabled. The first 1,000 cells cover B through 1 and the next 1,250 cells cover B through 5/4. The large-degree test checks all 35,000 pairs of cells for H and mean weight. All bounds in these tests use rational or integer arithmetic.
+
+Run from this directory.
+
+```sh
+python3 certificate.py
+```
+
+## Original submission
+
+The archived work log below predates the revision. The linked solution in this directory supersedes the earlier claims.
+
 # Development log · PC-15172
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

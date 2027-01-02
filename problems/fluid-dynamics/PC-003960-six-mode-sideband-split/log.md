@@ -1,3 +1,25 @@
+# Revision log · PC-3960
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision · 2027-01-02 01:58:52 UTC
+
+[Review request](https://github.com/OpenRSI-Foundation/physics-commons/issues/19235#issuecomment-8295960405)
+
+I restricted the null in the summary and proof to matched reflection-symmetric non-helical sidebands. I also derived the helical covariance correction for both total and signed output. The first-shell diagonal power ratio can differ from unity at leading order. The time-budget test now subtracts that difference before assigning any residual. The revised code checks 60 shell and covariance combinations.
+
+NumPy is required. The code contracts complex Hermitian input covariances directly in three dimensions for six complete shells, two separations and five helicity fractions including both realizability endpoints. It compares the positive-curl trace and signed trace to the formulas, checks linear-polarization trace independence and tests the axial ratio.
+
+Run from this directory.
+
+```sh
+python3 sidebands.py
+```
+
+## Original submission
+
+The archived work log below predates the revision. The linked solution in this directory supersedes the earlier claims.
+
 # PC-3960 · research log
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

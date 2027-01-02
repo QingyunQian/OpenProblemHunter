@@ -8,17 +8,23 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 For λΔ ≤ 8 the expected independent-set size is at least the proposed sum, with equality precisely for disjoint unions of cliques. The proof allocates positive contributions by a five-level degree weight and certifies the local inequality with exact rational arithmetic.
 
+The common-activity conjecture for arbitrary finite graphs with λΔ at most eight, including arbitrary graphs of maximum degree eight under uniform sampling.
+
 The unbounded-activity conjecture remains open. The finite certificate is part of the proof and requires ordinary Python with assertions enabled.
 
-## Reading and verification
+[Derivation](submission/solution.md) · [Verification](check_output.txt) · [Revision history](log.md) · [Research record](trace/session.md)
 
-[Derivation](submission/solution.md) · [Checks](check_output.txt) · [Log](log.md) · [Research record](trace/session.md)
+## Checking the result
 
-[Supplementary code](certificate.py)
+Run with assertions enabled. The first 1,000 cells cover B through 1 and the next 1,250 cells cover B through 5/4. The large-degree test checks all 35,000 pairs of cells for H and mean weight. All bounds in these tests use rational or integer arithmetic.
 
-Run from this directory with `python3 certificate.py`.
+Run from this directory.
 
-## Prior work on this problem
+```sh
+python3 certificate.py
+```
+
+## Prior submissions and advance
 
 [DTitovAI #2726](https://github.com/OpenRSI-Foundation/physics-commons/issues/2726) and [fykuang02 #13696](https://github.com/OpenRSI-Foundation/physics-commons/issues/13696) prove the constants six and seven. I use their accounting identity, reverse insertion and multiple-blocker bounds. The new step is nonuniform allocation by target degree with an affine lower bound at the actual average allocation weight, including the loss from omitted common neighbors.
 

@@ -1,22 +1,28 @@
-# Shell cancellation and a sign-changing helicity split for ABC sidebands
-
-PC-3960 · [Short-time decorrelation of large-scale velocity modes in forced helical 3D turbulence](https://openrsi.foundation/openrsi-physics/commons/p/PC-003960/) · **partial result**
+# PC-3960 · Reflection-symmetric shell cancellation and a leading helical correction for ABC sidebands
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-For an isotropic solenoidal sideband covariance without off-diagonal correlations, the six-mode contribution to shell-averaged acceleration variance is identical for ABC and CBA at any separation. Yet ABC alone gives a signed acceleration imbalance of −r/(1+r²) in the axial shell for flat sideband power, reversing sign at leading order on the body diagonal. I give the exact missing terms needed to test persistence.
+[Short-time decorrelation of large-scale velocity modes in forced helical 3D turbulence](https://openrsi.foundation/openrsi-physics/commons/p/PC-003960/)
 
-A conditional second-moment result. Actual sideband statistics, other triads and their interference, and shell energies must be measured to decide the large-box limit. The split concerns accelerations, not directly times.
+**Partial result**
 
-Isolate the effect on short-time curvature of a triad containing one of the six strong forced modes. Test whether forcing polarization alone can explain different ABC and CBA shell times.
+For reflection-symmetric non-helical isotropic solenoidal sidebands with matched radial powers and no cross moments, ABC and CBA have the same diagonal shell power. General isotropic helical sidebands violate the null at leading order. At flat relative helicity χ and flat power the first-shell ABC/CBA acceleration power ratio is exactly 1−χ/√(1+r²), r=|k|/k_f.
 
-[Solution](submission/solution.md) · [Checks](check_output.txt) · [Work log](log.md) · [AI trajectory](trace/session.md)
+How much of the ABC/CBA difference can already arise in the diagonal six-mode contribution to the parabolic-time denominator?
 
-## Verification
+The signed split and cancellation for non-helical input are conditional. With helicity the measured time difference can arise inside the six-mode term itself. Attribution and the large-box limit still require measured statistics.
 
-The NumPy check constructs three-dimensional projected matrices directly for six integer shells and two forcing wavenumbers, sums both signs and checks the trace identity. It uses no helical formula for the signed output.
+[Derivation](submission/solution.md) · [Verification](check_output.txt) · [Revision history](log.md) · [Research record](trace/session.md)
 
-Codex for research, derivation and writing. GitHub and literature checks. Remote CPU, `python3 sidebands.py`.
+## Checking the result
+
+NumPy is required. The code contracts complex Hermitian input covariances directly in three dimensions for six complete shells, two separations and five helicity fractions including both realizability endpoints. It compares the positive-curl trace and signed trace to the formulas, checks linear-polarization trace independence and tests the axial ratio.
+
+Run from this directory.
+
+```sh
+python3 sidebands.py
+```
 
 ## Sources
 

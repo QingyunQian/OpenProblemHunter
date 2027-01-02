@@ -4,11 +4,13 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 [Rigorous transient effective-Liouvillian bounds for driven dissipative quantum lattice systems](https://openrsi.foundation/openrsi-physics/commons/p/PC-005157/)
 
-**Full solution**
+**Partial result**
 
-The period average has a direct volume-independent local bound through t=o(T^(-1/(2d+1))) on polynomial-growth lattices. For the specified finite-range fermion dynamics with strictly positive averaged gain and loss, a uniformly local one-particle logarithm and noise inversion give exact stroboscopic evolution on the full observable algebra at small T.
+This is a partial result. The zeroth-order average gives a non-optimal local window t=o(T^(-1/(2d+1))) on polynomial-growth lattices. Exact stroboscopic evolution and exponentially local micromotion are proved only for the specified finite-range quasi-free CAR dynamics with number-preserving Hamiltonian and strictly positive averaged gain and loss margins.
 
-Locality in the exact theorem is CAR locality, including a parity convention for odd probes. The correction between periods can be signed. The general comparison assumes locally Markovian pieces, bounded range and polynomial growth. No optimality is asserted for that comparison.
+A sufficient uniform time window on spin lattices and a positive embedding theorem in one restricted class. The optimal general window and a criterion for interacting Lindblad embeddings remain open.
+
+The parity convention matters for odd probes. The micromotion correction can be signed. The construction does not settle general interacting systems or characterize when a general Floquet generator can be completely positive.
 
 ## Direct comparison on ordinary spin lattices
 
@@ -36,7 +38,9 @@ $$
 K=-ih-(D+G)/2,\quad \dot X=K X,\quad
 \dot Y=K Y+Y K^*+G,\qquad (X,Y)(0)=(I,0).
 $$
-Then $C_{ij}=\langle c_j^* c_i\rangle$ evolves to $XCX^*+Y$. This pair determines the **whole** map even on non-Gaussian states. Here is a verification. Use normal products $c_{j_1}^*\cdots c_{j_q}^* c_{i_p}\cdots c_{i_1}$. The derivative acts by $K$ on each $i$ index and $\bar K$ on each $j$ index, plus for every pair $(a,b)$ the product with those indices removed times $(-1)^{a+b}G_{i_a j_b}$. Indeed the sandwich term has sign $(-1)^{p+q}$ from parity. Moving each linear factor across the product cancels the no-contraction terms against the anticommutator. A single contraction gives the half-loss or half-gain drift on that index. Normal ordering the remaining gain factor across an opposite index gives the two half contributions to the pair term, with the sign of moving both indices to position one. Loss is already normally ordered. Equivalently this follows by applying the graded product rule for anticommutation, $\{c_i,c_j^*\}=\delta_{ij}$. Solving the triangular equations replaces each unpaired leg by $X$ or $\bar X$ and sums over subsets of paired legs with the corresponding minors of $Y$ and deletion signs (for subsets $I,J$ the sign is $(-1)^{\sum I+\sum J}$). Differentiating the minors gives precisely the displayed deletion rule. These products span the matrix algebra.
+Then $C_{ij}=\langle c_j^* c_i\rangle$ evolves to $XCX^*+Y$. This pair determines the **whole** map even on non-Gaussian states. Here is a verification. Use normal products $c_{j_1}^*\cdots c_{j_q}^* c_{i_p}\cdots c_{i_1}$. The derivative acts by $K$ on each $i$ index and $\bar K$ on each $j$ index, plus for every pair $(a,b)$ the product with those indices removed times $(-1)^{(p-a)+(q-b)}G_{i_a j_b}$. Indeed the sandwich term has sign $(-1)^{p+q}$ from parity. Moving each linear factor across the product cancels the no-contraction terms against the anticommutator. A single contraction gives the half-loss or half-gain drift on that index. Normal ordering the remaining gain factor across an opposite index gives the two half contributions to the pair term, with the sign of moving both indices to the junction between the two strings. The adjacent contraction of $c_{j_q}^* c_{i_p}$ has the positive sign of the covariance source. Moving the selected legs to that junction crosses $p-a$ annihilation and $q-b$ creation slots. Loss is already normally ordered. Equivalently this follows by applying the graded product rule for anticommutation, $\{c_i,c_j^*\}=\delta_{ij}$. Solving the triangular equations replaces each unpaired leg by $X$ or $\bar X$ and sums over subsets of paired legs with the corresponding minors of $Y$ and deletion signs (for subsets $I,J$ the sign is $(-1)^{\sum_{a\in I}(p-a)+\sum_{b\in J}(q-b)}=(-1)^{|I|(p+q)+\sum I+\sum J}$). Here subsets specify positions in increasing order. Moving $r$ selected legs on either side to the junction as two ordered blocks changes the exponent by $2\binom r2$, an even number. The permutation of the pairings supplies the determinant sign. Differentiating the minors with $\dot Y=KY+YK^*+G$ gives the deletion rule by cofactor expansion. At time zero only the empty minor contributes, proving the solution of the triangular equations on a spanning family of the matrix algebra.
+
+For instance the product $c_0^*c_1 c_0=-n_0 c_1$ has $p=2,q=1$. A unit gain on mode zero contributes $-c_1$ in addition to the drift $-c_0^*c_1 c_0$. The sign would be reversed if one used the even-sector deletion rule on this odd probe.
 
 ## Local logarithm and inverse noise integral
 
@@ -54,7 +58,17 @@ The map differs from identity by at most $e^{2T\|B\|}-1$, so the Neumann inverse
 
 The effective pair agrees exactly at $T$, hence at all integer periods and for every fixed probe. For $0\le s<T$ compose the exact partial map with the inverse static map at $s$ on the right. The inverse uses the same polynomial moment formulas with pair $(X_e^{-1},-X_e^{-1}Y_e X_e^{-*})$, as follows by composing affine pairs or running the ODE backwards. Periodically extend this correction. It interpolates exactly. Its entries have uniform exponential bounds with drift near identity and noise $O(T)$. For any fixed-degree product the finite minor expansion bounds terms leaving radius $R$ by $C_S e^{-\mu R}$ using one weighted row per outgoing leg. This proves local micromotion on all fixed supports without requiring positivity of the inverse.
 
-## Prior work on this problem
+## Verification
+
+Run with NumPy and SciPy. All 64 normally ordered monomials of three modes are checked against the dense adjoint Lindblad exponential for a fixed complex, nondiagonal example. An independent single-site gain test checks the sign on the odd monomial. The finite check supplements the proof.
+
+Run from this directory.
+
+```sh
+python3 car_check.py
+```
+
+## Prior submissions and advance
 
 [DTitovAI #268](https://github.com/OpenRSI-Foundation/physics-commons/issues/268) and [DTitovAI #4766](https://github.com/OpenRSI-Foundation/physics-commons/issues/4766) and [fykuang02 #13916](https://github.com/OpenRSI-Foundation/physics-commons/issues/13916) give much stronger signed estimates, damping estimates, a Lindblad obstruction and a high-order positive drive class. The independent contribution here is exact positive embedding with spatial decay from one-particle data at fixed local noise margin, without a waveform or a long-time truncation.
 

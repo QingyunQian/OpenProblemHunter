@@ -1,17 +1,19 @@
-PC-3960 · no checking program for this problem
+No official checker. Expert review.
 
-The NumPy check constructs three-dimensional projected matrices directly for six integer shells and two forcing wavenumbers, sums both signs and checks the trace identity. It uses no helical formula for the signed output.
+NumPy is required. The code contracts complex Hermitian input covariances directly in three dimensions for six complete shells, two separations and five helicity fractions including both realizability endpoints. It compares the positive-curl trace and signed trace to the formulas, checks linear-polarization trace independence and tests the axial ratio.
 
+Run from this directory.
+
+```sh
 python3 sidebands.py
-1 20 trace 4.00000000 signed/total -0.0498753
-1 80 trace 4.00000000 signed/total -0.0124980
-2 20 trace 5.99995000 signed/total -0.0000012
-2 80 trace 5.99999980 signed/total -0.0000000
-3 20 trace 6.65325117 signed/total +0.0168796
-3 80 trace 6.66583301 signed/total +0.0043232
-5 20 trace 5.28008796 signed/total -0.0301112
-5 80 trace 5.28000034 signed/total -0.0076170
-6 20 trace 5.98674793 signed/total -0.0005342
-6 80 trace 5.99916699 signed/total -0.0000085
-9 20 trace 5.87680576 signed/total -0.0061505
-9 80 trace 5.89510903 signed/total -0.0013326
+```
+
+Remote CPU output
+
+1 20 J/T at zero helicity -0.0498753, ABC/CBA power at chi=.4 0.6004991
+1 80 J/T at zero helicity -0.0124980, ABC/CBA power at chi=.4 0.6000312
+2 20 J/T at zero helicity -0.0000012, ABC/CBA power at chi=.4 0.7334979
+2 80 J/T at zero helicity -0.0000000, ABC/CBA power at chi=.4 0.7333437
+3 20 J/T at zero helicity +0.0168796, ABC/CBA power at chi=.4 0.7595213
+3 80 J/T at zero helicity +0.0043232, ABC/CBA power at chi=.4 0.7599700
+60 covariance and shell checks passed

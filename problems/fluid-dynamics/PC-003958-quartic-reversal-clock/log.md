@@ -1,3 +1,25 @@
+# Revision log · PC-3958
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision · 2027-01-02 01:59:22 UTC
+
+[Review request](https://github.com/OpenRSI-Foundation/physics-commons/issues/19229#issuecomment-8295953512)
+
+I added the signed reverse coupling and the +3G²X/(52μ) feedback in the slow-coordinate limit. I give the exact two-mode characteristic equation and show how the drift-to-diffusion ratio diverges even at zero drag. The title, summary and derivation now identify λ=aG⁴ as a postulate, with a separate conditional drift test. A new script checks all three triad projections and the change in the rate mixture under flip sampling.
+
+NumPy and SciPy. Direct trigonometric projection recovers all three signed coefficients. A separate Gaussian-environment quadrature checks the two different powers associated with ordinary-time and flip sampling.
+
+Run from this directory.
+
+```sh
+python3 drift.py
+```
+
+## Original submission
+
+The archived work log below predates the revision. The linked solution in this directory supersedes the earlier claims.
+
 # PC-3958 · research log
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

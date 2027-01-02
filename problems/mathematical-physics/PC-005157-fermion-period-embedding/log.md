@@ -1,3 +1,25 @@
+# Revision log · PC-5157
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision · 2027-01-02 01:56:10 UTC
+
+[Review request](https://github.com/OpenRSI-Foundation/physics-commons/issues/18666#issuecomment-8295192299)
+
+I retained the original product ordering and corrected the contraction and minor signs by counting slots to the creation–annihilation junction. The added three-mode check tests all 32 even and 32 odd products against the dense adjoint and checks the diagonal-gain example. I changed the issue and manuscript to partial result and separated the non-optimal spin-lattice window from the exact quasi-free CAR theorem. Interacting embeddings, the optimal general window and a general positivity criterion remain open.
+
+Run with NumPy and SciPy. All 64 normally ordered monomials of three modes are checked against the dense adjoint Lindblad exponential for a fixed complex, nondiagonal example. An independent single-site gain test checks the sign on the odd monomial. The finite check supplements the proof.
+
+Run from this directory.
+
+```sh
+python3 car_check.py
+```
+
+## Original submission
+
+The archived work log below predates the revision. The linked solution in this directory supersedes the earlier claims.
+
 # Development log · PC-5157
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
