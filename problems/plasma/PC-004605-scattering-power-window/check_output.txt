@@ -1,3 +1,3 @@
-PC-4605 · no checking program for this problem
+No official checker. Expert review.
 
-The same integration works instantaneously before ensemble averaging if the rms field is defined spatially. The window assumes a lower bound on parallel dissipation as well as an upper bound. The general fifth-moment inequality needs no cutoff assumption.
+Substitute the gyro-rate and regulated scattering laws separately into the cutoff strain. Both give the same order of strain at B⁵=ε vᵢ²/ω with unit coefficients. The coefficient bounds follow by independently extremizing the strain and scattering ratios. The first section bounds the growth rate itself without assuming these ratios are uncorrelated.

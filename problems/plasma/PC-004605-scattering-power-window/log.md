@@ -1,3 +1,19 @@
+# Revision log · PC-4605
+
+Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
+
+## Revision · 2027-01-02 02:05:22 UTC
+
+[Review request](https://github.com/OpenRSI-Foundation/physics-commons/issues/19228#issuecomment-8295952660)
+
+I added the three requested references with equation locations and distinguished their threshold, both cutoff scalings and the Alfvén-scale coincidence from the fifth-moment estimate and explicit comparison constants. I changed the title, summary and proof to separate both sides of the crossover. In particular the window does not obstruct gyro-rate self-acceleration below it, where the ordering S βᵢ/Ωᵢ ≫ 1 violates the upper comparison.
+
+Substitute the gyro-rate and regulated scattering laws separately into the cutoff strain. Both give the same order of strain at B⁵=ε vᵢ²/ω with unit coefficients. The coefficient bounds follow by independently extremizing the strain and scattering ratios. The first section bounds the growth rate itself without assuming these ratios are uncorrelated.
+
+## Original submission
+
+The archived work log below predates the revision. The linked solution in this directory supersedes the earlier claims.
+
 # PC-4605 · research log
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver

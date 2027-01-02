@@ -6,17 +6,23 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-I invert the third-order differential relation at finite viscosity with no unknown homogeneous terms. The explicit low-mode contribution after removing the linear Yaglom term is cubic in separation with a viscosity-independent bound under bounded power input. It cannot itself sustain an exponent near 1.1 on a widening inner range with a nondegenerate amplitude. Indirect changes to ageostrophy remain possible.
+I correct the sign of the mixed term relative to printed Eq. (3.5) by the Fourier multiplier in (B7). In the notation of the paper the regular inversion gives g = +3 T₄ m − 12 T₀ T₂ T₄ a. The explicit low-mode contribution to S after removing the leading linear law is still bounded by P K₀² ℓ³/32. Indirect effects on ageostrophy remain possible.
+
+Separate the explicit low-mode balance correction from the ageostrophic contribution to a drifting third-order exponent. Give a scale-uniform test for deciding when a plateau can be intrinsic.
 
 The asymptotic ageostrophic correlation is still needed. The result controls explicit forcing and damping terms, without assuming the turbulent response to changing drag is small.
 
-## Reading and verification
+[Derivation](submission/solution.md) · [Verification](check_output.txt) · [Revision history](log.md) · [Research record](trace/session.md)
 
-[Derivation](submission/solution.md) · [Checks](check_output.txt) · [Log](log.md) · [Research record](trace/session.md)
+## Checking the result
 
-## Prior work on this problem
+The NumPy script constructs an SQG Fourier triad plus conjugates, computes all spatial averages by selecting zero Fourier sums, averages over directions and integrates the inversion kernels independently. It tests the pure moment and its derivative at four separations and the small-separation coefficient ratio. The old sign fails the same test.
 
-None
+Run from this directory.
+
+```sh
+python3 sqg.py
+```
 
 ## Sources
 

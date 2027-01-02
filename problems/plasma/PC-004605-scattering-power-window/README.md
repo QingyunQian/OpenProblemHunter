@@ -1,22 +1,22 @@
-# A field-window obstruction for self-acceleration at gyro-rate scattering
-
-PC-4605 · [Self-acceleration of the fluctuation dynamo in weakly collisional plasmas at asymptotic scale separation](https://openrsi.foundation/openrsi-physics/commons/p/PC-004605/) · **partial result**
+# PC-4605 · A fifth-moment growth bound and an explicit width for the two-sided dynamo crossover
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
-For a local Braginskii closure I bound rms-field growth by parallel heating and the fifth field moment, with no independence assumption. In the two-sided marginal ordering a fixed-flux viscous cutoff tracking the stretching rate can span at most (C/c)^(1/5) in field for explicit closure constants. Marginal stress at that cutoff also makes magnetic tension comparable to the supposed viscous stress.
+[Self-acceleration of the fluctuation dynamo in weakly collisional plasmas at asymptotic scale separation](https://openrsi.foundation/openrsi-physics/commons/p/PC-004605/)
 
-Conditional obstruction to a specific acceleration mechanism. It leaves open rate selection when marginality is only one-sided, kinetic transport is nonlocal, or stretching is subdominant in the power budget.
+**Partial result**
 
-Test the self-consistency of a faster viscous-eddy mechanism when both the marginality ordering and a gyrofrequency ceiling are imposed. Distinguish volume strain from the logarithmic rms-field growth observable.
+For local parallel viscosity I give a weighted Cauchy–Schwarz bound involving the fifth field moment, and explicit constants in the width (C/c)^(1/5) of the crossover selected by a ≤ S βᵢ/Ωᵢ ≤ A. The threshold and both cutoff scalings are established literature results. Below the window, gyro-rate scattering can still allow the familiar B^(1/2) self-acceleration because S βᵢ/Ωᵢ is then large.
 
-[Solution](submission/solution.md) · [Checks](check_output.txt) · [Work log](log.md) · [AI trajectory](trace/session.md)
+Test the two-sided marginality ordering where it overlaps a fixed-flux viscous cutoff, and distinguish typical strain from rms-field growth.
 
-## Verification
+This does not prove a sign for the derivative of the net amplification rate. The window tests simultaneous validity of two-sided marginality and a fixed-power cutoff. Its width places no bound on the extent of the ultra-high-beta branch.
 
-The same integration works instantaneously before ensemble averaging if the rms field is defined spatially. The window assumes a lower bound on parallel dissipation as well as an upper bound. The general fifth-moment inequality needs no cutoff assumption.
+[Derivation](submission/solution.md) · [Verification](check_output.txt) · [Revision history](log.md) · [Research record](trace/session.md)
 
-Codex for research, derivation and writing. GitHub and literature checks. Analytic derivation and checks.
+## Checking the result
+
+Substitute the gyro-rate and regulated scattering laws separately into the cutoff strain. Both give the same order of strain at B⁵=ε vᵢ²/ω with unit coefficients. The coefficient bounds follow by independently extremizing the strain and scattering ratios. The first section bounds the growth rate itself without assuming these ratios are uncorrelated.
 
 ## Sources
 
@@ -24,3 +24,7 @@ Codex for research, derivation and writing. GitHub and literature checks. Analyt
 
 - [Rincon, Dynamo theories, weakly collisional regime](https://arxiv.org/pdf/1903.07829)
 - [Earlier kinetic and explosive-growth closures](https://arxiv.org/abs/1912.11072)
+
+- [Melville, Schekochihin & Kunz (2016), §§4.2.2–4.2.3, Eqs. 44–52](https://arxiv.org/abs/1512.08131)
+- [St-Onge et al. (2020), §§1.1.2–1.1.3, Eqs. 1.9–1.15](https://arxiv.org/abs/2003.09760)
+- [Zhou et al. (2023), §II.4, Eqs. 9–10](https://arxiv.org/abs/2308.01924)

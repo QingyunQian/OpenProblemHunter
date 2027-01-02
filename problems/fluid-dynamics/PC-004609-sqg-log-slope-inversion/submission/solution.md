@@ -6,27 +6,41 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-I invert the third-order differential relation at finite viscosity with no unknown homogeneous terms. The explicit low-mode contribution after removing the linear Yaglom term is cubic in separation with a viscosity-independent bound under bounded power input. It cannot itself sustain an exponent near 1.1 on a widening inner range with a nondegenerate amplitude. Indirect changes to ageostrophy remain possible.
+I correct the sign of the mixed term relative to printed Eq. (3.5) by the Fourier multiplier in (B7). In the notation of the paper the regular inversion gives g = +3 T₄ m − 12 T₀ T₂ T₄ a. The explicit low-mode contribution to S after removing the leading linear law is still bounded by P K₀² ℓ³/32. Indirect effects on ageostrophy remain possible.
+
+Separate the explicit low-mode balance correction from the ageostrophic contribution to a drifting third-order exponent. Give a scale-uniform test for deciding when a plateau can be intrinsic.
 
 The asymptotic ageostrophic correlation is still needed. The result controls explicit forcing and damping terms, without assuming the turbulent response to changing drag is small.
 
 ## Remove the derivatives from the balance
 
-Use isotropic statistics or angular averages in the setting of Eq. (3.5) of the source. Write $D=\ell\partial_\ell$, $g=S/\ell$, $m=\langle\delta u_\parallel(\delta\theta)^2\rangle/\ell$, $a=\ell\langle a_\parallel(\ell e_1)\omega(0)\rangle$. At positive viscosity assume the regular small-scale behavior $m,g=O(\ell^2)$ with their first three log derivatives and $a=O(\ell^2)$. The cited relation becomes
+Use isotropic statistics or angular averages in the setting of Eq. (3.5) of the source. Write $D=\ell\partial_\ell$, $g=S/\ell$, $m=\langle\delta u_\parallel(\delta\theta)^2\rangle/\ell$, $a=\ell\langle a_\parallel(\ell e_1)\omega(0)\rangle$. At positive viscosity assume the regular small-scale behavior $m,g=O(\ell^2)$ with their first three log derivatives and $a=O(\ell^2)$. The mixed sign needs correction relative to Eq. (3.5) as printed. Here is a derivation with the orientation fixed. Use the convention of Appendix B where the unprimed point is $0$, the primed point is $\xi$, the increment is primed minus unprimed and $\Omega=2|\partial|\Theta$ with $|\partial|=(-\Delta)^{1/2}/2$. In Eq. (B7) the operator on the correlation has Fourier multiplier $-|k|^2/4$. Transferring one factor of $|\partial|$ across the spatial average contributes no extra sign because this operator is self-adjoint. Thus
+$
+\partial_{\xi\xi^*}\langle U\Theta\Theta'\rangle
+=-\langle |\partial|(U\Theta)\,|\partial'|\Theta'\rangle
+=-\tfrac14\langle(A+U\Omega)\Omega'\rangle .
+$
+Here $U,A$ are the complex velocity and ageostrophic vector of (B6). By (B3), $S_3^\Theta=4\langle U\Theta\Theta'\rangle$ and $S_3^\Omega=4\langle U\Omega\Omega'\rangle$. The radial projection of $\langle A(0)\Omega(\xi)\rangle$ is the **negative** of the correlation used in $a/\ell$ by exchanging the points and reversing the separation. Thus the projection of $\partial_{\xi\xi^*}S_3^\Theta$ is $a/\ell-S_{3,\parallel}^{\Omega}/4$. The left side is $\mathcal L_\parallel(\ell m)$ by the radial vector Laplacian. The kinematic velocity identity (B5) gives $S_{3,\parallel}^{\Omega}/4=\mathcal L_{u_\parallel} S$ in the radial notation of (3.5). Hence
+$
+\mathcal L_{u_\parallel} S=-\mathcal L_\parallel(\ell m)+a/\ell .
+$
+Multiplying by $-12\ell$ gives
 $$
-D(D+2)(D+4)g=-3D(D+2)m-12a .
+D(D+2)(D+4)g=+3D(D+2)m-12a .
 $$
 Indeed each radial derivative on a power multiplies by its current exponent before reducing it by one. The null modes for $g$ are $1,\ell^{-2},\ell^{-4}$, all removed by the small-scale condition.
 
+There is a local check independent of the inertial-range interpretation. For smooth fields the order-$\ell^3$ contribution to $S$ is the angular mean of $(n^t \nabla u\,n)^3$ times $\ell^3$. The symmetric part of the incompressible planar gradient is traceless, so a quarter turn reverses the sign and the mean vanishes. By homogeneity $S$ is odd in signed separation. Thus $g=O(\ell^4)$ for a smooth expansion. If $m=c_m\ell^2+\cdots$ and $a=c_a\ell^2+\cdots$, the corrected balance requires $24c_m-12c_a=0$, i.e. $c_a=2c_m$. An angularly averaged Fourier triad checks this sign without generating $a$ from the differential relation.
+
 Set $T_c f=\int_0^1 u^{c-1} f(u\ell)\,du$, the regular inverse of $D+c$. Then
 $$
-g=-3T_4 m-12T_0T_2T_4 a
-=-3\int_0^1 u^3m(u\ell)\,du
+g=+3T_4 m-12T_0T_2T_4 a
+=+3\int_0^1 u^3m(u\ell)\,du
 -\tfrac32\int_0^1 (1-u^2)^2 a(u\ell)\,\frac{du}{u}.
 $$
 The last kernel follows by partial fractions. Consequently at nonzero $S$ the local log slope of its magnitude is
 $$
-1+\frac{-3m+12T_4m-12T_2T_4a}{g}.
+1+\frac{+3m-12T_4m-12T_2T_4a}{g}.
 $$
 All quantities here use smaller separations, including the viscous range. Substituting a pure inertial law down to zero would change the integration constant. In particular ageostrophy deep below the current scale can contribute to the denominator even when it drops out of the numerator up to a power-suppressed tail.
 
@@ -44,9 +58,15 @@ $$
 $$
 once the denominator is positive. This rules out direct curvature from bounded low-mode spectra as an order-one explanation in such an asymptotic range. It says less near the forcing band, at zeros, or if amplitudes collapse. In particular the coefficient of a homogeneous linear piece fixed by smaller scales must not be assigned to the explicit damping curvature. To distinguish indirect changes, the two weighted moments of $a$ in the formulas must be compared across runs with modified drag.
 
-## Prior work on this problem
+## Verification
 
-None
+The NumPy script constructs an SQG Fourier triad plus conjugates, computes all spatial averages by selecting zero Fourier sums, averages over directions and integrates the inversion kernels independently. It tests the pure moment and its derivative at four separations and the small-separation coefficient ratio. The old sign fails the same test.
+
+Run from this directory.
+
+```sh
+python3 sqg.py
+```
 
 ## Sources
 

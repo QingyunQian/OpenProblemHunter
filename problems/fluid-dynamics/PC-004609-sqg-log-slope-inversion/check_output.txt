@@ -1,3 +1,17 @@
-No checking program for this problem. Expert review.
+No official checker. Expert review.
 
-Applying the operators to a power gives the three roots and the mixed quadratic factor independently. The inverse kernel integrates a monomial of positive exponent q to 1/[q(q+2)(q+4)] before the factor −12. Radial integration and T4 supply the factors 1/16 and 1/2 in the direct correction.
+The NumPy script constructs an SQG Fourier triad plus conjugates, computes all spatial averages by selecting zero Fourier sums, averages over directions and integrates the inversion kernels independently. It tests the pure moment and its derivative at four separations and the small-separation coefficient ratio. The old sign fails the same test.
+
+Run from this directory.
+
+```sh
+python3 sqg.py
+```
+
+Remote CPU output
+
+0.05 g -1.2962715e-06  slope 4.998833  wrong-sign error 0.003205526
+0.4 g -0.0051176301  slope 4.925087  wrong-sign error 0.19037134
+1.0 g -0.16393413  slope 4.523414  wrong-sign error 0.77613191
+2.0 g -1.2517325  slope 2.955665  wrong-sign error 0.17992899
+a/m at .001 is 2.0000001
