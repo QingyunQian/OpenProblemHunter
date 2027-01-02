@@ -1,0 +1,20 @@
+PC-5937 · no checking program for this problem
+
+The moment bound controls small midpoint magnitudes. The program uses NumPy and SciPy, a fixed seed and standard errors over independent batches. Extreme tails are integrated directly rather than extrapolated from those samples.
+
+python3 modulus.py
+moment 2 1.0
+moment 4 3.2755102040816326
+moment 6 19.132653061224488
+moment 8 164.18549562682216
+moment 10 1872.6330174927118
+moment 12 26707.3753309633
+two sided 3 mixture, normal 0.0044213475940038174 0.0026997960632601918
+two sided 4 mixture, normal 0.00023303915476057674 6.334248366623996e-05
+two sided 5 mixture, normal 6.699755202694841e-06 5.73303143758389e-07
+two sided 6 mixture, normal 1.0189455459822889e-07 1.9731752900754036e-09
+two sided 8 mixture, normal 3.279136813330863e-12 1.2441921148543658e-15
+r 0.125 variance/r^1.5 and flatness [1.65765649 3.27457814] SE [0.00138674 0.00345198]
+r 0.03125 variance/r^1.5 and flatness [1.73449815 3.27228608] SE [0.00162549 0.00365913]
+r 0.0078125 variance/r^1.5 and flatness [1.74737771 3.27956018] SE [0.00134068 0.00345014]
+r 0.001953125 variance/r^1.5 and flatness [1.74834136 3.27686596] SE [0.0012198  0.00326685]

@@ -1,0 +1,17 @@
+PC-3960 · no checking program for this problem
+
+The NumPy check constructs three-dimensional projected matrices directly for six integer shells and two forcing wavenumbers, sums both signs and checks the trace identity. It uses no helical formula for the signed output.
+
+python3 sidebands.py
+1 20 trace 4.00000000 signed/total -0.0498753
+1 80 trace 4.00000000 signed/total -0.0124980
+2 20 trace 5.99995000 signed/total -0.0000012
+2 80 trace 5.99999980 signed/total -0.0000000
+3 20 trace 6.65325117 signed/total +0.0168796
+3 80 trace 6.66583301 signed/total +0.0043232
+5 20 trace 5.28008796 signed/total -0.0301112
+5 80 trace 5.28000034 signed/total -0.0076170
+6 20 trace 5.98674793 signed/total -0.0005342
+6 80 trace 5.99916699 signed/total -0.0000085
+9 20 trace 5.87680576 signed/total -0.0061505
+9 80 trace 5.89510903 signed/total -0.0013326

@@ -1,0 +1,18 @@
+PC-6665 · no checking program for this problem
+
+Reproduce the column contrasts and the linear programs with NumPy and SciPy. The two-column bound uses only four printed medians. Row removal tests dependence on the 1.80 cell.
+
+python3 bands.py
+low/high ratio [3.35       3.33333333 3.44736842 3.41463415 3.06976744]
+difference divided by log imbalance [0.97752012 0.77645738 0.63600633 0.48882204 0.30615066]
+interval lo [0.96445306 0.76871952 0.62732341 0.48257312 0.30195914]
+interval hi [0.99070226 0.78424555 0.64477074 0.49512508 0.31037517]
+strict decreases [6 5 6 7 6]
+8 False log error 0.336066 factor 1.399431
+8 True log error 0.336066 factor 1.399431
+8 False log error 0.172177 factor 1.187888
+8 True log error 0.208868 factor 1.232282
+7 False log error 0.295269 factor 1.343488
+7 True log error 0.295269 factor 1.343488
+7 False log error 0.172177 factor 1.187888
+7 True log error 0.208868 factor 1.232282

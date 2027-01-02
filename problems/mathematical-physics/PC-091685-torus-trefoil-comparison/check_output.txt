@@ -1,0 +1,3 @@
+PC-91685 · no checking program for this problem
+
+The exceptional product minimum is taken over the entire midpoint range, including its interior stationary point. The lower and upper lengths use the same radius. The general thickness and torus crossing formulas are used as standard inputs.
