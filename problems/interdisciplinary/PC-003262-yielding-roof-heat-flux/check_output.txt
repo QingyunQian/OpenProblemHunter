@@ -1,23 +1,49 @@
-PC-3262 · no checking program for this problem
+No official checker. Expert review.
 
-Run with NumPy and SciPy. Columns are H, Ra, Y, yielded flag, signed mobility, surface and basal flux, percentage errors of the small and middle closures in the convective contribution, and largest real stability eigenvalue. Quadrature skew symmetry and momentum residuals are asserted.
+Use Python 3, NumPy and SciPy with one BLAS thread. For the quick check use only the last command on the archived tables. The first command uses mantle.py solely to recover the superseded drag and reproduces the 18 velocity-enrichment comparisons. The next two independently generate 140 resolved steady runs and 70 linear stability diagnostics, respectively. Floating point output, particularly residuals, can differ in the last digits across libraries.
 
-python3 mantle.py
-0 2300  40 1 0.8262 2.35994 2.35994 +0.01% -0.000% -13.826
-0 2300 140 0 0.1581 1.41136 1.41136 +0.00% -0.000% -16.156
-0 2300 400 0 0.1581 1.41136 1.41136 +0.00% -0.000% -16.156
-0 4500  40 1 0.9192 3.38754 3.38754 -0.08% -0.001% -15.367
-0 4500 140 1 0.5465 2.65317 2.65317 +0.31% -0.000% -14.979
-0 4500 400 0 0.1683 2.00444 2.00444 +0.13% -0.000% -15.064
-0 9000  40 1 0.9568 4.47069 4.47069 -1.66% -0.056% -16.313
-0 9000 140 1 0.8170 4.09859 4.09859 -0.55% -0.022% -16.315
-0 9000 400 0 0.1833 2.52310 2.52310 +1.13% -0.003% -16.101
-1 2300  40 1 0.8522 2.83083 1.83083 +0.01% -0.000% -13.781
-1 2300 140 0 0.1656 1.77858 0.77858 +0.00% +0.000% -11.239
-1 2300 400 0 0.1656 1.77858 0.77858 +0.00% +0.000% -11.239
-1 4500  40 1 0.9379 3.87441 2.87441 -0.07% -0.001% -15.358
-1 4500 140 1 0.5684 3.06433 2.06433 +0.32% -0.000% -14.885
-1 4500 400 0 0.1762 2.35686 1.35686 +0.11% -0.000% -14.707
-1 9000  40 1 0.9706 4.96364 3.96364 -1.65% -0.056% -16.308
-1 9000 140 1 0.8353 4.56089 3.56089 -0.53% -0.021% -16.291
-1 9000 400 0 0.1916 2.85703 1.85703 +1.08% -0.002% -15.832
+Run from this directory.
+
+```sh
+python3 enrichment.py > enrichment.txt
+python3 convection.py > grid.txt
+python3 stability.py > stability.txt
+python3 closure.py grid.txt
+```
+
+Remote CPU output
+
+N 24 max relative difference from N=96 in q, top, bottom 3.435% 2.962% 3.154% max abs mobility diff 0.00919
+N 48 max relative difference from N=96 in q, top, bottom 0.661% 0.570% 0.609% max abs mobility diff 0.00176
+N 72 max relative difference from N=96 in q, top, bottom 0.171% 0.147% 0.157% max abs mobility diff 0.00046
+N 96 max relative difference from N=96 in q, top, bottom 0.000% 0.000% 0.000% max abs mobility diff 0.00000
+max internal balance residual 1.91e-12
+temperature range 0.0 1.0
+mobility range 0.30679 1.0438
+softened fraction range 0 0.58355
+q at N=96, strengths increase across columns
+ 25000 0.0 2.585858 1.322019 1.256817
+ 25000 0.5 2.652721 1.310978 1.247661
+ 25000 1.0 2.718667 1.285668 1.224418
+ 50000 0.0 4.239021 2.508963 2.040774
+ 50000 0.5 4.316446 2.495491 1.993615
+ 50000 1.0 4.392620 2.467098 1.935707
+100000 0.0 6.265261 4.425508 2.998047
+100000 0.5 6.311724 4.508392 2.940115
+100000 1.0 6.353404 4.583154 2.867487
+held-out Ra H Y     q_sim q_pred  relative errors in q, top, bottom
+35355.339 0.25 3000 2.58349 2.46474 -4.596% -3.202% -3.434%
+35355.339 0.25 12000 1.65645 1.69838 +2.532% +1.508% +1.657%
+35355.339 0.75 3000 2.62702 2.47740 -5.696% -3.739% -4.601%
+35355.339 0.75 12000 1.61658 1.67233 +3.449% +1.864% +2.487%
+70710.678 0.25 3000 4.37174 4.16403 -4.751% -3.779% -3.959%
+70710.678 0.25 12000 2.62953 2.86028 +8.776% +6.146% +6.585%
+70710.678 0.75 3000 4.46122 4.19944 -5.868% -4.485% -5.147%
+70710.678 0.75 12000 2.57509 2.83211 +9.981% +6.507% +8.032%
+max held-out errors (%) 9.981 6.507 8.032
+max held-out errors (%) using N=72 training against N=96 9.911 6.461 7.976
+Ra 100000 H 0 Y 24000  top 3.998047 bottom 3.998047 mobility 0.406932 softened 0.000000
+Ra 100000 H 1 Y 6000  top 6.083154 bottom 5.083154 mobility 0.824336 softened 0.066949
+Ra 100000 H 1 Y 1500  top 7.853404 bottom 6.853404 mobility 1.042607 softened 0.460503
+N 24 growth range -18.083381 -11.601032, stable 35/35, max stationary residual 1.078e-08
+N 48 growth range -18.495562 -11.665546, stable 35/35, max stationary residual 2.994e-08

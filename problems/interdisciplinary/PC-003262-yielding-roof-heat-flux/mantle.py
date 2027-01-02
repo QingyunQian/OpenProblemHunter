@@ -1,3 +1,4 @@
+# Historical two-mode model. Superseded by convection.py and closure.py.
 """Steady convection with a yielding roof, plus thermal linear stability."""
 import numpy as np
 from scipy.optimize import root
