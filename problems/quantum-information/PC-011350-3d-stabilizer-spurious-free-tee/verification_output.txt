@@ -1,0 +1,67 @@
+=== SUITE 1: INFINITE-VOLUME GRAM MATRIX vs. DIRECT 3-TORUS NULLSPACE ===
+  3D_Toric_Z2              | 2x2x2 cube   | Gram=18 == Torus=18  [OK]
+  3D_Toric_Z2              | 3x3x2 frame  | Gram=36 == Torus=36  [OK]
+  3D_Toric_Z2              | 3x3x3 shell  | Gram=48 == Torus=48  [OK]
+  3D_BCC_Cluster_Z2        | 2x2x2 cube   | Gram=14 == Torus=14  [OK]
+  3D_BCC_Cluster_Z2        | 3x3x2 frame  | Gram=28 == Torus=28  [OK]
+  3D_BCC_Cluster_Z2        | 3x3x3 shell  | Gram=40 == Torus=40  [OK]
+  3D_Fermionic_Toric_Z2    | 2x2x2 cube   | Gram=20 == Torus=20  [OK]
+  3D_Fermionic_Toric_Z2    | 3x3x2 frame  | Gram=43 == Torus=43  [OK]
+  3D_Fermionic_Toric_Z2    | 3x3x3 shell  | Gram=53 == Torus=53  [OK]
+  Skew-symm 40x40 F_3 test | Sparse=38 == Dense=38  [OK]
+  Skew-symm 40x40 F_5 test | Sparse=40 == Dense=40  [OK]
+
+=== SUITE 2: EXACT ALGEBRAIC CRITERION & FROBENIUS CHAIN HOMOTOPIES ===
+  3D Toric Code Z_2: exact x,y,z chain homotopies verified (|Q^0|=2, |Q^1|=2)  [OK]
+  3D Toric Code Z_3: exact x,y,z chain homotopies verified (|Q^0|=3, |Q^1|=3)  [OK]
+  3D Fermionic Toric Code (Chen-Kapustin): exact chain homotopy verified (|Q^0|=2, |Q^1|=2)  [OK]
+  3D BCC Cluster State Z_2 (WDC 2019): exact contracting homotopy eps*h0=I_2 (Q^0=Q^1=0)  [OK]
+  3D BCC Cluster State Z_3 (WDC 2019): exact contracting homotopy eps*h0=I_2 (Q^0=Q^1=0)  [OK]
+  3-Fermion Walker-Wang QCA (HFH 2018): exact right-inverse K^* h1 = I_2 verified (Q^1=0)  [OK]
+  Plucker tube bound check (3D_Toric_Z2, W=2): R_tube(W) <= 24  [OK]
+  Plucker tube bound check (3D_BCC_Cluster_Z2, W=2): R_tube(W) <= 16  [OK]
+
+=== SUITE 3: 3D SPURIOUS-FREE CONCAVE SPHERICAL SHELL (17 MODELS, Z_2 & Z_3) ===
+  Model                      | p | r | SolidTor | RectShell | ConcTor | ConcShell | Expected
+  --------------------------------------------------------------------------------------
+  3D_Toric_Z2                | 2 | 1 |        1 |         1 |       - |         1 |        1  [OK]
+  3D_Toric_Deformed_Z2       | 2 | 3 |        2 |         7 |       - |         1 |        1  [OK]
+  3D_Toric_Z3                | 3 | 1 |        - |         1 |       - |         1 |        1  [OK]
+  3D_Toric_Deformed_Z3       | 3 | 3 |        - |         3 |       - |         1 |        1  [OK]
+  3D_Fermionic_Toric_Z2      | 2 | 1 |        1 |         1 |       - |         1 |        1  [OK]
+  3D_BCC_Cluster_Z2          | 2 | 1 |        4 |        10 |       - |         0 |        0  [OK]
+  3D_BCC_Cluster_Z3          | 3 | 1 |        - |         6 |       - |         0 |        0  [OK]
+  3D_Plaquette_Planar_SSPT   | 2 | 1 |        2 |         2 |       1 |         0 |        0  [OK]
+  3D_Fractal_SSPT_Haah       | 2 | 1 |        0 |         0 |       - |         0 |        0  [OK]
+  3D_RBH_1Form_SPT           | 2 | 1 |        0 |         0 |       - |         0 |        0  [OK]
+  3FWW_QCA_HFH2018           | 2 | 1 |        - |         0 |       - |         0 |        0  [OK]
+  Stacked_2D_Cluster_xy      | 2 | 1 |        6 |         6 |       - |         0 |        0  [OK]
+  Stacked_2D_Cluster_diag    | 2 | 1 |        0 |         0 |       - |         0 |        0  [OK]
+  3D_BCC_Diag_Graph_q1       | 2 | 2 |        - |        16 |       - |         0 |        0  [OK]
+  3D_Slanted_Cluster_q2      | 2 | 2 |        - |        10 |       - |         0 |        0  [OK]
+  3D_TC+BCC_Coupled          | 2 | 2 |        - |         4 |       - |         1 |        1  [OK]
+  3D_BosTC+FermTC+BCC        | 2 | 2 |        - |         8 |       - |         2 |        2  [OK]
+  [Verified] 3D_Plaquette_Planar_SSPT has spurious I=1 on 1D-concave solid torus,
+             eliminated to I=0 only by full codimension-1 concave spherical shell.
+
+=== SUITE 4: FOUR-DIMENSIONAL CONCAVE SPHERICAL SHELL (S^3 x I) ===
+  4D_1Form_Toric_Z2        | 4D RectShell=  1 | 4D ConcShell=  1 | Expected=1  [OK]
+  4D_BCC_Cluster_Z2        | 4D RectShell= 14 | 4D ConcShell=  0 | Expected=0  [OK]
+
+=== SUITE 5: BEYOND MOBILE CHARGES (FOLIATED & FRACTON MODELS, THEOREM 3) ===
+  Stacked_2D_Toric_xy (Lz=2)        | ConcShell I(A:C|B) =  4 == 2*Lz  [OK]
+  Stacked_2D_Toric_xy (Lz=3)        | ConcShell I(A:C|B) =  6 == 2*Lz  [OK]
+  Stacked_2D_Toric_xy (Lz=4)        | ConcShell I(A:C|B) =  8 == 2*Lz  [OK]
+  3D_X_Cube (cap=2x2)              | ConcShell I(A:C|B) =  7 == 4*L-1 [OK]
+  3D_X_Cube (cap=3x3)              | ConcShell I(A:C|B) = 11 == 4*L-1 [OK]
+  Cubic Wireframe (3D_Toric_Z2         ) | I(A:B|C) =  0 == 0  [OK]
+  Cubic Wireframe (Stacked_2D_Toric_xy ) | I(A:B|C) =  0 == 0  [OK]
+  Cubic Wireframe (3D_BCC_Cluster_Z2   ) | I(A:B|C) =  0 == 0  [OK]
+  Cubic Wireframe (3D_X_Cube           ) | I(A:B|C) =  1 == 1  [OK]
+  Cubic Wireframe (3D_X_Cube_Deformed  ) | I(A:B|C) =  1 == 1  [OK]
+  Haah_Cubic_Code (t=2,w=2,Lx=2,cap=4x4) | ConcShell I(A:C|B) =  8  [OK]
+  Haah_Cubic_Code (t=2,w=2,Lx=3,cap=5x5) | ConcShell I(A:C|B) = 12  [OK]
+  Haah_Cubic_Code (t=3,w=3,Lx=2,cap=6x6) | ConcShell I(A:C|B) = 16  [OK]
+
+Completed all 5 verification suites in 443.09s.
+ALL CHECKS PASSED
