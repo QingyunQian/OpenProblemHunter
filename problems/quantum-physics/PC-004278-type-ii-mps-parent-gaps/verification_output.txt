@@ -1,0 +1,61 @@
+========================================================================
+SECTION 1: Algebraic Type II Counting & Dichotomy N(A) > 0
+========================================================================
+  Product |0^L>:       N=0, k=1 (expected 0)
+  1D Cluster (chi=2):  N=0, D=1 (expected 0)
+  GHZ (Lambda=2):      N=0, k=2 (expected 0)
+  |0^L>+|+^L>:         N=1, k=1 (expected 1)
+  Spin-1 AKLT:         N=9, D=10 (expected 9)
+  Random q=2,chi=2:    N=3, D=4 (expected 3)
+  3-block mixed MPS:   N=12 >= lower bound 10 (k=2)
+  [PASS] Section 1 passed.
+
+========================================================================
+SECTION 2: Exact Free-Fermion Block-Injective Family |u^L> + |v^L>
+========================================================================
+  theta=0.167pi: M_c=28.00000, cos(k*)=0.98974, L=6 ED gap=8.000000 (exact 8.000000)
+  theta=0.250pi: M_c=12.00000, cos(k*)=0.94281, L=6 ED gap=3.565336 (exact 3.565336)
+  theta=0.333pi: M_c=6.66667, cos(k*)=0.80000, L=6 ED gap=1.869232 (exact 1.869232)
+  Exact WGM invariant I(H_m) = -(c^{-m} - c^m) verified for m=1..4 to < 1e-12.
+  Accidental Type I collapse check: I((1-alpha cos k)(1-cos(k-k*))) = -3.67e-17 == 0.
+  p=1 (R=2), L=8: I_WGM=+0.05892557, ED gap=0.154822 == JW 0.154822
+  p=1 (R=2), L=9: I_WGM=+0.05892557, ED gap=0.120695 == JW 0.120695
+  p=2 (R=4), L=8: I_WGM=-0.00081841, ED gap=0.004482 == JW 0.004482
+  p=2 (R=4), L=9: I_WGM=-0.00081841, ED gap=0.001750 == JW 0.001750
+  p=3 (R=4), L=8: I_WGM=-0.00081841, ED gap=0.001118 == JW 0.001118
+  p=3 (R=4), L=9: I_WGM=-0.00081841, ED gap=0.000443 == JW 0.000443
+  p=4 (R=6): I_WGM=+0.00001137 == closed form +0.00001137
+  Niven check at theta=pi/4: cos(2 k*) = 0.7777777778 = 7/9 (not in {0, +-1/2, +-1} => k*/pi irrational).
+  r=2 reflection-symmetric Type I check (L=6): dim ker(P_singlet)=7, dim ker(P_eta2)=7, lmin(indef)=-0.2926 < 0.
+  [PASS] Section 2 passed.
+
+========================================================================
+SECTION 3: Mobile-Composite-Vacancy Construction (No Zero Letters)
+========================================================================
+  Spin-1 AKLT (q=3, chi=2): l_inj=2, r_X=4, r_h=5, spanned=9/9 classes, max Omega_no11 leak=0.00e+00
+  Qubit Fibonacci MPS (q=2, chi=2): l_inj=3, r_X=5, r_h=6, spanned=3/3 classes, max Omega_no11 leak=0.00e+00
+  Random complex q=3,chi=2 MPS: l_inj=2, r_X=4, r_h=5, spanned=3/3 classes, max Omega_no11 leak=5.88e-17
+  Full 2187x2187 Spin-1 AKLT ED (L=7, v='++0', no zero letters):
+    theta=golden: unique GS (ev0=-2.78e-16), exact gap=0.085139 == analytic 0.085139
+    theta=0:      2D GS (ev0=-2.36e-16, ev1=-9.71e-17), first excited=0.301952
+  Hard-rod K^(1) (b=3, L=14): m=1 exact=2.427689e-02 (err=3.4e-16), m=2 min=0.270667 >= 2[2-2cos(pi/L)]^p=0.100288
+  Hard-rod K^(2) (b=3, L=14): m=1 exact=5.893675e-04 (err=2.2e-15), m=2 min=0.392873 >= 2[2-2cos(pi/L)]^p=0.005029
+  Hard-rod K^(3) (b=4, L=14): m=1 exact=1.430801e-05 (err=4.0e-15), m=2 min=34.960051 >= 2[2-2cos(pi/L)]^p=0.000252
+  [PASS] Section 3 passed.
+
+========================================================================
+SECTION 4: Universal Orthogonal-Sector Reduction (Random q=2, chi=2 MPS)
+========================================================================
+  Generic q=2,chi=2 MPS: unique traceless pencil has |det|=0.41771 > 0 (no 1-site nilpotent direction).
+  Exact closed-form product word ||A^[v1]A^[v2]A^[v1]|| = 9.17e-17
+  2-loop clock MPS B (D=6): ||(T_{A,B})^7|| = 1.98e-17, rho(T_{B,B}) = 1.27804 > 0.
+  Exact algebraic identities [Pi_W5, Z5]=0 and h_II=[Z5, P_W] verified across all 3 Type II classes.
+  L=6: dim(ker H0W)=19=1+18, gap(H0W)=1.1429 | M_crit(H0W)=[1.0333, 0.9068, 0.9656] | M_crit(H0F)=[0.4956, 0.4108, 0.4211]
+  L=7: dim(ker H0W)=30=1+29, gap(H0W)=1.0154 | M_crit(H0W)=[1.1066, 0.9566, 1.0627] | M_crit(H0F)=[0.4866, 0.3716, 0.6226]
+  L=8: dim(ker H0W)=48=1+47, gap(H0W)=1.1006 | M_crit(H0W)=[1.0696, 0.8794, 1.0086] | M_crit(H0F)=[0.5399, 0.4682, 0.6254]
+  L=9: dim(ker H0W)=77=1+76, gap(H0W)=0.9829 | M_crit(H0W)=[1.101, 0.9056, 1.0127] | M_crit(H0F)=[0.5541, 0.4768, 0.6327]
+  [PASS] Section 4 passed.
+
+========================================================================
+ALL CHECKS PASSED
+========================================================================
