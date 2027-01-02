@@ -1,4 +1,4 @@
-# PC-7916 · A stress-window sum rule for rotational arrest by end hooks
+# PC-7916 · Hook engagement, void probability and the inverse flow slope
 
 Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | [https://github.com/QingyunQian](https://github.com/QingyunQian) | QingyunQian | solver
 
@@ -6,20 +6,28 @@ Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | 
 
 **Partial result**
 
-Stress-independent geometrical blocking in the clock of accumulated strain cannot change the stationary logarithmic slope in a renewal model. A force-activated population of retained hooks can. The integrated inverse-slope deficit measures the change in mean blocker count, and a specified activation law gives a density and stress dependent broadening with no refit of the yield fraction.
+In an iso-stress availability model, the integrated inverse-slope deficit measures a change in minus log mobile fraction. It equals a change in mean blocker count only for persistent independent arrivals. A common contact barrier and geometric retention give a testable broadening. Near normalized packing 0.81 the estimated viscosity ratio rises from about 10 to 39 over 1–10 Pa. The simple activation model fails for the sign of the deficit near 0.96.
 
-This is a conditional particle-kinetic explanation with an independently testable count law. Direct hook statistics, stress-dependent contact lifetimes and a quantitative fit to the experimental curves remain open.
+A conditional microscopic mechanism for the wider thickening interval, including its dilute edge, and a comparison to three nearly matched pairs of straight and hooked rod suspensions.
 
-## Reading and verification
+Partial model and approximate figure digitization. The activation parameters use the same figures for scale setting. Direct measurements of local loads and occupancy are missing. Geometry can also modify a stress-dependent jamming interpolation.
 
-[Derivation](submission/solution.md) · [Checks](check_output.txt) · [Log](log.md) · [Research record](trace/session.md)
+[Derivation](submission/solution.md) · [Verification](check_output.txt) · [Revision history](log.md) · [Research record](trace/session.md)
 
-## Prior work on this problem
+## Checking the result
 
-None
+Run the standard-library calculation on symbols.txt for the two plateau limits, the marker ranges, viscosity ratios, two stress windows and extremal sensitivity. To reproduce the marker summary from the cited arXiv PDF, save that PDF as brown.pdf and run `python3 digitize.py brown.pdf` with PyMuPDF and NumPy. The printed values are approximate graph readings, not raw data.
+
+Run from this directory.
+
+```sh
+python3 blocking.py
+```
 
 ## Sources
 
 [Official statement for PC-7916](https://openrsi.foundation/openrsi-physics/commons/p/PC-007916/)
 
 - [Brown et al., Figs. 1, 5, 6 and fixed-critical-fraction fit](https://arxiv.org/pdf/1106.6093)
+
+- [Wyart and Cates, Eqs. 3–4](https://arxiv.org/pdf/1311.4099)

@@ -1,3 +1,42 @@
-No checking program for this problem. Expert review.
+No official checker. Expert review.
 
-Checked the density and stress limits, inversion of the experimental inverse-slope convention, and the obstruction increment for one illustrative decade. No extra shift in the reported yield fraction was fitted.
+Run the standard-library calculation on symbols.txt for the two plateau limits, the marker ranges, viscosity ratios, two stress windows and extremal sensitivity. To reproduce the marker summary from the cited arXiv PDF, save that PDF as brown.pdf and run `python3 digitize.py brown.pdf` with PyMuPDF and NumPy. The printed values are approximate graph readings, not raw data.
+
+Run from this directory.
+
+```sh
+python3 blocking.py
+```
+
+Remote CPU output
+
+saturation 1.0000  edges e=0.2 straight 0.9652 hook 0.7277
+x e0 predicted_eh symbol_range
+0.5945 1.0000 0.8021 +0.6737 +0.7390
+0.6683 0.9076 0.3747 +0.3673 +0.3692
+0.7421 0.8077 0.1716 +0.1706 +0.3184
+0.8090 0.7050 0.0820 +0.0718 +0.2487
+0.8607 0.5581 0.0408 +0.0048 +0.0457
+0.9196 0.3716 0.0160 -0.1155 +0.0314
+0.9521 0.2533 0.0081 +0.0022 +0.0022
+0.9798 0.1337 0.0033 -0.1549 -0.1549
+saturation 0.6667  edges e=0.2 straight 0.9652 hook 0.7038
+x e0 predicted_eh symbol_range
+0.5945 0.6667 0.5347 +0.6737 +0.7390
+0.6683 0.6667 0.2752 +0.3673 +0.3692
+0.7421 0.6667 0.1417 +0.1706 +0.3184
+0.8090 0.6667 0.0776 +0.0718 +0.2487
+0.8607 0.5581 0.0408 +0.0048 +0.0457
+0.9196 0.3716 0.0160 -0.1155 +0.0314
+0.9521 0.2533 0.0081 +0.0022 +0.0022
+0.9798 0.1337 0.0033 -0.1549 -0.1549
+stress secants: Rlo,Rhi e0 eh deficit bin-extreme range of deficit
+phis 0.282 0.277  nominal x 0.8057 0.8147   Dmodel 0.6131   model R at 1,10,30 Pa 9.600 39.392 77.258
+1-10 Pa 10.1163 38.6877 0.7105 0.1280 0.5826 0.5206 0.6758
+3-30 Pa 19.6255 82.8693 0.7056 0.0800 0.6256 0.5432 0.7145
+phis 0.325 0.314  nominal x 0.9286 0.9235   Dmodel 0.3432   model R at 1,10,30 Pa 3.547 7.818 11.399
+1-10 Pa 3.7442 5.9452 0.2263 0.0255 0.2008 0.0728 0.3590
+3-30 Pa 4.4157 7.9456 0.2116 -0.0435 0.2551 0.1039 0.3714
+phis 0.336 0.326  nominal x 0.9600 0.9588   Dmodel 0.2196   model R at 1,10,30 Pa 2.248 3.729 4.746
+1-10 Pa 5.9371 3.9447 -0.0636 0.1140 -0.1776 -0.3010 -0.0095
+3-30 Pa 5.4733 4.1252 -0.0816 0.0412 -0.1228 -0.3219 0.1059

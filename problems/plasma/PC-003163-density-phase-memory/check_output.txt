@@ -1,3 +1,27 @@
-No checking program for this problem. Expert review.
+No official checker. Expert review.
 
-Checked the zero-dephasing, complete-mixing and single-phase limits and the separate dependence of temporal and spatial increments on frequency. The numerical example at 39 is illustrative and is not a measured peak.
+Python and NumPy suffice. The script prints finite-path moments for wrapped phase noise, checks a separate projection by summing all 256 sign patterns and the discrete input amplitudes, then checks the normalized angular invariant and low-frequency noise transfer. Rates and data are synthetic.
+
+Run from this directory.
+
+```sh
+python3 projection.py
+```
+
+Remote CPU output
+
+wrapped E phase 0.000000 K_N for N=1,8,64,1024 and limit 30.000000 3.791016 3.013081 3.000051 3.000000
+wrapped E phase 0.707107 K_N for N=1,8,64,1024 and limit 30.035156 13.819405 12.213118 12.013192 12.000000
+wrapped E phase 1.000000 K_N for N=1,8,64,1024 and limit 39.000000 39.000000 39.000000 39.000000 39.000000
+two-point phases 256 configurations, direct and predicted 12.04594219 12.04594219
+independent one-e-fold bands: step, K constant phase variance, K shrinking variance
+0 39.000000 39.000000
+1 27.131522 27.131522
+2 19.175843 23.829436
+4 10.268275 22.342761
+8 4.467439 22.123932
+20 3.012077 22.119873
+C W raw K corrected K invariant 1.0 3.0 5.82993 7.87500 36.00000
+C W raw K corrected K invariant 2.0 1.0 25.41211 28.50000 36.00000
+noise transfer for same flat unit noise per probe on 0<f<0.01, lag=1
+spatial 0.020000000 temporal 0.000013157
