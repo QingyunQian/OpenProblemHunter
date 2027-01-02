@@ -1,0 +1,11 @@
+rank test 1.04 0.5 ok
+rank test 1.04 1.0 ok
+rank test 3.17 0.5 ok
+rank test 3.17 1.0 ok
+rank test 7.13 0.5 ok
+rank test 7.13 1.0 ok
+rank test 12.1 0.5 ok
+rank test 12.1 1.0 ok
+mixed variance within tolerance True
+single variance within tolerance True
+PASS
