@@ -6,7 +6,7 @@ Public work log with dated searches, source checks, derivations and verification
 
 2027-01-01 23:39:43 UTC · Checked the all-state issue inventory (19003 entries, through #19203). Matches by identifier after excluding proposals and reviews: none.
 
-2027-01-01 23:55:17 UTC · [Official data](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/6f695c15357fee6e6038a45af6f433c5c184f1c8/data/commons/p/264.json) · PC-005293.
+2027-01-02 01:15:41 UTC · [Official data](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/175635c62ff46bda0aaba8eec43789d0d0941b5d/data/commons/p/264.json) · PC-005293.
 
 Structural identifiability of a common temperature, the sensitivity to temperature sampling and fitting windows, and what can be inferred from the three reported offsets.
 
@@ -112,6 +112,62 @@ Reproduce with Python 3 and the standard library. The program evaluates both the
 
 ````text
 Official status open at 6f695c15357fee6e6038a45af6f433c5c184f1c8. GitHub all-state title search, both ID formats. Related entries after exclusions: none.
+````
+
+## 2027-01-02 01:30:39 UTC · Review and revision
+
+````text
+In response to the review of issue #19208, the 15% BLJ continuum radius at 512 to 588.80 K is 0.057012. The earlier draft quoted the 5% value of 0.023154. Both windows are now explicitly labeled in the paper. The original calculation is unchanged. A separate 45-digit decimal search reproduces all 18 rows, all three gap ranges and checks the window comparisons in the manuscript.
+````
+
+## 2027-01-02 01:30:39 UTC · Additional remote check · verify_windows.py
+
+````text
+"""Audit all rows and the quantitative window comparisons in the manuscript."""
+from decimal import Decimal as D, getcontext
+import re, subprocess, sys
+from pathlib import Path
+
+getcontext().prec=45
+out=subprocess.check_output([sys.executable,"windows.py"],text=True).strip()
+assert out==Path("check_output.txt").read_text().split("\npython3 windows.py\n")[-1].strip()
+rows=iter(out.splitlines())
+for name,c,d,bounds in [('Al',645,680,'1 69'),('BLJ',491,502,'-20 42'),('CuZr',792,900,'79 137')]:
+    assert next(rows)==name+' gap range '+bounds
+    for start in (10,50,100):
+        a=D(d+start)
+        for frac in [D('.05'),D('.15')]:
+            b=a*(1+frac)
+            p=((b-c).ln()-(a-c).ln())/((b-d).ln()-(a-d).ln())
+            # Maximize minus the secant residual by a ternary search.
+            def y(t):
+                return p*((t-d).ln()-(a-d).ln())-((t-c).ln()-(a-c).ln())
+            lo,hi=a,b
+            for _ in range(125):
+                l=(2*lo+hi)/3
+                r=(lo+2*hi)/3
+                if y(l)>y(r):
+                    hi=r
+                else:
+                    lo=l
+            radius=y((lo+hi)/2)/2
+            def grid(m):
+                return max(y(a+(b-a)*i/m) for i in range(m+1))/2
+            line=next(rows)
+            target=(f"{a}..{b:.2f} exponent ratio {p:.5f} log cost/nu {radius:.6f}, "
+                    f"3 and 6 nodes {grid(2):.6f} {grid(5):.6f}, factor(nu=2) {(2*radius).exp():.5f}")
+            assert target==line,(target,line)
+assert next(rows,None) is None
+paper=Path("submission/solution.md").read_text()
+for phrase in ['0.087013 for Al (690 to 793.50 K) and 0.057012 for BLJ (512 to 588.80 K)',
+               '5% window (512 to 537.60 K) gives 0.023154',
+               '0.085523 on the continuum, 0.066327 on three equally spaced nodes and 0.084401 on six',
+               '1000 K cuts the continuum number to 0.012558',
+               'from 0.027814 to 0.006622','0.28632 times the initial one']:
+    assert phrase in paper, phrase
+print("18 window rows, 3 gap ranges and manuscript comparisons passed")
+
+18 window rows, 3 gap ranges and manuscript comparisons passed
 ````
 
 [Official statement for PC-5293](https://openrsi.foundation/openrsi-physics/commons/p/PC-005293/)

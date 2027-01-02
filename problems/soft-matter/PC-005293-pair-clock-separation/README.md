@@ -14,7 +14,7 @@ Structural identifiability of a common temperature, the sensitivity to temperatu
 
 ## Verification
 
-Reproduce with Python 3 and the standard library. The program evaluates both the stationary point and discrete grids, includes the endpoints, and reports the multiplicative envelope exp(radius) for a stated illustrative exponent.
+Reproduce with Python 3 and the standard library. The program evaluates both the stationary point and discrete grids, includes the endpoints, and reports the multiplicative envelope exp(radius) for a stated illustrative exponent. Run python3 verify_windows.py for an independent decimal optimization and a check that the values quoted in the manuscript correspond to the correct windows.
 
 Codex for research, derivation and writing. GitHub and literature checks. Remote CPU, `python3 windows.py`.
 
