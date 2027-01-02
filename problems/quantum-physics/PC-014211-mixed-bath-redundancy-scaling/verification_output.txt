@@ -1,0 +1,107 @@
+========================================================================
+CHECK 1: Theorem 1 — Exact Pure-Dephasing Identity, Clipped Bound, Concavity
+========================================================================
+  [1A] Exact identity tested over 30 coherent heterogeneous instances:
+       max |I_exact - I_formula| = 1.554e-15 (threshold < 1e-12)
+       max (disc - (H_S - S(rho_S^{E\F}))) = -1.425e-06 (<= 0)
+  [1B] Universal clipped bound over 250 random instances:
+       max (chi - (L_H(C) + 1/e)) = -0.342105 (must be <= 0)
+  [1C] Exact concavity (pure, N=6 correlated non-commuting): min(Delta)=0.020427, max(Delta^2)=-2.912e-02
+  [1C] Exact concavity (mixed, N=6 correlated non-commuting): min(Delta)=0.072347, max(Delta^2)=-5.192e-03
+  CHECK 1 PASSED.
+
+========================================================================
+CHECK 2: Theorem 2 & Lemma 4.1 — Dimension-Free Decoherence, Bounds, L^1-AEP
+========================================================================
+  [2A] Decoherence bound tested on 2400 random ensembles (d=2..5):
+       min [(1 - kappa) - 0.5*(chi/(ln d + 2))^4] = 4.135914e-04 (must be >= 0)
+  [2B] Universal surprisal variance bound over 4500 spectra (d=2..10):
+       max [Var(-ln lambda) / (4d/e^2)] = 0.468621 (must be <= 1)
+  [2C] Exact block-pinching bound over 300 coherent states (D=12):
+       max [(H_S - S(omega)) - UB] = -0.707142 (must be <= 0)
+  [2D] Infinite-dimensional geometric pointer (D = infinity): L^1-AEP convergence:
+       eps=1e-02: H=   5.600, 1 - g_H(1) = 0.065690, E[|X_H - 1|] = 0.131380
+       eps=1e-04: H=  10.210, 1 - g_H(1) = 0.036030, E[|X_H - 1|] = 0.072061
+       eps=1e-06: H=  14.816, 1 - g_H(1) = 0.024831, E[|X_H - 1|] = 0.049661
+       eps=1e-08: H=  19.421, 1 - g_H(1) = 0.018943, E[|X_H - 1|] = 0.037885
+  [2E] Super-exponential heavy tail (alpha_H = 1/ln H, ln D_H = H ln H): g_H(t) -> 0:
+       H=    50.57, alpha_H=0.25562: g_H(2.0) = 0.515590 (converges to 0)
+       H=   500.44, alpha_H=0.16091: g_H(2.0) = 0.322117 (converges to 0)
+       H=  5000.36, alpha_H=0.11741: g_H(2.0) = 0.234841 (converges to 0)
+       H= 50000.31, alpha_H=0.09242: g_H(2.0) = 0.184848 (converges to 0)
+  CHECK 2 PASSED.
+
+========================================================================
+CHECK 3: Theorem 4 — Continuous Site-Type Rate & Deterministic Binary-Test Bounds
+========================================================================
+  [3A] Deterministic two-sided bound (non-commuting D=8, m=2):
+       LB = -0.549149 <= chi = 0.440435 <= UB = 0.908756
+  [3B] Continuous site-type heterogeneous bath (theta ~ Unif[0, pi/2], N=20000):
+       r_pure: exact=0.386294, emp=0.383692
+       r_mix : exact=0.089154, emp=0.088529
+       ratio r_mix/r_pure = 0.230794
+  CHECK 3 PASSED.
+
+========================================================================
+CHECK 4: Theorem 5 — Qubit Mrs. Gerber Dichotomy, Diagonal Phases/MUBs, Z_3 Shifts
+========================================================================
+  [4A] Qubit Mrs. Gerber inequality across 2500 random mixed-unitary channels:
+       max [r_h - (1 - h/ln2)*r_0] = -1.361e-05 (must be <= 0)
+       min strict gap for interior 0.1 < r_0 < ln2-0.1: 2.630128e-04 (> 0)
+       Single-type non-balanced qubit (delta=0.2, q_site=0.24300, lam0=0.25):
+       r_h/r_0 = 0.175675 < 1 - h/ln2 = 0.188722 (strict failure in d=2!)
+  [4B] Random diagonal phases in d=3:
+       MUB (DFT) max error over 50 random spectra = 2.533e-16
+       Non-MUB orthogonal W: B*lam_a=[0.33333333 0.33333333 0.33333333], ratio_a=0.053605 (== 1-h/ln3=0.053605)
+                             B*lam_b=[0.375 0.375 0.25 ], ratio_b=0.038662 (< 1-h/ln3!)
+       Non-commutativity ||[tau_1, tau_2]||_F: mixed=0.027778, pure=0.444444 > 0
+  [4C] Shift-type Z_3 subspace-spreading (q=lam=(1/2,1/2,0)):
+       q*lam = [0.25 0.5  0.25], r_h/r_0 = 0.500000 > 1 - h/ln3 = 0.369070
+  CHECK 4 PASSED.
+
+========================================================================
+CHECK 5: Theorem 6 — Deterministic d_E = 2 Hierarchical Qubit Counterexample
+========================================================================
+  [5A] Exact finite deterministic array (L_U=2, L_V=2, b=2, N_L=384, D=16):
+       All 384 sites have exact bar_tau_k = I/2 (max |mean - 0.5| = 0.0e+00)
+       Exact pairwise independence of e_k(v) verified for all 6 pairs
+       Min zero-overlap witness count across all 120 pairs: 144 == 2*gamma*(1-gamma)*N_L = 144
+  [5B] Analytic limiting ratios for b = 2, 3, 4, 6, 12 at q = 0.25 (1 - h/ln2 = 0.188722):
+       b= 2 (gamma=0.250000, alpha=0.18872): lim_ratio=0.176457 ( -6.50%), delta*=0.21837
+       b= 3 (gamma=0.125000, alpha=0.45644): lim_ratio=0.155934 (-17.37%), delta*=0.17143
+       b= 4 (gamma=0.062500, alpha=0.66271): lim_ratio=0.135997 (-27.94%), delta*=0.12449
+       b= 6 (gamma=0.015625, alpha=0.88388): lim_ratio=0.104632 (-44.56%), delta*=0.05530
+       b=12 (gamma=0.000244, alpha=0.99672): lim_ratio=0.058936 (-68.77%), delta*=0.00226
+       Spiked-uniform fixed-delta calibration (b=3, q=0.25, delta=0.05):
+       R_delta(h)/R_delta(0) -> 0.163144 < 1 - h/ln2 = 0.188722
+  [5C] Direct finite-L exact-posterior simulation (L=16, D=65536, L_U=7, L_V=9, b=3, q=0.25):
+       Pure  x=0.500 (m=  8): sim=0.4933, theory=0.5000
+       Pure  x=0.875 (m= 14): sim=0.7975, theory=0.8750
+       Pure  x=1.250 (m= 20): sim=0.9227, theory=1.0000
+       Mixed x=2.000 (m= 32): sim=0.3589, theory=0.3774 (naive linear=0.3774)
+       Mixed x=4.000 (m= 64): sim=0.6271, theory=0.7549 (naive linear=0.7549)
+       Mixed x=5.250 (m= 84): sim=0.7688, theory=0.8825 (naive linear=0.9908)
+       Control (i.i.d. balanced qubit, same L=16, m=84, q=0.25): sim=0.8320 > hierarchical=0.7688 (gap=+0.0631)
+       Mixed x=6.500 (m=104): sim=0.8962, theory=0.9884 (naive linear=1.0000)
+       Mixed x=8.000 (m=128): sim=0.9130, theory=1.0000 (naive linear=1.0000)
+  CHECK 5 PASSED.
+
+========================================================================
+CHECK 6: Theorem 7 — d_E = 3 Mixedness-Enhanced Redundancy, Collapse & Cancellation
+========================================================================
+  [6A] Dark-subspace waking (d=3, delta=0.2, rho_h=diag(0, 0.99, 0.01)):
+       h = 0.056002, 1 - h/ln3 = 0.949025
+       Actual R_delta(h)/R_delta(0) = 1.094014 > 1.000000 (MIXED > PURE!)
+       Universal fixed-delta ceiling 1/(1-delta)*(1-h/ln3) = 1.186282
+       Direct finite-dim quantum verification (D=16, m=3, 30 trials):
+       E[chi(S:F_3; rho_h)] = 2.22657 > E[chi(S:F_3; rho_0)] = 1.92574
+  [6B] Zero-redundancy collapse (d=3, delta=0.36907, h=ln 2 < ln 3):
+       ||U rho_h U^dag - rho_h|| = 3.58e-17 => r_h = 0 identically (R_delta(h) = 0)
+  [6C] Cross-type cancellation (d=3, delta=0.27876, alpha_1=0.72124):
+       Type 1 sigma_1(rho_h) = (3/8,3/8,1/4) != I/3; Type 2 sigma_2(rho_h) = (1/4,3/8,3/8) != I/3
+       Yet r_h/r_0 = 0.053605 == 1 - h/ln3 = 0.053605 EXACTLY!
+  CHECK 6 PASSED.
+
+========================================================================
+ALL CHECKS PASSED
+========================================================================
