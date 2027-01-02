@@ -1,0 +1,3 @@
+PC-2726 · no checking program for this problem
+
+The logistic no-noise example has λ tending to zero at onset and distinct mean-field powers. It is excluded by the gap hypothesis. No independence between amplitude and current environment was used.

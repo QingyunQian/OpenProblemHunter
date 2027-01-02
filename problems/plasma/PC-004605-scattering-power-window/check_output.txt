@@ -1,0 +1,3 @@
+PC-4605 · no checking program for this problem
+
+The same integration works instantaneously before ensemble averaging if the rms field is defined spatially. The window assumes a lower bound on parallel dissipation as well as an upper bound. The general fifth-moment inequality needs no cutoff assumption.

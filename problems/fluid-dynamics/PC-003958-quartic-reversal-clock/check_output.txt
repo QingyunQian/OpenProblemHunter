@@ -1,0 +1,3 @@
+PC-3958 · no checking program for this problem
+
+The field at a random time and at an event must be sampled differently. The no-refresh, one-refresh and multiple-refresh terms are bounded separately. The exponent sum is three without assuming independent residences.
