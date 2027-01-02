@@ -1,0 +1,17 @@
+PC-3176 · no checking program for this problem
+
+Run python3 flux_check.py with NumPy. Two manufactured streams with different velocities transport their own labels. The derivative along the filtered velocity, evaluated independently by centered differences, agrees with the two kernel terms to below 2×10⁻¹⁰ in this test. This checks the quotient and signs in a one-coordinate reduction. The code also checks the scale balance at three exponents. It does not simulate the benchmark.
+
+python3 flux_check.py
+radius, maximum residual 0.02 1.3876988447236727e-10
+radius, maximum residual 0.1 1.2603085242091083e-10
+radius, maximum residual 0.5 1.2500089852096608e-10
+h, size, filter, common power (coefficients omitted) 1.0 30 0.03651483716701107 0.03651483716701107
+h, size, filter, common power (coefficients omitted) 1.0 300 0.011547005383792516 0.011547005383792516
+h, size, filter, common power (coefficients omitted) 1.0 3000 0.0036514837167011074 0.0036514837167011074
+h, size, filter, common power (coefficients omitted) 0.5 30 0.0121141372855476 0.1100642416298209
+h, size, filter, common power (coefficients omitted) 0.5 300 0.0026099117607792433 0.05108729549290355
+h, size, filter, common power (coefficients omitted) 0.5 3000 0.0005622884435344997 0.023712622029933756
+h, size, filter, common power (coefficients omitted) 0.3333333333333333 30 0.00697756759594737 0.19108855844087339
+h, size, filter, common power (coefficients omitted) 0.3333333333333333 300 0.0012408064788027996 0.10745699318235422
+h, size, filter, common power (coefficients omitted) 0.3333333333333333 3000 0.00022065006130979155 0.060427507947135375

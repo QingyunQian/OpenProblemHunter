@@ -1,0 +1,17 @@
+PC-3174 · no checking program for this problem
+
+Run python3 envelopes.py with NumPy and SciPy. Nine moment and beta combinations are checked with linear programs on supports including both extremizers and 321 uniform grid points. Values agree within 10⁻⁷ in activation. The last three rows test the analytic scaling alternatives.
+
+python3 envelopes.py
+beta s mu cap 0.01 0.005 0.012 0.05 extremal r,p 0.004577 0.0016342 activation 0.0588165 0.3451531 minimum enhancement 127
+beta s mu cap 0.01 0.005 0.025 0.05 extremal r,p 0.0036819 0.0046025 activation 0.2566608 0.4663535 minimum enhancement 1.15e+03
+beta s mu cap 0.01 0.005 0.04 0.05 extremal r,p 0.0022984 0.0079036 activation 0.4274149 0.5005144 minimum enhancement 3.07e+03
+beta s mu cap 0.04 0.005 0.012 0.05 extremal r,p 0.004577 0.0016342 activation 0.0034594 0.1747645 minimum enhancement 6.69e+03
+beta s mu cap 0.04 0.005 0.025 0.05 extremal r,p 0.0036819 0.0046025 activation 0.0658748 0.2362587 minimum enhancement 2.66e+05
+beta s mu cap 0.04 0.005 0.04 0.05 extremal r,p 0.0022984 0.0079036 activation 0.1826835 0.2535691 minimum enhancement 1.18e+06
+beta s mu cap 0.09 0.005 0.012 0.05 extremal r,p 0.004577 0.0016342 activation 0.0002035 0.0885386 minimum enhancement 3.53e+05
+beta s mu cap 0.09 0.005 0.025 0.05 extremal r,p 0.0036819 0.0046025 activation 0.0169075 0.1196927 minimum enhancement 6.12e+07
+beta s mu cap 0.09 0.005 0.04 0.05 extremal r,p 0.0022984 0.0079036 activation 0.0780817 0.1284624 minimum enhancement 4.52e+08
+exponent 0.0 activation vs range extension [0.1826835240527346, 0.1826835240527346, 0.1826835240527346]
+exponent 0.16666666666666666 activation vs range extension [0.1826835240527346, 0.0824751077874705, 0.025667261440611815]
+exponent 0.3333333333333333 activation vs range extension [0.1826835240527346, 0.025667261440611815, 0.00037420715738532346]

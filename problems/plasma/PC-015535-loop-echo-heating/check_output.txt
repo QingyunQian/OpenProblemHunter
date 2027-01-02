@@ -1,0 +1,13 @@
+PC-15535 · no checking program for this problem
+
+Run python3 line_tied.py with SciPy and NumPy. Direct quadrature of the averaged driver covariance followed by a geometric tail sum is checked against 1,099 individual echoes at each diffusivity. The printed storage ratios omit the fixed dimensional factors.
+
+python3 line_tied.py
+driver variance, integral correlation time 0.9674836071919147 20.672184883885794
+limits of F+/x and F- 0.49176980028560363 40.0
+x 0.1 F+/x F- 0.4911334500438769 13.328568352916337 stored variance ratios F/x [  0.49113345 133.28568353]
+x 0.01 F+/x F- 0.49174467495782803 33.32952665707356 stored variance ratios F/x [4.91744675e-01 3.33295267e+03]
+x 0.001 F+/x F- 0.4917676744878863 39.215207576377544 stored variance ratios F/x [4.91767674e-01 3.92152076e+04]
+x 0.0001 F+/x F- 0.49176959157404276 39.92011063672444 stored variance ratios F/x [4.91769592e-01 3.99201106e+05]
+x 1e-05 F+/x F- 0.49176977943155004 39.991996683315136 stored variance ratios F/x [4.91769779e-01 3.99919967e+06]
+x 1e-06 F+/x F- 0.49176979799447906 39.99919952424325 stored variance ratios F/x [4.91769798e-01 3.99991995e+07]
