@@ -1,0 +1,12 @@
+PC-4225 · no checking program for this problem
+
+Run python3 echo.py with SciPy. A piecewise search with geometric tail summation and an interior extremum check is compared with a direct 1001-term sum for seven cases. A separate 2048-point scan checks for earlier dips. The no-return case gives the driver time exactly.
+
+python3 echo.py
+tau,d,q 60 100 0 crossing(s) 60.000000 inner(Mm) 54.249830 outer(Mm) 39.000000
+tau,d,q 60 100 -0.6 crossing(s) 37.287500 inner(Mm) 32.169421 outer(Mm) 24.236875
+tau,d,q 60 100 0.6 crossing(s) 214.496536 inner(Mm) 271.681284 outer(Mm) 139.422749
+tau,d,q 180 100 -0.6 crossing(s) 59.226280 inner(Mm) 53.464174 outer(Mm) 38.497082
+tau,d,q 180 100 0.6 crossing(s) 382.233691 inner(Mm) 722.652000 outer(Mm) 248.451899
+tau,d,q 60 400 0.6 crossing(s) 60.295107 inner(Mm) 54.550131 outer(Mm) 39.191820
+tau,d,q 60 40 0.85 crossing(s) 296.242473 inner(Mm) 454.117670 outer(Mm) 192.557607

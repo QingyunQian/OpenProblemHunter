@@ -1,0 +1,17 @@
+PC-1506 · no checking program for this problem
+
+The accompanying scalar root calculation uses expm1 for the continuous constant-speed limit, checks whether the cap binds first, and prints the integrated field distance. The log constraint retains the negative quadratic Hubble term.
+
+python3 window.py
+alpha 0.5 scale 0.001 rate 0.00 speed 0.148130 r 0.175541 excursion 7.40652
+alpha 0.5 scale 0.001 rate 0.02 speed 0.207741 r 0.345252 excursion 6.56588
+alpha 0.5 scale 0.001 rate 0.05 speed 0.300000 r 0.720000 excursion 5.50749
+alpha 0.5 scale 0.010 rate 0.00 speed 0.265404 r 0.563515 excursion 13.27020
+alpha 0.5 scale 0.010 rate 0.02 speed 0.300000 r 0.720000 excursion 9.48181
+alpha 0.5 scale 0.010 rate 0.05 speed 0.300000 r 0.720000 excursion 5.50749
+alpha 1.0 scale 0.001 rate 0.00 speed 0.078819 r 0.049699 excursion 3.94094
+alpha 1.0 scale 0.001 rate 0.02 speed 0.112788 r 0.101769 excursion 3.56477
+alpha 1.0 scale 0.001 rate 0.05 speed 0.171759 r 0.236010 excursion 3.15321
+alpha 1.0 scale 0.010 rate 0.00 speed 0.120533 r 0.116226 excursion 6.02665
+alpha 1.0 scale 0.010 rate 0.02 speed 0.177705 r 0.252634 excursion 5.61656
+alpha 1.0 scale 0.010 rate 0.05 speed 0.283643 r 0.643629 excursion 5.20721

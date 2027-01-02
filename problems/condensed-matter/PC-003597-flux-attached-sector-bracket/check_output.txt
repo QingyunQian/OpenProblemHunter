@@ -1,0 +1,16 @@
+PC-3597 · no checking program for this problem
+
+Run python3 cluster.py with NumPy and SciPy. It integrates the five Coulomb matrix elements independently, checks the two-particle m=1 to 3 difference against 3√π/32, tests generalized eigenvector residuals and prints the bounds at three cyclotron gaps. The matrix formulas define the exact bracket. The printed decimals use floating point.
+
+python3 cluster.py
+eigenvalues [0.71652665 0.87213978] spacing 0.15561313080121786
+relative pair probabilities, columns in order of energy
+[[0.00651168 0.35676957]
+ [0.42755706 0.15056794]
+ [0.40263321 0.18330429]
+ [0.13601569 0.00460931]
+ [0.02728236 0.30474889]]
+state-independent W=1.5, sharpened sector norm bound 1.037836185319488
+cyclotron gap 30 lower [0.71468004 0.86132431] upper [0.71652665 0.87213978] spacing interval 0.1447976682398885 0.15745973521053247
+cyclotron gap 100 lower [0.71598515 0.86896063] upper [0.71652665 0.87213978] spacing interval 0.1524339841832354 0.15615462251864998
+cyclotron gap 300 lower [0.7163473  0.87108614] upper [0.71652665 0.87213978] spacing interval 0.15455949710321437 0.15579247793147244
