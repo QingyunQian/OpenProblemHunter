@@ -1,0 +1,25 @@
+C++20  GCC 13.3.0  x86-64 Linux  assertions enabled
+Build 1   -O3 -fno-fast-math -ffp-contract=off
+Columns after count   min(u,v)  A-beta  A-max3  A-max4  A-E5
+H 30 boxes 19     0.000553411811  0.00242587213  0.0129151774  0.066771801  0.064101291
+H 43 boxes 24     0.000210606015  0.00359075486  0.0106780379  0.0633607082  0.0598901035
+H 60 boxes 39     0.000338160659  0.00442478865  0.00733577024  0.0590240867  0.0546592455
+H 88 boxes 376     0.000170806682  0.00333121261  0.00477363586  0.0557906975  0.0508632496
+H 88 boxes 2424     0.000169539003  0.00213232728  0.00477363586  0.0557906975  0.0508632496
+PASS   n >= 43   (458 singletons + 2048 reciprocal-size intervals)
+
+Build 2   -O2 -DNEXT_CHECK -fno-fast-math -ffp-contract=off
+H 30 boxes 19     0.000553411811  0.00242587213  0.0129151774  0.066771801  0.064101291
+H 43 boxes 24     0.000210606015  0.00359075486  0.0106780379  0.0633607082  0.0598901035
+H 60 boxes 39     0.000338160659  0.00442478865  0.00733577024  0.0590240867  0.0546592455
+H 88 boxes 376     0.000170806682  0.00333121261  0.00477363586  0.0557906975  0.0508632496
+H 88 boxes 2424     0.000169539003  0.00213232728  0.00477363586  0.0557906975  0.0508632496
+PASS   n >= 43   (458 singletons + 2048 reciprocal-size intervals)
+
+Negative controls in build 1 (diagnostics shortened)
+signs        Assertion v.l>0 && u.l>0 failed   exit 134
+probability  Assertion b.l>0 failed            exit 134
+
+Python 3 standard library
+PASS  balance, rescaling, sign average and local moments
+PASS  exact action of all 28 test sectors at n=8,9
