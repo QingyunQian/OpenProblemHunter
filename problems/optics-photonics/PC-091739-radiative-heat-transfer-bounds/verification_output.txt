@@ -1,0 +1,35 @@
+============================================================================
+PC-91739 INDEPENDENT VERIFICATION SUITE
+============================================================================
+[PASS 1] Thermal weight w(u): int w=3.289868 (pi^2/3=3.289868), int u^2 w=25.9758 (4pi^4/15=25.9758), max(u w)=1.5234, max((u^2+1)u w)=22.2480, w(2)=0.72406
+[PASS 2] Bessel/Hankel bounds: Poisson max=0.999964 <= 1, Sonine-Polya max=0.500000 <= 1, poly max=0.909350 <= 1
+[PASS 3] VSH U_LL Frobenius bound (Lemma 2.4(4)) across Fraunhofer & Fresnel:
+         z= 2.0, D= 20.0, L= 4: ||U_LL||_F^2=  0.7253 <= Lemma=   11.1086 (ratio/(z/D)^2= 72.53)
+         z= 5.0, D= 50.0, L= 8: ||U_LL||_F^2=  0.2049 <= Lemma=    3.3821 (ratio/(z/D)^2= 20.49)
+         z= 5.0, D= 18.0, L= 8: ||U_LL||_F^2=  1.5880 <= Lemma=   26.0966 (ratio/(z/D)^2= 20.58)
+         z=12.0, D= 20.0, L=18: ||U_LL||_F^2=  4.5141 <= Lemma=   78.2286 (ratio/(z/D)^2= 12.54)
+         z=10.0, D=100.0, L=18: ||U_LL||_F^2=  0.2592 <= Lemma=    4.5060 (ratio/(z/D)^2= 25.92)
+[PASS 4] Tr(|G_vac|^2) max rel err=3.88e-16; G_smooth(r=1e-4) matches k^2(ik+kap)/(6pi) I within 8.56e-05
+[PASS 5] Exact PEC Casimir operator K(kappa) trace norm vs s^{-1}/(1+s)^2:
+         s=  0.5, y=0.01: max_sv=0.20885, sum s/(1-s^2)=1.1939e+00, ratio/(s^-1/(1+s)^2)=1.343
+         s=  2.0, y=0.01: max_sv=0.03646, sum s/(1-s^2)=1.2905e-01, ratio/(s^-1/(1+s)^2)=2.323
+         s= 20.0, y=0.01: max_sv=0.00018, sum s/(1-s^2)=5.6784e-04, ratio/(s^-1/(1+s)^2)=5.008
+         s= 40.0, y=0.01: max_sv=0.00003, sum s/(1-s^2)=8.0455e-05, ratio/(s^-1/(1+s)^2)=5.410
+         s= 40.0, y=0.05: max_sv=0.00002, sum s/(1-s^2)=5.2768e-05, ratio/(s^-1/(1+s)^2)=3.548
+[PASS 6] Herglotz identity (Drude+Lorentz 2-pole): LHS=1.174139, RHS=T(i*xi)=1.174139 <= T_PEC=3.0
+[PASS 7] Design 1 (Resonant Dipole Drude Sphere) exact multi-multipole verification:
+         x=5e-02, s=  10.0, xs= 0.50: K1/Phi=0.3775, K4/Phi=0.3775, Schur rel_diff=5.62e-05
+         x=1e-02, s=  20.0, xs= 0.20: K1/Phi=0.7497, K4/Phi=0.7497, Schur rel_diff=3.78e-08
+         x=1e-02, s= 200.0, xs= 2.00: K1/Phi=0.3084, K4/Phi=0.3084, Schur rel_diff=5.20e-12
+         x=1e-03, s=2000.0, xs= 2.00: K1/Phi=0.3150, K4/Phi=0.3150, Schur rel_diff=2.19e-15
+[PASS 8] Design 2 (Quadrupole tiling): exact c0=2389/300000=0.007963, retarded quadrupole bound ratio=0.4247 < 0.5
+[PASS 9] Design 3 (Weakly-lossy Drude, F=0.625/(1+x), gam=100) & Plasmonic Drude Mie checks:
+         x=0.05, s= 0.20, Phi= 3.5087: Design3 K12/Phi=1.593e-07, Plasmonic K12/Phi=0.0485
+         x=0.50, s= 0.20, Phi= 3.9931: Design3 K12/Phi=1.033e-07, Plasmonic K12/Phi=0.0490
+         x=1.00, s= 1.00, Phi= 0.7500: Design3 K12/Phi=4.373e-07, Plasmonic K12/Phi=0.0478
+         x=2.00, s= 5.00, Phi= 0.1722: Design3 K12/Phi=2.205e-06, Plasmonic K12/Phi=0.0798
+         x=5.00, s=10.00, Phi= 0.2488: Design3 K12/Phi=5.020e-06, Plasmonic K12/Phi=0.0718
+         x=5.00, s=50.00, Phi= 0.0115: Design3 K12/Phi=5.746e-06, Plasmonic K12/Phi=0.0820
+============================================================================
+ALL CHECKS PASSED
+============================================================================
