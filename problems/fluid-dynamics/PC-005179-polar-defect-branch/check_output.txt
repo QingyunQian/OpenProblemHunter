@@ -1,0 +1,3 @@
+PC-5179 · no checking program for this problem
+
+Check the zero active projection before computing the cubic coefficient. The defect density uses physical area and the instability calculation allows perturbations outside the symmetry class.

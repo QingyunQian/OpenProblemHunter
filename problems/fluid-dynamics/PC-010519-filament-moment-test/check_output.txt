@@ -1,0 +1,3 @@
+PC-10519 · no checking program for this problem
+
+The high-frequency inversion uses interpolation at fixed p only. The pressure shell sum converges strictly for p>2. The circular example computes an actual tracer increment instead of substituting a turnover time into a spatial exponent.

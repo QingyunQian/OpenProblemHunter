@@ -1,0 +1,3 @@
+PC-7913 · no checking program for this problem
+
+The octave conversion includes the factor of k. Dividing the constant flux by the modeled magnetic second moment and multiplying by ℓ recovers the conditional velocity without a second alignment factor. Both volume and product-weighted alignments were checked.

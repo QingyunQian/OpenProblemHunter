@@ -1,0 +1,3 @@
+PC-3923 · no checking program for this problem
+
+For one edge the entropy difference vanishes and the barrier is constant. Parallel and series reductions have opposite curvature. The bound concerns the difference from the endpoint tangent and is independent of an overall common rate factor when both clocks are measured.
